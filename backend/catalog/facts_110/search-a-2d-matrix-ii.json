@@ -1,0 +1,65 @@
+{
+  "slug": "search-a-2d-matrix-ii",
+  "spec": {
+    "title": "Search a 2D Matrix II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 240,
+    "taskFacts": [
+      "Return whether target occurs in a rectangular matrix whose rows are sorted left to right and whose columns are sorted top to bottom. Equal values are allowed."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/search-a-2d-matrix-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "m == matrix.length",
+      "n == matrix[i].length",
+      "1 <= m, n <= 300",
+      "-1000000000 <= matrix[i][j] <= 1000000000",
+      "Rows and columns are ascending.",
+      "-1000000000 <= target <= 1000000000"
+    ],
+    "examples": [
+      {
+        "input": "matrix = [[1,4,7],[2,5,8],[3,6,9]], target = 5",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "matrix = [[1,4,7],[2,5,8],[3,6,9]], target = 10",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def searchMatrix(self, matrix: List[List[int]], target: int) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean searchMatrix(int[][] matrix, int target) {\n        return false;\n    }\n}",
+      "javascript": "var searchMatrix = function(matrix, target) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool searchMatrix(vector<vector<int>>& matrix, int target) {\n        return {};\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "search-a-2d-matrix",
+        "title": "Search a 2D Matrix",
+        "difficulty": "Medium",
+        "reason": "Practice a related algorithm pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/search-a-2d-matrix-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points are reconstructed from the documented interfaces and require final owner review."
+  }
+}

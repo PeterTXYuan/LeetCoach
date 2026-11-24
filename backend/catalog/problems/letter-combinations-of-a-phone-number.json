@@ -1,0 +1,106 @@
+{
+  "slug": "letter-combinations-of-a-phone-number",
+  "spec": {
+    "title": "Letter Combinations of a Phone Number",
+    "difficulty": "Medium",
+    "leetcodeNumber": 17,
+    "descriptionSourceUrl": "https://leetcode.com/problems/letter-combinations-of-a-phone-number/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= digits.length <= 4",
+      "Each digit is in ['2','9']."
+    ],
+    "examples": [
+      {
+        "input": "digits = \"23\"",
+        "output": "[\"ad\",\"ae\",\"af\",\"bd\",\"be\",\"bf\",\"cd\",\"ce\",\"cf\"]",
+        "explanation": null
+      },
+      {
+        "input": "digits = \"2\"",
+        "output": "[\"a\",\"b\",\"c\"]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def letterCombinations(self, digits: str) -> List[str]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<String> letterCombinations(String digits) {\n        return null;\n    }\n}",
+      "javascript": "var letterCombinations = function(digits) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<string> letterCombinations(string digits) {\n        return {};\n    }\n};"
+    },
+    "summary": "Generate all letter strings represented by a sequence of telephone-keypad digits.",
+    "description": "Given a string `digits` of length 1 to 4, return every string formed by selecting exactly one letter for each digit. Every digit is between `2` and `9`, using the conventional telephone mapping from `2: abc` through `9: wxyz`. The results may be returned in any order."
+  },
+  "approaches": [
+    {
+      "id": "backtracking-cartesian-product",
+      "name": "Backtracking Over Digit Choices",
+      "pattern": "Backtracking",
+      "summary": "Build one candidate from left to right, recursively trying every mapped letter for the current digit and recording each candidate after all digits are processed. Time: Time is O(n · 4^n) in the worst case because there are at most 4^n results and copying each completed string costs O(n). Space: Space is O(n · 4^n) for the returned strings plus O(n) for the current candidate and recursion stack.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Each position in the result corresponds to one input digit.",
+        "A digit contributes three or four possible letters.",
+        "Choose one letter, continue to the next digit, and undo the choice afterward.",
+        "A candidate is complete after one letter has been chosen for every digit."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for every combination of independent choices.",
+          "Each output contains one choice per input position.",
+          "The input is small, but the number of results grows exponentially."
+        ]
+      }
+    },
+    {
+      "id": "iterative-product-expansion",
+      "name": "Iterative Product Expansion",
+      "pattern": "Iterative Cartesian Product",
+      "summary": "Start with one empty prefix and, for each digit, replace every existing prefix with all versions formed by appending one of that digit's letters. Time: Time is O(n · 4^n) in the worst case because all prefixes leading to at most 4^n length-n results are constructed. Space: Space is O(n · 4^n) for the generated strings, including the returned collection and the current expansion layer.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Begin with an empty partial string.",
+        "For the next digit, append each of its letters to every current partial string.",
+        "Use the expanded strings as the partial results for the following digit.",
+        "After the last digit, every partial string is a complete result."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each digit offers a small set of letter choices.",
+          "Choices can be combined one input position at a time.",
+          "Partial results can be expanded without recursion."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "generate-parentheses",
+        "title": "Generate Parentheses",
+        "difficulty": "Medium",
+        "reason": "Build combinations through one choice at each step."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/letter-combinations-of-a-phone-number/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces. The project owner explicitly approved this catalog editorial on 2026-11-23, delegating final acceptance to the completed Codex review. C++ compilation and live Policy 9 solution testing remain unverified."
+  }
+}

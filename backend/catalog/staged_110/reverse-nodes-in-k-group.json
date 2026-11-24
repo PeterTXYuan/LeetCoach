@@ -1,0 +1,85 @@
+{
+  "slug": "reverse-nodes-in-k-group",
+  "spec": {
+    "title": "Reverse Nodes in k-Group",
+    "difficulty": "Hard",
+    "leetcodeNumber": 25,
+    "descriptionSourceUrl": "https://leetcode.com/problems/reverse-nodes-in-k-group/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= k <= number of nodes <= 5000",
+      "0 <= Node.val <= 1000",
+      "Node values may not be altered."
+    ],
+    "examples": [
+      {
+        "input": "head = [1,2,3,4,5], k = 2",
+        "output": "[2,1,4,3,5]",
+        "explanation": null
+      },
+      {
+        "input": "head = [1,2,3,4,5], k = 3",
+        "output": "[3,2,1,4,5]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def reverseKGroup(self, head: Optional[ListNode], k: int) -> Optional[ListNode]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public ListNode reverseKGroup(ListNode head, int k) {\n        return null;\n    }\n}",
+      "javascript": "var reverseKGroup = function(head, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    ListNode* reverseKGroup(ListNode* head, int k) {\n        return {};\n    }\n};"
+    },
+    "summary": "Reverse every complete group of k linked-list nodes while preserving any shorter suffix.",
+    "description": "Given a singly linked list with 1 to 5000 nodes and an integer k between 1 and the list length, reverse the links within each complete block of k consecutive nodes. Leave a final block containing fewer than k nodes in its original order. Node values range from 0 to 1000 and must not be altered. Using O(1) extra space is optional."
+  },
+  "approaches": [
+    {
+      "id": "iterative-group-reversal",
+      "name": "Iterative Group Reversal",
+      "pattern": "Reverse one verified complete group at a time by rewiring its links, then connect it to the previously processed portion and continue from the next group.",
+      "summary": "Locate each complete k-node block, reverse its links in place, reconnect its boundaries, and stop before an incomplete block. Time: Time complexity is O(n) because each of the n nodes is examined and rewired only a constant number of times. Space: Space complexity is O(1) because only a fixed number of pointers is maintained.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A block may be reversed only after confirming that it contains exactly k nodes.",
+        "Reversing a block changes both of its boundary connections, so the preceding and following portions must be preserved.",
+        "After reconnecting one block, repeat from the first node that was not part of it.",
+        "If fewer than k nodes remain, keep their existing links unchanged."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The required transformation is organized into fixed-size consecutive groups.",
+          "Only links may change; node values must remain untouched.",
+          "The unchanged short suffix makes complete-group detection essential."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "reverse-linked-list",
+        "title": "Reverse Linked List",
+        "difficulty": "Easy",
+        "reason": "Extend basic linked-list reversal to fixed-size groups."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/reverse-nodes-in-k-group/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points are reconstructed from the documented interfaces and require final owner review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
+  "spec": {
+    "title": "Construct Binary Tree from Preorder and Inorder Traversal",
+    "difficulty": "Medium",
+    "leetcodeNumber": 105,
+    "descriptionSourceUrl": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= preorder.length <= 3000",
+      "inorder.length == preorder.length",
+      "-3000 <= values <= 3000",
+      "Values are unique in both traversals.",
+      "Both traversals describe the same valid tree."
+    ],
+    "examples": [
+      {
+        "input": "preorder = [3,9,20,15,7], inorder = [9,3,15,20,7]",
+        "output": "[3,9,20,null,null,15,7]",
+        "explanation": null
+      },
+      {
+        "input": "preorder = [-1], inorder = [-1]",
+        "output": "[-1]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def buildTree(self, preorder: List[int], inorder: List[int]) -> Optional[TreeNode]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public TreeNode buildTree(int[] preorder, int[] inorder) {\n        return null;\n    }\n}",
+      "javascript": "var buildTree = function(preorder, inorder) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    TreeNode* buildTree(vector<int>& preorder, vector<int>& inorder) {\n        return {};\n    }\n};"
+    },
+    "summary": "Reconstruct the unique binary tree represented by matching preorder and inorder traversals of distinct values.",
+    "description": "Given preorder and inorder traversal arrays of equal length, rebuild their binary tree. The arrays contain between 1 and 3000 values in the range -3000 to 3000, every value is unique in both arrays, and both traversals describe the same valid tree."
+  },
+  "approaches": [
+    {
+      "id": "iterative-traversal-stack",
+      "name": "Iterative Traversal Stack",
+      "pattern": "Tree Construction",
+      "summary": "Create the root from the first preorder value, then scan the remaining preorder values with a stack of nodes whose right side is unresolved. Attach a value as a left child until the stack top matches the next inorder value; pop completed nodes and attach the new value as the right child of the last popped node. Time: O(n), because each node is pushed and popped at most once. Space: O(n) for the stack and required output tree.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Preorder names the root first and then visits each next node to add.",
+        "Inorder tells us when a left branch has ended.",
+        "Keep unfinished parent nodes on a stack; attach a new node to the left until the top matches inorder.",
+        "Pop completed parents while they match inorder, then attach the next node on the right of the last completed parent."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Two traversals describe the same tree.",
+          "Preorder gives each next node before its descendants.",
+          "Distinct values make the match with inorder unambiguous."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "binary-tree-level-order-traversal",
+        "title": "Binary Tree Level Order Traversal",
+        "difficulty": "Medium",
+        "reason": "Compare tree traversals and what each reveals about structure."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces. The project owner explicitly approved this catalog editorial on 2026-11-23, delegating final acceptance to the completed Codex review. C++ compilation and live Policy 9 solution testing remain unverified."
+  }
+}

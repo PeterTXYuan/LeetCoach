@@ -1,0 +1,106 @@
+{
+  "slug": "longest-increasing-subsequence",
+  "spec": {
+    "title": "Longest Increasing Subsequence",
+    "difficulty": "Medium",
+    "leetcodeNumber": 300,
+    "descriptionSourceUrl": "https://leetcode.com/problems/longest-increasing-subsequence/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 2500",
+      "-10000 <= nums[i] <= 10000"
+    ],
+    "examples": [
+      {
+        "input": "nums = [10,9,2,5,3,7,101,18]",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "nums = [7,7,7,7]",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def lengthOfLIS(self, nums: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int lengthOfLIS(int[] nums) {\n        return 0;\n    }\n}",
+      "javascript": "var lengthOfLIS = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int lengthOfLIS(vector<int>& nums) {\n        return {};\n    }\n};"
+    },
+    "summary": "Find the length of the longest strictly increasing subsequence in the array.",
+    "description": "Return the maximum number of elements that can be chosen from nums in their original order so that each chosen value is strictly greater than the previous one; the chosen elements do not need to be contiguous. The input contains 1 to 2500 elements, each between -10000 and 10000, and an O(n log n) solution is optional."
+  },
+  "approaches": [
+    {
+      "id": "tails-with-binary-search",
+      "name": "Tails with Binary Search",
+      "pattern": "Binary Search",
+      "summary": "Maintain the smallest possible ending value for an increasing subsequence of every discovered length, using binary search to replace the first ending value greater than or equal to each number. Time: Time is O(n log n) because each of the n values performs one binary search. Space: Space is O(n) for the array of subsequence ending values.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A smaller ending value leaves more opportunities to extend a subsequence later.",
+        "For each number, find the shortest stored subsequence whose ending value is at least that number.",
+        "Replace that ending value, or append the number when it extends every stored subsequence.",
+        "The number of stored ending values is the longest increasing subsequence length."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Only the maximum subsequence length is required.",
+          "The values must increase strictly while preserving their original order.",
+          "The optional O(n log n) target suggests binary search over ordered state."
+        ]
+      }
+    },
+    {
+      "id": "quadratic-dynamic-programming",
+      "name": "Quadratic Dynamic Programming",
+      "pattern": "Dynamic Programming",
+      "summary": "Let each position store the longest increasing subsequence ending there, and extend it from every earlier position containing a smaller value. Time: Time is O(n²) because every position may compare with all earlier positions. Space: Space is O(n) for the best subsequence length ending at each position.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Treat each value as the final element of a possible increasing subsequence.",
+        "A value can follow any earlier value that is strictly smaller.",
+        "Choose the best valid earlier subsequence and add the current value to it.",
+        "The largest value across all ending positions is the answer."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Chosen elements preserve order but may skip positions.",
+          "The best result ending at one position depends on earlier smaller values.",
+          "The length limit permits a quadratic comparison of position pairs."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "maximum-subarray",
+        "title": "Maximum Subarray",
+        "difficulty": "Medium",
+        "reason": "Compare contiguous and noncontiguous sequence choices."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/longest-increasing-subsequence/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points are reconstructed from the documented interfaces and require final owner review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

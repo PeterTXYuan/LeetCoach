@@ -1,0 +1,110 @@
+{
+  "slug": "merge-k-sorted-lists",
+  "spec": {
+    "title": "Merge k Sorted Lists",
+    "difficulty": "Hard",
+    "leetcodeNumber": 23,
+    "descriptionSourceUrl": "https://leetcode.com/problems/merge-k-sorted-lists/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "k == lists.length",
+      "0 <= k <= 10000",
+      "0 <= lists[i].length <= 500",
+      "-10000 <= lists[i][j] <= 10000",
+      "Each list is ascending.",
+      "Total nodes across lists <= 10000."
+    ],
+    "examples": [
+      {
+        "input": "lists = [[1,4,5],[1,3,4],[2,6]]",
+        "output": "[1,1,2,3,4,4,5,6]",
+        "explanation": null
+      },
+      {
+        "input": "lists = []",
+        "output": "[]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def mergeKLists(self, lists: List[Optional[ListNode]]) -> Optional[ListNode]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public ListNode mergeKLists(ListNode[] lists) {\n        return null;\n    }\n}",
+      "javascript": "var mergeKLists = function(lists) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    ListNode* mergeKLists(vector<ListNode*>& lists) {\n        return {};\n    }\n};"
+    },
+    "summary": "Combine all nodes from up to k sorted linked lists into one ascending linked list.",
+    "description": "Given an array `lists` of `k` individually ascending linked lists, return one linked list containing every node in ascending order. The array may be empty, and any individual list may also be empty. Here, `k == lists.length`, `0 <= k <= 10000`, each list contains between `0` and `500` nodes, every node value is between `-10000` and `10000`, and the total number of nodes across all lists is at most `10000`."
+  },
+  "approaches": [
+    {
+      "id": "min-heap-frontier",
+      "name": "Min-Heap Frontier",
+      "pattern": "Heap / Priority Queue",
+      "summary": "Keep the smallest available node from each nonempty list in a min-heap, repeatedly append the minimum node, and add its successor to the heap. Time: With N total nodes, the time complexity is O(N log k) because each node is inserted into and removed from a heap containing at most k nodes. Space: The auxiliary space complexity is O(k) because the heap stores at most one available node from each list.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Each list is already sorted, so only its first unmerged node can be its next contribution.",
+        "The next output value is the smallest among those available nodes.",
+        "After choosing a node, expose its successor from the same list.",
+        "Continue until no list has an available node."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Several sorted sequences must become one sorted sequence.",
+          "Only the current front of each list can be the next result node.",
+          "The number of lists may be large."
+        ]
+      }
+    },
+    {
+      "id": "balanced-pairwise-merging",
+      "name": "Balanced Pairwise Merging",
+      "pattern": "Divide and Conquer",
+      "summary": "Merge lists in pairs over successive rounds so that each node participates in only logarithmically many two-list merges. Time: With N total nodes, the time complexity is O(N log k) because each round processes all nodes and there are O(log k) rounds. Space: The auxiliary space complexity is O(1) when the pairwise merges and rounds are performed iteratively by relinking existing nodes.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Merging two sorted linked lists is a simpler version of the same task.",
+        "Pairing lists reduces the number of remaining lists by about half each round.",
+        "Balanced rounds prevent repeatedly scanning an ever-growing result against every list.",
+        "Stop when zero or one merged list remains."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "A standard two-list merge naturally combines sorted linked lists.",
+          "The input consists of many instances of the same sorted structure.",
+          "Merging two lists at a time is a useful building block."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "merge-two-sorted-lists",
+        "title": "Merge Two Sorted Lists",
+        "difficulty": "Easy",
+        "reason": "Extend two-list merging to many sorted lists."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/merge-k-sorted-lists/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points are reconstructed from the documented interfaces and require final owner review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

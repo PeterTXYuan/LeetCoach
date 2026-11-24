@@ -45,7 +45,7 @@ class EditorialGeneratorTests(unittest.TestCase):
 
     def test_reviewed_catalog_inputs_generate_separate_unreviewed_drafts_and_resume(self):
         original = {path.name: path.read_bytes() for path in self.input_dir.glob("*.json")}
-        self.assertEqual(len(original), 20)
+        self.assertGreaterEqual(len(original), 20)
         calls = []
 
         def fake_generate(source, task_facts):
@@ -61,7 +61,8 @@ class EditorialGeneratorTests(unittest.TestCase):
         self.assertEqual([item["status"] for item in results], ["generated"] * len(original))
         self.assertEqual(original, {path.name: path.read_bytes() for path in self.input_dir.glob("*.json")})
         self.assertEqual(len(list(self.output_dir.glob("*.json"))), len(original))
-        self.assertIn("input 1000, output 600", (self.output_dir / "report.md").read_text())
+        self.assertIn(f"input {50 * len(original)}, output {30 * len(original)}",
+                      (self.output_dir / "report.md").read_text())
         for source_path in self.input_dir.glob("*.json"):
             source = json.loads(source_path.read_text(encoding="utf-8"))
             draft = json.loads((self.output_dir / source_path.name).read_text(encoding="utf-8"))

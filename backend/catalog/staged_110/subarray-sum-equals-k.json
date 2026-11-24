@@ -1,0 +1,85 @@
+{
+  "slug": "subarray-sum-equals-k",
+  "spec": {
+    "title": "Subarray Sum Equals K",
+    "difficulty": "Medium",
+    "leetcodeNumber": 560,
+    "descriptionSourceUrl": "https://leetcode.com/problems/subarray-sum-equals-k/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 20000",
+      "-1000 <= nums[i] <= 1000",
+      "-10000000 <= k <= 10000000"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,1,1], k = 2",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,2,3], k = 3",
+        "output": "2",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def subarraySum(self, nums: List[int], k: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int subarraySum(int[] nums, int k) {\n        return 0;\n    }\n}",
+      "javascript": "var subarraySum = function(nums, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int subarraySum(vector<int>& nums, int k) {\n        return {};\n    }\n};"
+    },
+    "summary": "Count every nonempty contiguous subarray whose sum equals k.",
+    "description": "Given an integer array nums and an integer k, return the number of nonempty contiguous subarrays whose elements sum exactly to k. The elements may be negative, so extending a subarray can either increase or decrease its sum."
+  },
+  "approaches": [
+    {
+      "id": "prefix-sum-frequency",
+      "name": "Prefix Sum Frequency Map",
+      "pattern": "prefix-sum",
+      "summary": "Scan from left to right while storing how often each prefix sum has appeared; for each new prefix sum, add the frequency of the earlier prefix sum that differs from it by k. Time: The time complexity is O(n) because each element requires constant expected-time map operations. Space: The space complexity is O(n) because the map may contain one distinct prefix sum per processed position.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Express a subarray sum as the difference between two prefix sums.",
+        "For a current prefix sum, an earlier prefix sum of current minus k forms a valid subarray.",
+        "Store frequencies rather than mere presence because the same prefix sum can occur multiple times.",
+        "Count the empty prefix before scanning so subarrays beginning at index 0 are included."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for the number of contiguous ranges.",
+          "Negative values make a fixed sliding window unreliable.",
+          "Repeated prefix sums can represent multiple valid subarrays."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "maximum-subarray",
+        "title": "Maximum Subarray",
+        "difficulty": "Medium",
+        "reason": "Compare counting target-sum ranges with maximizing a range sum."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/subarray-sum-equals-k/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points are reconstructed from the documented interfaces and require final owner review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

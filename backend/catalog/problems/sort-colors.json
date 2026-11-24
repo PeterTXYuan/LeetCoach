@@ -1,0 +1,106 @@
+{
+  "slug": "sort-colors",
+  "spec": {
+    "title": "Sort Colors",
+    "difficulty": "Medium",
+    "leetcodeNumber": 75,
+    "descriptionSourceUrl": "https://leetcode.com/problems/sort-colors/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == nums.length",
+      "1 <= n <= 300",
+      "nums[i] is 0, 1, or 2"
+    ],
+    "examples": [
+      {
+        "input": "nums = [2,0,2,1,1,0]",
+        "output": "[0,0,1,1,2,2]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [2,0,1]",
+        "output": "[0,1,2]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def sortColors(self, nums: List[int]) -> None:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public void sortColors(int[] nums) {\n    }\n}",
+      "javascript": "var sortColors = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    void sortColors(vector<int>& nums) {\n    }\n};"
+    },
+    "summary": "Rearrange an array containing only 0, 1, and 2 in place without using a library sort.",
+    "description": "Given an array of length n whose values are only 0, 1, or 2, modify it in place so every 0 comes before every 1, and every 1 comes before every 2. A library sorting function may not be used. As an optional improvement, perform the rearrangement in one pass using constant extra space."
+  },
+  "approaches": [
+    {
+      "id": "three-way-partition",
+      "name": "Three-Way Partition",
+      "pattern": "Dutch National Flag",
+      "summary": "Maintain regions for finalized 0s and 2s while scanning the unknown region, swapping each encountered value into its proper side and leaving 1s in the middle. Time: Time complexity is O(n) because each element leaves the unknown region after at most one scan step. Space: Space complexity is O(1) because only a constant number of indices and temporary values are used.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Because there are only three possible values, track the boundaries between their final regions.",
+        "Keep one pointer at the next position for a 0, one at the current unknown value, and one at the next position for a 2.",
+        "Move 0s left and 2s right; advance past 1s because they belong between those regions.",
+        "Stop when the current pointer passes the right boundary, leaving all three regions ordered."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The array contains exactly three distinct values.",
+          "The optional goal asks for one pass and constant extra space.",
+          "The required order forms three contiguous groups."
+        ]
+      }
+    },
+    {
+      "id": "count-and-overwrite",
+      "name": "Count and Overwrite",
+      "pattern": "Counting",
+      "summary": "Count how many times each of the three values occurs, then overwrite the array with that many 0s, followed by 1s and 2s. Time: Time complexity is O(n) because one pass counts the values and another pass rewrites the array. Space: Space complexity is O(1) because three counters are sufficient regardless of input size.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "The limited value range means the final array is determined entirely by three frequencies.",
+        "Count the occurrences of 0, 1, and 2.",
+        "Rewrite the same array in increasing value order using those counts."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Every element belongs to a tiny fixed value range.",
+          "Only grouped order matters, not the original positions.",
+          "An in-place solution can reuse the input array for the result."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "move-zeroes",
+        "title": "Move Zeroes",
+        "difficulty": "Easy",
+        "reason": "Practice rearranging an array in place with moving boundaries."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/sort-colors/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces. The project owner explicitly approved this catalog editorial on 2026-11-23, delegating final acceptance to the completed Codex review. C++ compilation and live Policy 9 solution testing remain unverified."
+  }
+}

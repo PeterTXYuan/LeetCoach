@@ -1,0 +1,65 @@
+{
+  "slug": "merge-k-sorted-lists",
+  "spec": {
+    "title": "Merge k Sorted Lists",
+    "difficulty": "Hard",
+    "leetcodeNumber": 23,
+    "taskFacts": [
+      "Merge an array of individually sorted linked lists into one sorted linked list. Some lists and the array itself may be empty."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/merge-k-sorted-lists/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "k == lists.length",
+      "0 <= k <= 10000",
+      "0 <= lists[i].length <= 500",
+      "-10000 <= lists[i][j] <= 10000",
+      "Each list is ascending.",
+      "Total nodes across lists <= 10000."
+    ],
+    "examples": [
+      {
+        "input": "lists = [[1,4,5],[1,3,4],[2,6]]",
+        "output": "[1,1,2,3,4,4,5,6]",
+        "explanation": null
+      },
+      {
+        "input": "lists = []",
+        "output": "[]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def mergeKLists(self, lists: List[Optional[ListNode]]) -> Optional[ListNode]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public ListNode mergeKLists(ListNode[] lists) {\n        return null;\n    }\n}",
+      "javascript": "var mergeKLists = function(lists) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    ListNode* mergeKLists(vector<ListNode*>& lists) {\n        return {};\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [
+      {
+        "slug": "merge-two-sorted-lists",
+        "title": "Merge Two Sorted Lists",
+        "difficulty": "Easy",
+        "reason": "Practice a related algorithm pattern."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/merge-k-sorted-lists/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points are reconstructed from the documented interfaces and require final owner review."
+  }
+}

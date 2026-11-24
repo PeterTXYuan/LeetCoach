@@ -1,0 +1,61 @@
+{
+  "slug": "find-all-anagrams-in-a-string",
+  "spec": {
+    "title": "Find All Anagrams in a String",
+    "difficulty": "Medium",
+    "leetcodeNumber": 438,
+    "taskFacts": [
+      "Return every starting index in s where a same-length substring is a rearrangement of p. Indices may be returned in any order."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-all-anagrams-in-a-string/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length, p.length <= 30000",
+      "s and p contain lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "s = \"cbaebabacd\", p = \"abc\"",
+        "output": "[0,6]",
+        "explanation": null
+      },
+      {
+        "input": "s = \"abab\", p = \"ab\"",
+        "output": "[0,1,2]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findAnagrams(self, s: str, p: str) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<Integer> findAnagrams(String s, String p) {\n        return null;\n    }\n}",
+      "javascript": "var findAnagrams = function(s, p) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> findAnagrams(string s, string p) {\n        return {};\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "permutation-in-string",
+        "title": "Permutation in String",
+        "difficulty": "Medium",
+        "reason": "Practice a related algorithm pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-all-anagrams-in-a-string/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points are reconstructed from the documented interfaces and require final owner review."
+  }
+}

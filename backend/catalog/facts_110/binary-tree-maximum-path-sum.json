@@ -1,0 +1,61 @@
+{
+  "slug": "binary-tree-maximum-path-sum",
+  "spec": {
+    "title": "Binary Tree Maximum Path Sum",
+    "difficulty": "Hard",
+    "leetcodeNumber": 124,
+    "taskFacts": [
+      "Find the greatest sum of any nonempty path through a binary tree. A path follows parent-child edges without repeating nodes and need not include the root."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/binary-tree-maximum-path-sum/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= number of nodes <= 30000",
+      "-1000 <= Node.val <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "root = [1,2,3]",
+        "output": "6",
+        "explanation": null
+      },
+      {
+        "input": "root = [-10,9,20,null,null,15,7]",
+        "output": "42",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxPathSum(self, root: Optional[TreeNode]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxPathSum(TreeNode root) {\n        return 0;\n    }\n}",
+      "javascript": "var maxPathSum = function(root) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxPathSum(TreeNode* root) {\n        return {};\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [
+      {
+        "slug": "diameter-of-binary-tree",
+        "title": "Diameter of Binary Tree",
+        "difficulty": "Easy",
+        "reason": "Practice a related algorithm pattern."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/binary-tree-maximum-path-sum/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points are reconstructed from the documented interfaces and require final owner review."
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "slug": "largest-rectangle-in-histogram",
+  "spec": {
+    "title": "Largest Rectangle in Histogram",
+    "difficulty": "Hard",
+    "leetcodeNumber": 84,
+    "taskFacts": [
+      "Each unit-width bar has the given height. Return the maximum area of an axis-aligned rectangle that fits beneath a consecutive run of bars."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/largest-rectangle-in-histogram/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= heights.length <= 100000",
+      "0 <= heights[i] <= 10000",
+      "Every bar has width 1."
+    ],
+    "examples": [
+      {
+        "input": "heights = [2,1,5,6,2,3]",
+        "output": "10",
+        "explanation": null
+      },
+      {
+        "input": "heights = [2,4]",
+        "output": "4",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def largestRectangleArea(self, heights: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int largestRectangleArea(int[] heights) {\n        return 0;\n    }\n}",
+      "javascript": "var largestRectangleArea = function(heights) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int largestRectangleArea(vector<int>& heights) {\n        return {};\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [
+      {
+        "slug": "daily-temperatures",
+        "title": "Daily Temperatures",
+        "difficulty": "Medium",
+        "reason": "Practice a related algorithm pattern."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/largest-rectangle-in-histogram/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points are reconstructed from the documented interfaces and require final owner review."
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "slug": "word-ladder",
+  "spec": {
+    "title": "Word Ladder",
+    "difficulty": "Hard",
+    "leetcodeNumber": 127,
+    "descriptionSourceUrl": "https://leetcode.com/problems/word-ladder/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= beginWord.length <= 10",
+      "endWord has the same length as beginWord.",
+      "1 <= wordList.length <= 5000",
+      "Every dictionary word has beginWord's length.",
+      "Words contain lowercase English letters.",
+      "beginWord != endWord",
+      "Dictionary words are unique."
+    ],
+    "examples": [
+      {
+        "input": "beginWord = \"hit\", endWord = \"cog\", wordList = [\"hot\",\"dot\",\"dog\",\"lot\",\"log\",\"cog\"]",
+        "output": "5",
+        "explanation": null
+      },
+      {
+        "input": "beginWord = \"hit\", endWord = \"cog\", wordList = [\"hot\",\"dot\"]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def ladderLength(self, beginWord: str, endWord: str, wordList: List[str]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int ladderLength(String beginWord, String endWord, List<String> wordList) {\n        return 0;\n    }\n}",
+      "javascript": "var ladderLength = function(beginWord, endWord, wordList) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int ladderLength(string beginWord, string endWord, vector<string>& wordList) {\n        return {};\n    }\n};"
+    },
+    "summary": "Find the minimum number of words in a valid one-letter-at-a-time transformation chain.",
+    "description": "Given distinct lowercase English dictionary words, return the word count of a shortest transformation from beginWord to endWord. Each step must change exactly one letter, and every word after beginWord—including endWord—must belong to wordList. Return 0 if no valid chain exists. The two endpoint words have equal lengths, beginWord differs from endWord, every dictionary word has that same length, 1 <= beginWord.length <= 10, and 1 <= wordList.length <= 5000."
+  },
+  "approaches": [
+    {
+      "id": "breadth-first-search",
+      "name": "Breadth-First Search",
+      "pattern": "breadth-first-search",
+      "summary": "Explore valid words in layers from beginWord, using shared wildcard patterns to find one-letter neighbors until endWord is reached. Time: The time complexity is O(N × L²), where N is the dictionary size and L is the word length, because building and processing each word's L wildcard strings costs O(L) per string. Space: The space complexity is O(N × L) for the wildcard index, breadth-first queue, and visited set.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "View valid words as nodes in an unweighted graph.",
+        "Words differing at one position form an edge.",
+        "Layered exploration reaches every word using the fewest transformations first.",
+        "The first visit to the target therefore gives the shortest chain's word count."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The answer is a minimum number of equal-cost steps.",
+          "Each allowed one-letter change connects two possible words.",
+          "A missing chain must produce zero."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "clone-graph",
+        "title": "Clone Graph",
+        "difficulty": "Medium",
+        "reason": "Practice graph traversal before a shortest-path search."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/word-ladder/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces. The project owner explicitly approved this catalog editorial on 2026-11-23, delegating final acceptance to the completed Codex review. C++ compilation and live Policy 9 solution testing remain unverified."
+  }
+}

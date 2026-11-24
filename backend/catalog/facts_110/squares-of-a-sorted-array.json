@@ -1,0 +1,63 @@
+{
+  "slug": "squares-of-a-sorted-array",
+  "spec": {
+    "title": "Squares of a Sorted Array",
+    "difficulty": "Easy",
+    "leetcodeNumber": 977,
+    "taskFacts": [
+      "Square each number in a nondecreasing array and return the squared values in nondecreasing order. Negative input values can have the largest squares.",
+      "Optional: find a linear-time method instead of sorting squared values."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/squares-of-a-sorted-array/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 10000",
+      "-10000 <= nums[i] <= 10000",
+      "nums is sorted in nondecreasing order."
+    ],
+    "examples": [
+      {
+        "input": "nums = [-4,-1,0,3,10]",
+        "output": "[0,1,9,16,100]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [-7,-3,2,3,11]",
+        "output": "[4,9,9,49,121]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def sortedSquares(self, nums: List[int]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] sortedSquares(int[] nums) {\n        return null;\n    }\n}",
+      "javascript": "var sortedSquares = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> sortedSquares(vector<int>& nums) {\n        return {};\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": [
+      {
+        "slug": "two-sum-ii-input-array-is-sorted",
+        "title": "Two Sum II - Input Array Is Sorted",
+        "difficulty": "Medium",
+        "reason": "Practice a related algorithm pattern."
+      }
+    ]
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/squares-of-a-sorted-array/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points are reconstructed from the documented interfaces and require final owner review."
+  }
+}

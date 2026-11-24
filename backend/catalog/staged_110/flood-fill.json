@@ -1,0 +1,88 @@
+{
+  "slug": "flood-fill",
+  "spec": {
+    "title": "Flood Fill",
+    "difficulty": "Easy",
+    "leetcodeNumber": 733,
+    "descriptionSourceUrl": "https://leetcode.com/problems/flood-fill/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "m == image.length",
+      "n == image[i].length",
+      "1 <= m, n <= 50",
+      "0 <= image[i][j], color < 65536",
+      "0 <= sr < m",
+      "0 <= sc < n"
+    ],
+    "examples": [
+      {
+        "input": "image = [[1,1,1],[1,1,0],[1,0,1]], sr = 1, sc = 1, color = 2",
+        "output": "[[2,2,2],[2,2,0],[2,0,1]]",
+        "explanation": null
+      },
+      {
+        "input": "image = [[0,0,0]], sr = 0, sc = 1, color = 0",
+        "output": "[[0,0,0]]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def floodFill(self, image: List[List[int]], sr: int, sc: int, color: int) -> List[List[int]]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[][] floodFill(int[][] image, int sr, int sc, int color) {\n        return null;\n    }\n}",
+      "javascript": "var floodFill = function(image, sr, sc, color) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> floodFill(vector<vector<int>>& image, int sr, int sc, int color) {\n        return {};\n    }\n};"
+    },
+    "summary": "Recolor the starting pixel’s entire same-colored region and return the modified image.",
+    "description": "Given an m × n image, recolor the pixel at (sr, sc) and every pixel orthogonally connected to it that originally has the same color. Return the modified image. If the new color equals the starting color, no change is needed. The image satisfies m == image.length, n == image[i].length, 1 <= m, n <= 50, 0 <= image[i][j], color < 65536, 0 <= sr < m, and 0 <= sc < n."
+  },
+  "approaches": [
+    {
+      "id": "breadth-first-search",
+      "name": "Breadth-First Search",
+      "pattern": "Graph Traversal",
+      "summary": "Record the starting color, then use a queue to visit and recolor every reachable orthogonal neighbor with that original color; return immediately if the colors already match. Time: Time is O(mn) because each pixel is processed at most once. Space: Space is O(mn) because the queue can contain a linear number of pixels.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The starting pixel’s original color determines which pixels belong to the region.",
+        "Only up, down, left, and right connections can extend the region.",
+        "Recoloring a pixel when it is discovered also marks it as visited.",
+        "If the old and new colors match, stop early to avoid revisiting unchanged pixels."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Only pixels joined by shared sides can be filled together.",
+          "A neighboring pixel must have the starting color.",
+          "The new color may already match the starting color."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": [
+      {
+        "slug": "number-of-islands",
+        "title": "Number of Islands",
+        "difficulty": "Medium",
+        "reason": "Explore orthogonally connected cells in a grid."
+      }
+    ]
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/flood-fill/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points are reconstructed from the documented interfaces and require final owner review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

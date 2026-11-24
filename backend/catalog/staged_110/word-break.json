@@ -1,0 +1,109 @@
+{
+  "slug": "word-break",
+  "spec": {
+    "title": "Word Break",
+    "difficulty": "Medium",
+    "leetcodeNumber": 139,
+    "descriptionSourceUrl": "https://leetcode.com/problems/word-break/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 300",
+      "1 <= wordDict.length <= 1000",
+      "1 <= wordDict[i].length <= 20",
+      "s and dictionary words contain lowercase English letters.",
+      "Dictionary words are unique."
+    ],
+    "examples": [
+      {
+        "input": "s = \"leetcode\", wordDict = [\"leet\",\"code\"]",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "s = \"catsandog\", wordDict = [\"cats\",\"dog\",\"sand\",\"and\",\"cat\"]",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def wordBreak(self, s: str, wordDict: List[str]) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean wordBreak(String s, List<String> wordDict) {\n        return false;\n    }\n}",
+      "javascript": "var wordBreak = function(s, wordDict) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool wordBreak(string s, vector<string>& wordDict) {\n        return {};\n    }\n};"
+    },
+    "summary": "Determine whether the entire string can be formed by concatenating one or more reusable dictionary words.",
+    "description": "Given a lowercase English string s of length 1 to 300 and 1 to 1000 unique lowercase dictionary words, each of length 1 to 20, return whether all of s can be segmented into one or more dictionary words; a word may be reused any number of times."
+  },
+  "approaches": [
+    {
+      "id": "trie-prefix-dp",
+      "name": "Trie Prefix DP",
+      "pattern": "Dynamic Programming with Trie",
+      "summary": "Store the dictionary in a trie, then mark each reachable string boundary by scanning trie paths forward from every previously reachable boundary. Time: The time complexity is O(C + nL), where C is the total number of dictionary characters and L is the maximum word length, because each reachable boundary explores at most L trie edges. Space: The space complexity is O(C + n) for the trie and the reachable-boundary array.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Treat each position between characters as a possible boundary between words.",
+        "A boundary becomes reachable when a dictionary word starts at an already reachable boundary and ends there.",
+        "From each reachable boundary, inspect at most the length of the longest dictionary word.",
+        "The answer is whether the boundary after the final character becomes reachable."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The entire string must be covered by valid pieces.",
+          "Dictionary entries may be reused.",
+          "Each possible split is at a position between characters."
+        ]
+      }
+    },
+    {
+      "id": "hash-set-bottom-up-dp",
+      "name": "Bottom-Up DP with a Hash Set",
+      "pattern": "Prefix Dynamic Programming",
+      "summary": "Keep a boolean state for each prefix and test whether removing a dictionary-length suffix leaves an already segmentable prefix. Time: The expected time complexity is O(C + nL²), because up to L suffixes are checked per position and constructing or hashing each substring can cost O(L). Space: The space complexity is O(C + n) for the dictionary hash set and the prefix-state array.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Define a state that says whether a prefix can be fully segmented.",
+        "The empty prefix is the starting reachable state.",
+        "For each later boundary, consider suffixes no longer than the longest dictionary word.",
+        "A prefix is valid if one candidate suffix is a dictionary word and the preceding prefix is valid."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "A valid solution is built from valid prefixes.",
+          "Every chosen piece must belong to a fixed lookup collection.",
+          "The short maximum word length bounds the transitions."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "decode-ways",
+        "title": "Decode Ways",
+        "difficulty": "Medium",
+        "reason": "Practice dynamic programming over possible string splits."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/word-break/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points are reconstructed from the documented interfaces and require final owner review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

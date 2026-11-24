@@ -1,0 +1,85 @@
+{
+  "slug": "subtree-of-another-tree",
+  "spec": {
+    "title": "Subtree of Another Tree",
+    "difficulty": "Easy",
+    "leetcodeNumber": 572,
+    "descriptionSourceUrl": "https://leetcode.com/problems/subtree-of-another-tree/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nodes in root <= 2000",
+      "1 <= nodes in subRoot <= 1000",
+      "-10000 <= root.val, subRoot.val <= 10000"
+    ],
+    "examples": [
+      {
+        "input": "root = [3,4,5,1,2], subRoot = [4,1,2]",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "root = [3,4,5,1,2,null,null,null,null,0], subRoot = [4,1,2]",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def isSubtree(self, root: Optional[TreeNode], subRoot: Optional[TreeNode]) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean isSubtree(TreeNode root, TreeNode subRoot) {\n        return false;\n    }\n}",
+      "javascript": "var isSubtree = function(root, subRoot) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool isSubtree(TreeNode* root, TreeNode* subRoot) {\n        return {};\n    }\n};"
+    },
+    "summary": "Determine whether one binary tree occurs as an exact rooted subtree of another.",
+    "description": "Return whether subRoot is identical in structure and node values to a complete descendant tree rooted at some node of root; root itself is also a valid candidate. root contains 1 to 2000 nodes, subRoot contains 1 to 1000 nodes, and every node value is between -10000 and 10000."
+  },
+  "approaches": [
+    {
+      "id": "iterative-candidate-comparison",
+      "name": "Iterative Candidate Comparison",
+      "pattern": "Tree Traversal",
+      "summary": "Visit each node of root with an explicit stack. For a candidate, compare its entire descendant tree with subRoot using a second stack of node pairs, checking values and missing children at corresponding positions. Time: O(nm) in the worst case for n root nodes and m subRoot nodes. Space: O(n + m) for the explicit traversal and comparison stacks.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A subtree may begin at any node of the larger tree.",
+        "Walk through candidate starting nodes using a stack rather than recursion.",
+        "At each candidate, compare pairs of corresponding nodes, including missing children.",
+        "A complete comparison with no difference proves the smaller tree is a subtree."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The same structure and values must appear inside a larger tree.",
+          "A match may start below the larger tree's root.",
+          "Missing children matter as much as node values."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "same-tree",
+        "title": "Same Tree",
+        "difficulty": "Easy",
+        "reason": "Reuse whole-tree equality to test candidate subtrees."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/subtree-of-another-tree/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces. The project owner explicitly approved this catalog editorial on 2026-11-23, delegating final acceptance to the completed Codex review. C++ compilation and live Policy 9 solution testing remain unverified."
+  }
+}

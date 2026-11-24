@@ -1,0 +1,61 @@
+{
+  "slug": "longest-palindromic-substring",
+  "spec": {
+    "title": "Longest Palindromic Substring",
+    "difficulty": "Medium",
+    "leetcodeNumber": 5,
+    "taskFacts": [
+      "Return any longest contiguous substring of s that reads the same in both directions. Multiple longest answers may be valid."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/longest-palindromic-substring/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 1000",
+      "s consists of digits and English letters."
+    ],
+    "examples": [
+      {
+        "input": "s = \"babad\"",
+        "output": "\"bab\"",
+        "explanation": "The equally long substring 'aba' is also a valid answer."
+      },
+      {
+        "input": "s = \"cbbd\"",
+        "output": "\"bb\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def longestPalindrome(self, s: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String longestPalindrome(String s) {\n        return \"\";\n    }\n}",
+      "javascript": "var longestPalindrome = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string longestPalindrome(string s) {\n        return {};\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [
+      {
+        "slug": "valid-palindrome",
+        "title": "Valid Palindrome",
+        "difficulty": "Easy",
+        "reason": "Practice a related algorithm pattern."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/longest-palindromic-substring/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points are reconstructed from the documented interfaces and require final owner review."
+  }
+}

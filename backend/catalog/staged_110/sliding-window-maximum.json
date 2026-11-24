@@ -1,0 +1,107 @@
+{
+  "slug": "sliding-window-maximum",
+  "spec": {
+    "title": "Sliding Window Maximum",
+    "difficulty": "Hard",
+    "leetcodeNumber": 239,
+    "descriptionSourceUrl": "https://leetcode.com/problems/sliding-window-maximum/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 100000",
+      "-10000 <= nums[i] <= 10000",
+      "1 <= k <= nums.length"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,3,-1,-3,5,3,6,7], k = 3",
+        "output": "[3,3,5,5,6,7]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1], k = 1",
+        "output": "[1]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxSlidingWindow(self, nums: List[int], k: int) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] maxSlidingWindow(int[] nums, int k) {\n        return null;\n    }\n}",
+      "javascript": "var maxSlidingWindow = function(nums, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> maxSlidingWindow(vector<int>& nums, int k) {\n        return {};\n    }\n};"
+    },
+    "summary": "Return the maximum value from every length-k consecutive window of nums in left-to-right order.",
+    "description": "Given an integer array nums and an integer k, produce one maximum for each consecutive subarray of length k, preserving the windows' left-to-right order. The limits are 1 <= nums.length <= 100000, -10000 <= nums[i] <= 10000, and 1 <= k <= nums.length."
+  },
+  "approaches": [
+    {
+      "id": "monotonic-deque",
+      "name": "Monotonic Deque",
+      "pattern": "Maintain a deque of useful indices whose values decrease from front to back, removing expired indices and values that cannot become a future maximum; after each full window forms, the front gives its maximum.",
+      "summary": "Maintain a deque of useful indices whose values decrease from front to back, removing expired indices and values that cannot become a future maximum; after each full window forms, the front gives its maximum. Time: Time is O(n) because each index enters and leaves the deque at most once. Space: Space is O(k) because the deque stores at most one window's indices.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Adjacent windows overlap heavily, so recomputing every maximum would repeat work.",
+        "A value smaller than a newer value cannot be the maximum while that newer value remains in the window.",
+        "Keep only candidates that may still become a window maximum and discard candidates once they expire.",
+        "Record the strongest remaining candidate whenever a complete window has formed."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for an aggregate over every fixed-length window.",
+          "The input size makes checking all k elements per window too slow.",
+          "Only the largest active value matters for each window."
+        ]
+      }
+    },
+    {
+      "id": "max-heap-with-indices",
+      "name": "Max Heap with Indices",
+      "pattern": "Insert each value with its index into a max heap, lazily remove entries whose indices are left of the current window, and read the heap top after each full window forms.",
+      "summary": "Insert each value with its index into a max heap, lazily remove entries whose indices are left of the current window, and read the heap top after each full window forms. Time: Time is O(n log n) because every index is inserted once and stale entries may each be removed once through heap operations. Space: Space is O(n) because lazy deletion can leave indices from earlier windows in the heap until they reach the top.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Each window needs fast access to its largest value.",
+        "Store indices with values so entries can be checked against the current window boundary.",
+        "Allow expired entries to remain temporarily, removing them whenever they reach the top.",
+        "Once the top belongs to the current window, its value is that window's maximum."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task repeatedly asks for the maximum of a changing set.",
+          "Windows advance one position at a time.",
+          "Elements need both priority by value and validity by position."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "minimum-window-substring",
+        "title": "Minimum Window Substring",
+        "difficulty": "Hard",
+        "reason": "Practice maintaining useful values as a window moves."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/sliding-window-maximum/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points are reconstructed from the documented interfaces and require final owner review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

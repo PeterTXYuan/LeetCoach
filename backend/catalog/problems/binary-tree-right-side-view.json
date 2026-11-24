@@ -1,0 +1,104 @@
+{
+  "slug": "binary-tree-right-side-view",
+  "spec": {
+    "title": "Binary Tree Right Side View",
+    "difficulty": "Medium",
+    "leetcodeNumber": 199,
+    "descriptionSourceUrl": "https://leetcode.com/problems/binary-tree-right-side-view/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= number of nodes <= 100",
+      "-100 <= Node.val <= 100"
+    ],
+    "examples": [
+      {
+        "input": "root = [1,2,3,null,5,null,4]",
+        "output": "[1,3,4]",
+        "explanation": null
+      },
+      {
+        "input": "root = []",
+        "output": "[]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def rightSideView(self, root: Optional[TreeNode]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<Integer> rightSideView(TreeNode root) {\n        return null;\n    }\n}",
+      "javascript": "var rightSideView = function(root) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> rightSideView(TreeNode* root) {\n        return {};\n    }\n};"
+    },
+    "summary": "Find the node visible from the right at every depth of a binary tree.",
+    "description": "Return the visible node value at each tree depth when the tree is viewed from the right, ordered from the root’s depth downward; return an empty list when the tree is empty."
+  },
+  "approaches": [
+    {
+      "id": "level-order-last-node",
+      "name": "Level-Order Traversal",
+      "pattern": "Breadth-First Search",
+      "summary": "Traverse the tree one level at a time and record the final node visited on each level. Time: The time complexity is O(n) because every node is processed once. Space: The auxiliary space complexity is O(w) because the queue can hold up to the tree’s maximum width.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The answer needs exactly one value for each depth.",
+        "A level-order traversal naturally groups nodes by depth.",
+        "When a level is visited from left to right, its last node is the one visible from the right."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The result contains one value per tree depth.",
+          "Visibility from one side suggests selecting an edge node from each level.",
+          "The output must be ordered from the root downward."
+        ]
+      }
+    },
+    {
+      "id": "right-first-depth-first-search",
+      "name": "Right-First Depth-First Search",
+      "pattern": "Depth-First Search",
+      "summary": "Visit right children before left children and record the first node encountered at each previously unseen depth. Time: The time complexity is O(n) because every node is visited once. Space: The auxiliary space complexity is O(h) for the recursion stack, where h is the tree height.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "At each depth, the rightmost node should be considered before all others.",
+        "Visiting the right subtree first makes the first node reached at a depth the visible one.",
+        "Track the current depth and add a value only when that depth has not been recorded."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Only the first suitable node at each depth matters.",
+          "A preferred right-to-left traversal order can determine visibility.",
+          "The tree’s depth directly identifies each result position."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "binary-tree-level-order-traversal",
+        "title": "Binary Tree Level Order Traversal",
+        "difficulty": "Medium",
+        "reason": "Visit nodes by depth and select one value per level."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/binary-tree-right-side-view/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces. The project owner explicitly approved this catalog editorial on 2026-11-23, delegating final acceptance to the completed Codex review. C++ compilation and live Policy 9 solution testing remain unverified."
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "slug": "decode-ways",
+  "spec": {
+    "title": "Decode Ways",
+    "difficulty": "Medium",
+    "leetcodeNumber": 91,
+    "descriptionSourceUrl": "https://leetcode.com/problems/decode-ways/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 100",
+      "s contains digits and may begin with zero.",
+      "The answer fits a 32-bit signed integer."
+    ],
+    "examples": [
+      {
+        "input": "s = \"12\"",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "s = \"06\"",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def numDecodings(self, s: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int numDecodings(String s) {\n        return 0;\n    }\n}",
+      "javascript": "var numDecodings = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int numDecodings(string s) {\n        return {};\n    }\n};"
+    },
+    "summary": "Count how many valid letter decodings can be formed from a string of digits.",
+    "description": "Split the digit string into codes from 1 through 26, corresponding to letters A through Z, and return the number of valid splits. A code cannot begin with zero, so a string may have no valid decoding. The string has length 1 to 100, contains only digits, may start with zero, and the answer fits a signed 32-bit integer."
+  },
+  "approaches": [
+    {
+      "id": "constant-space-dynamic-programming",
+      "name": "Constant-Space Dynamic Programming",
+      "pattern": "Linear DP with rolling state",
+      "summary": "Scan from left to right while tracking the decoding counts for the previous two prefix lengths, adding the one-digit and two-digit possibilities when each forms a valid code. Time: The time complexity is O(n) because each digit is processed once. Space: The space complexity is O(1) because only two previous counts are retained.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A valid final code uses either the last one digit or the last two digits.",
+        "A one-digit ending is allowed only when that digit is not zero.",
+        "A two-digit ending is allowed only when its value is from 10 through 26.",
+        "Combine the counts from the valid ending choices while scanning the string."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for the number of ways to split a sequence.",
+          "Each valid piece has length one or two.",
+          "Whether a split is valid depends only on nearby digits."
+        ]
+      }
+    },
+    {
+      "id": "memoized-prefix-search",
+      "name": "Memoized Prefix Search",
+      "pattern": "Top-down DP on suffix positions",
+      "summary": "Recursively count decodings from each position, branching on valid one-digit and two-digit codes and memoizing each position to avoid repeated work. Time: The time complexity is O(n) because memoization evaluates each string position once. Space: The space complexity is O(n) for the memo table and recursion stack.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Treat each position as the start of the remaining undecoded suffix.",
+        "A suffix beginning with zero has no valid decoding.",
+        "Try consuming one digit and, when valid, two digits.",
+        "Cache each suffix result because different splits can reach the same position."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Valid choices consume one or two digits.",
+          "Different decoding paths can leave the same remaining suffix.",
+          "The task asks for a count rather than the decoded strings."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "climbing-stairs",
+        "title": "Climbing Stairs",
+        "difficulty": "Easy",
+        "reason": "Count sequences of small local choices."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/decode-ways/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points are reconstructed from the documented interfaces and require final owner review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

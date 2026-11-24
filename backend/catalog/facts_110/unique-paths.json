@@ -1,0 +1,61 @@
+{
+  "slug": "unique-paths",
+  "spec": {
+    "title": "Unique Paths",
+    "difficulty": "Medium",
+    "leetcodeNumber": 62,
+    "taskFacts": [
+      "Count routes from the top-left to bottom-right cell of an m-by-n grid using only right and down moves. The answer fits within 2,000,000,000."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/unique-paths/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= m, n <= 100",
+      "The answer <= 2000000000."
+    ],
+    "examples": [
+      {
+        "input": "m = 3, n = 7",
+        "output": "28",
+        "explanation": null
+      },
+      {
+        "input": "m = 3, n = 2",
+        "output": "3",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def uniquePaths(self, m: int, n: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int uniquePaths(int m, int n) {\n        return 0;\n    }\n}",
+      "javascript": "var uniquePaths = function(m, n) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int uniquePaths(int m, int n) {\n        return {};\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [
+      {
+        "slug": "climbing-stairs",
+        "title": "Climbing Stairs",
+        "difficulty": "Easy",
+        "reason": "Practice a related algorithm pattern."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/unique-paths/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points are reconstructed from the documented interfaces and require final owner review."
+  }
+}

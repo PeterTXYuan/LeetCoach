@@ -1,0 +1,105 @@
+{
+  "slug": "linked-list-cycle",
+  "spec": {
+    "title": "Linked List Cycle",
+    "difficulty": "Easy",
+    "leetcodeNumber": 141,
+    "descriptionSourceUrl": "https://leetcode.com/problems/linked-list-cycle/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= number of nodes <= 10000",
+      "-100000 <= Node.val <= 100000",
+      "pos is -1 or a valid list index."
+    ],
+    "examples": [
+      {
+        "input": "head = [3,2,0,-4], pos = 1",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "head = [1], pos = -1",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def hasCycle(self, head: Optional[ListNode]) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean hasCycle(ListNode head) {\n        return false;\n    }\n}",
+      "javascript": "var hasCycle = function(head) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool hasCycle(ListNode *head) {\n        return {};\n    }\n};"
+    },
+    "summary": "Determine whether traversing a linked list from its head eventually revisits a node.",
+    "description": "Given the head of a linked list containing between 0 and 10,000 nodes, determine whether repeatedly following next pointers revisits any node. Node values range from -100,000 to 100,000 and do not determine whether a cycle exists. The test-only pos value is either -1 or a valid list index describing a tail connection; it is not an argument to the method. Using constant extra memory is optional."
+  },
+  "approaches": [
+    {
+      "id": "fast-and-slow-pointers",
+      "name": "Fast and Slow Pointers",
+      "pattern": "Floyd's Cycle Detection",
+      "summary": "Move one pointer one step and another two steps at a time; a cycle exists if they meet, while reaching the end proves there is no cycle. Time: Time complexity is O(n) because the pointers traverse only a linear number of links before meeting or reaching the end. Space: Space complexity is O(1) because only two pointers are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A cycle means traversal can continue forever without reaching the end.",
+        "Use two pointers moving at different speeds so that they must eventually meet inside a cycle.",
+        "If the faster pointer reaches the end, no node can be revisited."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks whether traversal revisits a node.",
+          "Only next pointers define the traversal path.",
+          "Constant extra memory is suggested."
+        ]
+      }
+    },
+    {
+      "id": "visited-node-set",
+      "name": "Visited Node Set",
+      "pattern": "Hash Set",
+      "summary": "Store every visited node and report a cycle when the traversal encounters a node already in the set. Time: Time complexity is O(n) because each reachable node is processed at most once before termination. Space: Space complexity is O(n) because the set may store every reachable node.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Walk through the list from the head one node at a time.",
+        "Record each node itself rather than its value, since different nodes may share a value.",
+        "A previously recorded node proves a cycle, while reaching the end proves there is none."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The condition is repeated node identity.",
+          "Traversal follows a single chain of next pointers.",
+          "Remembering visited elements directly detects repetition."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "reverse-linked-list",
+        "title": "Reverse Linked List",
+        "difficulty": "Easy",
+        "reason": "Practice following linked-list pointers without changing nodes."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/linked-list-cycle/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points are reconstructed from the documented interfaces and require final owner review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "slug": "single-number",
+  "spec": {
+    "title": "Single Number",
+    "difficulty": "Easy",
+    "leetcodeNumber": 136,
+    "descriptionSourceUrl": "https://leetcode.com/problems/single-number/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": "O(n) is mandatory.",
+    "spaceComplexityInstruction": "O(1) extra space is mandatory.",
+    "constraints": [
+      "1 <= nums.length <= 30000",
+      "-30000 <= nums[i] <= 30000",
+      "Exactly one value occurs once; every other value occurs twice."
+    ],
+    "examples": [
+      {
+        "input": "nums = [2,2,1]",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "nums = [4,1,2,1,2]",
+        "output": "4",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def singleNumber(self, nums: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int singleNumber(int[] nums) {\n        return 0;\n    }\n}",
+      "javascript": "var singleNumber = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int singleNumber(vector<int>& nums) {\n        return {};\n    }\n};"
+    },
+    "summary": "Find the only array value without a matching duplicate in linear time and constant extra space.",
+    "description": "Given an integer array `nums`, every value appears exactly twice except for one value that appears once. Return that lone value. The array length is between 1 and 30,000, each value is between -30,000 and 30,000, and the solution must use O(n) time and O(1) extra space."
+  },
+  "approaches": [
+    {
+      "id": "xor-cancellation",
+      "name": "XOR Cancellation",
+      "pattern": "Bit Manipulation",
+      "summary": "XOR every value into one accumulator; equal pairs cancel to zero, leaving the value that occurs once. Time: The time complexity is O(n) because each array value is processed once. Space: The extra space complexity is O(1) because only one accumulator is maintained.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A value XOR itself becomes zero, so each duplicated pair disappears.",
+        "XOR with zero leaves a value unchanged.",
+        "Because XOR can be applied in any order, combining the whole array leaves only the unpaired value."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Every value but one appears exactly twice.",
+          "The task requires linear time.",
+          "Constant extra space rules out storing occurrence counts."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "contains-duplicate",
+        "title": "Contains Duplicate",
+        "difficulty": "Easy",
+        "reason": "Compare different guarantees about repeated values."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/single-number/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces. The project owner explicitly approved this catalog editorial on 2026-11-23, delegating final acceptance to the completed Codex review. C++ compilation and live Policy 9 solution testing remain unverified."
+  }
+}

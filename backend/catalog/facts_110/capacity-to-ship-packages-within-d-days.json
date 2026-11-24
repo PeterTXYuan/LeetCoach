@@ -1,0 +1,61 @@
+{
+  "slug": "capacity-to-ship-packages-within-d-days",
+  "spec": {
+    "title": "Capacity To Ship Packages Within D Days",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1011,
+    "taskFacts": [
+      "Find the minimum daily ship capacity that sends all packages in their fixed input order within at most days days. A package cannot be split, and each day's load cannot exceed capacity."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= days <= weights.length <= 50000",
+      "1 <= weights[i] <= 500"
+    ],
+    "examples": [
+      {
+        "input": "weights = [1,2,3,4,5,6,7,8,9,10], days = 5",
+        "output": "15",
+        "explanation": null
+      },
+      {
+        "input": "weights = [1,2,3,1,1], days = 4",
+        "output": "3",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def shipWithinDays(self, weights: List[int], days: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int shipWithinDays(int[] weights, int days) {\n        return 0;\n    }\n}",
+      "javascript": "var shipWithinDays = function(weights, days) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int shipWithinDays(vector<int>& weights, int days) {\n        return {};\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "koko-eating-bananas",
+        "title": "Koko Eating Bananas",
+        "difficulty": "Medium",
+        "reason": "Practice a related algorithm pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points are reconstructed from the documented interfaces and require final owner review."
+  }
+}

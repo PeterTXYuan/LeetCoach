@@ -1,0 +1,106 @@
+{
+  "slug": "edit-distance",
+  "spec": {
+    "title": "Edit Distance",
+    "difficulty": "Medium",
+    "leetcodeNumber": 72,
+    "descriptionSourceUrl": "https://leetcode.com/problems/edit-distance/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= word1.length, word2.length <= 500",
+      "Both strings contain lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "word1 = \"horse\", word2 = \"ros\"",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "word1 = \"\", word2 = \"abc\"",
+        "output": "3",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def minDistance(self, word1: str, word2: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minDistance(String word1, String word2) {\n        return 0;\n    }\n}",
+      "javascript": "var minDistance = function(word1, word2) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minDistance(string word1, string word2) {\n        return {};\n    }\n};"
+    },
+    "summary": "Find the minimum number of allowed single-character edits needed to change one lowercase word into another.",
+    "description": "Given two lowercase English strings word1 and word2, return the fewest single-character insertions, deletions, and substitutions required to transform word1 into word2. Either string may be empty, and each string has length from 0 to 500."
+  },
+  "approaches": [
+    {
+      "id": "space-optimized-dynamic-programming",
+      "name": "Space-Optimized Dynamic Programming",
+      "pattern": "Dynamic Programming",
+      "summary": "Track edit distances for prefixes using only the previous and current rows, taking the best allowed edit when the final characters differ. Time: Time complexity is O(mn) because every pair of prefix lengths is processed once. Space: Space complexity is O(min(m, n)) because only two rows for the shorter string are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Think of each state as the answer for transforming one prefix into another.",
+        "An empty prefix requires one insertion or deletion per remaining character.",
+        "Matching final characters add no edit; otherwise, consider insertion, deletion, and substitution.",
+        "Only the preceding row and the current row are needed to compute the next states."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for a minimum number of choices.",
+          "Each operation changes how two prefixes align.",
+          "Empty strings provide simple boundary cases."
+        ]
+      }
+    },
+    {
+      "id": "two-dimensional-dynamic-programming",
+      "name": "Two-Dimensional Dynamic Programming",
+      "pattern": "Dynamic Programming",
+      "summary": "Build a table where each cell stores the minimum edits between two prefixes, using neighboring cells for insertion, deletion, and substitution. Time: Time complexity is O(mn) because the full table of prefix pairs is filled once. Space: Space complexity is O(mn) because the table stores a result for every pair of prefix lengths.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Define a table entry for the minimum edits between prefixes of the two words.",
+        "Initialize transformations involving an empty prefix by counting required insertions or deletions.",
+        "If the final characters match, reuse the result for both shorter prefixes.",
+        "Otherwise, add one to the best result representing insertion, deletion, or substitution."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Shorter starting portions of the two words repeat across choices.",
+          "Three local edit choices lead to smaller versions of the same problem.",
+          "Both input lengths are small enough for a quadratic table."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "word-break",
+        "title": "Word Break",
+        "difficulty": "Medium",
+        "reason": "Compare answers built from smaller string prefixes."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/edit-distance/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces. The project owner explicitly approved this catalog editorial on 2026-11-23, delegating final acceptance to the completed Codex review. C++ compilation and live Policy 9 solution testing remain unverified."
+  }
+}

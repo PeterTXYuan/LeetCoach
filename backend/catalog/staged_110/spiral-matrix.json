@@ -1,0 +1,103 @@
+{
+  "slug": "spiral-matrix",
+  "spec": {
+    "title": "Spiral Matrix",
+    "difficulty": "Medium",
+    "leetcodeNumber": 54,
+    "descriptionSourceUrl": "https://leetcode.com/problems/spiral-matrix/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "m == matrix.length",
+      "n == matrix[i].length",
+      "1 <= m, n <= 10",
+      "-100 <= matrix[i][j] <= 100"
+    ],
+    "examples": [
+      {
+        "input": "matrix = [[1,2,3],[4,5,6],[7,8,9]]",
+        "output": "[1,2,3,6,9,8,7,4,5]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def spiralOrder(self, matrix: List[List[int]]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<Integer> spiralOrder(int[][] matrix) {\n        return null;\n    }\n}",
+      "javascript": "var spiralOrder = function(matrix) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> spiralOrder(vector<vector<int>>& matrix) {\n        return {};\n    }\n};"
+    },
+    "summary": "List all matrix elements once in clockwise spiral order from the top-left corner.",
+    "description": "Given a rectangular matrix with m rows and n columns, return every element in clockwise spiral order beginning at the top-left corner. The dimensions satisfy m = matrix.length, n = matrix[i].length, and 1 <= m, n <= 10. Every matrix value is between -100 and 100 inclusive."
+  },
+  "approaches": [
+    {
+      "id": "shrinking-boundaries",
+      "name": "Shrinking Boundaries",
+      "pattern": "Boundary Simulation",
+      "summary": "Track the outer row and column boundaries, traverse each exposed edge clockwise, and shrink the boundaries until every element is collected. Time: The time complexity is O(mn) because each matrix element is visited exactly once. Space: The auxiliary space complexity is O(1) because only boundary indices are stored, excluding the required output.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "View the matrix as nested rectangular layers.",
+        "A layer is read across the top, down the right, across the bottom, and up the left.",
+        "After finishing a layer, move inward to the next rectangle.",
+        "Check that a remaining row or column exists before reading an opposing edge."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The output follows the perimeter before moving inward.",
+          "Rectangular and single-row or single-column matrices must work.",
+          "Every cell appears exactly once in a fixed clockwise order."
+        ]
+      }
+    },
+    {
+      "id": "directional-walk",
+      "name": "Directional Walk",
+      "pattern": "Grid Simulation",
+      "summary": "Walk through the matrix in right, down, left, and up directions, turning whenever the next position is outside the matrix or already visited. Time: The time complexity is O(mn) because the walk records each of the mn cells once. Space: The auxiliary space complexity is O(mn) because a visited structure tracks every matrix position.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Treat the spiral as a walk whose direction changes in a repeating clockwise cycle.",
+        "Continue forward while the next cell is valid and unseen.",
+        "Turn clockwise when the current direction cannot continue.",
+        "Stop after collecting exactly m times n elements."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The traversal repeatedly cycles through four grid directions.",
+          "A turn occurs at an edge or previously covered region.",
+          "The required order can be modeled as a stateful grid walk."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "rotate-image",
+        "title": "Rotate Image",
+        "difficulty": "Medium",
+        "reason": "Practice tracking the boundaries of a matrix."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/spiral-matrix/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points are reconstructed from the documented interfaces and require final owner review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

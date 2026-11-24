@@ -1,0 +1,85 @@
+{
+  "slug": "remove-duplicates-from-sorted-array",
+  "spec": {
+    "title": "Remove Duplicates from Sorted Array",
+    "difficulty": "Easy",
+    "leetcodeNumber": 26,
+    "descriptionSourceUrl": "https://leetcode.com/problems/remove-duplicates-from-sorted-array/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 30000",
+      "-100 <= nums[i] <= 100",
+      "nums is sorted in nondecreasing order."
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,1,2]",
+        "output": "k = 2, nums[:k] = [1,2]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [0,0,1,1,2]",
+        "output": "k = 3, nums[:k] = [0,1,2]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def removeDuplicates(self, nums: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int removeDuplicates(int[] nums) {\n        return 0;\n    }\n}",
+      "javascript": "var removeDuplicates = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int removeDuplicates(vector<int>& nums) {\n        return {};\n    }\n};"
+    },
+    "summary": "Compress the sorted array in place and return the length of its distinct prefix.",
+    "description": "Given a nondecreasing array, modify it in place so that every distinct value appears exactly once in the same sorted order. Return the number of distinct values, k; only the first k positions of the array are checked. The array length is between 1 and 30,000, each value is between -100 and 100, and the array is sorted in nondecreasing order."
+  },
+  "approaches": [
+    {
+      "id": "two-pointer-compaction",
+      "name": "Two-Pointer Compaction",
+      "pattern": "Two Pointers",
+      "summary": "Scan the array once while using a write position to place each value that differs from the last retained value. Time: The time complexity is O(n) because every array element is examined once. Space: The extra space complexity is O(1) because the array is updated using only a few indices.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Because the array is sorted, equal values appear next to one another.",
+        "Treat the first value as the beginning of the distinct prefix.",
+        "For each later value, compare it with the most recently retained value.",
+        "When they differ, extend the prefix and write the new value there."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The input is already sorted.",
+          "Only one copy of each distinct value is needed.",
+          "Only the returned prefix matters."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "move-zeroes",
+        "title": "Move Zeroes",
+        "difficulty": "Easy",
+        "reason": "Practice stable in-place array compaction."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/remove-duplicates-from-sorted-array/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points are reconstructed from the documented interfaces and require final owner review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

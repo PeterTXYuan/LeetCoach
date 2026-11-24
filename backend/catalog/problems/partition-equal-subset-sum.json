@@ -1,0 +1,106 @@
+{
+  "slug": "partition-equal-subset-sum",
+  "spec": {
+    "title": "Partition Equal Subset Sum",
+    "difficulty": "Medium",
+    "leetcodeNumber": 416,
+    "descriptionSourceUrl": "https://leetcode.com/problems/partition-equal-subset-sum/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 200",
+      "1 <= nums[i] <= 100"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,5,11,5]",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,2,3,5]",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def canPartition(self, nums: List[int]) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean canPartition(int[] nums) {\n        return false;\n    }\n}",
+      "javascript": "var canPartition = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool canPartition(vector<int>& nums) {\n        return {};\n    }\n};"
+    },
+    "summary": "Determine whether the positive integers can be split into two disjoint subsets having the same total sum.",
+    "description": "Given an array nums containing only positive integers, return whether all elements can be divided into two disjoint subsets whose sums are equal. The array length is between 1 and 200, and each value is between 1 and 100."
+  },
+  "approaches": [
+    {
+      "id": "one-dimensional-subset-sum-dp",
+      "name": "One-Dimensional Subset-Sum DP",
+      "pattern": "0/1 knapsack",
+      "summary": "If the total is even, track which sums up to half the total are reachable, processing sums backward so each value is used at most once. Time: Time complexity is O(nS), where n is the array length and S is half of the total sum, because each value checks every candidate sum. Space: Space complexity is O(S) for the array of reachable sums.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Equal subset sums require the total sum to be even.",
+        "The problem becomes finding a subset whose sum is half of the total.",
+        "Record which candidate sums are reachable after considering each value.",
+        "The target is achievable exactly when an equal partition exists."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Every value is positive.",
+          "Each element belongs to exactly one of two subsets.",
+          "The desired sum is fixed at half of the total."
+        ]
+      }
+    },
+    {
+      "id": "top-down-subset-sum-memoization",
+      "name": "Top-Down Subset-Sum Memoization",
+      "pattern": "memoized include-or-skip search",
+      "summary": "Recursively try including or skipping each value while memoizing index-and-remaining-sum states to avoid repeated work. Time: Time complexity is O(nS), where n is the array length and S is half of the total sum, because at most nS distinct states are evaluated. Space: Space complexity is O(nS + n) for memoized states and a recursion stack of depth at most n.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "An odd total cannot be divided equally.",
+        "Set the required subset sum to half of an even total.",
+        "At each position, consider taking the value or leaving it for the other subset.",
+        "Cache repeated states defined by the position and remaining required sum."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The decision for each value is binary.",
+          "Different choices can lead to the same remaining subproblem.",
+          "Positive values allow searches exceeding the target to stop."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "coin-change",
+        "title": "Coin Change",
+        "difficulty": "Medium",
+        "reason": "Practice dynamic programming for a target sum."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/partition-equal-subset-sum/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces. The project owner explicitly approved this catalog editorial on 2026-11-23, delegating final acceptance to the completed Codex review. C++ compilation and live Policy 9 solution testing remain unverified."
+  }
+}

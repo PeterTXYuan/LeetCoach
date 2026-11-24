@@ -1,0 +1,110 @@
+{
+  "slug": "search-a-2d-matrix-ii",
+  "spec": {
+    "title": "Search a 2D Matrix II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 240,
+    "descriptionSourceUrl": "https://leetcode.com/problems/search-a-2d-matrix-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "m == matrix.length",
+      "n == matrix[i].length",
+      "1 <= m, n <= 300",
+      "-1000000000 <= matrix[i][j] <= 1000000000",
+      "Rows and columns are ascending.",
+      "-1000000000 <= target <= 1000000000"
+    ],
+    "examples": [
+      {
+        "input": "matrix = [[1,4,7],[2,5,8],[3,6,9]], target = 5",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "matrix = [[1,4,7],[2,5,8],[3,6,9]], target = 10",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def searchMatrix(self, matrix: List[List[int]], target: int) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean searchMatrix(int[][] matrix, int target) {\n        return false;\n    }\n}",
+      "javascript": "var searchMatrix = function(matrix, target) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool searchMatrix(vector<vector<int>>& matrix, int target) {\n        return {};\n    }\n};"
+    },
+    "summary": "Determine whether a target value appears in a rectangular matrix sorted across every row and down every column.",
+    "description": "Given an m × n rectangular matrix, return whether target occurs in it. Each row is sorted in ascending order from left to right, each column is sorted in ascending order from top to bottom, and equal values are allowed. Here, m equals matrix.length, n equals matrix[i].length, and 1 ≤ m, n ≤ 300. Every matrix value and target is between -1,000,000,000 and 1,000,000,000."
+  },
+  "approaches": [
+    {
+      "id": "staircase-search",
+      "name": "Staircase Search",
+      "pattern": "Start at the top-right corner, where comparing the current value with the target lets us discard either one column or one row. Move left when the value is too large and down when it is too small, stopping when the target is found or the indices leave the matrix.",
+      "summary": "Walk from the top-right corner, eliminating one row or column after each comparison. Time: Time complexity is O(m + n) because there are at most n left moves and m downward moves. Space: Space complexity is O(1) because the search uses only a few indices.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Choose a corner where one direction contains smaller values and the other contains larger values.",
+        "If the current value is greater than the target, discard its column by moving left.",
+        "If the current value is less than the target, discard its row by moving down.",
+        "Return true on equality; otherwise return false after leaving the matrix."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Rows and columns share compatible sorted order.",
+          "A corner comparison can eliminate an entire row or column.",
+          "The task asks only whether one target exists."
+        ]
+      }
+    },
+    {
+      "id": "binary-search-each-row",
+      "name": "Binary Search Each Row",
+      "pattern": "Treat every row as an independently sorted array and binary-search it for the target. Return immediately after a match; if no row contains the target, return false.",
+      "summary": "Binary-search the target independently in each sorted row. Time: Time complexity is O(m log n) because binary search examines each of the m rows in O(log n) time. Space: Space complexity is O(1) with an iterative binary search using only index variables.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Notice that each row is a valid sorted search range.",
+        "Apply binary search to one row at a time.",
+        "Stop as soon as any search finds the target.",
+        "Return false if every row has been checked without a match."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Every row is sorted independently.",
+          "Binary search applies directly to each row.",
+          "The matrix dimensions are moderate."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "search-a-2d-matrix",
+        "title": "Search a 2D Matrix",
+        "difficulty": "Medium",
+        "reason": "Compare how different matrix ordering rules change the search."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/search-a-2d-matrix-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points are reconstructed from the documented interfaces and require final owner review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

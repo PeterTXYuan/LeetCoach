@@ -1,0 +1,85 @@
+{
+  "slug": "largest-rectangle-in-histogram",
+  "spec": {
+    "title": "Largest Rectangle in Histogram",
+    "difficulty": "Hard",
+    "leetcodeNumber": 84,
+    "descriptionSourceUrl": "https://leetcode.com/problems/largest-rectangle-in-histogram/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= heights.length <= 100000",
+      "0 <= heights[i] <= 10000",
+      "Every bar has width 1."
+    ],
+    "examples": [
+      {
+        "input": "heights = [2,1,5,6,2,3]",
+        "output": "10",
+        "explanation": null
+      },
+      {
+        "input": "heights = [2,4]",
+        "output": "4",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def largestRectangleArea(self, heights: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int largestRectangleArea(int[] heights) {\n        return 0;\n    }\n}",
+      "javascript": "var largestRectangleArea = function(heights) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int largestRectangleArea(vector<int>& heights) {\n        return {};\n    }\n};"
+    },
+    "summary": "Find the greatest area of a rectangle spanning consecutive unit-width histogram bars without exceeding their heights.",
+    "description": "Given an array `heights` of unit-width bar heights, return the maximum area of an axis-aligned rectangle that fits beneath a consecutive run of bars. The input satisfies `1 <= heights.length <= 100000` and `0 <= heights[i] <= 10000`."
+  },
+  "approaches": [
+    {
+      "id": "monotonic-increasing-stack",
+      "name": "Monotonic Increasing Stack",
+      "pattern": "Monotonic Stack",
+      "summary": "Maintain indices of nondecreasing bar heights; when a shorter bar appears, finalize taller rectangles using their height and the widest span for which they remain the minimum. Time: Time is O(n) because each bar is pushed and popped at most once. Space: Space is O(n) for the stack of unresolved bar indices.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A rectangle spanning several bars is limited by the shortest bar in that span.",
+        "A bar's best rectangle becomes knowable when a shorter bar ends its possible rightward extension.",
+        "After removing a bar, the next unresolved bar determines its left boundary.",
+        "Process a final zero-height boundary so every remaining bar is resolved."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The rectangle must cover a consecutive range.",
+          "Each range's height is determined by its minimum bar.",
+          "A shorter bar limits how far a taller rectangle can stretch."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "daily-temperatures",
+        "title": "Daily Temperatures",
+        "difficulty": "Medium",
+        "reason": "Both problems use a stack to track values awaiting a boundary."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/largest-rectangle-in-histogram/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces. The project owner explicitly approved this catalog editorial on 2026-11-23, delegating final acceptance to the completed Codex review. C++ compilation and live Policy 9 solution testing remain unverified."
+  }
+}

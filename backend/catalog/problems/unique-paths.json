@@ -1,0 +1,84 @@
+{
+  "slug": "unique-paths",
+  "spec": {
+    "title": "Unique Paths",
+    "difficulty": "Medium",
+    "leetcodeNumber": 62,
+    "descriptionSourceUrl": "https://leetcode.com/problems/unique-paths/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= m, n <= 100",
+      "The answer <= 2000000000."
+    ],
+    "examples": [
+      {
+        "input": "m = 3, n = 7",
+        "output": "28",
+        "explanation": null
+      },
+      {
+        "input": "m = 3, n = 2",
+        "output": "3",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def uniquePaths(self, m: int, n: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int uniquePaths(int m, int n) {\n        return 0;\n    }\n}",
+      "javascript": "var uniquePaths = function(m, n) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int uniquePaths(int m, int n) {\n        return {};\n    }\n};"
+    },
+    "summary": "Count the paths across a grid when every move must go right or down.",
+    "description": "Given an m-by-n grid, count the routes from the top-left cell to the bottom-right cell using only right and down moves. Both m and n are between 1 and 100 inclusive, and the answer is at most 2,000,000,000."
+  },
+  "approaches": [
+    {
+      "id": "one-dimensional-dynamic-programming",
+      "name": "One-Dimensional Dynamic Programming",
+      "pattern": "Grid Path Counting DP",
+      "summary": "Store the path count for one row, updating each cell from the counts arriving from above and from the left. Time: The time complexity is O(mn) because every grid cell is processed once. Space: The space complexity is O(min(m, n)) because only the shorter grid dimension needs to be stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A route into any cell must arrive from either the cell above or the cell to its left.",
+        "Therefore, the number of routes to a cell is the sum of the route counts from those two neighbors.",
+        "Cells along the top row and leftmost column each have exactly one reachable route.",
+        "Only the previous values along one dimension are needed at a time."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Moves are restricted to two forward directions.",
+          "The task asks for a count rather than an actual route.",
+          "A cell can be entered only from above or from the left."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "climbing-stairs",
+        "title": "Climbing Stairs",
+        "difficulty": "Easy",
+        "reason": "Count routes assembled from simple moves."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/unique-paths/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces. The project owner explicitly approved this catalog editorial on 2026-11-23, delegating final acceptance to the completed Codex review. C++ compilation and live Policy 9 solution testing remain unverified."
+  }
+}

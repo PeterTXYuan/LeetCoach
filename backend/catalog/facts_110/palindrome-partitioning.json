@@ -1,0 +1,61 @@
+{
+  "slug": "palindrome-partitioning",
+  "spec": {
+    "title": "Palindrome Partitioning",
+    "difficulty": "Medium",
+    "leetcodeNumber": 131,
+    "taskFacts": [
+      "Return every way to split s into nonempty contiguous substrings such that each piece reads identically forwards and backwards. Partition order in the result is unrestricted."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/palindrome-partitioning/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 16",
+      "s contains lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "s = \"aab\"",
+        "output": "[[\"a\",\"a\",\"b\"],[\"aa\",\"b\"]]",
+        "explanation": null
+      },
+      {
+        "input": "s = \"a\"",
+        "output": "[[\"a\"]]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def partition(self, s: str) -> List[List[str]]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<List<String>> partition(String s) {\n        return null;\n    }\n}",
+      "javascript": "var partition = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<string>> partition(string s) {\n        return {};\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "longest-palindromic-substring",
+        "title": "Longest Palindromic Substring",
+        "difficulty": "Medium",
+        "reason": "Practice a related algorithm pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/palindrome-partitioning/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points are reconstructed from the documented interfaces and require final owner review."
+  }
+}

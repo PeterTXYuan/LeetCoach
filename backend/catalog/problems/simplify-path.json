@@ -1,0 +1,85 @@
+{
+  "slug": "simplify-path",
+  "spec": {
+    "title": "Simplify Path",
+    "difficulty": "Medium",
+    "leetcodeNumber": 71,
+    "descriptionSourceUrl": "https://leetcode.com/problems/simplify-path/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= path.length <= 3000",
+      "path uses English letters, digits, '.', '/', or '_'.",
+      "path is a valid absolute Unix path."
+    ],
+    "examples": [
+      {
+        "input": "path = \"/home//foo/\"",
+        "output": "\"/home/foo\"",
+        "explanation": null
+      },
+      {
+        "input": "path = \"/../\"",
+        "output": "\"/\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def simplifyPath(self, path: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String simplifyPath(String path) {\n        return \"\";\n    }\n}",
+      "javascript": "var simplifyPath = function(path) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string simplifyPath(string path) {\n        return {};\n    }\n};"
+    },
+    "summary": "Normalize an absolute Unix path by resolving special components and formatting the canonical result.",
+    "description": "Given a valid absolute Unix path of length 1 to 3000 containing only English letters, digits, '.', '/', and '_', return its canonical form. Ignore empty components and '.', interpret '..' as moving to the parent directory without moving above the root, and treat every other component—including names such as '...'—as an ordinary name. The result must have exactly one leading slash and no trailing slash unless it is the root path itself."
+  },
+  "approaches": [
+    {
+      "id": "component-stack",
+      "name": "Component Stack",
+      "pattern": "Stack",
+      "summary": "Process the slash-separated components in order, discarding empty and current-directory components, removing the latest retained name for a parent-directory component when possible, and retaining every other name before joining the result under the root. Time: The time complexity is O(n) because splitting, processing, and joining handle O(n) total characters. Space: The auxiliary space complexity is O(n) because retained path components can contain O(n) total characters.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "View the path as a sequence of directory components separated by slashes.",
+        "Classify each component as ignorable, parent navigation, or an ordinary name.",
+        "Track the canonical components while ensuring parent navigation cannot pass the root.",
+        "Join the remaining components with single slashes, using '/' when none remain."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The input contains navigation tokens that affect earlier path components.",
+          "A '..' removes the most recent directory when one exists.",
+          "Repeated separators and a strict output format require normalization."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "decode-string",
+        "title": "Decode String",
+        "difficulty": "Medium",
+        "reason": "Practice processing path components with a stack."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/simplify-path/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces. The project owner explicitly approved this catalog editorial on 2026-11-23, delegating final acceptance to the completed Codex review. C++ compilation and live Policy 9 solution testing remain unverified."
+  }
+}

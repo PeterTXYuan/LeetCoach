@@ -1,0 +1,84 @@
+{
+  "slug": "find-all-anagrams-in-a-string",
+  "spec": {
+    "title": "Find All Anagrams in a String",
+    "difficulty": "Medium",
+    "leetcodeNumber": 438,
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-all-anagrams-in-a-string/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length, p.length <= 30000",
+      "s and p contain lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "s = \"cbaebabacd\", p = \"abc\"",
+        "output": "[0,6]",
+        "explanation": null
+      },
+      {
+        "input": "s = \"abab\", p = \"ab\"",
+        "output": "[0,1,2]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findAnagrams(self, s: str, p: str) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<Integer> findAnagrams(String s, String p) {\n        return null;\n    }\n}",
+      "javascript": "var findAnagrams = function(s, p) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> findAnagrams(string s, string p) {\n        return {};\n    }\n};"
+    },
+    "summary": "Find all positions where a substring of s is an anagram of p.",
+    "description": "Given lowercase English strings s and p, return every starting index in s whose substring of length p.length is a rearrangement of p; the indices may be returned in any order. Both string lengths are between 1 and 30,000 inclusive."
+  },
+  "approaches": [
+    {
+      "id": "fixed-frequency-sliding-window",
+      "name": "Fixed-Frequency Sliding Window",
+      "pattern": "Sliding Window",
+      "summary": "Count the letters in p and maintain the letter counts for a fixed-length window in s, recording each position where the two frequency profiles match. Time: Time complexity is O(s.length + p.length) because each character enters and leaves the window at most once, while comparing 26 counts is constant work. Space: Auxiliary space complexity is O(1) because the two frequency arrays each have 26 entries, excluding the returned indices.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Anagrams have identical frequencies for every letter.",
+        "Only substrings with the same length as p can qualify.",
+        "Adjacent candidate substrings overlap, so their frequency information can be updated by removing one letter and adding another.",
+        "A matching frequency profile identifies a valid starting index."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task examines every substring of one fixed length.",
+          "Rearrangement means character order is irrelevant but frequencies matter.",
+          "The alphabet is limited to 26 lowercase letters."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "permutation-in-string",
+        "title": "Permutation in String",
+        "difficulty": "Medium",
+        "reason": "Both tasks compare letter counts in moving windows."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-all-anagrams-in-a-string/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces. The project owner explicitly approved this catalog editorial on 2026-11-23, delegating final acceptance to the completed Codex review. C++ compilation and live Policy 9 solution testing remain unverified."
+  }
+}

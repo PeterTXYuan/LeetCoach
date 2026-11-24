@@ -1,0 +1,84 @@
+{
+  "slug": "squares-of-a-sorted-array",
+  "spec": {
+    "title": "Squares of a Sorted Array",
+    "difficulty": "Easy",
+    "leetcodeNumber": 977,
+    "descriptionSourceUrl": "https://leetcode.com/problems/squares-of-a-sorted-array/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 10000",
+      "-10000 <= nums[i] <= 10000",
+      "nums is sorted in nondecreasing order."
+    ],
+    "examples": [
+      {
+        "input": "nums = [-4,-1,0,3,10]",
+        "output": "[0,1,9,16,100]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [-7,-3,2,3,11]",
+        "output": "[4,9,9,49,121]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def sortedSquares(self, nums: List[int]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] sortedSquares(int[] nums) {\n        return null;\n    }\n}",
+      "javascript": "var sortedSquares = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> sortedSquares(vector<int>& nums) {\n        return {};\n    }\n};"
+    },
+    "summary": "Transform a sorted array into a sorted array of its squared values.",
+    "description": "Given an integer array `nums` sorted in nondecreasing order, square every value and return the squares in nondecreasing order. Negative values may produce the largest squares. The array length is between 1 and 10,000, each value is between -10,000 and 10,000, and a linear-time solution is preferred over sorting the squares."
+  },
+  "approaches": [
+    {
+      "id": "two-pointers-from-ends",
+      "name": "Two Pointers from Both Ends",
+      "pattern": "Two Pointers",
+      "summary": "Compare the absolute values at both ends, place the larger square into the result from right to left, and move the corresponding pointer inward. Time: The time complexity is O(n) because each array element is processed once. Space: The space complexity is O(n) for the returned array, with O(1) additional working space.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Squaring removes the sign, so the original sorted order may no longer be valid.",
+        "The largest remaining square must come from one of the two ends because those values have the greatest remaining absolute-value candidates.",
+        "Fill the result from largest to smallest while shrinking the range from both ends."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The input is already sorted.",
+          "Both large negative and large positive values can produce large results.",
+          "The optional goal explicitly suggests improving on sorting."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": [
+      {
+        "slug": "two-sum-ii-input-array-is-sorted",
+        "title": "Two Sum II - Input Array Is Sorted",
+        "difficulty": "Medium",
+        "reason": "Use sorted order and two ends of an array."
+      }
+    ]
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/squares-of-a-sorted-array/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points are reconstructed from the documented interfaces and require final owner review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

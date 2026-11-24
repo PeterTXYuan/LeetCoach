@@ -1,0 +1,84 @@
+{
+  "slug": "binary-tree-maximum-path-sum",
+  "spec": {
+    "title": "Binary Tree Maximum Path Sum",
+    "difficulty": "Hard",
+    "leetcodeNumber": 124,
+    "descriptionSourceUrl": "https://leetcode.com/problems/binary-tree-maximum-path-sum/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= number of nodes <= 30000",
+      "-1000 <= Node.val <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "root = [1,2,3]",
+        "output": "6",
+        "explanation": null
+      },
+      {
+        "input": "root = [-10,9,20,null,null,15,7]",
+        "output": "42",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxPathSum(self, root: Optional[TreeNode]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxPathSum(TreeNode root) {\n        return 0;\n    }\n}",
+      "javascript": "var maxPathSum = function(root) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxPathSum(TreeNode* root) {\n        return {};\n    }\n};"
+    },
+    "summary": "Find the maximum sum of any nonempty path in a binary tree.",
+    "description": "A path follows parent-child edges, contains no repeated node, and may start and end at any nodes, so it does not need to include the root. Return the greatest sum among all nonempty paths. The tree contains 1 to 30,000 nodes, and each node value is between -1000 and 1000."
+  },
+  "approaches": [
+    {
+      "id": "iterative-postorder-gains",
+      "name": "Iterative Postorder with Stored Gains",
+      "pattern": "Tree DP / Iterative Postorder",
+      "summary": "Traverse nodes in postorder with an explicit stack, store each processed node’s best downward gain, and evaluate the best path passing through every node. Time: Time complexity is O(n) because every node is entered and processed a constant number of times. Space: Space complexity is O(n) for the explicit traversal stack and the stored gain for each node.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A node’s result depends on the downward gains already computed for both children.",
+        "Postorder ensures those child gains are available before their parent is evaluated.",
+        "Only a node and one child branch can continue upward, while both child branches may form a completed path through that node.",
+        "Track the greatest completed-path value seen during processing."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The path may begin and end anywhere in the tree.",
+          "A path can pass through a node using both child sides.",
+          "Negative node values can make some branches unhelpful."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "diameter-of-binary-tree",
+        "title": "Diameter of Binary Tree",
+        "difficulty": "Easy",
+        "reason": "Combine child information at each tree node."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/binary-tree-maximum-path-sum/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points are reconstructed from the documented interfaces and require final owner review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

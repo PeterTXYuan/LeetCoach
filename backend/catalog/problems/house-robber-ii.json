@@ -1,0 +1,84 @@
+{
+  "slug": "house-robber-ii",
+  "spec": {
+    "title": "House Robber II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 213,
+    "descriptionSourceUrl": "https://leetcode.com/problems/house-robber-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 100",
+      "0 <= nums[i] <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "nums = [2,3,2]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,2,3,1]",
+        "output": "4",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def rob(self, nums: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int rob(int[] nums) {\n        return 0;\n    }\n}",
+      "javascript": "var rob = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int rob(vector<int>& nums) {\n        return {};\n    }\n};"
+    },
+    "summary": "Find the maximum money obtainable from circular houses without selecting neighboring houses.",
+    "description": "Given a circular arrangement of houses with nonnegative amounts, maximize the total money taken while never taking two adjacent houses; the first and last houses are adjacent, and the input may contain only one house."
+  },
+  "approaches": [
+    {
+      "id": "two-linear-ranges",
+      "name": "Two Linear Ranges",
+      "pattern": "Dynamic Programming",
+      "summary": "Split the circular case into two linear cases—exclude the last house or exclude the first—and return the larger optimal total. Time: The time complexity is O(n) because each of the two linear ranges is scanned once. Space: The space complexity is O(1) because only two rolling dynamic-programming values are maintained.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The first and last houses cannot both be chosen.",
+        "Every valid choice therefore belongs to a case that excludes either the first house or the last house.",
+        "For each resulting line of houses, track the best total when skipping or taking the current house.",
+        "Return the better result from the two cases, handling one house directly."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The endpoints are adjacent because the houses form a circle.",
+          "At each house, you must decide whether taking it blocks a neighbor.",
+          "Removing either endpoint turns the circle into a familiar line problem."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "house-robber",
+        "title": "House Robber",
+        "difficulty": "Medium",
+        "reason": "Add circular adjacency to the linear house-choice problem."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/house-robber-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces. The project owner explicitly approved this catalog editorial on 2026-11-23, delegating final acceptance to the completed Codex review. C++ compilation and live Policy 9 solution testing remain unverified."
+  }
+}

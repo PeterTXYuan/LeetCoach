@@ -1,0 +1,100 @@
+{
+  "slug": "rotate-image",
+  "spec": {
+    "title": "Rotate Image",
+    "difficulty": "Medium",
+    "leetcodeNumber": 48,
+    "descriptionSourceUrl": "https://leetcode.com/problems/rotate-image/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == matrix.length == matrix[i].length",
+      "1 <= n <= 20",
+      "-1000 <= matrix[i][j] <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "matrix = [[1,2,3],[4,5,6],[7,8,9]]",
+        "output": "[[7,4,1],[8,5,2],[9,6,3]]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def rotate(self, matrix: List[List[int]]) -> None:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public void rotate(int[][] matrix) {\n    }\n}",
+      "javascript": "var rotate = function(matrix) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    void rotate(vector<vector<int>>& matrix) {\n    }\n};"
+    },
+    "summary": "Rotate a square integer matrix 90 degrees clockwise in place without allocating another 2D matrix.",
+    "description": "Given an n-by-n integer matrix, modify it so that every value moves to its position after a 90-degree clockwise rotation. The matrix is square with n equal to its row and column counts, where 1 <= n <= 20 and each value is between -1000 and 1000. A second 2D matrix may not be allocated."
+  },
+  "approaches": [
+    {
+      "id": "transpose-and-reverse",
+      "name": "Transpose and Reverse Rows",
+      "pattern": "Matrix Transformation",
+      "summary": "Reflect the matrix across its main diagonal, then reverse every row to produce the clockwise rotation in place. Time: The time complexity is O(n^2) because the transpose and row reversals each process O(n^2) entries. Space: The space complexity is O(1) because swaps use only a constant amount of extra storage.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A clockwise rotation turns original columns into result rows.",
+        "Transposing exchanges rows and columns while keeping all values in the same matrix.",
+        "Reversing each transposed row places those values in clockwise order."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The input is a square matrix.",
+          "The transformation is a fixed 90-degree rotation.",
+          "The matrix must be modified without another 2D matrix."
+        ]
+      }
+    },
+    {
+      "id": "four-way-layer-swaps",
+      "name": "Four-Way Layer Swaps",
+      "pattern": "In-Place Cyclic Placement",
+      "summary": "Process the matrix ring by ring, cyclically moving each group of four corresponding edge values to their clockwise destinations. Time: The time complexity is O(n^2) because every matrix entry is moved a constant number of times. Space: The space complexity is O(1) because each cycle needs only a temporary value and index variables.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "A rotation maps four symmetric positions into one another.",
+        "Those four values can be shifted as a cycle while preserving one value temporarily.",
+        "Repeating the cycles along each concentric ring covers the whole matrix."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Rotational symmetry groups positions into cycles of four.",
+          "The square shape provides matching concentric rings.",
+          "The in-place rule favors direct cyclic movement."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "set-matrix-zeroes",
+        "title": "Set Matrix Zeroes",
+        "difficulty": "Medium",
+        "reason": "Practice modifying a matrix without making a second matrix."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/rotate-image/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points are reconstructed from the documented interfaces and require final owner review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "slug": "sort-colors",
+  "spec": {
+    "title": "Sort Colors",
+    "difficulty": "Medium",
+    "leetcodeNumber": 75,
+    "taskFacts": [
+      "Rearrange the input array in place so all 0s precede 1s and all 1s precede 2s. Do not call a library sorting function.",
+      "Optional: complete the rearrangement in one pass with constant extra space."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/sort-colors/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == nums.length",
+      "1 <= n <= 300",
+      "nums[i] is 0, 1, or 2"
+    ],
+    "examples": [
+      {
+        "input": "nums = [2,0,2,1,1,0]",
+        "output": "[0,0,1,1,2,2]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [2,0,1]",
+        "output": "[0,1,2]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def sortColors(self, nums: List[int]) -> None:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public void sortColors(int[] nums) {\n    }\n}",
+      "javascript": "var sortColors = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    void sortColors(vector<int>& nums) {\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [
+      {
+        "slug": "move-zeroes",
+        "title": "Move Zeroes",
+        "difficulty": "Easy",
+        "reason": "Practice a related algorithm pattern."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/sort-colors/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points are reconstructed from the documented interfaces and require final owner review."
+  }
+}

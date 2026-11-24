@@ -1,0 +1,84 @@
+{
+  "slug": "longest-palindromic-substring",
+  "spec": {
+    "title": "Longest Palindromic Substring",
+    "difficulty": "Medium",
+    "leetcodeNumber": 5,
+    "descriptionSourceUrl": "https://leetcode.com/problems/longest-palindromic-substring/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 1000",
+      "s consists of digits and English letters."
+    ],
+    "examples": [
+      {
+        "input": "s = \"babad\"",
+        "output": "\"bab\"",
+        "explanation": "The equally long substring 'aba' is also a valid answer."
+      },
+      {
+        "input": "s = \"cbbd\"",
+        "output": "\"bb\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def longestPalindrome(self, s: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String longestPalindrome(String s) {\n        return \"\";\n    }\n}",
+      "javascript": "var longestPalindrome = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string longestPalindrome(string s) {\n        return {};\n    }\n};"
+    },
+    "summary": "Find and return any longest contiguous palindromic substring of the given string.",
+    "description": "Given a string s of digits and English letters with 1 <= s.length <= 1000, return any longest contiguous substring that reads the same from left to right and right to left. If several longest substrings exist, any one of them is valid."
+  },
+  "approaches": [
+    {
+      "id": "expand-around-centers",
+      "name": "Expand Around Centers",
+      "pattern": "Center Expansion",
+      "summary": "Treat every character and every gap between characters as a possible palindrome center, expand while the two sides match, and retain the longest valid range. Time: The time complexity is O(n²) because each of O(n) centers may expand across O(n) characters. Space: The auxiliary space complexity is O(1) because only indices and the best range are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A palindrome mirrors around its center.",
+        "A center can be one character or the gap between two characters.",
+        "Expand equally in both directions while the characters match.",
+        "Track the longest range found and return its substring."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The answer must be a contiguous substring.",
+          "Palindromes have mirrored characters around a center.",
+          "Either odd or even lengths may be optimal."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "valid-palindrome",
+        "title": "Valid Palindrome",
+        "difficulty": "Easy",
+        "reason": "Practice recognizing strings that read the same both ways."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/longest-palindromic-substring/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points are reconstructed from the documented interfaces and require final owner review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

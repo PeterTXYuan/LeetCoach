@@ -1,0 +1,87 @@
+{
+  "slug": "insert-interval",
+  "spec": {
+    "title": "Insert Interval",
+    "difficulty": "Medium",
+    "leetcodeNumber": 57,
+    "descriptionSourceUrl": "https://leetcode.com/problems/insert-interval/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= intervals.length <= 10000",
+      "Each interval has two endpoints.",
+      "0 <= start <= end <= 100000",
+      "Input intervals are start-sorted and nonoverlapping.",
+      "newInterval has two endpoints in the same range."
+    ],
+    "examples": [
+      {
+        "input": "intervals = [[1,3],[6,9]], newInterval = [2,5]",
+        "output": "[[1,5],[6,9]]",
+        "explanation": null
+      },
+      {
+        "input": "intervals = [[1,2],[3,5],[6,7],[8,10],[12,16]], newInterval = [4,8]",
+        "output": "[[1,2],[3,10],[12,16]]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def insert(self, intervals: List[List[int]], newInterval: List[int]) -> List[List[int]]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[][] insert(int[][] intervals, int[] newInterval) {\n        return null;\n    }\n}",
+      "javascript": "var insert = function(intervals, newInterval) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> insert(vector<vector<int>>& intervals, vector<int>& newInterval) {\n        return {};\n    }\n};"
+    },
+    "summary": "Insert one closed interval into a sorted, nonoverlapping interval list and merge every interval that intersects it.",
+    "description": "Given a list of closed intervals sorted by start time with no existing overlaps, add `newInterval`. Intervals that share at least one point must be combined. Return the intervals sorted by start time and without overlaps. The input array may be changed, but does not have to be. The list contains at most 10,000 intervals; every interval, including `newInterval`, has exactly two endpoints satisfying `0 <= start <= end <= 100000`."
+  },
+  "approaches": [
+    {
+      "id": "single-linear-scan",
+      "name": "Single Linear Scan",
+      "pattern": "Intervals",
+      "summary": "Copy intervals ending before the new interval, expand the new interval across every intersecting interval, then copy the remaining intervals. Time: The time complexity is O(n) because each existing interval is examined once. Space: The auxiliary space is O(1), while the returned list uses O(n) space.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Intervals strictly before the new interval cannot be affected, so place them directly into the result.",
+        "While an interval begins no later than the merged interval ends, combine their minimum start and maximum end because closed intervals share a point at equality.",
+        "Add the fully merged interval once.",
+        "Append all intervals strictly after it, which are already in the correct order."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The existing intervals are already sorted and nonoverlapping.",
+          "Only one new interval can create overlaps.",
+          "Closed intervals merge when their boundaries touch."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "merge-intervals",
+        "title": "Merge Intervals",
+        "difficulty": "Medium",
+        "reason": "Build on detecting and merging overlapping intervals."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/insert-interval/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points are reconstructed from the documented interfaces and require final owner review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

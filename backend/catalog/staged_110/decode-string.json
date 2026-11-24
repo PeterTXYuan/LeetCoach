@@ -1,0 +1,107 @@
+{
+  "slug": "decode-string",
+  "spec": {
+    "title": "Decode String",
+    "difficulty": "Medium",
+    "leetcodeNumber": 394,
+    "descriptionSourceUrl": "https://leetcode.com/problems/decode-string/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 30",
+      "s uses lowercase letters, digits, and square brackets.",
+      "The encoding is valid and contains no extra spaces.",
+      "Each repeat count is in [1, 300].",
+      "Decoded output length <= 100000."
+    ],
+    "examples": [
+      {
+        "input": "s = \"3[a]2[bc]\"",
+        "output": "\"aaabcbc\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"3[a2[c]]\"",
+        "output": "\"accaccacc\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def decodeString(self, s: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String decodeString(String s) {\n        return \"\";\n    }\n}",
+      "javascript": "var decodeString = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string decodeString(string s) {\n        return {};\n    }\n};"
+    },
+    "summary": "Decode a valid nested repetition expression into its expanded lowercase string.",
+    "description": "Given a valid string of length 1 to 30 containing lowercase letters, digits, and square brackets, replace every k[segment] with k copies of the fully decoded segment. Brackets may be nested, repeat counts are positive integers from 1 to 300, digits appear only as repeat counts, and the input contains no spaces. The decoded output has length at most 100000."
+  },
+  "approaches": [
+    {
+      "id": "iterative-stack",
+      "name": "Iterative Stack",
+      "pattern": "Stack",
+      "summary": "Scan left to right, saving the current decoded prefix and repeat count at each opening bracket, then combine them with the completed nested segment at the matching closing bracket. Time: O(n + L) time processes the encoded input and constructs the L-character decoded output. Space: O(n + L) space stores nested parsing state and the decoded output.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Read consecutive digits together to obtain a complete repeat count.",
+        "When a nested segment begins, save the current prefix and count before starting that segment.",
+        "When the segment ends, repeat it by its saved count and attach it to the saved prefix."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Matching brackets define nested subproblems.",
+          "Each number applies to the following bracketed segment.",
+          "The result must be assembled from inside to outside."
+        ]
+      }
+    },
+    {
+      "id": "recursive-descent",
+      "name": "Recursive Descent",
+      "pattern": "Recursion",
+      "summary": "Recursively decode each bracketed segment, returning at its closing bracket so the caller can repeat and append the decoded result. Time: O(n + L) time parses the encoded string once and constructs the L-character decoded output. Space: O(n + L) space includes the recursion stack for nested brackets and the decoded output.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Treat each bracketed section as a smaller instance of the same decoding task.",
+        "Accumulate letters until a count introduces a nested segment.",
+        "Decode that segment recursively, repeat its result, and continue at the current level."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Bracketed pieces can contain smaller bracketed pieces.",
+          "A closing bracket marks the end of the current recursive level.",
+          "Valid input removes the need for error recovery."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "valid-parentheses",
+        "title": "Valid Parentheses",
+        "difficulty": "Easy",
+        "reason": "Practice matching nested brackets."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/decode-string/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points are reconstructed from the documented interfaces and require final owner review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

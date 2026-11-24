@@ -1,0 +1,87 @@
+{
+  "slug": "minimum-window-substring",
+  "spec": {
+    "title": "Minimum Window Substring",
+    "difficulty": "Hard",
+    "leetcodeNumber": 76,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-window-substring/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "m == s.length",
+      "n == t.length",
+      "1 <= m, n <= 100000",
+      "s and t use uppercase and lowercase English letters.",
+      "The answer is unique."
+    ],
+    "examples": [
+      {
+        "input": "s = \"ADOBECODEBANC\", t = \"ABC\"",
+        "output": "\"BANC\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"a\", t = \"aa\"",
+        "output": "\"\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def minWindow(self, s: str, t: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String minWindow(String s, String t) {\n        return \"\";\n    }\n}",
+      "javascript": "var minWindow = function(s, t) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string minWindow(string s, string t) {\n        return {};\n    }\n};"
+    },
+    "summary": "Find the unique shortest substring of s that covers every character required by t, or return an empty string if no such substring exists.",
+    "description": "Given strings s and t, return the shortest contiguous substring of s containing every character of t with at least its required multiplicity. Character matching is case-sensitive because both strings may contain uppercase and lowercase English letters. If no qualifying substring exists, return an empty string; when one exists, it is unique. The input lengths satisfy m = s.length, n = t.length, and 1 <= m, n <= 100000."
+  },
+  "approaches": [
+    {
+      "id": "sliding-window-frequency-counts",
+      "name": "Sliding Window with Frequency Counts",
+      "pattern": "Sliding Window",
+      "summary": "Expand a window until it covers all required character counts, then shrink its left side as far as possible while recording the smallest valid window. Time: The time complexity is O(m + n) because t is counted once and each position in s enters and leaves the window at most once. Space: The space complexity is O(1) because frequency storage is bounded by the fixed uppercase and lowercase English alphabet.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Count how many copies of each character t requires.",
+        "Move the right boundary forward and track when the window satisfies another required character occurrence.",
+        "Once every required occurrence is covered, move the left boundary forward while the window remains valid.",
+        "Remember the smallest valid window found, or return an empty string if none is found."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The answer must be a contiguous substring.",
+          "Required characters may appear more than once, so multiplicities matter.",
+          "A shortest range satisfying count requirements suggests a variable-size sliding window."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "longest-substring-without-repeating-characters",
+        "title": "Longest Substring Without Repeating Characters",
+        "difficulty": "Medium",
+        "reason": "Practice adjusting a string window as its contents change."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-window-substring/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points are reconstructed from the documented interfaces and require final owner review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

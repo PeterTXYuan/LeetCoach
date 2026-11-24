@@ -1,0 +1,65 @@
+{
+  "slug": "minimum-window-substring",
+  "spec": {
+    "title": "Minimum Window Substring",
+    "difficulty": "Hard",
+    "leetcodeNumber": 76,
+    "taskFacts": [
+      "Return the shortest substring of s that contains every character of t with its required multiplicity. Return an empty string if none exists; the answer is unique when present.",
+      "Optional: find an O(m+n)-time method."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-window-substring/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "m == s.length",
+      "n == t.length",
+      "1 <= m, n <= 100000",
+      "s and t use uppercase and lowercase English letters.",
+      "The answer is unique."
+    ],
+    "examples": [
+      {
+        "input": "s = \"ADOBECODEBANC\", t = \"ABC\"",
+        "output": "\"BANC\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"a\", t = \"aa\"",
+        "output": "\"\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def minWindow(self, s: str, t: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String minWindow(String s, String t) {\n        return \"\";\n    }\n}",
+      "javascript": "var minWindow = function(s, t) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string minWindow(string s, string t) {\n        return {};\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [
+      {
+        "slug": "longest-substring-without-repeating-characters",
+        "title": "Longest Substring Without Repeating Characters",
+        "difficulty": "Medium",
+        "reason": "Practice a related algorithm pattern."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-window-substring/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points are reconstructed from the documented interfaces and require final owner review."
+  }
+}

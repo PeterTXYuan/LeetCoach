@@ -1,0 +1,104 @@
+{
+  "slug": "kth-largest-element-in-an-array",
+  "spec": {
+    "title": "Kth Largest Element in an Array",
+    "difficulty": "Medium",
+    "leetcodeNumber": 215,
+    "descriptionSourceUrl": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= k <= nums.length <= 100000",
+      "-10000 <= nums[i] <= 10000"
+    ],
+    "examples": [
+      {
+        "input": "nums = [3,2,1,5,6,4], k = 2",
+        "output": "5",
+        "explanation": null
+      },
+      {
+        "input": "nums = [3,2,3,1,2,4,5,5,6], k = 4",
+        "output": "4",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findKthLargest(self, nums: List[int], k: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int findKthLargest(int[] nums, int k) {\n        return 0;\n    }\n}",
+      "javascript": "var findKthLargest = function(nums, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int findKthLargest(vector<int>& nums, int k) {\n        return {};\n    }\n};"
+    },
+    "summary": "Find the value occupying position k when the array is ordered from greatest to least.",
+    "description": "Given nums and k, return the kth largest value, where duplicate values occupy separate positions. The limits are 1 <= k <= nums.length <= 100000 and -10000 <= nums[i] <= 10000. As an optional challenge, avoid sorting the entire array."
+  },
+  "approaches": [
+    {
+      "id": "size-k-min-heap",
+      "name": "Size-k Min-Heap",
+      "pattern": "Top K Elements",
+      "summary": "Scan the array while keeping only the k largest values in a min-heap, whose root is the answer after all values are processed. Time: Time complexity is O(n log k) because each of the n values may cause a heap operation on at most k elements. Space: Space complexity is O(k) because the heap stores at most k values.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Only the k largest values can affect the requested rank.",
+        "Keep those candidates while discarding anything smaller than the current kth largest.",
+        "After processing every value, the smallest retained candidate is the kth largest overall."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for one ranked value rather than a fully ordered array.",
+          "The optional challenge discourages sorting every element.",
+          "Duplicate values count independently, matching a top-k selection problem."
+        ]
+      }
+    },
+    {
+      "id": "sort-descending",
+      "name": "Descending Sort",
+      "pattern": "Sorting",
+      "summary": "Sort all values from largest to smallest and return the value at zero-based index k - 1. Time: Time complexity is O(n log n) because the entire array is sorted. Space: Space complexity is O(n) in the general case because sorting may require an auxiliary array.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Sorting makes every rank explicit.",
+        "The largest value appears first and each duplicate keeps its own position.",
+        "Convert rank k to zero-based index k - 1 and return that value."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The required order is explicitly largest to smallest.",
+          "Equal values must remain separate ranked positions.",
+          "The constraints allow a standard comparison sort."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "top-k-frequent-elements",
+        "title": "Top K Frequent Elements",
+        "difficulty": "Medium",
+        "reason": "Practice heap-based selection among many values."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces. The project owner explicitly approved this catalog editorial on 2026-11-23, delegating final acceptance to the completed Codex review. C++ compilation and live Policy 9 solution testing remain unverified."
+  }
+}

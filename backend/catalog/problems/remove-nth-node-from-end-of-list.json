@@ -1,0 +1,105 @@
+{
+  "slug": "remove-nth-node-from-end-of-list",
+  "spec": {
+    "title": "Remove Nth Node From End of List",
+    "difficulty": "Medium",
+    "leetcodeNumber": 19,
+    "descriptionSourceUrl": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= number of nodes <= 30",
+      "0 <= Node.val <= 100",
+      "1 <= n <= number of nodes"
+    ],
+    "examples": [
+      {
+        "input": "head = [1,2,3,4,5], n = 2",
+        "output": "[1,2,3,5]",
+        "explanation": null
+      },
+      {
+        "input": "head = [1], n = 1",
+        "output": "[]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def removeNthFromEnd(self, head: Optional[ListNode], n: int) -> Optional[ListNode]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public ListNode removeNthFromEnd(ListNode head, int n) {\n        return null;\n    }\n}",
+      "javascript": "var removeNthFromEnd = function(head, n) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    ListNode* removeNthFromEnd(ListNode* head, int n) {\n        return {};\n    }\n};"
+    },
+    "summary": "Delete the node in a nonempty singly linked list that is nth from the end and return the possibly changed head.",
+    "description": "Given a nonempty singly linked list and an integer n, delete the node that is nth from the end and return the resulting head. The original head may be removed. A one-pass solution is optional. The list contains 1 to 30 nodes, each node value is between 0 and 100 inclusive, and n is between 1 and the number of nodes inclusive."
+  },
+  "approaches": [
+    {
+      "id": "two-pointers-with-sentinel",
+      "name": "Two Pointers with Sentinel",
+      "pattern": "fast-slow gap",
+      "summary": "Place a sentinel before the head, advance a fast pointer n steps, then move fast and slow together until slow is immediately before the node to delete. Time: Time complexity is O(L) because the pointers traverse the list at most once, where L is the number of nodes. Space: Space complexity is O(1) because only a constant number of pointers and one sentinel node are used.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The target is easier to locate by measuring its position relative to the list's end.",
+        "Keeping two pointers n nodes apart makes the slower pointer identify the target's predecessor when the faster pointer reaches the end.",
+        "A sentinel provides a predecessor even when the original head must be deleted."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The position is defined from the end of a linked list.",
+          "Removing the head is a valid edge case.",
+          "The task optionally asks for one pass."
+        ]
+      }
+    },
+    {
+      "id": "length-then-delete",
+      "name": "Length Then Delete",
+      "pattern": "two-pass indexing",
+      "summary": "First count the nodes, convert the position from the end into a position from the front, then traverse from a sentinel to unlink that node. Time: Time complexity is O(L) because two linear traversals still perform work proportional to the list length L. Space: Space complexity is O(1) because the method stores only counters, pointers, and one sentinel node.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "A position from the end can be converted after the total list length is known.",
+        "If the list has length L, the target is at zero-based position L - n from the front.",
+        "Using a sentinel handles deletion at position zero uniformly with every other deletion."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The list is small enough for multiple linear passes.",
+          "The requested position is relative to the list's end.",
+          "Deletion may change the returned head."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "reverse-linked-list",
+        "title": "Reverse Linked List",
+        "difficulty": "Easy",
+        "reason": "Practice moving pointers and changing a list head."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces. The project owner explicitly approved this catalog editorial on 2026-11-23, delegating final acceptance to the completed Codex review. C++ compilation and live Policy 9 solution testing remain unverified."
+  }
+}

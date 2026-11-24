@@ -1,0 +1,61 @@
+{
+  "slug": "edit-distance",
+  "spec": {
+    "title": "Edit Distance",
+    "difficulty": "Medium",
+    "leetcodeNumber": 72,
+    "taskFacts": [
+      "Return the fewest single-character insertions, deletions, and substitutions needed to transform word1 into word2. Either word can be empty."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/edit-distance/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= word1.length, word2.length <= 500",
+      "Both strings contain lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "word1 = \"horse\", word2 = \"ros\"",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "word1 = \"\", word2 = \"abc\"",
+        "output": "3",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def minDistance(self, word1: str, word2: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minDistance(String word1, String word2) {\n        return 0;\n    }\n}",
+      "javascript": "var minDistance = function(word1, word2) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minDistance(string word1, string word2) {\n        return {};\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "word-break",
+        "title": "Word Break",
+        "difficulty": "Medium",
+        "reason": "Practice a related algorithm pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/edit-distance/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points are reconstructed from the documented interfaces and require final owner review."
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "slug": "subsets-ii",
+  "spec": {
+    "title": "Subsets II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 90,
+    "descriptionSourceUrl": "https://leetcode.com/problems/subsets-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 10",
+      "-10 <= nums[i] <= 10"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,2,2]",
+        "output": "[[],[1],[1,2],[1,2,2],[2],[2,2]]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [0]",
+        "output": "[[],[0]]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def subsetsWithDup(self, nums: List[int]) -> List[List[int]]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<List<Integer>> subsetsWithDup(int[] nums) {\n        return null;\n    }\n}",
+      "javascript": "var subsetsWithDup = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> subsetsWithDup(vector<int>& nums) {\n        return {};\n    }\n};"
+    },
+    "summary": "Generate all unique subsets of an integer array that may contain duplicate values.",
+    "description": "Given an integer array nums, return every distinct subset, including the empty subset. Equal input values may occur, but the result must not contain duplicate subsets, and the subsets may be returned in any order. The array length is between 1 and 10, and each value is between -10 and 10."
+  },
+  "approaches": [
+    {
+      "id": "sorted-backtracking",
+      "name": "Sorted Backtracking",
+      "pattern": "Sort the array, then use backtracking to build subsets while skipping equal choices at the same decision depth.",
+      "summary": "Sort nums so duplicates are adjacent, record every current subset, and skip repeated values when they would begin equivalent branches at the same depth. Time: The time complexity is O(n · 2^n) because there can be 2^n subsets and copying each one takes up to O(n) time. Space: The auxiliary space is O(n) for the current subset and recursion stack, excluding the returned subsets.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Every subset corresponds to choosing or ignoring values from the array.",
+        "Duplicate values can create identical subsets when equivalent choices start separate branches.",
+        "Sorting places equal values together so repeated choices at one depth can be skipped safely.",
+        "Add each partial selection to the answer, including the initial empty selection."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for the full power set.",
+          "Input values may repeat, but output combinations must be unique.",
+          "Result order does not matter."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "subsets",
+        "title": "Subsets",
+        "difficulty": "Medium",
+        "reason": "Extend subset generation when values repeat."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/subsets-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces. The project owner explicitly approved this catalog editorial on 2026-11-23, delegating final acceptance to the completed Codex review. C++ compilation and live Policy 9 solution testing remain unverified."
+  }
+}

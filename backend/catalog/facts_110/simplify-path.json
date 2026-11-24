@@ -1,0 +1,62 @@
+{
+  "slug": "simplify-path",
+  "spec": {
+    "title": "Simplify Path",
+    "difficulty": "Medium",
+    "leetcodeNumber": 71,
+    "taskFacts": [
+      "Convert an absolute Unix path to canonical form. Ignore empty and '.' components, let '..' move to the parent without rising above root, and preserve names such as '...'. Use one leading slash and no trailing slash except for root."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/simplify-path/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= path.length <= 3000",
+      "path uses English letters, digits, '.', '/', or '_'.",
+      "path is a valid absolute Unix path."
+    ],
+    "examples": [
+      {
+        "input": "path = \"/home//foo/\"",
+        "output": "\"/home/foo\"",
+        "explanation": null
+      },
+      {
+        "input": "path = \"/../\"",
+        "output": "\"/\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def simplifyPath(self, path: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String simplifyPath(String path) {\n        return \"\";\n    }\n}",
+      "javascript": "var simplifyPath = function(path) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string simplifyPath(string path) {\n        return {};\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "decode-string",
+        "title": "Decode String",
+        "difficulty": "Medium",
+        "reason": "Practice a related algorithm pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/simplify-path/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points are reconstructed from the documented interfaces and require final owner review."
+  }
+}

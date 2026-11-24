@@ -1,0 +1,85 @@
+{
+  "slug": "n-queens",
+  "spec": {
+    "title": "N-Queens",
+    "difficulty": "Hard",
+    "leetcodeNumber": 51,
+    "descriptionSourceUrl": "https://leetcode.com/problems/n-queens/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 9",
+      "Each returned board has n rows of n characters.",
+      "Queens may not attack one another."
+    ],
+    "examples": [
+      {
+        "input": "n = 1",
+        "output": "[[\"Q\"]]",
+        "explanation": null
+      },
+      {
+        "input": "n = 4",
+        "output": "[[\".Q..\",\"...Q\",\"Q...\",\"..Q.\"],[\"..Q.\",\"Q...\",\"...Q\",\".Q..\"]]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def solveNQueens(self, n: int) -> List[List[str]]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<List<String>> solveNQueens(int n) {\n        return null;\n    }\n}",
+      "javascript": "var solveNQueens = function(n) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<string>> solveNQueens(int n) {\n        return {};\n    }\n};"
+    },
+    "summary": "Generate all valid ways to place n nonattacking queens on an n-by-n board.",
+    "description": "Given 1 <= n <= 9, return every distinct board containing n queens such that no two queens share a row, column, or diagonal. Represent each board as exactly n strings of n characters, using Q for queens and . for empty cells. The returned arrangements may appear in any order."
+  },
+  "approaches": [
+    {
+      "id": "row-by-row-backtracking",
+      "name": "Row-by-Row Backtracking",
+      "pattern": "Backtracking",
+      "summary": "Place one queen in each row, track occupied columns and diagonals, and backtrack whenever a position would cause an attack; record each placement that reaches all n rows. Time: The search takes O(n! + S * n^2) time, where S is the number of solutions, because pruning limits column choices and materializing each valid board costs O(n^2). Space: The algorithm uses O(n^2) auxiliary space for the board, tracking structures, and recursion stack, while the returned S boards require O(S * n^2) space.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Placing exactly one queen per row automatically prevents row conflicts.",
+        "For each row, consider only columns whose column and two diagonals are still unused.",
+        "After placing a queen, explore the next row and then undo the placement to try another choice.",
+        "When every row has a queen, convert the current placement into the required string representation."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for every valid arrangement rather than only the number of arrangements.",
+          "Each choice restricts the legal choices in later rows.",
+          "The board is small enough to try placements and rule out attacks."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "generate-parentheses",
+        "title": "Generate Parentheses",
+        "difficulty": "Medium",
+        "reason": "Practice choices and pruning in backtracking."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/n-queens/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces. The project owner explicitly approved this catalog editorial on 2026-11-23, delegating final acceptance to the completed Codex review. C++ compilation and live Policy 9 solution testing remain unverified."
+  }
+}

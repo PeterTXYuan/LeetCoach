@@ -1,0 +1,108 @@
+{
+  "slug": "majority-element",
+  "spec": {
+    "title": "Majority Element",
+    "difficulty": "Easy",
+    "leetcodeNumber": 169,
+    "descriptionSourceUrl": "https://leetcode.com/problems/majority-element/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == nums.length",
+      "1 <= n <= 50000",
+      "-1000000000 <= nums[i] <= 1000000000",
+      "A majority value always exists."
+    ],
+    "examples": [
+      {
+        "input": "nums = [3,2,3]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "nums = [2,2,1,1,1,2,2]",
+        "output": "2",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def majorityElement(self, nums: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int majorityElement(int[] nums) {\n        return 0;\n    }\n}",
+      "javascript": "var majorityElement = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int majorityElement(vector<int>& nums) {\n        return {};\n    }\n};"
+    },
+    "summary": "Find the guaranteed value that appears in more than half of the array’s positions.",
+    "description": "Given an integer array nums of length n, return the value whose frequency is greater than n / 2. The array is nonempty, n is at most 50,000, each value is between -1,000,000,000 and 1,000,000,000, and such a majority value is guaranteed to exist. Linear time with constant extra space is an optional target."
+  },
+  "approaches": [
+    {
+      "id": "boyer-moore-voting",
+      "name": "Boyer–Moore Voting",
+      "pattern": "Track one candidate and cancel its occurrences against occurrences of other values; because the majority occupies more than half the array, it remains the final candidate.",
+      "summary": "Scan once while maintaining a candidate and balance, replacing the candidate whenever the balance reaches zero. Time: The time complexity is O(n) because every array element is processed once. Space: The extra space complexity is O(1) because only a candidate and balance are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Pair each occurrence of the majority value with a different value whenever possible.",
+        "A value appearing more than half the time cannot be completely removed by these pairings.",
+        "Maintain a balance for the current candidate, increasing it on a match and decreasing it otherwise.",
+        "Return the surviving candidate because the task guarantees that a majority value exists."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "One value is guaranteed to occur more than n / 2 times.",
+          "The optional target asks for both linear time and constant extra space.",
+          "Values may be large, so their numeric range does not help identify the answer."
+        ]
+      }
+    },
+    {
+      "id": "frequency-counting",
+      "name": "Frequency Counting",
+      "pattern": "Count how many times each distinct value occurs and return the one whose count exceeds half the array length.",
+      "summary": "Build a frequency map during one scan and return a value as soon as its count becomes greater than n / 2. Time: The expected time complexity is O(n) because each element performs one hash-map update. Space: The extra space complexity is O(n) in the worst case because the map may store many distinct values.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "The required value is defined directly by its frequency.",
+        "Keep a count for each value encountered in the array.",
+        "After increasing a count, compare it with n / 2.",
+        "Return the first value crossing the threshold, which must exist by guarantee."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The answer is characterized by an occurrence count.",
+          "A majority value is guaranteed, so no missing-answer case is needed.",
+          "The constraints allow storing counts for up to n distinct values."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": [
+      {
+        "slug": "top-k-frequent-elements",
+        "title": "Top K Frequent Elements",
+        "difficulty": "Medium",
+        "reason": "Compare tasks that rely on how often values occur."
+      }
+    ]
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/majority-element/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points are reconstructed from the documented interfaces and require final owner review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

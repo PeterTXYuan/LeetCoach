@@ -1,0 +1,85 @@
+{
+  "slug": "path-sum",
+  "spec": {
+    "title": "Path Sum",
+    "difficulty": "Easy",
+    "leetcodeNumber": 112,
+    "descriptionSourceUrl": "https://leetcode.com/problems/path-sum/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-23T07:22:57+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= number of nodes <= 5000",
+      "-1000 <= Node.val <= 1000",
+      "-1000 <= targetSum <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "root = [5,4,8,11,null,13,4,7,2,null,null,null,1], targetSum = 22",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "root = [], targetSum = 0",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def hasPathSum(self, root: Optional[TreeNode], targetSum: int) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean hasPathSum(TreeNode root, int targetSum) {\n        return false;\n    }\n}",
+      "javascript": "var hasPathSum = function(root, targetSum) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool hasPathSum(TreeNode* root, int targetSum) {\n        return {};\n    }\n};"
+    },
+    "summary": "Determine whether any root-to-leaf path has node values whose sum equals the target, with an empty tree returning false.",
+    "description": "Given a binary tree and targetSum, return whether there is a path starting at the root and ending at a leaf whose node values sum to targetSum. A leaf is a node with no children, and an empty tree has no qualifying path."
+  },
+  "approaches": [
+    {
+      "id": "iterative-dfs",
+      "name": "Iterative Depth-First Search",
+      "pattern": "Tree DFS with an explicit stack",
+      "summary": "Use a stack of nodes paired with their running path sums, checking each leaf against the target as the tree is explored. Time: Time complexity is O(n) because each of the n nodes is processed at most once. Space: Space complexity is O(n) because the explicit stack can hold up to a linear number of nodes.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "An empty tree cannot contain a valid path.",
+        "Store each pending node together with the sum from the root to that node.",
+        "When a leaf is reached, compare its path sum with the target.",
+        "Add existing children with their updated path sums."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Only root-to-leaf paths qualify.",
+          "A running total fully describes a partial path.",
+          "The node limit permits a full traversal."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "maximum-depth-of-binary-tree",
+        "title": "Maximum Depth of Binary Tree",
+        "difficulty": "Easy",
+        "reason": "Practice following root-to-leaf paths."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-23T07:22:57+00:00",
+    "sourceUrl": "https://leetcode.com/problems/path-sum/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose are original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points are reconstructed from the documented interfaces and require final owner review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

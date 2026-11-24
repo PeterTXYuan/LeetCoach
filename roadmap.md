@@ -45,8 +45,14 @@ Database
 
 AI
 - Current: deterministic offline MockLLMProvider or live GroqLLMProvider for Hints, Starter Code, and Full Solution
-- Offline Full Solution fixtures cover the original seven approaches across three problems; Groq can use the 60-problem catalog and 90 canonical approaches after the reviewed JSON import
+- Offline Full Solution fixtures cover the original seven approaches across three problems; Groq can use the 110-problem catalog and 162 canonical approaches after the reviewed JSON import
 - Future providers may include OpenAI, Gemini, or OpenRouter
+
+---
+
+## Approved Catalog Import: 110 Problems (November 23, 2026 Pacific)
+
+The project owner approved the 50 staged 60-to-110 records following editorial review. Their original facts and editorial content remain unchanged; approved copies in `backend/catalog/problems/` record reviewed provenance, while `backend/catalog/staged_110/` remains unapproved as a historical draft. The existing importer validated all 70 reviewed JSON records, planned 50 creates with no updates or child deletions, and applied them to a backed-up local SQLite database. A row-and-child snapshot of all 62 preexisting records, including two synthetic rows, is unchanged. The live database has 110 real problems, 162 canonical approaches, 440 real language templates, and 112 total physical problem rows. A repeat import planned and applied 70 unchanged records. All 155 backend tests passed. Policy 9 and importer behavior are unchanged; generated C++ compilation and live-solution correctness for the new catalog remain unverified. See `backend/catalog_110_finalization_report.md` for verification details.
 
 ---
 
