@@ -1,0 +1,62 @@
+{
+  "slug": "longest-common-prefix",
+  "spec": {
+    "title": "Longest Common Prefix",
+    "difficulty": "Easy",
+    "leetcodeNumber": 14,
+    "taskFacts": [
+      "Return the longest prefix shared by every string; return an empty string when none exists."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/longest-common-prefix/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-26T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= strs.length <= 200",
+      "0 <= strs[i].length <= 200",
+      "Each nonempty string contains only lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "strs = [\"flower\",\"flow\",\"flight\"]",
+        "output": "\"fl\"",
+        "explanation": null
+      },
+      {
+        "input": "strs = [\"dog\",\"racecar\",\"car\"]",
+        "output": "\"\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def longestCommonPrefix(self, strs: List[str]) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String longestCommonPrefix(String[] strs) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var longestCommonPrefix = function(strs) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string longestCommonPrefix(vector<string>& strs) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Practice a closely related algorithmic pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-26T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/longest-common-prefix/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "slug": "contains-duplicate-ii",
+  "spec": {
+    "title": "Contains Duplicate II",
+    "difficulty": "Easy",
+    "leetcodeNumber": 219,
+    "descriptionSourceUrl": "https://leetcode.com/problems/contains-duplicate-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-26T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 100000",
+      "-10^9 <= nums[i] <= 10^9",
+      "0 <= k <= 100000"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,2,3,1], k = 3",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,0,1,1], k = 1",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,2,3,1,2,3], k = 2",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def containsNearbyDuplicate(self, nums: List[int], k: int) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean containsNearbyDuplicate(int[] nums, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var containsNearbyDuplicate = function(nums, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool containsNearbyDuplicate(vector<int>& nums, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether any equal values appear at distinct indices no more than k positions apart.",
+    "description": "Given an integer array nums and a nonnegative integer k, return true if there are distinct indices i and j such that nums[i] equals nums[j] and their index distance is at most k; otherwise, return false."
+  },
+  "approaches": [
+    {
+      "id": "last-seen-index",
+      "name": "Last-Seen Index Map",
+      "pattern": "Hash Map",
+      "summary": "Scan the array while storing each value’s most recent index, and return true when its previous index is within k positions of the current one. Time: The expected time complexity is O(n) because each element requires one hash-map lookup and update. Space: The space complexity is O(n) because the map may store one index for every distinct value.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The condition depends on both value equality and the distance between indices.",
+        "For each value, only its closest earlier occurrence matters, so keep its most recent index.",
+        "When a value reappears, compare the current index with the stored index and stop if the distance is at most k."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks about repeated values within a bounded index distance.",
+          "Only the nearest previous occurrence can give the smallest backward distance.",
+          "The input size favors a single scan with fast value lookup."
+        ]
+      }
+    },
+    {
+      "id": "sliding-window-set",
+      "name": "Sliding Window Set",
+      "pattern": "Sliding Window",
+      "summary": "Maintain a set of values from at most the previous k indices, reporting true if the current value is already present and removing values that fall outside the allowed range. Time: The expected time complexity is O(n) because every element is inserted once, checked once, and removed at most once. Space: The space complexity is O(min(n, k)) because the set contains values only from the active index window.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "At each index, only the previous k positions can form a valid pair with it.",
+        "Represent those relevant positions by keeping their values in a set.",
+        "A current value already in the set proves a nearby duplicate; otherwise, update the window for the next index."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The valid comparison range is a fixed distance behind each index.",
+          "Elements outside the last k positions can no longer form a valid pair.",
+          "The question only needs existence, so a set is enough for the active window."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "contains-duplicate",
+        "title": "Contains Duplicate",
+        "difficulty": "Easy",
+        "reason": "Practice a closely related algorithmic pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-26T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/contains-duplicate-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

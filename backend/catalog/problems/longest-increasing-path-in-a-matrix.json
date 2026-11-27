@@ -1,0 +1,91 @@
+{
+  "slug": "longest-increasing-path-in-a-matrix",
+  "spec": {
+    "title": "Longest Increasing Path in a Matrix",
+    "difficulty": "Hard",
+    "leetcodeNumber": 329,
+    "descriptionSourceUrl": "https://leetcode.com/problems/longest-increasing-path-in-a-matrix/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-26T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "m == matrix.length",
+      "n == matrix[i].length",
+      "1 <= m, n <= 200",
+      "0 <= matrix[i][j] <= 2^31 - 1"
+    ],
+    "examples": [
+      {
+        "input": "matrix = [[9,9,4],[6,6,8],[2,1,1]]",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "matrix = [[3,4,5],[3,2,6],[2,2,1]]",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "matrix = [[1]]",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def longestIncreasingPath(self, matrix: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int longestIncreasingPath(int[][] matrix) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var longestIncreasingPath = function(matrix) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int longestIncreasingPath(vector<vector<int>>& matrix) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the greatest number of cells reachable along a strictly increasing orthogonal path in the matrix.",
+    "description": "Given an m × n integer matrix, return the maximum number of cells in a strictly increasing path. Each move must go up, down, left, or right; diagonal moves and moves beyond the matrix are not allowed."
+  },
+  "approaches": [
+    {
+      "id": "topological-layering",
+      "name": "Topological Layering",
+      "pattern": "Topological Sort",
+      "summary": "View increasing moves as directed edges and repeatedly remove local maxima, with the number of removal layers equal to the longest path length. Time: Time complexity is O(mn) because each cell enters the queue once and checks at most four neighbors. Space: Space complexity is O(mn) for the degree counts and queue.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Direct every valid connection from the smaller cell toward the larger cell.",
+        "Strict increases make these directed connections acyclic.",
+        "Cells with no larger neighbor form the final level of increasing paths.",
+        "Remove one level at a time; the total number of levels is the maximum path length."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Strict ordering gives the grid an implicit acyclic graph structure.",
+          "The desired value is the number of levels in a longest dependency chain.",
+          "Only four local neighbors determine each cell's connections."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "pacific-atlantic-water-flow",
+        "title": "Pacific Atlantic Water Flow",
+        "difficulty": "Medium",
+        "reason": "Practice a closely related algorithmic pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex editorial review, approved by project owner",
+    "reviewedAt": "2026-11-26T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/longest-increasing-path-in-a-matrix/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. The project owner explicitly approved this catalog editorial after the completed Codex review on 2026-11-26."
+  }
+}

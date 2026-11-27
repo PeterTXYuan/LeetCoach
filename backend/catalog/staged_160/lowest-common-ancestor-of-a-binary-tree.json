@@ -1,0 +1,91 @@
+{
+  "slug": "lowest-common-ancestor-of-a-binary-tree",
+  "spec": {
+    "title": "Lowest Common Ancestor of a Binary Tree",
+    "difficulty": "Medium",
+    "leetcodeNumber": 236,
+    "descriptionSourceUrl": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-26T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "The tree contains 2 to 100000 nodes.",
+      "-10^9 <= Node.val <= 10^9",
+      "All node values are unique.",
+      "p != q and both nodes exist in the tree."
+    ],
+    "examples": [
+      {
+        "input": "root = [3,5,1,6,2,0,8,null,null,7,4], p = 5, q = 1",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "root = [3,5,1,6,2,0,8,null,null,7,4], p = 5, q = 4",
+        "output": "5",
+        "explanation": null
+      },
+      {
+        "input": "root = [1,2], p = 1, q = 2",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "# TreeNode is provided by LeetCode.\nfrom typing import List, Optional\n\nclass Solution:\n    def lowestCommonAncestor(self, root: 'TreeNode', p: 'TreeNode', q: 'TreeNode') -> 'TreeNode':\n        pass",
+      "java": "// TreeNode is provided by LeetCode.\nimport java.util.*;\n\nclass Solution {\n    public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/** TreeNode is provided by LeetCode. */\nvar lowestCommonAncestor = function(root, p, q) {\n};",
+      "cpp": "// TreeNode is provided by LeetCode.\n#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the deepest binary-tree node whose subtree contains both distinct target nodes.",
+    "description": "Given a binary tree with 2 to 100000 nodes, return the lowest node that has both p and q as descendants, where a node counts as its own descendant. The targets p and q are distinct and both exist in the tree. Node values range from -10^9 to 10^9 and are unique."
+  },
+  "approaches": [
+    {
+      "id": "iterative-parent-map",
+      "name": "Iterative Parent Map",
+      "pattern": "Tree Traversal and Ancestor Set",
+      "summary": "Traverse the tree iteratively to record each node’s parent, collect every ancestor of p, then move upward from q until reaching the first shared ancestor. Time: Time complexity is O(n) because building the parent map may visit all n nodes and each ancestor chain has length at most n. Space: Space complexity is O(n) for the parent map, traversal stack, and ancestor set.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A common ancestor lies on both paths from a target node to the root.",
+        "Parent links let us follow those paths even though tree nodes normally point only downward.",
+        "Store the full ancestor chain of one target in a set.",
+        "The first node on the other target’s upward path that belongs to the set is the lowest common ancestor."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The answer is defined by ancestor relationships between two known nodes.",
+          "A target node may itself be the answer.",
+          "The tree can be very deep, making an iterative traversal safer than recursion."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "lowest-common-ancestor-of-a-binary-search-tree",
+        "title": "Lowest Common Ancestor of a Binary Search Tree",
+        "difficulty": "Medium",
+        "reason": "Practice a closely related algorithmic pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-26T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "slug": "longest-valid-parentheses",
+  "spec": {
+    "title": "Longest Valid Parentheses",
+    "difficulty": "Hard",
+    "leetcodeNumber": 32,
+    "taskFacts": [
+      "Return the length of the longest contiguous substring that forms well-balanced parentheses."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/longest-valid-parentheses/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-26T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= s.length <= 30000",
+      "Every character is '(' or ')'."
+    ],
+    "examples": [
+      {
+        "input": "s = \"(()\"",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "s = \")()())\"",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "s = \"\"",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def longestValidParentheses(self, s: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int longestValidParentheses(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var longestValidParentheses = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int longestValidParentheses(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-parentheses",
+        "title": "Valid Parentheses",
+        "difficulty": "Easy",
+        "reason": "Practice a closely related algorithmic pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-26T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/longest-valid-parentheses/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

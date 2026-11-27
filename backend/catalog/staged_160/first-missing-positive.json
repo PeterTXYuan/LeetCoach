@@ -1,0 +1,89 @@
+{
+  "slug": "first-missing-positive",
+  "spec": {
+    "title": "First Missing Positive",
+    "difficulty": "Hard",
+    "leetcodeNumber": 41,
+    "descriptionSourceUrl": "https://leetcode.com/problems/first-missing-positive/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-26T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": "Must run in O(n) time.",
+    "spaceComplexityInstruction": "Must use O(1) auxiliary space.",
+    "constraints": [
+      "1 <= nums.length <= 100000",
+      "-2^31 <= nums[i] <= 2^31 - 1"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,2,0]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "nums = [3,4,-1,1]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "nums = [7,8,9,11,12]",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def firstMissingPositive(self, nums: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int firstMissingPositive(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var firstMissingPositive = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int firstMissingPositive(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the smallest positive integer that does not occur in an unsorted array using linear time and constant auxiliary space.",
+    "description": "Given an unsorted integer array, return the smallest absent positive integer. The algorithm must run in O(n) time and use O(1) auxiliary space."
+  },
+  "approaches": [
+    {
+      "id": "in-place-index-placement",
+      "name": "In-Place Index Placement",
+      "pattern": "Place each relevant value v at index v - 1, then scan for the first index whose value is misplaced.",
+      "summary": "Repeatedly swap every value in the range 1 through n into its corresponding array position, ignoring out-of-range values and duplicates; afterward, the first position not containing its expected value identifies the answer. Time: The time complexity is O(n) because each successful swap places a value into its final position, so the total number of swaps and scan operations is linear. Space: The auxiliary space complexity is O(1) because all rearrangement occurs within the input array using only a few variables.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "For an array of length n, the answer must be between 1 and n + 1.",
+        "A relevant positive value v has a natural target position at index v - 1.",
+        "Move relevant values to their target positions while avoiding repeated swaps for duplicates.",
+        "Scan from the beginning; the first mismatched position gives the missing positive, or return n + 1 if every position matches."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The array is unsorted, but both linear time and constant extra space are mandatory.",
+          "Only positive values up to the array length can affect the first missing answer.",
+          "Array indices can encode whether required values are present."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "missing-number",
+        "title": "Missing Number",
+        "difficulty": "Easy",
+        "reason": "Practice a closely related algorithmic pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-26T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/first-missing-positive/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

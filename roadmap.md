@@ -45,8 +45,14 @@ Database
 
 AI
 - Current: deterministic offline MockLLMProvider or live GroqLLMProvider for Hints, Starter Code, and Full Solution
-- Offline Full Solution fixtures cover the original seven approaches across three problems; Groq can use the 110-problem catalog and 162 canonical approaches after the reviewed JSON import
+- Offline Full Solution fixtures cover the original seven approaches across three problems; Groq can use the 160-problem catalog and 244 canonical approaches after the reviewed JSON import
 - Future providers may include OpenAI, Gemini, or OpenRouter
+
+---
+
+## Approved Catalog Import: 160 Problems (November 26, 2026 Pacific)
+
+The project owner accepted the completed Codex review and approved all 50 staged 110-to-160 records. Approved copies preserve the corrected facts and editorial content exactly while `backend/catalog/staged_160/` remains unapproved as historical review input. The importer validated 120 reviewed JSON records, planned and applied exactly 50 creates with no updates or child deletions, and left a full snapshot of all 112 preexisting physical rows unchanged. The local database now contains 160 real problems, 244 real canonical approaches, 640 real language templates, and two preserved synthetic rows. A repeat plan and apply reported 120 unchanged records, with all 162 physical rows unchanged. Policy 9, the importer, and generator architecture remain unchanged. Live Full Solution correctness for the new catalog remains untested. See `backend/catalog_160_finalization_report.md` for the backup, verification, and test results.
 
 ---
 

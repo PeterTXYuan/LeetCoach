@@ -1,0 +1,89 @@
+{
+  "slug": "flatten-binary-tree-to-linked-list",
+  "spec": {
+    "title": "Flatten Binary Tree to Linked List",
+    "difficulty": "Medium",
+    "leetcodeNumber": 114,
+    "descriptionSourceUrl": "https://leetcode.com/problems/flatten-binary-tree-to-linked-list/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-26T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "The tree contains 0 to 2000 nodes.",
+      "-100 <= Node.val <= 100"
+    ],
+    "examples": [
+      {
+        "input": "root = [1,2,5,3,4,null,6]",
+        "output": "[1,null,2,null,3,null,4,null,5,null,6]",
+        "explanation": null
+      },
+      {
+        "input": "root = []",
+        "output": "[]",
+        "explanation": null
+      },
+      {
+        "input": "root = [0]",
+        "output": "[0]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "# TreeNode is provided by LeetCode.\nfrom typing import List, Optional\n\nclass Solution:\n    def flatten(self, root: Optional[TreeNode]) -> None:\n        pass",
+      "java": "// TreeNode is provided by LeetCode.\nimport java.util.*;\n\nclass Solution {\n    public void flatten(TreeNode root) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/** TreeNode is provided by LeetCode. */\nvar flatten = function(root) {\n};",
+      "cpp": "// TreeNode is provided by LeetCode.\n#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    void flatten(TreeNode* root) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Rewire the existing binary-tree nodes into a right-only chain that follows preorder traversal.",
+    "description": "Given a binary tree containing 0 to 2000 nodes with values from -100 to 100, modify the tree in place so its existing nodes form the preorder sequence through right pointers and every left pointer is null. An optional follow-up asks for O(1) extra space."
+  },
+  "approaches": [
+    {
+      "id": "predecessor-rewiring",
+      "name": "Predecessor Rewiring",
+      "pattern": "Morris-style tree rewiring",
+      "summary": "Walk down the tree and, whenever a node has a left subtree, attach its original right subtree after the rightmost node of that left subtree before moving the left subtree to the right. Time: The time complexity is O(n) because each node and relevant rightward link is examined a constant number of times. Space: The extra space complexity is O(1) because the transformation uses only a few node pointers.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Preorder requires each left subtree to appear before the corresponding right subtree.",
+        "Before moving a left subtree, preserve where the original right subtree must follow it.",
+        "The last node reached by following right pointers in the left subtree is the correct attachment point.",
+        "Continue through right pointers until every node belongs to one chain."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The required order is preorder.",
+          "The existing nodes must be rewired rather than copied.",
+          "The O(1) follow-up suggests using tree links as temporary structure."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "binary-tree-right-side-view",
+        "title": "Binary Tree Right Side View",
+        "difficulty": "Medium",
+        "reason": "Practice a closely related algorithmic pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-26T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/flatten-binary-tree-to-linked-list/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

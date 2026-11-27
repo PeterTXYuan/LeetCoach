@@ -1,0 +1,111 @@
+{
+  "slug": "longest-valid-parentheses",
+  "spec": {
+    "title": "Longest Valid Parentheses",
+    "difficulty": "Hard",
+    "leetcodeNumber": 32,
+    "descriptionSourceUrl": "https://leetcode.com/problems/longest-valid-parentheses/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-26T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= s.length <= 30000",
+      "Every character is '(' or ')'."
+    ],
+    "examples": [
+      {
+        "input": "s = \"(()\"",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "s = \")()())\"",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "s = \"\"",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def longestValidParentheses(self, s: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int longestValidParentheses(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var longestValidParentheses = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int longestValidParentheses(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the maximum length of a contiguous, well-balanced parentheses substring.",
+    "description": "Given a string s containing only '(' and ')', return the length of its longest contiguous substring that forms well-balanced parentheses. The string length is between 0 and 30,000 inclusive."
+  },
+  "approaches": [
+    {
+      "id": "index-stack",
+      "name": "Index Stack",
+      "pattern": "Track unmatched boundaries with indices",
+      "summary": "Keep indices of unmatched opening parentheses and the latest invalid boundary, using their positions to measure each valid suffix. Time: The time complexity is O(n) because each character is processed once. Space: The space complexity is O(n) because the stack may hold all opening-parenthesis indices.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A valid substring cannot extend across an unmatched closing parenthesis.",
+        "Keep the positions of unmatched opening parentheses so they can be paired later.",
+        "After each successful pair, measure from the nearest remaining unmatched boundary.",
+        "Track the largest valid length found."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The answer concerns a contiguous substring.",
+          "Nested pairs require remembering unmatched openings.",
+          "Only the longest valid length is needed."
+        ]
+      }
+    },
+    {
+      "id": "two-direction-counter-scan",
+      "name": "Two-Direction Counter Scan",
+      "pattern": "Balance counters in both directions",
+      "summary": "Scan from both ends with opening and closing counters, recording balanced spans and resetting whenever the current direction becomes impossible to repair. Time: The time complexity is O(n) because the string is scanned twice. Space: The space complexity is O(1) because only counters and the best length are stored.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Equal counts of opening and closing parentheses identify a balanced candidate.",
+        "During a left-to-right scan, extra closing parentheses invalidate the current span.",
+        "A reverse scan handles spans missed because they contain extra opening parentheses.",
+        "Take the largest balanced span seen in either direction."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The alphabet contains only two complementary symbols.",
+          "Validity can be described using balance counts.",
+          "Scanning from one direction alone misses one type of imbalance."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-parentheses",
+        "title": "Valid Parentheses",
+        "difficulty": "Easy",
+        "reason": "Practice a closely related algorithmic pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex editorial review, approved by project owner",
+    "reviewedAt": "2026-11-26T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/longest-valid-parentheses/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. The project owner explicitly approved this catalog editorial after the completed Codex review on 2026-11-26."
+  }
+}

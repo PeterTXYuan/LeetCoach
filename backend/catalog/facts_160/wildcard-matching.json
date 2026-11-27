@@ -1,0 +1,61 @@
+{
+  "slug": "wildcard-matching",
+  "spec": {
+    "title": "Wildcard Matching",
+    "difficulty": "Hard",
+    "leetcodeNumber": 44,
+    "taskFacts": [
+      "Return whether wildcard pattern p matches all of s.",
+      "A question mark matches exactly one character; an asterisk matches any sequence, including empty."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/wildcard-matching/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-26T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= s.length, p.length <= 2000",
+      "s contains lowercase English letters.",
+      "p contains lowercase letters, question marks, and asterisks."
+    ],
+    "examples": [
+      {
+        "input": "s = \"aa\", p = \"a\"",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "s = \"aa\", p = \"*\"",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "s = \"cb\", p = \"?a\"",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def isMatch(self, s: str, p: str) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean isMatch(String s, String p) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var isMatch = function(s, p) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool isMatch(string s, string p) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-26T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/wildcard-matching/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

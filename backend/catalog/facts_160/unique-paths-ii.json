@@ -1,0 +1,65 @@
+{
+  "slug": "unique-paths-ii",
+  "spec": {
+    "title": "Unique Paths II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 63,
+    "taskFacts": [
+      "Count paths from the top-left to bottom-right of a grid when movement is only right or down.",
+      "Cells marked 1 are obstacles and cannot be used; cells marked 0 are open.",
+      "The result is at most 2 * 10^9."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/unique-paths-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-26T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "m == obstacleGrid.length",
+      "n == obstacleGrid[i].length",
+      "1 <= m, n <= 100",
+      "Each cell is 0 or 1."
+    ],
+    "examples": [
+      {
+        "input": "obstacleGrid = [[0,0,0],[0,1,0],[0,0,0]]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "obstacleGrid = [[0,1],[0,0]]",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def uniquePathsWithObstacles(self, obstacleGrid: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int uniquePathsWithObstacles(int[][] obstacleGrid) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var uniquePathsWithObstacles = function(obstacleGrid) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int uniquePathsWithObstacles(vector<vector<int>>& obstacleGrid) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "unique-paths",
+        "title": "Unique Paths",
+        "difficulty": "Medium",
+        "reason": "Practice a closely related algorithmic pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-26T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/unique-paths-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

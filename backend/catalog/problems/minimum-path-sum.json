@@ -1,0 +1,108 @@
+{
+  "slug": "minimum-path-sum",
+  "spec": {
+    "title": "Minimum Path Sum",
+    "difficulty": "Medium",
+    "leetcodeNumber": 64,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-path-sum/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-26T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "m == grid.length",
+      "n == grid[i].length",
+      "1 <= m, n <= 200",
+      "0 <= grid[i][j] <= 200"
+    ],
+    "examples": [
+      {
+        "input": "grid = [[1,3,1],[1,5,1],[4,2,1]]",
+        "output": "7",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[1,2,3],[4,5,6]]",
+        "output": "12",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def minPathSum(self, grid: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minPathSum(int[][] grid) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var minPathSum = function(grid) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minPathSum(vector<vector<int>>& grid) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the smallest total value of any right-or-down path from the grid’s top-left cell to its bottom-right cell.",
+    "description": "Given an m × n grid of nonnegative values, return the minimum sum along a path from the top-left cell to the bottom-right cell. From each cell, movement is allowed only one cell to the right or one cell down. The grid has m rows and every row has n columns, where 1 ≤ m, n ≤ 200 and 0 ≤ grid[i][j] ≤ 200."
+  },
+  "approaches": [
+    {
+      "id": "one-dimensional-dynamic-programming",
+      "name": "One-Dimensional Dynamic Programming",
+      "pattern": "Dynamic Programming",
+      "summary": "Process the grid row by row while storing, for each column, the minimum path sum to the current cell using the best result from above or from the left. Time: Time complexity is O(mn) because every grid cell is processed once. Space: Space complexity is O(n) because one value is stored for each column.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A path entering a cell can come only from the cell above or the cell to its left.",
+        "The minimum sum to a cell is its value plus the smaller reachable sum from those two predecessors.",
+        "Initialize boundary cells using their only possible predecessor, then update the remaining cells row by row.",
+        "The value stored for the last column after the final row is the required minimum sum."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Moves are restricted to right and down.",
+          "Each cell depends on at most two earlier cells.",
+          "The task asks for a minimum accumulated path value."
+        ]
+      }
+    },
+    {
+      "id": "two-dimensional-dynamic-programming",
+      "name": "Two-Dimensional Dynamic Programming",
+      "pattern": "Dynamic Programming",
+      "summary": "Build a table where each entry records the minimum sum needed to reach the corresponding grid cell from the start. Time: Time complexity is O(mn) because the table computes one result for each grid cell. Space: Space complexity is O(mn) because the table stores a result for every grid cell.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Represent each subproblem as the minimum sum needed to reach one cell.",
+        "Use the smaller result from the cell above and the cell to the left when both exist.",
+        "Fill the first row and first column from their single available directions.",
+        "Return the table entry for the bottom-right cell."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The allowed moves form an acyclic grid of states.",
+          "Optimal paths to later cells reuse optimal results for earlier cells.",
+          "Grid dimensions are small enough for a full dynamic-programming table."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "unique-paths",
+        "title": "Unique Paths",
+        "difficulty": "Medium",
+        "reason": "Practice a closely related algorithmic pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex editorial review, approved by project owner",
+    "reviewedAt": "2026-11-26T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-path-sum/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. The project owner explicitly approved this catalog editorial after the completed Codex review on 2026-11-26."
+  }
+}

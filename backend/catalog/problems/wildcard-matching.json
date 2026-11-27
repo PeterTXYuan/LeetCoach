@@ -1,0 +1,105 @@
+{
+  "slug": "wildcard-matching",
+  "spec": {
+    "title": "Wildcard Matching",
+    "difficulty": "Hard",
+    "leetcodeNumber": 44,
+    "descriptionSourceUrl": "https://leetcode.com/problems/wildcard-matching/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-26T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= s.length, p.length <= 2000",
+      "s contains lowercase English letters.",
+      "p contains lowercase letters, question marks, and asterisks."
+    ],
+    "examples": [
+      {
+        "input": "s = \"aa\", p = \"a\"",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "s = \"aa\", p = \"*\"",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "s = \"cb\", p = \"?a\"",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def isMatch(self, s: str, p: str) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean isMatch(String s, String p) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var isMatch = function(s, p) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool isMatch(string s, string p) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether a wildcard pattern matches an entire lowercase string.",
+    "description": "Given a lowercase English string s and a pattern p, return whether p matches all of s. A question mark matches exactly one character, while an asterisk matches any sequence of characters, including the empty sequence. The pattern may also contain lowercase letters, which match themselves. Both s and p may be empty and have lengths at most 2000."
+  },
+  "approaches": [
+    {
+      "id": "greedy-last-star",
+      "name": "Greedy Matching with Last Asterisk",
+      "pattern": "Greedy",
+      "summary": "Scan both inputs while remembering the most recent asterisk and the string position it currently covers; after a mismatch, extend that asterisk's match by one character and retry the remaining pattern. Time: The time complexity is O(n + m) because each pointer advances through the string or pattern without revisiting earlier non-asterisk choices. Space: The space complexity is O(1) because only a constant number of indices are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Directly consume matching letters and question marks from both inputs.",
+        "When an asterisk appears, remember it as the latest flexible point and initially let it match nothing.",
+        "If a later mismatch occurs, let that remembered asterisk absorb one more string character and continue from the pattern position after it.",
+        "Once the string is consumed, accept only if every remaining pattern character is an asterisk."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "An asterisk can absorb any number of characters.",
+          "Only the most recent unmatched asterisk needs to be reconsidered.",
+          "The match must cover the entire string."
+        ]
+      }
+    },
+    {
+      "id": "rolling-dynamic-programming",
+      "name": "Rolling Dynamic Programming",
+      "pattern": "Dynamic Programming",
+      "summary": "Track whether each pattern prefix matches the current string prefix, updating one row at a time from empty prefixes to the full inputs. Time: The time complexity is O(nm) because every pair of string and pattern positions is evaluated once. Space: The space complexity is O(m) because one rolling row of pattern-prefix states is maintained.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Define a state for whether a string prefix and a pattern prefix match completely.",
+        "A letter or question mark extends a match from both previous prefixes.",
+        "An asterisk either matches nothing or consumes one more string character.",
+        "Initialize empty-string states carefully, since only a prefix made entirely of asterisks can match an empty string."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Wildcard choices create overlapping prefix subproblems.",
+          "Empty prefixes affect asterisk behavior.",
+          "The input limits allow a quadratic state table."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex editorial review, approved by project owner",
+    "reviewedAt": "2026-11-26T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/wildcard-matching/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. The project owner explicitly approved this catalog editorial after the completed Codex review on 2026-11-26."
+  }
+}

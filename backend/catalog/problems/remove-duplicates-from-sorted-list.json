@@ -1,0 +1,107 @@
+{
+  "slug": "remove-duplicates-from-sorted-list",
+  "spec": {
+    "title": "Remove Duplicates from Sorted List",
+    "difficulty": "Easy",
+    "leetcodeNumber": 83,
+    "descriptionSourceUrl": "https://leetcode.com/problems/remove-duplicates-from-sorted-list/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-26T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "The list contains 0 to 300 nodes.",
+      "-100 <= Node.val <= 100",
+      "The list is sorted in ascending order."
+    ],
+    "examples": [
+      {
+        "input": "head = [1,1,2]",
+        "output": "[1,2]",
+        "explanation": null
+      },
+      {
+        "input": "head = [1,1,2,3,3]",
+        "output": "[1,2,3]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "# ListNode is provided by LeetCode.\nfrom typing import List, Optional\n\nclass Solution:\n    def deleteDuplicates(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        pass",
+      "java": "// ListNode is provided by LeetCode.\nimport java.util.*;\n\nclass Solution {\n    public ListNode deleteDuplicates(ListNode head) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/** ListNode is provided by LeetCode. */\nvar deleteDuplicates = function(head) {\n};",
+      "cpp": "// ListNode is provided by LeetCode.\n#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    ListNode* deleteDuplicates(ListNode* head) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Remove duplicate values from a sorted singly linked list while retaining one node for each distinct value.",
+    "description": "Given the head of a singly linked list sorted in ascending order, remove repeated values so that each value appears exactly once, then return the list's head. The list contains between 0 and 300 nodes, and every node value is between -100 and 100 inclusive."
+  },
+  "approaches": [
+    {
+      "id": "iterative-single-pass",
+      "name": "Iterative Single Pass",
+      "pattern": "Linked List Traversal",
+      "summary": "Traverse the list once, bypassing each next node whose value matches the current node and advancing only when the next value is distinct. Time: The time complexity is O(n) because each of the n nodes is examined at most once. Space: The space complexity is O(1) because only a constant number of node references is used.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Because the list is sorted, equal values always appear next to one another.",
+        "Compare each node with its next node while both exist.",
+        "If their values match, skip the next node; otherwise, move forward.",
+        "Return the original head after the traversal finishes."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The linked list is sorted.",
+          "Only adjacent nodes need comparison.",
+          "One copy of every value must remain."
+        ]
+      }
+    },
+    {
+      "id": "recursive-deduplication",
+      "name": "Recursive Deduplication",
+      "pattern": "Linked List Recursion",
+      "summary": "Recursively deduplicate the suffix, then connect the current node either to the first distinct node or directly to the cleaned suffix. Time: The time complexity is O(n) because the recursion processes each node once. Space: The space complexity is O(n) because the recursion stack can contain one call per node.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "First reduce the same problem to the list beginning at the next node.",
+        "After the suffix is cleaned, compare its first value with the current value.",
+        "If they match, return the cleaned suffix; otherwise, attach it to the current node.",
+        "An empty list or a single node is already duplicate-free."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task has a natural smaller suffix.",
+          "Sorted order places duplicates together.",
+          "The result can reuse existing nodes."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "reverse-linked-list",
+        "title": "Reverse Linked List",
+        "difficulty": "Easy",
+        "reason": "Practice a closely related algorithmic pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex editorial review, approved by project owner",
+    "reviewedAt": "2026-11-26T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/remove-duplicates-from-sorted-list/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. The project owner explicitly approved this catalog editorial after the completed Codex review on 2026-11-26."
+  }
+}

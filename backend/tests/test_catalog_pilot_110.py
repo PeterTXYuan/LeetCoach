@@ -17,6 +17,7 @@ from app.services.problem_repository import find_problem_context
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 APPROVED_CATALOG = BACKEND_DIR / "catalog" / "problems"
 STAGED_110 = BACKEND_DIR / "catalog" / "staged_110"
+STAGED_160 = BACKEND_DIR / "catalog" / "staged_160"
 
 
 def columns(item):
@@ -45,10 +46,11 @@ class CatalogPilot110Tests(DatabaseTestCase):
     def test_staged_import_is_disposable_repeatable_and_preserves_60(self):
         self.assertEqual(len(list(STAGED_110.glob("*.json"))), 50)
         approved = load_catalog(APPROVED_CATALOG)
-        self.assertEqual(len(approved["problems"]), 70)
+        self.assertEqual(len(approved["problems"]), 120)
         new_slugs = {path.stem for path in STAGED_110.glob("*.json")}
+        later_slugs = {path.stem for path in STAGED_160.glob("*.json")}
         original_20 = {section: {slug: value for slug, value in records.items()
-                                 if slug not in new_slugs}
+                                 if slug not in new_slugs and slug not in later_slugs}
                        for section, records in approved.items()}
         self.assertEqual(len(original_20["problems"]), 20)
         apply_catalog(original_20, self.engine)

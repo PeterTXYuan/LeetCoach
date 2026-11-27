@@ -1,0 +1,106 @@
+{
+  "slug": "middle-of-the-linked-list",
+  "spec": {
+    "title": "Middle of the Linked List",
+    "difficulty": "Easy",
+    "leetcodeNumber": 876,
+    "descriptionSourceUrl": "https://leetcode.com/problems/middle-of-the-linked-list/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-26T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "The list contains 1 to 100 nodes.",
+      "1 <= Node.val <= 100"
+    ],
+    "examples": [
+      {
+        "input": "head = [1,2,3,4,5]",
+        "output": "[3,4,5]",
+        "explanation": null
+      },
+      {
+        "input": "head = [1,2,3,4,5,6]",
+        "output": "[4,5,6]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "# ListNode is provided by LeetCode.\nfrom typing import List, Optional\n\nclass Solution:\n    def middleNode(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        pass",
+      "java": "// ListNode is provided by LeetCode.\nimport java.util.*;\n\nclass Solution {\n    public ListNode middleNode(ListNode head) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/** ListNode is provided by LeetCode. */\nvar middleNode = function(head) {\n};",
+      "cpp": "// ListNode is provided by LeetCode.\n#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    ListNode* middleNode(ListNode* head) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find and return the middle node of a nonempty singly linked list, choosing the later middle when its length is even.",
+    "description": "Given the head of a singly linked list containing 1 to 100 nodes, return its middle node; if there are two middle nodes, return the second one. Each node value is between 1 and 100 inclusive."
+  },
+  "approaches": [
+    {
+      "id": "slow-and-fast-pointers",
+      "name": "Slow and Fast Pointers",
+      "pattern": "Two Pointers",
+      "summary": "Move one pointer one node at a time and another two nodes at a time, so the slower pointer reaches the required middle when the faster pointer reaches the end. Time: The time complexity is O(n) because the pointers traverse at most the length of the list. Space: The space complexity is O(1) because only two pointers are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The desired node depends on the list's position rather than its values.",
+        "A pointer moving twice as quickly covers the remaining list while another approaches the halfway point.",
+        "When the faster pointer can no longer advance, the slower pointer is at the middle.",
+        "For an even-length list, this stopping rule naturally places the slower pointer at the second middle."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The input is a singly linked list.",
+          "The target is defined by the halfway position.",
+          "Even lengths require the later middle node."
+        ]
+      }
+    },
+    {
+      "id": "count-then-advance",
+      "name": "Count Then Advance",
+      "pattern": "Two Passes",
+      "summary": "First count all nodes, then start from the head and advance by half the count using integer division to reach the required middle. Time: The time complexity is O(n) because the two passes process a linear number of nodes in total. Space: The space complexity is O(1) because only a counter and a pointer are needed.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Count the nodes to determine the list length.",
+        "The required zero-based position is the length divided by two using integer division.",
+        "Begin at the head and move forward by that many links.",
+        "Return the node reached, which is also the second middle for an even length."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The list length is not supplied separately.",
+          "The answer is determined by a positional index.",
+          "A second traversal is allowed without changing the list."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "reverse-linked-list",
+        "title": "Reverse Linked List",
+        "difficulty": "Easy",
+        "reason": "Practice a closely related algorithmic pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex editorial review, approved by project owner",
+    "reviewedAt": "2026-11-26T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/middle-of-the-linked-list/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. The project owner explicitly approved this catalog editorial after the completed Codex review on 2026-11-26."
+  }
+}

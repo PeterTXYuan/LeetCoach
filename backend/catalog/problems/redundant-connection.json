@@ -1,0 +1,108 @@
+{
+  "slug": "redundant-connection",
+  "spec": {
+    "title": "Redundant Connection",
+    "difficulty": "Medium",
+    "leetcodeNumber": 684,
+    "descriptionSourceUrl": "https://leetcode.com/problems/redundant-connection/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-26T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == edges.length",
+      "3 <= n <= 1000",
+      "Each edge contains labels 1 <= a < b <= n.",
+      "Edges are distinct and the graph is connected."
+    ],
+    "examples": [
+      {
+        "input": "edges = [[1,2],[1,3],[2,3]]",
+        "output": "[2,3]",
+        "explanation": null
+      },
+      {
+        "input": "edges = [[1,2],[2,3],[3,4],[1,4],[1,5]]",
+        "output": "[1,4]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findRedundantConnection(self, edges: List[List[int]]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] findRedundantConnection(int[][] edges) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findRedundantConnection = function(edges) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> findRedundantConnection(vector<vector<int>>& edges) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the last input edge whose removal turns the connected undirected graph back into a tree.",
+    "description": "The graph has labels 1 through n and was created by adding one edge to a tree. It contains n distinct edges, where 3 <= n <= 1000, and each edge [a, b] satisfies 1 <= a < b <= n. The graph is connected. Return an edge that can be removed to restore a tree; if multiple edges qualify, return the one appearing latest in the input."
+  },
+  "approaches": [
+    {
+      "id": "disjoint-set-union",
+      "name": "Disjoint Set Union",
+      "pattern": "Incrementally track connected components",
+      "summary": "Process the edges in input order and use disjoint sets to identify the edge whose endpoints are already connected; that edge closes the unique cycle and is the required answer. Time: The time complexity is O(n α(n)) because each of the n edges performs a constant number of nearly constant-time disjoint-set operations. Space: The space complexity is O(n) for the parent and component-size arrays.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A tree has exactly one path between every pair of connected vertices.",
+        "The added edge joins two vertices that already had a path between them, creating the only cycle.",
+        "Track which vertices are connected while scanning edges from left to right.",
+        "The first edge whose endpoints are already connected is the latest edge on that cycle in input order."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "A tree receives exactly one extra edge.",
+          "The graph is undirected and connected.",
+          "The answer depends on input order."
+        ]
+      }
+    },
+    {
+      "id": "incremental-path-search",
+      "name": "Incremental Path Search",
+      "pattern": "Detect whether a path already exists",
+      "summary": "Build the graph one edge at a time, searching for an existing path between each edge's endpoints before inserting it; the edge that already has such a path is redundant. Time: The time complexity is O(n²) because up to n searches may each traverse O(n) vertices and edges. Space: The space complexity is O(n) for the adjacency list, visited set, and an O(n) recursion stack when depth-first search is recursive.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Before an edge is added, ask whether its endpoints can already reach each other.",
+        "If no path exists, the edge safely extends the current forest.",
+        "If a path exists, inserting the edge would complete the unique cycle.",
+        "Because edges are checked in order, that cycle-closing edge satisfies the last-occurrence rule."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The graph size permits repeated traversal.",
+          "Only one edge was added beyond a tree.",
+          "Connectivity determines whether an edge creates a cycle."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "course-schedule",
+        "title": "Course Schedule",
+        "difficulty": "Medium",
+        "reason": "Practice a closely related algorithmic pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex editorial review, approved by project owner",
+    "reviewedAt": "2026-11-26T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/redundant-connection/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. The project owner explicitly approved this catalog editorial after the completed Codex review on 2026-11-26."
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "slug": "find-the-duplicate-number",
+  "spec": {
+    "title": "Find the Duplicate Number",
+    "difficulty": "Medium",
+    "leetcodeNumber": 287,
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-the-duplicate-number/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-26T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": "Optional follow-up asks for O(n) time.",
+    "spaceComplexityInstruction": "Must use O(1) extra space and must not modify nums.",
+    "constraints": [
+      "1 <= n <= 100000",
+      "nums.length == n + 1",
+      "1 <= nums[i] <= n",
+      "Exactly one distinct value is repeated."
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,3,4,2,2]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "nums = [3,1,3,4,2]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "nums = [3,3,3,3,3]",
+        "output": "3",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findDuplicate(self, nums: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int findDuplicate(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findDuplicate = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int findDuplicate(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the single repeated value in a read-only array using constant extra space.",
+    "description": "Given an array nums of n + 1 integers, where 1 <= n <= 100000 and every value is between 1 and n, return the one distinct value that occurs more than once; it may appear more than twice. Do not modify nums, and use O(1) extra space. As an optional follow-up, achieve O(n) time."
+  },
+  "approaches": [
+    {
+      "id": "floyd-cycle-detection",
+      "name": "Floyd's Cycle Detection",
+      "pattern": "cycle detection",
+      "summary": "Interpret each value as the next index in an implicit linked structure, then use slow and fast pointers to locate the cycle entrance, whose index is the duplicate value. Time: The algorithm runs in O(n) time because both pointer phases traverse at most a linear number of links. Space: It uses O(1) extra space because it stores only a fixed number of pointers and has no recursion stack.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Treat each array position as a node and nums at that position as a link to another node.",
+        "Because n + 1 positions point into only n possible values, following links must enter a cycle.",
+        "Find a meeting point inside that cycle with pointers moving at different speeds.",
+        "Restart one pointer at the beginning; their next meeting point identifies the repeated value."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Values are valid indices into the same array.",
+          "One duplicate creates a cycle in the implicit mapping.",
+          "The task requires linear time, constant space, and no mutation."
+        ]
+      }
+    },
+    {
+      "id": "binary-search-value-range",
+      "name": "Binary Search on Values",
+      "pattern": "binary search on answer",
+      "summary": "Binary-search the value range and count how many array elements fall in its lower half, using the pigeonhole principle to retain the half containing the duplicate. Time: The algorithm takes O(n log n) time because each of O(log n) value-range checks scans all n + 1 elements. Space: It uses O(1) extra space because each check keeps only counters and range boundaries, with no recursion stack.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Search the possible values from 1 through n rather than searching array positions.",
+        "For a chosen midpoint, count values that are at most that midpoint.",
+        "If the count exceeds the number of available values in the lower range, the duplicate lies there; otherwise it lies above.",
+        "Continue until only one possible value remains."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "All values belong to a bounded integer range.",
+          "A counting imbalance reveals which value range contains the duplicate.",
+          "The array must remain unchanged and extra storage is forbidden."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "linked-list-cycle",
+        "title": "Linked List Cycle",
+        "difficulty": "Easy",
+        "reason": "Practice a closely related algorithmic pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-26T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-the-duplicate-number/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

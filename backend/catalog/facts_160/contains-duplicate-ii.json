@@ -1,0 +1,67 @@
+{
+  "slug": "contains-duplicate-ii",
+  "spec": {
+    "title": "Contains Duplicate II",
+    "difficulty": "Easy",
+    "leetcodeNumber": 219,
+    "taskFacts": [
+      "Return true when equal values occur at two distinct indices whose distance is at most k."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/contains-duplicate-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-26T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 100000",
+      "-10^9 <= nums[i] <= 10^9",
+      "0 <= k <= 100000"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,2,3,1], k = 3",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,0,1,1], k = 1",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,2,3,1,2,3], k = 2",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def containsNearbyDuplicate(self, nums: List[int], k: int) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean containsNearbyDuplicate(int[] nums, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var containsNearbyDuplicate = function(nums, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool containsNearbyDuplicate(vector<int>& nums, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "contains-duplicate",
+        "title": "Contains Duplicate",
+        "difficulty": "Easy",
+        "reason": "Practice a closely related algorithmic pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-26T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/contains-duplicate-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

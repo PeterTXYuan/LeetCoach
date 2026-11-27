@@ -1,0 +1,91 @@
+{
+  "slug": "course-schedule-ii",
+  "spec": {
+    "title": "Course Schedule II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 210,
+    "descriptionSourceUrl": "https://leetcode.com/problems/course-schedule-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-26T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= numCourses <= 2000",
+      "0 <= prerequisites.length <= numCourses * (numCourses - 1)",
+      "Each prerequisite has two distinct course labels in range.",
+      "All prerequisite pairs are distinct."
+    ],
+    "examples": [
+      {
+        "input": "numCourses = 2, prerequisites = [[1,0]]",
+        "output": "[0,1]",
+        "explanation": null
+      },
+      {
+        "input": "numCourses = 4, prerequisites = [[1,0],[2,0],[3,1],[3,2]]",
+        "output": "[0,2,1,3]",
+        "explanation": null
+      },
+      {
+        "input": "numCourses = 1, prerequisites = []",
+        "output": "[0]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findOrder(self, numCourses: int, prerequisites: List[List[int]]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] findOrder(int numCourses, int[][] prerequisites) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findOrder = function(numCourses, prerequisites) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> findOrder(int numCourses, vector<vector<int>>& prerequisites) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find any course order that satisfies all prerequisite relationships, or return an empty array if none exists.",
+    "description": "Courses are labeled from 0 through numCourses - 1, and each distinct pair [course, prerequisite] states that prerequisite must appear before course. Return any ordering containing every course exactly once that respects all pairs; if no such ordering exists, return an empty array."
+  },
+  "approaches": [
+    {
+      "id": "kahn-topological-sort",
+      "name": "Kahn's Topological Sort",
+      "pattern": "Topological Sort",
+      "summary": "Build directed edges from each prerequisite to its dependent course, then repeatedly take courses with zero remaining prerequisites and reduce the counts of their neighbors; a complete result is valid, while an incomplete result reveals a cycle. Time: Time is O(V + E) because every course and prerequisite edge is processed once. Space: Space is O(V + E) for the adjacency list, prerequisite counts, queue, and output.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Model each prerequisite pair as a directed edge from the required course to the course that depends on it.",
+        "Courses with no unmet prerequisites can safely come next in the ordering.",
+        "After choosing a course, remove its influence by decreasing the unmet-prerequisite count of each dependent course.",
+        "If fewer than numCourses courses can be chosen, a dependency cycle prevents a valid ordering."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Prerequisites impose a before-and-after relationship.",
+          "Any valid ordering is acceptable.",
+          "Cycles make a complete ordering impossible."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "course-schedule",
+        "title": "Course Schedule",
+        "difficulty": "Medium",
+        "reason": "Practice a closely related algorithmic pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-26T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/course-schedule-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "slug": "maximal-square",
+  "spec": {
+    "title": "Maximal Square",
+    "difficulty": "Medium",
+    "leetcodeNumber": 221,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximal-square/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-26T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "m == matrix.length",
+      "n == matrix[i].length",
+      "1 <= m, n <= 300",
+      "Each cell is '0' or '1'."
+    ],
+    "examples": [
+      {
+        "input": "matrix = [[\"1\",\"0\",\"1\",\"0\",\"0\"],[\"1\",\"0\",\"1\",\"1\",\"1\"],[\"1\",\"1\",\"1\",\"1\",\"1\"],[\"1\",\"0\",\"0\",\"1\",\"0\"]]",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "matrix = [[\"0\",\"1\"],[\"1\",\"0\"]]",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "matrix = [[\"0\"]]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maximalSquare(self, matrix: List[List[str]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maximalSquare(char[][] matrix) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maximalSquare = function(matrix) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maximalSquare(vector<vector<char>>& matrix) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the area of the largest all-1 square in a binary character matrix.",
+    "description": "Given an m × n binary character matrix, return the area of its largest square whose cells are all '1'. The matrix satisfies m == matrix.length, n == matrix[i].length, 1 <= m, n <= 300, and every cell is either '0' or '1'."
+  },
+  "approaches": [
+    {
+      "id": "rolling-dynamic-programming",
+      "name": "Rolling Dynamic Programming",
+      "pattern": "Dynamic Programming",
+      "summary": "Scan the matrix while storing, for each position, the largest all-1 square ending there, using only the current and previous rows. Time: Time complexity is O(mn) because every matrix cell is processed once. Space: Space complexity is O(n) because two rows of dynamic-programming values are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A square ending at a '0' cell cannot have positive size.",
+        "For a '1' cell, its square can grow only as far as its top, left, and top-left neighbors all permit.",
+        "Track the largest side length found during the scan.",
+        "Square that side length to obtain the required area."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The answer concerns contiguous square regions.",
+          "Each cell's result depends on nearby overlapping regions.",
+          "Only the largest area is required."
+        ]
+      }
+    },
+    {
+      "id": "two-dimensional-dynamic-programming",
+      "name": "Two-Dimensional Dynamic Programming",
+      "pattern": "Dynamic Programming",
+      "summary": "Build a table where each entry records the largest all-1 square whose bottom-right corner is the corresponding matrix cell. Time: Time complexity is O(mn) because each table entry is computed once. Space: Space complexity is O(mn) because one value is stored for every matrix cell.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Treat each cell as the possible bottom-right corner of a square.",
+        "A '0' cell contributes no valid square.",
+        "At a '1' cell, use the smallest neighboring square size and extend it by one.",
+        "Keep the maximum side length and return its squared value."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Squares have equal height and width.",
+          "Larger valid squares contain smaller overlapping squares.",
+          "Matrix dimensions are small enough for a full state table."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "largest-rectangle-in-histogram",
+        "title": "Largest Rectangle in Histogram",
+        "difficulty": "Hard",
+        "reason": "Practice a closely related algorithmic pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex editorial review, approved by project owner",
+    "reviewedAt": "2026-11-26T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximal-square/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. The project owner explicitly approved this catalog editorial after the completed Codex review on 2026-11-26."
+  }
+}

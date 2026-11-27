@@ -1,0 +1,104 @@
+{
+  "slug": "palindromic-substrings",
+  "spec": {
+    "title": "Palindromic Substrings",
+    "difficulty": "Medium",
+    "leetcodeNumber": 647,
+    "descriptionSourceUrl": "https://leetcode.com/problems/palindromic-substrings/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-26T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 1000",
+      "s contains only lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "s = \"abc\"",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "s = \"aaa\"",
+        "output": "6",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def countSubstrings(self, s: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int countSubstrings(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var countSubstrings = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int countSubstrings(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count every position-specific contiguous substring of s that is a palindrome.",
+    "description": "Given a string s of 1 to 1000 lowercase English letters, count all contiguous substrings that read the same forward and backward. Identical substring text occurring at different positions must be counted separately."
+  },
+  "approaches": [
+    {
+      "id": "expand-around-centers",
+      "name": "Expand Around Centers",
+      "pattern": "Center Expansion",
+      "summary": "Treat each character and each gap between characters as a palindrome center, expand while the two sides match, and count every valid expansion. Time: Time complexity is O(n²) because each of O(n) centers may expand across O(n) characters. Space: Space complexity is O(1) because the method uses only a few indices and counters.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Every palindrome has a center, which is either one character or a gap between two characters.",
+        "Expand equally to the left and right while the characters match.",
+        "Each successful expansion identifies one distinct substring position, so add one to the count."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks about contiguous substrings.",
+          "Palindromes are symmetric around a center.",
+          "Occurrences at different positions count separately."
+        ]
+      }
+    },
+    {
+      "id": "interval-dynamic-programming",
+      "name": "Interval Dynamic Programming",
+      "pattern": "Interval DP",
+      "summary": "Record whether each interval is palindromic by checking matching endpoints and the already-known inner interval, counting every interval that qualifies. Time: Time complexity is O(n²) because all O(n²) substring intervals are examined once. Space: Space complexity is O(n²) because palindrome status is stored for every pair of interval endpoints.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "A substring is palindromic when its endpoints match and its interior is also palindromic.",
+        "Intervals of length one and matching intervals of length two form the base cases.",
+        "Process shorter intervals before longer ones, counting each palindromic interval."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The answer depends on properties of substring intervals.",
+          "A larger palindrome reuses the result for its interior.",
+          "The length limit permits quadratic work and storage."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "palindrome-partitioning",
+        "title": "Palindrome Partitioning",
+        "difficulty": "Medium",
+        "reason": "Practice a closely related algorithmic pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex editorial review, approved by project owner",
+    "reviewedAt": "2026-11-26T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/palindromic-substrings/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. The project owner explicitly approved this catalog editorial after the completed Codex review on 2026-11-26."
+  }
+}

@@ -17,6 +17,7 @@ from app.services.problem_repository import find_problem_context
 PILOT_DIR = Path(__file__).resolve().parents[1] / "catalog" / "problems"
 STAGED_60_DIR = PILOT_DIR.parent / "staged_60"
 NEW_110_SLUGS = {path.stem for path in (PILOT_DIR.parent / "staged_110").glob("*.json")}
+NEW_160_SLUGS = {path.stem for path in (PILOT_DIR.parent / "staged_160").glob("*.json")}
 NEW_60_SLUGS = {
     "add-two-numbers", "asteroid-collision", "jump-game",
     "lowest-common-ancestor-of-a-binary-search-tree", "lru-cache",
@@ -49,8 +50,8 @@ def catalog_snapshot(engine):
 class CatalogPilot50Tests(DatabaseTestCase):
     def test_reviewed_pilot_import_reimport_and_policy9_context(self):
         all_records = load_catalog(PILOT_DIR)
-        self.assertEqual(len(all_records["problems"]), 70)
-        original_20 = set(all_records["problems"]) - NEW_110_SLUGS
+        self.assertEqual(len(all_records["problems"]), 120)
+        original_20 = set(all_records["problems"]) - NEW_110_SLUGS - NEW_160_SLUGS
         self.assertEqual(len(original_20), 20)
         batch = subset(all_records, original_20 - NEW_60_SLUGS)
         self.assertEqual(len(batch["problems"]), 10)
@@ -136,8 +137,8 @@ class CatalogPilot50Tests(DatabaseTestCase):
 
     def test_approved_second_pilot_preserves_first_50_and_reimports_cleanly(self):
         all_records = load_catalog(PILOT_DIR)
-        self.assertEqual(len(all_records["problems"]), 70)
-        original_20 = set(all_records["problems"]) - NEW_110_SLUGS
+        self.assertEqual(len(all_records["problems"]), 120)
+        original_20 = set(all_records["problems"]) - NEW_110_SLUGS - NEW_160_SLUGS
         self.assertEqual(len(original_20), 20)
         first_50 = subset(all_records, original_20 - NEW_60_SLUGS)
         next_10 = subset(all_records, NEW_60_SLUGS)

@@ -1,0 +1,68 @@
+{
+  "slug": "isomorphic-strings",
+  "spec": {
+    "title": "Isomorphic Strings",
+    "difficulty": "Easy",
+    "leetcodeNumber": 205,
+    "taskFacts": [
+      "Decide whether replacing each character of s consistently can produce t.",
+      "Distinct source characters cannot map to the same target character; mapping a character to itself is allowed."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/isomorphic-strings/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-26T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 50000",
+      "t.length == s.length",
+      "s and t contain valid ASCII characters."
+    ],
+    "examples": [
+      {
+        "input": "s = \"egg\", t = \"add\"",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "s = \"f11\", t = \"b23\"",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "s = \"paper\", t = \"title\"",
+        "output": "true",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def isIsomorphic(self, s: str, t: str) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean isIsomorphic(String s, String t) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var isIsomorphic = function(s, t) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool isIsomorphic(string s, string t) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Practice a closely related algorithmic pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-26T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/isomorphic-strings/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

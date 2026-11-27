@@ -1,0 +1,64 @@
+{
+  "slug": "text-justification",
+  "spec": {
+    "title": "Text Justification",
+    "difficulty": "Hard",
+    "leetcodeNumber": 68,
+    "taskFacts": [
+      "Greedily pack words into lines of exactly maxWidth characters.",
+      "For nonfinal multiword lines, distribute spaces as evenly as possible with larger gaps on the left; single-word and final lines are left-justified.",
+      "Words contain no spaces, are nonempty, and never exceed maxWidth."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/text-justification/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-26T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= words.length <= 300",
+      "1 <= words[i].length <= 20",
+      "Words contain English letters and symbols.",
+      "1 <= maxWidth <= 100",
+      "words[i].length <= maxWidth"
+    ],
+    "examples": [
+      {
+        "input": "words = [\"This\",\"is\",\"an\",\"example\",\"of\",\"text\",\"justification.\"], maxWidth = 16",
+        "output": "[\"This    is    an\",\"example  of text\",\"justification.  \"]",
+        "explanation": null
+      },
+      {
+        "input": "words = [\"What\",\"must\",\"be\",\"acknowledgment\",\"shall\",\"be\"], maxWidth = 16",
+        "output": "[\"What   must   be\",\"acknowledgment  \",\"shall be        \"]",
+        "explanation": null
+      },
+      {
+        "input": "words = [\"Science\",\"is\",\"what\",\"we\",\"understand\",\"well\",\"enough\",\"to\",\"explain\",\"to\",\"a\",\"computer.\",\"Art\",\"is\",\"everything\",\"else\",\"we\",\"do\"], maxWidth = 20",
+        "output": "[\"Science  is  what we\",\"understand      well\",\"enough to explain to\",\"a  computer.  Art is\",\"everything  else  we\",\"do                  \"]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def fullJustify(self, words: List[str], maxWidth: int) -> List[str]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<String> fullJustify(String[] words, int maxWidth) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var fullJustify = function(words, maxWidth) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<string> fullJustify(vector<string>& words, int maxWidth) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-26T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/text-justification/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

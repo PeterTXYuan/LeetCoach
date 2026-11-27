@@ -1,0 +1,53 @@
+{
+  "slug": "sum-of-two-integers",
+  "spec": {
+    "title": "Sum of Two Integers",
+    "difficulty": "Medium",
+    "leetcodeNumber": 371,
+    "taskFacts": [
+      "Return a + b without using the addition or subtraction operators."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/sum-of-two-integers/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-26T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "-1000 <= a, b <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "a = 1, b = 2",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "a = 2, b = 3",
+        "output": "5",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def getSum(self, a: int, b: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int getSum(int a, int b) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var getSum = function(a, b) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int getSum(int a, int b) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-26T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/sum-of-two-integers/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

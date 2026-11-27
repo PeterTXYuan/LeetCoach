@@ -1,0 +1,107 @@
+{
+  "slug": "longest-common-prefix",
+  "spec": {
+    "title": "Longest Common Prefix",
+    "difficulty": "Easy",
+    "leetcodeNumber": 14,
+    "descriptionSourceUrl": "https://leetcode.com/problems/longest-common-prefix/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-26T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= strs.length <= 200",
+      "0 <= strs[i].length <= 200",
+      "Each nonempty string contains only lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "strs = [\"flower\",\"flow\",\"flight\"]",
+        "output": "\"fl\"",
+        "explanation": null
+      },
+      {
+        "input": "strs = [\"dog\",\"racecar\",\"car\"]",
+        "output": "\"\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def longestCommonPrefix(self, strs: List[str]) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String longestCommonPrefix(String[] strs) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var longestCommonPrefix = function(strs) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string longestCommonPrefix(vector<string>& strs) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the longest starting substring shared by every string, returning an empty string if no common prefix exists.",
+    "description": "Given an array of 1 to 200 strings, return the longest prefix shared by every string. Return an empty string when no shared prefix exists. Each string has length from 0 to 200, and every nonempty string contains only lowercase English letters."
+  },
+  "approaches": [
+    {
+      "id": "vertical-scanning",
+      "name": "Vertical Scanning",
+      "pattern": "Compare characters at the same position across all strings.",
+      "summary": "Use the first string as a candidate and check each character position against every other string, stopping at the first missing or different character. Time: Time complexity is O(S), where S is the total number of characters examined across the strings. Space: Space complexity is O(1) auxiliary space because only indices are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A shared prefix must match from index zero in every string.",
+        "Use one string to provide the possible prefix positions.",
+        "At each position, verify that every other string has the same character.",
+        "The first mismatch or exhausted string determines the answer."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The match must begin at the start of every string.",
+          "A single mismatch ends any longer common prefix.",
+          "Input strings are short enough for direct comparison."
+        ]
+      }
+    },
+    {
+      "id": "shrink-candidate-prefix",
+      "name": "Shrink the Candidate Prefix",
+      "pattern": "Maintain and shorten a prefix candidate.",
+      "summary": "Start with the first string as the candidate prefix, then shorten it until it is a prefix of each remaining string. Time: Time complexity is O(S), where S is the total number of characters compared while validating and shortening the candidate. Space: Space complexity is O(L) when shortened prefix strings are created, where L is the length of the first string.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "The common prefix cannot be longer than the first string.",
+        "Treat the first string as the initial candidate.",
+        "For each remaining string, shorten the candidate until it matches that string's beginning.",
+        "If the candidate becomes empty, no common prefix exists."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The desired result can only stay the same or become shorter.",
+          "Every new string further restricts the candidate.",
+          "An empty candidate is an immediate final answer."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Practice a closely related algorithmic pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex editorial review, approved by project owner",
+    "reviewedAt": "2026-11-26T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/longest-common-prefix/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. The project owner explicitly approved this catalog editorial after the completed Codex review on 2026-11-26."
+  }
+}

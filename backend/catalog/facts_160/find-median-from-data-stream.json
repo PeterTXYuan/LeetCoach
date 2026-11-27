@@ -1,0 +1,60 @@
+{
+  "slug": "find-median-from-data-stream",
+  "spec": {
+    "title": "Find Median from Data Stream",
+    "difficulty": "Hard",
+    "leetcodeNumber": 295,
+    "taskFacts": [
+      "Implement MedianFinder: construction starts empty, addNum inserts one integer, and findMedian returns the median of all inserted values.",
+      "For even count, the median is the mean of the two central sorted values; findMedian is called only after at least one insertion.",
+      "Optional follow-ups ask how bounded or mostly bounded values could improve the design."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-median-from-data-stream/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-26T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "-100000 <= num <= 100000",
+      "findMedian is called only after at least one insertion.",
+      "At most 50000 calls are made to addNum and findMedian.",
+      "Answers within 10^-5 are accepted."
+    ],
+    "examples": [
+      {
+        "input": "[\"MedianFinder\",\"addNum\",\"addNum\",\"findMedian\",\"addNum\",\"findMedian\"], [[],[1],[2],[],[3],[]]",
+        "output": "[null,null,null,1.5,null,2.0]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "class MedianFinder:\n    def __init__(self):\n        pass\n\n    def addNum(self, num: int) -> None:\n        pass\n\n    def findMedian(self) -> float:\n        pass",
+      "java": "class MedianFinder {\n    public MedianFinder() {\n    }\n\n    public void addNum(int num) {\n    }\n\n    public double findMedian() {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var MedianFinder = function() {\n};\n\nMedianFinder.prototype.addNum = function(num) {\n};\n\nMedianFinder.prototype.findMedian = function() {\n};",
+      "cpp": "#include <stdexcept>\nusing namespace std;\n\nclass MedianFinder {\npublic:\n    MedianFinder() {\n    }\n\n    void addNum(int num) {\n    }\n\n    double findMedian() {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "kth-largest-element-in-a-stream",
+        "title": "Kth Largest Element in a Stream",
+        "difficulty": "Easy",
+        "reason": "Practice a closely related algorithmic pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-26T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-median-from-data-stream/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

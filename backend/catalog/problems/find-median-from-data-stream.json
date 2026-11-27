@@ -1,0 +1,103 @@
+{
+  "slug": "find-median-from-data-stream",
+  "spec": {
+    "title": "Find Median from Data Stream",
+    "difficulty": "Hard",
+    "leetcodeNumber": 295,
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-median-from-data-stream/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-26T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "-100000 <= num <= 100000",
+      "findMedian is called only after at least one insertion.",
+      "At most 50000 calls are made to addNum and findMedian.",
+      "Answers within 10^-5 are accepted."
+    ],
+    "examples": [
+      {
+        "input": "[\"MedianFinder\",\"addNum\",\"addNum\",\"findMedian\",\"addNum\",\"findMedian\"], [[],[1],[2],[],[3],[]]",
+        "output": "[null,null,null,1.5,null,2.0]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "class MedianFinder:\n    def __init__(self):\n        pass\n\n    def addNum(self, num: int) -> None:\n        pass\n\n    def findMedian(self) -> float:\n        pass",
+      "java": "class MedianFinder {\n    public MedianFinder() {\n    }\n\n    public void addNum(int num) {\n    }\n\n    public double findMedian() {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var MedianFinder = function() {\n};\n\nMedianFinder.prototype.addNum = function(num) {\n};\n\nMedianFinder.prototype.findMedian = function() {\n};",
+      "cpp": "#include <stdexcept>\nusing namespace std;\n\nclass MedianFinder {\npublic:\n    MedianFinder() {\n    }\n\n    void addNum(int num) {\n    }\n\n    double findMedian() {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Design a data structure that incrementally stores integers and reports the current median.",
+    "description": "Implement MedianFinder so construction creates an empty collection, addNum inserts one integer, and findMedian returns the median of all inserted values. For an odd number of values, the median is the central sorted value; for an even number, it is the mean of the two central sorted values. findMedian is called only after at least one insertion. Each inserted integer is between -100000 and 100000, there are at most 50000 total addNum and findMedian calls, and answers within 10^-5 are accepted. Optional follow-ups consider whether bounded or mostly bounded values allow a more specialized design."
+  },
+  "approaches": [
+    {
+      "id": "two-heaps",
+      "name": "Two Heaps",
+      "pattern": "Heap",
+      "summary": "Maintain the lower half in a max-heap and the upper half in a min-heap, rebalancing them so their sizes differ by at most one and their roots expose the median values. Time: addNum takes O(log n) time because heap insertion and rebalancing are logarithmic, while findMedian takes O(1) time from the heap roots. Space: The heaps store all n inserted values, so the space complexity is O(n).",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Only the one or two central values are needed for each query.",
+        "Split the data into lower and upper halves whose boundary values stay accessible.",
+        "Keep the halves balanced after every insertion.",
+        "Read one root for an odd count or average both roots for an even count."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Values arrive incrementally.",
+          "Median queries may occur between insertions.",
+          "Only the middle of the sorted order matters."
+        ]
+      }
+    },
+    {
+      "id": "sorted-array",
+      "name": "Sorted Array",
+      "pattern": "Binary Search",
+      "summary": "Keep all inserted values in sorted order, locate each insertion point with binary search, and read the middle position or positions directly. Time: addNum takes O(n) time because inserting can shift later elements, while findMedian takes O(1) time by indexing the center. Space: The sorted array stores all n inserted values, so the space complexity is O(n).",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "A sorted collection makes the median positions explicit.",
+        "Binary search can locate where each new value belongs.",
+        "Insertion may require shifting existing values to preserve order.",
+        "Use the central index or the average of the two central indices for each query."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The result is defined by sorted positions.",
+          "The operation limit permits a straightforward baseline.",
+          "Queries are simple once order is maintained."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "kth-largest-element-in-a-stream",
+        "title": "Kth Largest Element in a Stream",
+        "difficulty": "Easy",
+        "reason": "Practice a closely related algorithmic pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex editorial review, approved by project owner",
+    "reviewedAt": "2026-11-26T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-median-from-data-stream/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. The project owner explicitly approved this catalog editorial after the completed Codex review on 2026-11-26."
+  }
+}

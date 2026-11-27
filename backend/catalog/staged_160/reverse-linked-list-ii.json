@@ -1,0 +1,108 @@
+{
+  "slug": "reverse-linked-list-ii",
+  "spec": {
+    "title": "Reverse Linked List II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 92,
+    "descriptionSourceUrl": "https://leetcode.com/problems/reverse-linked-list-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-26T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "The list contains n nodes.",
+      "1 <= n <= 500",
+      "-500 <= Node.val <= 500",
+      "1 <= left <= right <= n"
+    ],
+    "examples": [
+      {
+        "input": "head = [1,2,3,4,5], left = 2, right = 4",
+        "output": "[1,4,3,2,5]",
+        "explanation": null
+      },
+      {
+        "input": "head = [5], left = 1, right = 1",
+        "output": "[5]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "# ListNode is provided by LeetCode.\nfrom typing import List, Optional\n\nclass Solution:\n    def reverseBetween(self, head: Optional[ListNode], left: int, right: int) -> Optional[ListNode]:\n        pass",
+      "java": "// ListNode is provided by LeetCode.\nimport java.util.*;\n\nclass Solution {\n    public ListNode reverseBetween(ListNode head, int left, int right) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/** ListNode is provided by LeetCode. */\nvar reverseBetween = function(head, left, right) {\n};",
+      "cpp": "// ListNode is provided by LeetCode.\n#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    ListNode* reverseBetween(ListNode* head, int left, int right) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Reverse an inclusive position range within a singly linked list while preserving all nodes outside that range.",
+    "description": "Given a singly linked list containing n nodes, reverse the nodes from the one-indexed position left through right, inclusive, and return the resulting head. The bounds satisfy 1 <= left <= right <= n, with 1 <= n <= 500 and each node value between -500 and 500. As an optional follow-up, perform the transformation in one pass."
+  },
+  "approaches": [
+    {
+      "id": "one-pass-head-insertion",
+      "name": "One-Pass Head Insertion",
+      "pattern": "Linked List Pointer Manipulation",
+      "summary": "Reach the node before the range, then repeatedly detach the next node inside the range and move it to the range's front. Time: The time complexity is O(n) because the list is traversed at most once. Space: The space complexity is O(1) because only a fixed number of pointers is used.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Treat the node before position left as the anchor for the reversed section.",
+        "Keep the original first node of the range as its tail while the range grows in reverse.",
+        "Move each following range node directly behind the anchor.",
+        "Return the possibly changed head after all right - left moves."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Only one contiguous portion of the list changes direction.",
+          "The positions are one-indexed and always valid.",
+          "The optional follow-up points toward a single traversal."
+        ]
+      }
+    },
+    {
+      "id": "detach-reverse-reconnect",
+      "name": "Detach, Reverse, and Reconnect",
+      "pattern": "Linked List Reversal",
+      "summary": "Find both boundaries, isolate the selected segment, reverse it normally, and reconnect it to the unchanged prefix and suffix. Time: The time complexity is O(n) because locating, reversing, and reconnecting process each relevant node only a constant number of times. Space: The space complexity is O(1) because the reversal is iterative and uses only fixed pointer storage.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Locate the node before the selected range and the first node after it.",
+        "Separate the chosen segment from the unchanged parts of the list.",
+        "Reverse the isolated segment using the standard linked-list reversal process.",
+        "Join the prefix, reversed segment, and suffix, accounting for a range that starts at the head."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The requested change matches ordinary reversal on a bounded sublist.",
+          "Nodes before left and after right must retain their relative order.",
+          "The range may include the current head."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "reverse-linked-list",
+        "title": "Reverse Linked List",
+        "difficulty": "Easy",
+        "reason": "Practice a closely related algorithmic pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-26T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/reverse-linked-list-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

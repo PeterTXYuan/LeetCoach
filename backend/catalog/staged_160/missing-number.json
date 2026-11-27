@@ -1,0 +1,111 @@
+{
+  "slug": "missing-number",
+  "spec": {
+    "title": "Missing Number",
+    "difficulty": "Easy",
+    "leetcodeNumber": 268,
+    "descriptionSourceUrl": "https://leetcode.com/problems/missing-number/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-26T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == nums.length",
+      "1 <= n <= 10000",
+      "0 <= nums[i] <= n",
+      "All values are unique."
+    ],
+    "examples": [
+      {
+        "input": "nums = [3,0,1]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "nums = [0,1]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "nums = [9,6,4,2,3,5,7,0,1]",
+        "output": "8",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def missingNumber(self, nums: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int missingNumber(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var missingNumber = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int missingNumber(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the only number missing from the complete range 0 through n.",
+    "description": "Given an array nums of length n containing n distinct integers selected from the inclusive range [0, n], return the single absent integer. Here, 1 <= n <= 10000, every nums[i] satisfies 0 <= nums[i] <= n, and all values are unique. As an optional follow-up, solve the task in O(n) time using O(1) extra space."
+  },
+  "approaches": [
+    {
+      "id": "xor-cancellation",
+      "name": "XOR Cancellation",
+      "pattern": "Bit Manipulation",
+      "summary": "XOR every array value with every number from 0 through n, leaving only the value that has no matching pair. Time: The time complexity is O(n) because the array and corresponding range are processed once. Space: The extra space complexity is O(1) because only a running XOR value is stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The complete range contains n + 1 values, while the array contains exactly n of them.",
+        "Each present value appears once in the array and once in the complete range.",
+        "Equal values cancel under XOR, so the unmatched value remains."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Exactly one value is missing from a known consecutive range.",
+          "All provided values are distinct.",
+          "The follow-up requests linear time and constant extra space."
+        ]
+      }
+    },
+    {
+      "id": "arithmetic-difference",
+      "name": "Arithmetic Difference",
+      "pattern": "Mathematics",
+      "summary": "Compute the expected sum of 0 through n and subtract every value present in the array. Time: The time complexity is O(n) because each array value is subtracted once. Space: The extra space complexity is O(1) because only the running difference is maintained.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "The inclusive range from 0 through n has a known total sum.",
+        "The array total contains every range value except one.",
+        "Subtracting the array total from the expected total reveals the missing value."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The candidate values form a complete consecutive range.",
+          "Only one value is absent and no value is repeated.",
+          "A fixed-size mathematical aggregate can represent the full range."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "single-number",
+        "title": "Single Number",
+        "difficulty": "Easy",
+        "reason": "Practice a closely related algorithmic pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-26T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/missing-number/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

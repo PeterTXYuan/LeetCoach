@@ -1,0 +1,115 @@
+{
+  "slug": "cheapest-flights-within-k-stops",
+  "spec": {
+    "title": "Cheapest Flights Within K Stops",
+    "difficulty": "Medium",
+    "leetcodeNumber": 787,
+    "descriptionSourceUrl": "https://leetcode.com/problems/cheapest-flights-within-k-stops/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-26T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= n <= 100",
+      "0 <= flights.length <= n * (n - 1) / 2",
+      "Each flight is [from,to,price] with distinct endpoints in range.",
+      "1 <= price <= 10000",
+      "No duplicate directed flights exist.",
+      "0 <= src, dst, k < n and src != dst"
+    ],
+    "examples": [
+      {
+        "input": "n = 4, flights = [[0,1,100],[1,2,100],[2,0,100],[1,3,600],[2,3,200]], src = 0, dst = 3, k = 1",
+        "output": "700",
+        "explanation": null
+      },
+      {
+        "input": "n = 3, flights = [[0,1,100],[1,2,100],[0,2,500]], src = 0, dst = 2, k = 1",
+        "output": "200",
+        "explanation": null
+      },
+      {
+        "input": "n = 3, flights = [[0,1,100],[1,2,100],[0,2,500]], src = 0, dst = 2, k = 0",
+        "output": "500",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findCheapestPrice(self, n: int, flights: List[List[int]], src: int, dst: int, k: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int findCheapestPrice(int n, int[][] flights, int src, int dst, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findCheapestPrice = function(n, flights, src, dst, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int findCheapestPrice(int n, vector<vector<int>>& flights, int src, int dst, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the cheapest route from src to dst that uses no more than k intermediate stops.",
+    "description": "There are n cities and a list of directed flights, where each flight [from, to, price] has distinct endpoints in the range [0, n - 1] and a positive price. Return the minimum total price from src to dst using at most k intermediate stops, or -1 if no qualifying route exists. There are no duplicate directed flights, src and dst are distinct, 2 <= n <= 100, 0 <= flights.length <= n * (n - 1) / 2, 1 <= price <= 10000, and 0 <= src, dst, k < n."
+  },
+  "approaches": [
+    {
+      "id": "layered-bellman-ford",
+      "name": "Layered Bellman-Ford",
+      "pattern": "Bounded-edge shortest path",
+      "summary": "Repeatedly relax every flight from a snapshot of the previous costs, with each round allowing one additional flight and k + 1 rounds covering at most k intermediate stops. Time: Time is O((k + 1) · m), where m is the number of flights, because every flight is examined in each round. Space: Space is O(n) because two cost arrays store the previous and current round.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A route with k intermediate stops can contain at most k + 1 flights.",
+        "Let each round represent routes allowed to use one more flight.",
+        "Use only the previous round when extending routes so one round cannot add multiple flights.",
+        "After k + 1 rounds, return the destination cost if finite; otherwise return -1."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The graph is directed and edges have positive prices.",
+          "The stop limit creates a bound on the number of edges.",
+          "The task asks for a minimum cost under that bound."
+        ]
+      }
+    },
+    {
+      "id": "state-space-dijkstra",
+      "name": "Dijkstra over Flight Counts",
+      "pattern": "Shortest path with expanded state",
+      "summary": "Treat each pair of city and flights used as a separate state, then process states by total price while refusing transitions beyond k + 1 flights. Time: Time is O((k + 1) · m · log(n(k + 1))) because each layered transition may update the priority queue. Space: Space is O((k + 1) · n + m) for layered distances, the priority queue, and the adjacency list.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Cost alone is not enough to describe progress because two routes may reach the same city with different flight counts.",
+        "Represent progress using both the current city and the number of flights taken.",
+        "Expand the lowest-cost state first and add another flight only while the limit permits it.",
+        "The first valid destination state removed from the priority queue has the minimum cost."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Flight prices are positive, which supports cost-ordered exploration.",
+          "The same city can matter at several different stop counts.",
+          "The constraint can be modeled as an extra state dimension."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "network-delay-time",
+        "title": "Network Delay Time",
+        "difficulty": "Medium",
+        "reason": "Practice a closely related algorithmic pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex editorial review, approved by project owner",
+    "reviewedAt": "2026-11-26T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/cheapest-flights-within-k-stops/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. The project owner explicitly approved this catalog editorial after the completed Codex review on 2026-11-26."
+  }
+}

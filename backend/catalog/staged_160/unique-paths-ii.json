@@ -1,0 +1,108 @@
+{
+  "slug": "unique-paths-ii",
+  "spec": {
+    "title": "Unique Paths II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 63,
+    "descriptionSourceUrl": "https://leetcode.com/problems/unique-paths-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-26T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "m == obstacleGrid.length",
+      "n == obstacleGrid[i].length",
+      "1 <= m, n <= 100",
+      "Each cell is 0 or 1."
+    ],
+    "examples": [
+      {
+        "input": "obstacleGrid = [[0,0,0],[0,1,0],[0,0,0]]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "obstacleGrid = [[0,1],[0,0]]",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def uniquePathsWithObstacles(self, obstacleGrid: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int uniquePathsWithObstacles(int[][] obstacleGrid) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var uniquePathsWithObstacles = function(obstacleGrid) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int uniquePathsWithObstacles(vector<vector<int>>& obstacleGrid) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count the valid right-and-down paths through an obstacle grid from the top-left cell to the bottom-right cell.",
+    "description": "Given an m × n grid whose cells are either open (0) or blocked by an obstacle (1), return the number of paths from the top-left cell to the bottom-right cell. Each move must go exactly one cell right or down, and a path cannot enter an obstacle cell. The grid dimensions satisfy 1 ≤ m, n ≤ 100, and the result is at most 2 × 10^9."
+  },
+  "approaches": [
+    {
+      "id": "one-dimensional-dynamic-programming",
+      "name": "One-Dimensional Dynamic Programming",
+      "pattern": "dynamic-programming",
+      "summary": "Scan the grid row by row while storing, for each column, the number of ways to reach the current cell from above or from the left, resetting blocked cells to zero. Time: The time complexity is O(mn) because every grid cell is processed once. Space: The space complexity is O(n) because one array stores the path counts for a single row.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A cell can only be reached from the cell directly above it or directly to its left.",
+        "An obstacle contributes no paths, so its path count must be zero.",
+        "While scanning left to right, the stored value at a column represents paths from above, and the previous column represents paths from the left.",
+        "Initialize the starting position only when it is open, then read the final column after processing every row."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Movement is restricted to right and down.",
+          "The number of ways to reach a cell depends on two neighboring cells.",
+          "Blocked cells remove all paths through their positions."
+        ]
+      }
+    },
+    {
+      "id": "two-dimensional-dynamic-programming",
+      "name": "Two-Dimensional Dynamic Programming",
+      "pattern": "dynamic-programming",
+      "summary": "Build a table where each open cell stores the sum of the path counts from its upper and left neighbors, while obstacle cells store zero. Time: The time complexity is O(mn) because each of the m × n cells is evaluated once. Space: The space complexity is O(mn) because the table stores one path count for every grid cell.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Define each table entry as the number of valid paths ending at that grid cell.",
+        "Set the starting entry to one if the top-left cell is open; otherwise no path exists.",
+        "For each open cell, add the available counts from above and from the left.",
+        "The bottom-right entry gives the total number of valid paths."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The destination count can be composed from smaller grid positions.",
+          "Only earlier cells in row-and-column order affect the current cell.",
+          "Obstacles act as unreachable states with count zero."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "unique-paths",
+        "title": "Unique Paths",
+        "difficulty": "Medium",
+        "reason": "Practice a closely related algorithmic pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-26T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/unique-paths-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "slug": "longest-common-subsequence",
+  "spec": {
+    "title": "Longest Common Subsequence",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1143,
+    "descriptionSourceUrl": "https://leetcode.com/problems/longest-common-subsequence/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-26T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= text1.length, text2.length <= 1000",
+      "Both strings contain only lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "text1 = \"abcde\", text2 = \"ace\"",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "text1 = \"abc\", text2 = \"abc\"",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "text1 = \"abc\", text2 = \"def\"",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def longestCommonSubsequence(self, text1: str, text2: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int longestCommonSubsequence(String text1, String text2) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var longestCommonSubsequence = function(text1, text2) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int longestCommonSubsequence(string text1, string text2) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the maximum length of a sequence that appears in both strings in the same relative order.",
+    "description": "Given two nonempty lowercase English strings of length at most 1000, return the greatest length obtainable from both by deleting zero or more characters without changing the order of those retained; return 0 if no nonempty shared sequence exists."
+  },
+  "approaches": [
+    {
+      "id": "bottom-up-dynamic-programming",
+      "name": "Bottom-Up Dynamic Programming",
+      "pattern": "Dynamic Programming",
+      "summary": "Build a table for pairs of prefixes: matching final characters extend the previous shared length by one, while differing characters use the better result from dropping either final character. Time: Time is O(mn) because every pair of prefix lengths is processed once. Space: Space is O(mn) for the table containing one result per pair of prefixes.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Describe each smaller problem using one prefix from each string.",
+        "If the current characters match, include that character after the best answer for both shorter prefixes.",
+        "If they differ, compare the answers obtained by shortening either prefix.",
+        "Fill the table from shorter prefixes to longer ones and read the result for both complete strings."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Characters may be deleted, but their relative order must stay unchanged.",
+          "The best answer for two prefixes depends on shorter prefixes.",
+          "The requested output is an optimal length rather than the sequence itself."
+        ]
+      }
+    },
+    {
+      "id": "space-optimized-dynamic-programming",
+      "name": "Space-Optimized Dynamic Programming",
+      "pattern": "Dynamic Programming",
+      "summary": "Evaluate the same prefix recurrence row by row while retaining only the previous row and the values already computed in the current row. Time: Time is O(mn) because all pairs of positions are still evaluated once. Space: Space is O(min(m,n)) because the shorter string is used as the row width and only two rows are stored.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Use the same prefix-based cases for matching and differing characters.",
+        "Choose the shorter string as the table width to reduce storage.",
+        "Keep the preceding row because each new value depends only on it and the current row.",
+        "After processing both strings, the final cell holds the maximum shared length."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each table row depends only on the immediately preceding row and its own left neighbor.",
+          "Only the optimal length is required, so the full table need not be reconstructed.",
+          "The two input lengths can reach 1000, making reduced auxiliary storage useful."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "longest-increasing-subsequence",
+        "title": "Longest Increasing Subsequence",
+        "difficulty": "Medium",
+        "reason": "Practice a closely related algorithmic pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex editorial review, approved by project owner",
+    "reviewedAt": "2026-11-26T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/longest-common-subsequence/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. The project owner explicitly approved this catalog editorial after the completed Codex review on 2026-11-26."
+  }
+}

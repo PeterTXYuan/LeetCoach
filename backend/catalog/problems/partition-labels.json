@@ -1,0 +1,77 @@
+{
+  "slug": "partition-labels",
+  "spec": {
+    "title": "Partition Labels",
+    "difficulty": "Medium",
+    "leetcodeNumber": 763,
+    "descriptionSourceUrl": "https://leetcode.com/problems/partition-labels/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-26T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 500",
+      "s contains only lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "s = \"ababcbacadefegdehijhklij\"",
+        "output": "[9,7,8]",
+        "explanation": null
+      },
+      {
+        "input": "s = \"eccbbbbdec\"",
+        "output": "[10]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def partitionLabels(self, s: str) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<Integer> partitionLabels(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var partitionLabels = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> partitionLabels(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Split the string into as many contiguous parts as possible while keeping every letter confined to one part, then return the part lengths in order.",
+    "description": "Given a nonempty string `s` containing only lowercase English letters, partition it into the greatest possible number of contiguous parts so that each letter appears in at most one part. Return the lengths of the parts in order; concatenating the parts must reconstruct `s`."
+  },
+  "approaches": [
+    {
+      "id": "greedy-last-occurrence",
+      "name": "Greedy with Last Occurrences",
+      "pattern": "Greedy interval boundaries",
+      "summary": "Record each letter's final position, then scan the string while extending the current part's boundary to the farthest final position required by any letter seen; close the part when the scan reaches that boundary. Time: Time complexity is O(n) because the string is scanned once to record final positions and once to form the parts. Space: Space complexity is O(1) because the last-occurrence table has a fixed 26 entries.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A part containing a letter must extend through that letter's final occurrence.",
+        "While scanning a part, each newly seen letter may force its right boundary farther right.",
+        "Once the current index reaches the farthest required boundary, the part can end safely.",
+        "Closing every part at its earliest safe boundary produces the greatest possible number of parts."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each letter must belong to only one contiguous part.",
+          "The goal asks for the maximum number of valid parts.",
+          "A letter's final occurrence determines how far its part must extend."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex editorial review, approved by project owner",
+    "reviewedAt": "2026-11-26T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/partition-labels/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. The project owner explicitly approved this catalog editorial after the completed Codex review on 2026-11-26."
+  }
+}

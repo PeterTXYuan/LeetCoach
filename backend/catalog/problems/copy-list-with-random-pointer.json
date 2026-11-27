@@ -1,0 +1,110 @@
+{
+  "slug": "copy-list-with-random-pointer",
+  "spec": {
+    "title": "Copy List with Random Pointer",
+    "difficulty": "Medium",
+    "leetcodeNumber": 138,
+    "descriptionSourceUrl": "https://leetcode.com/problems/copy-list-with-random-pointer/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-26T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= n <= 1000",
+      "-10000 <= Node.val <= 10000",
+      "Each random pointer is null or points to a node in the list."
+    ],
+    "examples": [
+      {
+        "input": "head = [[7,null],[13,0],[11,4],[10,2],[1,0]]",
+        "output": "[[7,null],[13,0],[11,4],[10,2],[1,0]]",
+        "explanation": null
+      },
+      {
+        "input": "head = [[1,1],[2,1]]",
+        "output": "[[1,1],[2,1]]",
+        "explanation": null
+      },
+      {
+        "input": "head = [[3,null],[3,0],[3,null]]",
+        "output": "[[3,null],[3,0],[3,null]]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "# Node with val, next, and random is provided by LeetCode.\nclass Solution:\n    def copyRandomList(self, head: 'Optional[Node]') -> 'Optional[Node]':\n        pass",
+      "java": "// Node with val, next, and random is provided by LeetCode.\nclass Solution {\n    public Node copyRandomList(Node head) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/** Node with val, next, and random is provided by LeetCode. */\nvar copyRandomList = function(head) {\n};",
+      "cpp": "#include <stdexcept>\nusing namespace std;\n\n// Node with val, next, and random is provided by LeetCode.\nclass Solution {\npublic:\n    Node* copyRandomList(Node* head) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Build an independent linked list that preserves every next and random relationship from the original.",
+    "description": "Given the head of a linked list whose nodes contain val, next, and random fields, return a deep copy of the list. Every returned node must be newly created, and every next or random pointer in the copy must be null or point only to another copied node while matching the original relationships. The list contains 0 to 1000 nodes, each value is between -10000 and 10000, and each original random pointer is null or points to a node in the list."
+  },
+  "approaches": [
+    {
+      "id": "interleaved-copies",
+      "name": "Interleaved Copies",
+      "pattern": "Linked List Weaving",
+      "summary": "Insert each copied node immediately after its original, use that adjacency to assign random pointers, and then separate the two lists. Time: Time complexity is O(n) because the list is traversed a constant number of times. Space: Auxiliary space is O(1) because no collection or recursion stack is used, excluding the required copied nodes.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Place each copy beside its original so their correspondence is available without a map.",
+        "For an original node, the copy of its random target is immediately after that target.",
+        "Restore the original next links while extracting the copied list."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The output requires a one-to-one correspondence between original and copied nodes.",
+          "Random pointers make a simple next-only copy insufficient.",
+          "Temporary changes to the original list can encode node correspondence."
+        ]
+      }
+    },
+    {
+      "id": "node-mapping",
+      "name": "Original-to-Copy Map",
+      "pattern": "Hash Map",
+      "summary": "Create one copied node for every original node, store each original-to-copy pairing, and use the pairings to reproduce both pointer fields. Time: Time complexity is O(n) because each node is processed during two linear passes. Space: Auxiliary space is O(n) because the map stores one entry per original node, excluding the required copied nodes.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Create every copied node before connecting pointers.",
+        "Record which copied node corresponds to each original node.",
+        "Translate each original next and random target through the recorded correspondence."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Pointers may refer to nodes that have not been copied yet.",
+          "Node values are not guaranteed to be unique.",
+          "A direct original-to-copy lookup makes arbitrary pointer relationships easy to preserve."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "clone-graph",
+        "title": "Clone Graph",
+        "difficulty": "Medium",
+        "reason": "Practice a closely related algorithmic pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex editorial review, approved by project owner",
+    "reviewedAt": "2026-11-26T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/copy-list-with-random-pointer/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. The project owner explicitly approved this catalog editorial after the completed Codex review on 2026-11-26."
+  }
+}

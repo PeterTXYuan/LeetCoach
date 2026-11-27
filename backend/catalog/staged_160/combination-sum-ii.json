@@ -1,0 +1,107 @@
+{
+  "slug": "combination-sum-ii",
+  "spec": {
+    "title": "Combination Sum II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 40,
+    "descriptionSourceUrl": "https://leetcode.com/problems/combination-sum-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-26T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= candidates.length <= 100",
+      "1 <= candidates[i] <= 50",
+      "1 <= target <= 30"
+    ],
+    "examples": [
+      {
+        "input": "candidates = [10,1,2,7,6,1,5], target = 8",
+        "output": "[[1,1,6],[1,2,5],[1,7],[2,6]]",
+        "explanation": null
+      },
+      {
+        "input": "candidates = [2,5,2,1,2], target = 5",
+        "output": "[[1,2,2],[5]]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def combinationSum2(self, candidates: List[int], target: int) -> List[List[int]]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<List<Integer>> combinationSum2(int[] candidates, int target) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var combinationSum2 = function(candidates, target) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> combinationSum2(vector<int>& candidates, int target) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find all distinct combinations that reach the target while using each candidate occurrence no more than once.",
+    "description": "Given positive candidate values and a positive target, return every unique combination whose values sum to the target. Each position in the candidate list may be chosen at most once, even when multiple positions contain the same value, and repeated combinations must not appear in the result."
+  },
+  "approaches": [
+    {
+      "id": "sorted-backtracking",
+      "name": "Sorted Backtracking",
+      "pattern": "Backtracking",
+      "summary": "Sort the candidates, explore choices from left to right, skip equal values at the same decision depth, and stop a branch when its next value exceeds the remaining sum. Time: The worst-case time is O(n · 2^n) because up to 2^n subsets may be explored and each completed combination may require O(n) copying. Space: The auxiliary space is O(n) for the current combination and recursion stack, excluding the returned combinations.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Treat each candidate position as a one-time choice.",
+        "Sorting places equal values together so equivalent choices can be recognized.",
+        "At one decision depth, choosing only the first occurrence of an equal value prevents duplicate combinations.",
+        "Because every value is positive, a branch can end once the remaining sum cannot accommodate the next value."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task requests combinations rather than ordered sequences.",
+          "Candidate occurrences are single-use.",
+          "Duplicate input values must not create duplicate results."
+        ]
+      }
+    },
+    {
+      "id": "frequency-backtracking",
+      "name": "Frequency Backtracking",
+      "pattern": "Backtracking with Counts",
+      "summary": "Group equal candidate values by frequency, then recursively choose from zero up to the available count of each distinct value without exceeding the remaining target. Time: The worst-case time is O(n · ∏(fᵢ + 1)), where fᵢ is each distinct value's frequency, because every feasible count choice may be explored and results may take O(n) to copy. Space: The auxiliary space is O(n) for grouped counts, the current combination, and the recursion stack, excluding the returned combinations.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Repeated values can be represented by one value and the number of available copies.",
+        "For each distinct value, consider every usable quantity from zero through its frequency.",
+        "Reduce the remaining target by the chosen quantity and continue to the next value.",
+        "Record a combination when the remaining target becomes zero."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Many candidate positions may share the same value.",
+          "Uniqueness depends on chosen value counts, not original positions.",
+          "Every candidate value is positive."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "combination-sum",
+        "title": "Combination Sum",
+        "difficulty": "Medium",
+        "reason": "Practice a closely related algorithmic pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-26T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/combination-sum-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "slug": "kth-largest-element-in-a-stream",
+  "spec": {
+    "title": "Kth Largest Element in a Stream",
+    "difficulty": "Easy",
+    "leetcodeNumber": 703,
+    "taskFacts": [
+      "Maintain the kth largest value among an initial sequence and all values subsequently added.",
+      "The constructor receives k and the initial values; each add call inserts one value and returns the current kth largest."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/kth-largest-element-in-a-stream/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-26T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= nums.length <= 10000",
+      "1 <= k <= nums.length + 1",
+      "-10000 <= nums[i], val <= 10000",
+      "At most 10000 calls are made to add."
+    ],
+    "examples": [
+      {
+        "input": "[\"KthLargest\",\"add\",\"add\",\"add\",\"add\",\"add\"], [[3,[4,5,8,2]],[3],[5],[10],[9],[4]]",
+        "output": "[null,4,5,5,8,8]",
+        "explanation": null
+      },
+      {
+        "input": "[\"KthLargest\",\"add\",\"add\",\"add\",\"add\"], [[4,[7,7,7,7,8,3]],[2],[10],[9],[9]]",
+        "output": "[null,7,7,7,8]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List\n\nclass KthLargest:\n    def __init__(self, k: int, nums: List[int]):\n        pass\n\n    def add(self, val: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass KthLargest {\n    public KthLargest(int k, int[] nums) {\n    }\n\n    public int add(int val) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var KthLargest = function(k, nums) {\n};\n\nKthLargest.prototype.add = function(val) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass KthLargest {\npublic:\n    KthLargest(int k, vector<int>& nums) {\n    }\n\n    int add(int val) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "kth-largest-element-in-an-array",
+        "title": "Kth Largest Element in an Array",
+        "difficulty": "Medium",
+        "reason": "Practice a closely related algorithmic pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-26T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/kth-largest-element-in-a-stream/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

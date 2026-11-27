@@ -1,0 +1,105 @@
+{
+  "slug": "maximum-product-subarray",
+  "spec": {
+    "title": "Maximum Product Subarray",
+    "difficulty": "Medium",
+    "leetcodeNumber": 152,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-product-subarray/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-26T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 20000",
+      "-10 <= nums[i] <= 10",
+      "Every subarray product fits in a signed 32-bit integer."
+    ],
+    "examples": [
+      {
+        "input": "nums = [2,3,-2,4]",
+        "output": "6",
+        "explanation": null
+      },
+      {
+        "input": "nums = [-2,0,-1]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxProduct(self, nums: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxProduct(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maxProduct = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxProduct(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the maximum product among all nonempty contiguous subarrays.",
+    "description": "Given an integer array `nums`, return the greatest product of any nonempty contiguous subarray. The array length is between 1 and 20,000, each element is between -10 and 10, and every subarray product and the final answer fit in a signed 32-bit integer."
+  },
+  "approaches": [
+    {
+      "id": "dynamic-programming-max-min",
+      "name": "Dynamic Programming with Maximum and Minimum Products",
+      "pattern": "Kadane-style dynamic programming",
+      "summary": "Track the largest and smallest products ending at each position because multiplying by a negative value can exchange their roles, and update the best product seen. Time: The time complexity is O(n) because each array element is processed once. Space: The auxiliary space complexity is O(1) because only the current maximum, current minimum, and overall answer are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A contiguous subarray ending at the current position either starts there or extends one ending at the previous position.",
+        "A negative value can turn the previous smallest product into the new largest product.",
+        "Track both extremes for each ending position and compare the largest one with the overall answer."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The requested segment must be contiguous.",
+          "Negative values can reverse which product is best.",
+          "Zero can break one product segment and begin another."
+        ]
+      }
+    },
+    {
+      "id": "bidirectional-product-scan",
+      "name": "Bidirectional Product Scan",
+      "pattern": "Prefix and suffix scanning",
+      "summary": "Scan products from both ends, restarting a running product after zero, so every candidate segment between zeros is represented by a prefix or suffix after accounting for negative values. Time: The time complexity is O(n) because the forward and backward scans each visit every element once. Space: The auxiliary space complexity is O(1) because the scans use only running products and the best answer.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Zeros divide the array into independent regions whose products cannot extend across them.",
+        "Within a zero-free region, an even number of negative values allows the entire region, while an odd count requires excluding one end through a negative value.",
+        "Products scanned from both directions cover the useful prefix and suffix choices in every region."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Zero naturally separates independent product regions.",
+          "The parity of negative values determines whether a full region is optimal.",
+          "Removing a prefix or suffix can avoid one unmatched negative value."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "maximum-subarray",
+        "title": "Maximum Subarray",
+        "difficulty": "Medium",
+        "reason": "Practice a closely related algorithmic pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-26T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-product-subarray/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

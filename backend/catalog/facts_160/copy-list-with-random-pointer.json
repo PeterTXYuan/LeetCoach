@@ -1,0 +1,68 @@
+{
+  "slug": "copy-list-with-random-pointer",
+  "spec": {
+    "title": "Copy List with Random Pointer",
+    "difficulty": "Medium",
+    "leetcodeNumber": 138,
+    "taskFacts": [
+      "Create a deep copy of a linked list whose nodes have next and random pointers.",
+      "Every returned node must be new, and all copied pointers must refer only to copied nodes while preserving the original pointer relationships."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/copy-list-with-random-pointer/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-26T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= n <= 1000",
+      "-10000 <= Node.val <= 10000",
+      "Each random pointer is null or points to a node in the list."
+    ],
+    "examples": [
+      {
+        "input": "head = [[7,null],[13,0],[11,4],[10,2],[1,0]]",
+        "output": "[[7,null],[13,0],[11,4],[10,2],[1,0]]",
+        "explanation": null
+      },
+      {
+        "input": "head = [[1,1],[2,1]]",
+        "output": "[[1,1],[2,1]]",
+        "explanation": null
+      },
+      {
+        "input": "head = [[3,null],[3,0],[3,null]]",
+        "output": "[[3,null],[3,0],[3,null]]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "# Node with val, next, and random is provided by LeetCode.\nclass Solution:\n    def copyRandomList(self, head: 'Optional[Node]') -> 'Optional[Node]':\n        pass",
+      "java": "// Node with val, next, and random is provided by LeetCode.\nclass Solution {\n    public Node copyRandomList(Node head) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/** Node with val, next, and random is provided by LeetCode. */\nvar copyRandomList = function(head) {\n};",
+      "cpp": "#include <stdexcept>\nusing namespace std;\n\n// Node with val, next, and random is provided by LeetCode.\nclass Solution {\npublic:\n    Node* copyRandomList(Node* head) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "clone-graph",
+        "title": "Clone Graph",
+        "difficulty": "Medium",
+        "reason": "Practice a closely related algorithmic pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-26T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/copy-list-with-random-pointer/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

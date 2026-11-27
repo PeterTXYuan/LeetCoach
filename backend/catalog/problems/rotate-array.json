@@ -1,0 +1,100 @@
+{
+  "slug": "rotate-array",
+  "spec": {
+    "title": "Rotate Array",
+    "difficulty": "Medium",
+    "leetcodeNumber": 189,
+    "descriptionSourceUrl": "https://leetcode.com/problems/rotate-array/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-26T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 100000",
+      "-2^31 <= nums[i] <= 2^31 - 1",
+      "0 <= k <= 100000"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,2,3,4,5,6,7], k = 3",
+        "output": "[5,6,7,1,2,3,4]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [-1,-100,3,99], k = 2",
+        "output": "[3,99,-1,-100]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def rotate(self, nums: List[int], k: int) -> None:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public void rotate(int[] nums, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var rotate = function(nums, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    void rotate(vector<int>& nums, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Rotate an integer array to the right by the requested number of positions.",
+    "description": "Given an integer array `nums` and an integer `k`, rotate `nums` to the right by `k` positions. As an optional follow-up, perform the rotation in place using O(1) extra space and consider multiple methods."
+  },
+  "approaches": [
+    {
+      "id": "three-reversals",
+      "name": "Three Reversals",
+      "pattern": "Array Reversal",
+      "summary": "Reduce `k` modulo the array length, reverse the entire array, then reverse the first `k` elements and the remaining elements to restore their internal order in the rotated arrangement. Time: The time complexity is O(n) because the reversals process each of the n elements a constant number of times. Space: The extra space complexity is O(1) because all swaps are performed directly in the array.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A rotation by the array length leaves the array unchanged, so reduce `k` modulo `n`.",
+        "Moving the last `k` elements to the front divides the result into two contiguous groups.",
+        "Reversing the whole array places those groups correctly but reverses each group internally.",
+        "Reverse each group separately to recover its original order."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The result consists of two contiguous parts of the original array.",
+          "The optional follow-up asks for an in-place O(1)-space solution.",
+          "Reversal can rearrange array segments without extra storage."
+        ]
+      }
+    },
+    {
+      "id": "auxiliary-array",
+      "name": "Auxiliary Array",
+      "pattern": "Index Mapping",
+      "summary": "Create a new array and place each original element at index `(i + k) % n`, then copy the completed rotation back into `nums`. Time: The time complexity is O(n) because every element is placed once and copied back once. Space: The extra space complexity is O(n) because the rotated values are stored in a separate array.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Reduce `k` modulo `n` to remove complete rotations.",
+        "An element originally at index `i` belongs at index `(i + k) % n`.",
+        "Store every element at its destination in a temporary array.",
+        "Copy the temporary arrangement back into `nums`."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each source index has a direct destination index.",
+          "Modulo handles positions that wrap past the end.",
+          "A temporary array makes the movement straightforward."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex editorial review, approved by project owner",
+    "reviewedAt": "2026-11-26T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/rotate-array/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. The project owner explicitly approved this catalog editorial after the completed Codex review on 2026-11-26."
+  }
+}

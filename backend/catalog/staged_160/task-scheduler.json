@@ -1,0 +1,105 @@
+{
+  "slug": "task-scheduler",
+  "spec": {
+    "title": "Task Scheduler",
+    "difficulty": "Medium",
+    "leetcodeNumber": 621,
+    "descriptionSourceUrl": "https://leetcode.com/problems/task-scheduler/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-26T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= tasks.length <= 10000",
+      "Each task is an uppercase English letter.",
+      "0 <= n <= 100"
+    ],
+    "examples": [
+      {
+        "input": "tasks = [\"A\",\"A\",\"A\",\"B\",\"B\",\"B\"], n = 2",
+        "output": "8",
+        "explanation": null
+      },
+      {
+        "input": "tasks = [\"A\",\"C\",\"A\",\"B\",\"D\",\"B\"], n = 1",
+        "output": "6",
+        "explanation": null
+      },
+      {
+        "input": "tasks = [\"A\",\"A\",\"A\",\"B\",\"B\",\"B\"], n = 3",
+        "output": "10",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def leastInterval(self, tasks: List[str], n: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int leastInterval(char[] tasks, int n) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var leastInterval = function(tasks, n) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int leastInterval(vector<char>& tasks, int n) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the minimum number of task or idle intervals needed to execute every task while respecting the cooldown.",
+    "description": "Given 1 to 10,000 uppercase English-letter tasks and an integer n from 0 to 100, schedule every task in the fewest unit intervals. Each interval executes one task or remains idle, tasks may be reordered, and repeated executions of the same label must have at least n intervening intervals."
+  },
+  "approaches": [
+    {
+      "id": "maximum-frequency-frame",
+      "name": "Maximum-Frequency Frame",
+      "pattern": "Greedy counting",
+      "summary": "Use the most frequent labels to form a cooldown frame, then compare that frame's length with the total number of tasks because other tasks may fill every gap. Time: Time is O(m), where m is the number of tasks, because counting tasks takes one pass and scanning 26 frequencies is constant work. Space: Space is O(1) because the frequency array contains only 26 entries.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Let f be the highest frequency and c be the number of labels occurring f times.",
+        "The first f - 1 occurrences of each busiest label create blocks of length n + 1.",
+        "The resulting frame has length (f - 1) × (n + 1) + c.",
+        "Return the larger of the frame length and the total task count."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Only 26 possible task labels exist.",
+          "The answer depends strongly on the largest frequency.",
+          "Idle time appears only when other labels cannot fill cooldown gaps."
+        ]
+      }
+    },
+    {
+      "id": "max-heap-cycle-simulation",
+      "name": "Max-Heap Cycle Simulation",
+      "pattern": "Greedy heap simulation",
+      "summary": "Repeatedly execute up to n + 1 currently most frequent distinct labels, restoring unfinished labels after each cycle and counting idle slots only when tasks remain. Time: Time is O(m log 26), effectively O(m), because each task execution performs heap operations over at most 26 labels. Space: Space is O(26), effectively O(1), because the heap and temporary cycle storage contain at most one entry per letter.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "A cycle of n + 1 intervals can safely contain each selected label at most once.",
+        "Choosing labels with the largest remaining counts reduces the risk of leaving a frequent label stranded.",
+        "After a cycle, return labels with remaining occurrences to consideration.",
+        "Count a full cycle while work remains; otherwise count only its executed tasks."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Tasks may be reordered freely.",
+          "Cooldowns naturally divide time into fixed-size cycles.",
+          "The alphabet bounds the number of active frequencies."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-26T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/task-scheduler/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

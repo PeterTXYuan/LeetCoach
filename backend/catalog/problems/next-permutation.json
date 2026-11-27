@@ -1,0 +1,89 @@
+{
+  "slug": "next-permutation",
+  "spec": {
+    "title": "Next Permutation",
+    "difficulty": "Medium",
+    "leetcodeNumber": 31,
+    "descriptionSourceUrl": "https://leetcode.com/problems/next-permutation/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-26T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": "Must use O(1) extra space and modify nums in place.",
+    "constraints": [
+      "1 <= nums.length <= 100",
+      "0 <= nums[i] <= 100"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,2,3]",
+        "output": "[1,3,2]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [3,2,1]",
+        "output": "[1,2,3]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,1,5]",
+        "output": "[1,5,1]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def nextPermutation(self, nums: List[int]) -> None:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public void nextPermutation(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var nextPermutation = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    void nextPermutation(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Modify the array in place to form the next lexicographically greater permutation, or the lowest ordering when no greater permutation exists.",
+    "description": "Given an integer array nums, replace it with its next lexicographically greater permutation. If no greater permutation exists, replace it with the lowest possible ordering. The modification must be performed in place using constant extra memory."
+  },
+  "approaches": [
+    {
+      "id": "rightmost-pivot-and-reverse",
+      "name": "Rightmost Pivot and Suffix Reversal",
+      "pattern": "Greedy",
+      "summary": "Find the rightmost position where the sequence can still increase, swap it with the smallest larger value in the non-increasing suffix, then reverse that suffix to make the result minimally greater; if no such position exists, reverse the entire array. Time: The time complexity is O(n) because finding the pivot, finding its swap partner, and reversing the suffix each require at most one linear scan. Space: The extra space complexity is O(1) because all swaps and reversals modify nums in place using only a few variables.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A next permutation should differ as far to the right as possible so that the increase is minimal.",
+        "A non-increasing suffix is already the greatest arrangement of its elements, so the position immediately before it is the rightmost place that can be increased.",
+        "After increasing that position by the smallest possible amount, arrange the suffix in its lowest ordering.",
+        "If the whole array is non-increasing, it is already the greatest permutation, so its next permutation is the lowest ordering."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for the immediate next lexicographic arrangement.",
+          "The fallback changes the greatest permutation into the lowest one.",
+          "Constant extra memory rules out generating or storing permutations."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "permutations",
+        "title": "Permutations",
+        "difficulty": "Medium",
+        "reason": "Practice a closely related algorithmic pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex editorial review, approved by project owner",
+    "reviewedAt": "2026-11-26T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/next-permutation/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. The project owner explicitly approved this catalog editorial after the completed Codex review on 2026-11-26."
+  }
+}

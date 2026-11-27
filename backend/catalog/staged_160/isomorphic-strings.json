@@ -1,0 +1,110 @@
+{
+  "slug": "isomorphic-strings",
+  "spec": {
+    "title": "Isomorphic Strings",
+    "difficulty": "Easy",
+    "leetcodeNumber": 205,
+    "descriptionSourceUrl": "https://leetcode.com/problems/isomorphic-strings/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-26T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 50000",
+      "t.length == s.length",
+      "s and t contain valid ASCII characters."
+    ],
+    "examples": [
+      {
+        "input": "s = \"egg\", t = \"add\"",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "s = \"f11\", t = \"b23\"",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "s = \"paper\", t = \"title\"",
+        "output": "true",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def isIsomorphic(self, s: str, t: str) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean isIsomorphic(String s, String t) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var isIsomorphic = function(s, t) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool isIsomorphic(string s, string t) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether a one-to-one, consistent character replacement transforms s into t.",
+    "description": "Given equal-length strings s and t containing valid ASCII characters, decide whether every occurrence of each character in s can be replaced consistently to produce t. Different source characters cannot map to the same target character, while a character may map to itself. The string length is between 1 and 50,000."
+  },
+  "approaches": [
+    {
+      "id": "bidirectional-ascii-mapping",
+      "name": "Bidirectional ASCII Mapping",
+      "pattern": "mapping",
+      "summary": "Scan both strings together while maintaining fixed-size ASCII mappings in both directions, rejecting any pair that conflicts with an earlier association. Time: Time complexity is O(n) because each aligned character pair is processed once. Space: Space complexity is O(1) because valid ASCII has a fixed-size character set.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A source character must always correspond to the same target character.",
+        "The reverse association must also stay consistent so two source characters cannot share one target.",
+        "Check every aligned character pair and reject the first contradiction."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The strings have equal length and are compared position by position.",
+          "The replacement rule must remain consistent across repeated characters.",
+          "The mapping must be one-to-one in addition to being consistent."
+        ]
+      }
+    },
+    {
+      "id": "last-seen-pattern",
+      "name": "Last-Seen Pattern Comparison",
+      "pattern": "last occurrence",
+      "summary": "Track the most recent position of every ASCII character in each string and require the two characters at every position to have identical prior-occurrence histories. Time: Time complexity is O(n) because the strings are traversed once. Space: Space complexity is O(1) because two fixed-size ASCII tables store the latest positions.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Isomorphic strings repeat characters in the same positional pattern.",
+        "At each index, the paired characters must have matching previous-occurrence positions.",
+        "Update both histories after confirming that the current pair agrees."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Only the equality pattern among character positions matters.",
+          "Repeated characters must appear at corresponding positions in both strings.",
+          "ASCII bounds the number of distinct characters."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Practice a closely related algorithmic pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-26T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/isomorphic-strings/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

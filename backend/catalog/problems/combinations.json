@@ -1,0 +1,84 @@
+{
+  "slug": "combinations",
+  "spec": {
+    "title": "Combinations",
+    "difficulty": "Medium",
+    "leetcodeNumber": 77,
+    "descriptionSourceUrl": "https://leetcode.com/problems/combinations/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-26T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 20",
+      "1 <= k <= n"
+    ],
+    "examples": [
+      {
+        "input": "n = 4, k = 2",
+        "output": "[[1,2],[1,3],[1,4],[2,3],[2,4],[3,4]]",
+        "explanation": null
+      },
+      {
+        "input": "n = 1, k = 1",
+        "output": "[[1]]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def combine(self, n: int, k: int) -> List[List[int]]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<List<Integer>> combine(int n, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var combine = function(n, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> combine(int n, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Generate all size-k selections of distinct values from 1 to n without treating different orders as separate results.",
+    "description": "Given integers n and k with 1 <= n <= 20 and 1 <= k <= n, return every unordered combination containing exactly k distinct integers from the inclusive range [1, n]."
+  },
+  "approaches": [
+    {
+      "id": "increasing-backtracking",
+      "name": "Increasing Backtracking",
+      "pattern": "Backtracking",
+      "summary": "Build each combination in strictly increasing order, recursively choosing the next value from those larger than the previous choice and recording a combination once it reaches size k. Time: The time complexity is O(k * C(n, k)) because all C(n, k) combinations of length k must be produced. Space: The auxiliary space is O(k) for the current combination and recursion stack, while the returned output occupies O(k * C(n, k)) space.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "An unordered selection should be generated only once, so represent every combination in increasing order.",
+        "After choosing a value, consider only larger values for the next position.",
+        "When the current selection contains k values, add a copy to the result.",
+        "Stop a branch when too few remaining values exist to fill the open positions."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for every fixed-size selection.",
+          "Order does not distinguish answers.",
+          "All candidate values come from one consecutive range."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "combination-sum",
+        "title": "Combination Sum",
+        "difficulty": "Medium",
+        "reason": "Practice a closely related algorithmic pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex editorial review, approved by project owner",
+    "reviewedAt": "2026-11-26T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/combinations/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. The project owner explicitly approved this catalog editorial after the completed Codex review on 2026-11-26."
+  }
+}

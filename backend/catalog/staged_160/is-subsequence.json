@@ -1,0 +1,107 @@
+{
+  "slug": "is-subsequence",
+  "spec": {
+    "title": "Is Subsequence",
+    "difficulty": "Easy",
+    "leetcodeNumber": 392,
+    "descriptionSourceUrl": "https://leetcode.com/problems/is-subsequence/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-26T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= s.length <= 100",
+      "0 <= t.length <= 10000",
+      "s and t contain only lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "s = \"abc\", t = \"ahbgdc\"",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "s = \"axc\", t = \"ahbgdc\"",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def isSubsequence(self, s: str, t: str) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean isSubsequence(String s, String t) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var isSubsequence = function(s, t) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool isSubsequence(string s, string t) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether every character of s appears in t in the same relative order.",
+    "description": "Return whether s can be formed by deleting zero or more characters from t without changing the order of the remaining characters. Both strings may be empty; s has length at most 100, t has length at most 10,000, and both contain only lowercase English letters. An optional follow-up asks how to preprocess t to answer at least one billion different s queries efficiently."
+  },
+  "approaches": [
+    {
+      "id": "two-pointers",
+      "name": "Two Pointers",
+      "pattern": "Greedy sequence matching",
+      "summary": "Scan t once while advancing a pointer in s whenever the current characters match; s is a subsequence exactly when its pointer reaches the end. Time: The time complexity is O(|t|) because each character of t is examined at most once. Space: The space complexity is O(1) because only two indices are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Only the relative order of the selected characters matters.",
+        "Keep track of the next character of s that still needs to be found.",
+        "Scan t from left to right and accept a character whenever it matches that need.",
+        "If every character of s is accepted, the required deletion is possible."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Characters may be skipped but never reordered.",
+          "The question asks whether one sequence appears inside another in order.",
+          "A single left-to-right scan can preserve the required order."
+        ]
+      }
+    },
+    {
+      "id": "indexed-positions",
+      "name": "Indexed Positions with Binary Search",
+      "pattern": "Preprocessing and successor queries",
+      "summary": "Preprocess t into a sorted list of positions for each letter, then answer each s query by binary-searching for the earliest matching position after the previous match. Time: Preprocessing takes O(|t|), and each query takes O(|s| log |t|) because every character performs one binary search. Space: The space complexity is O(|t|) because every position in t is stored once.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Repeated queries make rescanning the same t unnecessarily expensive.",
+        "For each letter, record all positions where it occurs in t.",
+        "For each character of s, find its first recorded position after the previous match.",
+        "The query succeeds only if such a position exists for every character."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The same t is reused for an extremely large number of queries.",
+          "The alphabet is small and fixed.",
+          "Each query needs successive positions in sorted occurrence lists."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "longest-increasing-subsequence",
+        "title": "Longest Increasing Subsequence",
+        "difficulty": "Medium",
+        "reason": "Practice a closely related algorithmic pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-26T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/is-subsequence/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}
