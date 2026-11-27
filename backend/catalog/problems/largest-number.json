@@ -1,0 +1,83 @@
+{
+  "slug": "largest-number",
+  "spec": {
+    "title": "Largest Number",
+    "difficulty": "Medium",
+    "leetcodeNumber": 179,
+    "descriptionSourceUrl": "https://leetcode.com/problems/largest-number/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 100",
+      "0 <= nums[i] <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "nums = [10,2]",
+        "output": "\"210\"",
+        "explanation": null
+      },
+      {
+        "input": "nums = [3,30,34,5,9]",
+        "output": "\"9534330\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def largestNumber(self, nums: List[int]) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String largestNumber(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var largestNumber = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string largestNumber(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Form the numerically largest concatenation of the given integers and represent an all-zero result as \"0\".",
+    "description": "Given an array of 1 to 100 nonnegative integers, each at most 10^9, arrange every integer exactly once and concatenate their decimal representations into the largest possible number. Return that number as a string, using a single \"0\" when every value is zero."
+  },
+  "approaches": [
+    {
+      "id": "concatenation-comparator-sort",
+      "name": "Sort by Concatenation Order",
+      "pattern": "Greedy Sorting",
+      "summary": "Convert the integers to strings, order two strings a and b by whether a+b is larger than b+a, then concatenate the sorted strings and normalize an all-zero result. Time: The time complexity is O(n log n · d), because sorting performs O(n log n) comparisons and each concatenation comparison examines at most O(d) digits, where d is the maximum number of digits. Space: The space complexity is O(n · d) for the string representations and sorting storage.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The best position of two values depends on which of their two possible concatenations is larger.",
+        "This pairwise rule supplies the ordering needed to maximize the complete concatenation.",
+        "After joining every ordered string, a leading zero means all input values were zero, so the result becomes a single zero."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The answer depends on decimal concatenation rather than numeric magnitude alone.",
+          "Every input value must appear exactly once in a chosen order.",
+          "The required output is a string with special handling for all zeros."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "sort-colors",
+        "title": "Sort Colors",
+        "difficulty": "Medium",
+        "reason": "Both problems depend on ordering values with a problem-specific rule."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/largest-number/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

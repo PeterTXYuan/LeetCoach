@@ -1,0 +1,106 @@
+{
+  "slug": "min-cost-climbing-stairs",
+  "spec": {
+    "title": "Min Cost Climbing Stairs",
+    "difficulty": "Easy",
+    "leetcodeNumber": 746,
+    "descriptionSourceUrl": "https://leetcode.com/problems/min-cost-climbing-stairs/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= cost.length <= 1000",
+      "0 <= cost[i] <= 999"
+    ],
+    "examples": [
+      {
+        "input": "cost = [10,15,20]",
+        "output": "15",
+        "explanation": null
+      },
+      {
+        "input": "cost = [1,100,1,1,1,100,1,1,100,1]",
+        "output": "6",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def minCostClimbingStairs(self, cost: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minCostClimbingStairs(int[] cost) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var minCostClimbingStairs = function(cost) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minCostClimbingStairs(vector<int>& cost) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the minimum total cost needed to move beyond the final stair when starting at stair 0 or 1 and advancing one or two stairs at a time.",
+    "description": "Given an array `cost` of length 2 to 1000, where each value is between 0 and 999, you pay `cost[i]` whenever you step on stair `i`. You may begin at index 0 or 1, and after each payment move forward by one or two stairs. Return the minimum total cost required to reach the position immediately after the last stair."
+  },
+  "approaches": [
+    {
+      "id": "rolling-dynamic-programming",
+      "name": "Rolling Dynamic Programming",
+      "pattern": "Dynamic Programming",
+      "summary": "Track the minimum cost to reach the previous two positions, then use the cheaper one to compute the cost of each next position, including the position beyond the stairs. Time: The time complexity is O(n) because each stair is processed once. Space: The space complexity is O(1) because only two previous costs are retained.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Treat the position after the final stair as the destination.",
+        "Any position can be reached from either one or two positions behind it.",
+        "Choose the cheaper previous total and add the current stair's cost when the position is an actual stair.",
+        "The destination adds no stair cost, so its computed total is the answer."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each move has only two possible lengths.",
+          "The cheapest total at a position depends on two earlier positions.",
+          "Only the minimum cost is required, not the path."
+        ]
+      }
+    },
+    {
+      "id": "bottom-up-dynamic-programming",
+      "name": "Bottom-Up Dynamic Programming",
+      "pattern": "Dynamic Programming",
+      "summary": "Build an array where each entry stores the minimum cost to reach that position, using the best result from one or two positions earlier. Time: The time complexity is O(n) because the dynamic programming table is filled once from left to right. Space: The space complexity is O(n) because the table stores one result for every stair position and the destination.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Define a state for the minimum cost needed to reach each position.",
+        "Starting at stair 0 or 1 means reaching either initial position costs nothing before stepping there.",
+        "For each later position, take the smaller total from one or two positions behind and include the cost of the stair being entered.",
+        "Compute the destination without adding a stair cost."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for a minimum accumulated cost.",
+          "Later choices reuse optimal results from nearby earlier positions.",
+          "The movement rule creates a short, fixed dependency between states."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "climbing-stairs",
+        "title": "Climbing Stairs",
+        "difficulty": "Easy",
+        "reason": "Practice a related dynamic programming technique with a different task."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/min-cost-climbing-stairs/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

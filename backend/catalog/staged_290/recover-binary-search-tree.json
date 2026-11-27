@@ -1,0 +1,106 @@
+{
+  "slug": "recover-binary-search-tree",
+  "spec": {
+    "title": "Recover Binary Search Tree",
+    "difficulty": "Medium",
+    "leetcodeNumber": 99,
+    "descriptionSourceUrl": "https://leetcode.com/problems/recover-binary-search-tree/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": "Optional follow-up: restore the tree with O(1) auxiliary space.",
+    "constraints": [
+      "2 <= number of nodes <= 1000",
+      "-2^31 <= Node.val <= 2^31 - 1"
+    ],
+    "examples": [
+      {
+        "input": "root = [1,3,null,null,2]",
+        "output": "[3,1,null,null,2]",
+        "explanation": null
+      },
+      {
+        "input": "root = [3,1,4,null,null,2]",
+        "output": "[2,1,4,null,null,3]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def recoverTree(self, root: Optional[TreeNode]) -> None:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public void recoverTree(TreeNode root) {}\n}",
+      "javascript": "var recoverTree = function(root) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    void recoverTree(TreeNode* root) {}\n};"
+    },
+    "summary": "Restore a binary search tree by correcting the two swapped node values while preserving its structure.",
+    "description": "A binary search tree with 2 to 1000 nodes has exactly two node values swapped. Restore the BST without changing its structure; mutate the supplied tree and return no value. Each node value is between -2^31 and 2^31 - 1. An optional follow-up asks for O(1) auxiliary space."
+  },
+  "approaches": [
+    {
+      "id": "morris-inorder-traversal",
+      "name": "Morris Inorder Traversal",
+      "pattern": "Threaded Binary Tree Traversal",
+      "summary": "Traverse the tree in inorder using temporary threads, identify the two nodes responsible for ordering violations, then swap their values. Time: Time complexity is O(n) because every node and temporary thread is processed a constant number of times. Space: Auxiliary space is O(1) because traversal uses temporary tree links instead of a stack or recursion.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A valid BST produces values in increasing order during an inorder traversal.",
+        "The swapped values create one or two places where the current value is smaller than the previous value.",
+        "The first misplaced node comes from the first violation, while the second is updated at the final violation.",
+        "After traversal, swapping those two values restores the ordering without altering the structure."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The tree structure must remain unchanged.",
+          "Only two values are misplaced.",
+          "The follow-up explicitly requests constant auxiliary space."
+        ]
+      }
+    },
+    {
+      "id": "recursive-inorder-traversal",
+      "name": "Recursive Inorder Traversal",
+      "pattern": "Inorder Traversal with Previous Element",
+      "summary": "Perform a recursive inorder traversal, track the previously visited node to find ordering violations, and swap the two misplaced values afterward. Time: O(n). Space: O(h) for tree height h, which can be O(n) in a skewed tree. This accepted approach does not meet the optional O(1)-space follow-up.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Inorder traversal should encounter BST values in increasing order.",
+        "Compare each visited node with the node visited immediately before it.",
+        "Use the first and last detected violations to identify the swapped nodes.",
+        "Swap only their values so the original structure is preserved."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "BST ordering is exposed by inorder traversal.",
+          "Exactly two swapped values cause at most two ordering violations.",
+          "The node limit makes a standard recursive traversal practical."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "validate-binary-search-tree",
+        "title": "Validate Binary Search Tree",
+        "difficulty": "Medium",
+        "reason": "Practice a related threaded binary tree traversal technique with a different task."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/recover-binary-search-tree/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "slug": "spiral-matrix-ii",
+  "spec": {
+    "title": "Spiral Matrix II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 59,
+    "descriptionSourceUrl": "https://leetcode.com/problems/spiral-matrix-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 20"
+    ],
+    "examples": [
+      {
+        "input": "n = 3",
+        "output": "[[1,2,3],[8,9,4],[7,6,5]]",
+        "explanation": null
+      },
+      {
+        "input": "n = 1",
+        "output": "[[1]]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def generateMatrix(self, n: int) -> List[List[int]]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[][] generateMatrix(int n) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var generateMatrix = function(n) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> generateMatrix(int n) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Construct an n by n matrix filled with 1 through n squared in clockwise spiral order.",
+    "description": "Given an integer n with 1 <= n <= 20, create an n by n matrix containing every integer from 1 through n squared exactly once, arranged in clockwise spiral order."
+  },
+  "approaches": [
+    {
+      "id": "boundary-simulation",
+      "name": "Boundary Simulation",
+      "pattern": "Matrix Simulation",
+      "summary": "Maintain the unfilled top, bottom, left, and right boundaries, fill each exposed side clockwise, and shrink the boundaries after completing that side. Time: Time complexity is O(n²) because each of the n² cells is filled once. Space: Auxiliary space is O(1) because only boundary indices and the next value are stored, excluding the output matrix.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The matrix must contain exactly n² values, so each cell should be assigned once.",
+        "A clockwise layer consists of the top row, right column, bottom row, and left column.",
+        "After filling a side, move its boundary inward so later passes only visit empty cells.",
+        "Continue until the next value exceeds n²."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The output follows a clockwise perimeter pattern.",
+          "The matrix is square, so nested layers have the same shape.",
+          "Values increase consecutively as the spiral advances."
+        ]
+      }
+    },
+    {
+      "id": "direction-turning-simulation",
+      "name": "Direction-Turning Simulation",
+      "pattern": "Grid Simulation",
+      "summary": "Walk through the matrix in clockwise directions, placing consecutive values and turning right whenever the next cell is outside the matrix or already filled. Time: Time complexity is O(n²) because the walk assigns all n² cells exactly once. Space: Auxiliary space is O(1) because the output matrix also records which cells are filled, leaving only position and direction variables.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Begin at the top-left cell moving to the right.",
+        "Place the current value and examine the next cell in the current direction.",
+        "Turn clockwise when that next cell is invalid or already occupied.",
+        "Repeat until all integers from 1 through n² have been placed."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The spiral can be viewed as a path that repeatedly turns right.",
+          "Already filled cells naturally mark where the path must bend.",
+          "Each value corresponds to one step through the grid."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "spiral-matrix",
+        "title": "Spiral Matrix",
+        "difficulty": "Medium",
+        "reason": "Practice a related matrix simulation technique with a different task."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/spiral-matrix-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

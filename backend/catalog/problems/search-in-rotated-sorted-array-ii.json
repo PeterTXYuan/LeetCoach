@@ -1,0 +1,85 @@
+{
+  "slug": "search-in-rotated-sorted-array-ii",
+  "spec": {
+    "title": "Search in Rotated Sorted Array II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 81,
+    "descriptionSourceUrl": "https://leetcode.com/problems/search-in-rotated-sorted-array-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": "Reduce the overall operation count as much as possible; duplicates can force linear worst-case behavior.",
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 5000",
+      "-10^4 <= nums[i], target <= 10^4",
+      "nums is a nondecreasing array rotated at some pivot"
+    ],
+    "examples": [
+      {
+        "input": "nums = [2,5,6,0,0,1,2], target = 0",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "nums = [2,5,6,0,0,1,2], target = 3",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def search(self, nums: List[int], target: int) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean search(int[] nums, int target) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var search = function(nums, target) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool search(vector<int>& nums, int target) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether a target appears in a rotated nondecreasing array that may contain duplicates.",
+    "description": "Given an array `nums` that was nondecreasing before being rotated at an unknown pivot, return whether `target` occurs in it while minimizing operations as much as possible. Duplicate values are allowed. The constraints are `1 <= nums.length <= 5000`, `-10^4 <= nums[i], target <= 10^4`, and `nums` is a rotated nondecreasing array."
+  },
+  "approaches": [
+    {
+      "id": "duplicate-aware-binary-search",
+      "name": "Duplicate-Aware Binary Search",
+      "pattern": "Binary Search",
+      "summary": "Use binary search to identify a sorted half and discard the half that cannot contain the target; when equal boundary values hide which half is sorted, shrink a boundary until the ambiguity is removed. Time: The worst-case time is O(n) because duplicates can force the search boundary to shrink by only one position per iteration, although many inputs still allow halving the range. Space: The space complexity is O(1) because the search uses only a constant number of indices.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A rotation preserves sorted order within portions of the array, so compare the target with the middle value and the ordered portion around it.",
+        "If one side is clearly sorted, its endpoint values reveal whether the target could lie there.",
+        "When duplicate values make both sides indistinguishable, remove an equal boundary value without excluding a possible target.",
+        "Continue narrowing the candidate range until the target is found or no positions remain."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The input comes from a sorted array with one unknown rotation.",
+          "Duplicate values can make the rotation boundary ambiguous.",
+          "The request to reduce operations suggests exploiting the remaining sorted structure."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "search-in-rotated-sorted-array",
+        "title": "Search in Rotated Sorted Array",
+        "difficulty": "Medium",
+        "reason": "Practice a related binary search technique with a different task."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/search-in-rotated-sorted-array-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

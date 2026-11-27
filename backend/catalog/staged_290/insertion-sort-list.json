@@ -1,0 +1,84 @@
+{
+  "slug": "insertion-sort-list",
+  "spec": {
+    "title": "Insertion Sort List",
+    "difficulty": "Medium",
+    "leetcodeNumber": 147,
+    "descriptionSourceUrl": "https://leetcode.com/problems/insertion-sort-list/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= number of nodes <= 5000",
+      "-5000 <= Node.val <= 5000"
+    ],
+    "examples": [
+      {
+        "input": "head = [4,2,1,3]",
+        "output": "[1,2,3,4]",
+        "explanation": null
+      },
+      {
+        "input": "head = [-1,5,3,4,0]",
+        "output": "[-1,0,3,4,5]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def insertionSortList(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public ListNode insertionSortList(ListNode head) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var insertionSortList = function(head) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    ListNode* insertionSortList(ListNode* head) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Sort a singly linked list in ascending order by inserting its nodes one at a time into a growing sorted list.",
+    "description": "Given the head of a singly linked list containing 1 to 5000 nodes, where each value is between -5000 and 5000, sort the list in ascending order using insertion sort and return the resulting head. Consume the original nodes one at a time, inserting each node into its correct position in the growing sorted list."
+  },
+  "approaches": [
+    {
+      "id": "sorted-prefix-insertion",
+      "name": "Sorted Prefix Insertion",
+      "pattern": "Insertion Sort",
+      "summary": "Detach each node from the input and scan the growing sorted list to splice that node into the first position whose following value is greater. Time: The time complexity is O(n²) because finding an insertion position may scan the entire sorted portion for each node. Space: The auxiliary space complexity is O(1) because the existing nodes are relinked using only a constant number of pointers.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Treat the already-consumed nodes as a list that remains sorted.",
+        "For the next node, identify where its value belongs among those sorted nodes.",
+        "Relink the surrounding pointers to place the node there.",
+        "Repeat until every original node has joined the sorted list."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task explicitly requires insertion sort.",
+          "Nodes must be consumed one at a time.",
+          "A singly linked list supports insertion by changing links."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "sort-list",
+        "title": "Sort List",
+        "difficulty": "Medium",
+        "reason": "Practice a related insertion sort technique with a different task."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/insertion-sort-list/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "slug": "sum-root-to-leaf-numbers",
+  "spec": {
+    "title": "Sum Root to Leaf Numbers",
+    "difficulty": "Medium",
+    "leetcodeNumber": 129,
+    "descriptionSourceUrl": "https://leetcode.com/problems/sum-root-to-leaf-numbers/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= number of nodes <= 1000",
+      "0 <= Node.val <= 9",
+      "tree depth <= 10"
+    ],
+    "examples": [
+      {
+        "input": "root = [1,2,3]",
+        "output": "25",
+        "explanation": null
+      },
+      {
+        "input": "root = [4,9,0,5,1]",
+        "output": "1026",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def sumNumbers(self, root: Optional[TreeNode]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int sumNumbers(TreeNode root) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var sumNumbers = function(root) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int sumNumbers(TreeNode* root) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Sum the base-10 numbers represented by every root-to-leaf path in a digit-valued binary tree.",
+    "description": "Each root-to-leaf path forms a base-10 number whose digits are the node values in traversal order, with the root digit most significant. Return the sum of all such numbers. A leaf is a node with no children, and the result fits in a signed 32-bit integer. The tree has 1 to 1000 nodes, every node value is from 0 to 9, and its depth is at most 10."
+  },
+  "approaches": [
+    {
+      "id": "depth-first-place-value",
+      "name": "Depth-First Place Value Accumulation",
+      "pattern": "Tree DFS with path state",
+      "summary": "Traverse the tree while carrying the number formed so far, update it as current × 10 + node value, and add it to the total only at leaves. Time: Time complexity is O(n) because each of the n nodes is visited once. Space: Space complexity is O(h) for the recursion stack, where h is the tree height and is at most 10.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A path number can be built one digit at a time from the root downward.",
+        "Appending a digit d to a number x produces x × 10 + d.",
+        "Only a node with no children completes a number that should be added.",
+        "Sum the completed values returned from the left and right subtrees."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Root-to-leaf paths define independent values.",
+          "Each node contributes one decimal digit.",
+          "The small depth bounds the traversal stack."
+        ]
+      }
+    },
+    {
+      "id": "breadth-first-path-state",
+      "name": "Breadth-First Path State",
+      "pattern": "Tree BFS with accumulated state",
+      "summary": "Process nodes with a queue that stores each node alongside its accumulated path number, adding the value whenever a leaf is reached. Time: Time complexity is O(n) because every node enters and leaves the queue once. Space: Space complexity is O(w) for the queue, where w is the maximum number of nodes on any tree level.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Store the partial number together with each node.",
+        "Extend that number when moving to either child.",
+        "A leaf marks a complete root-to-leaf number.",
+        "Add every completed number to the running sum."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Path information must travel with each visited node.",
+          "Every root-to-leaf route contributes exactly once.",
+          "Level-order traversal can carry independent path states."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "path-sum-ii",
+        "title": "Path Sum II",
+        "difficulty": "Medium",
+        "reason": "Practice a related tree dfs with path state technique with a different task."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/sum-root-to-leaf-numbers/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

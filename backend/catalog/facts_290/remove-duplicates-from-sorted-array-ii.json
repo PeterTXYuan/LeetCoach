@@ -1,0 +1,56 @@
+{
+  "slug": "remove-duplicates-from-sorted-array-ii",
+  "spec": {
+    "title": "Remove Duplicates from Sorted Array II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 80,
+    "taskFacts": [
+      "Modify a nondecreasing array in place so each distinct value occurs at most twice while preserving order.",
+      "Return k and place the retained values in nums[0:k]; values after k are irrelevant."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": "Modify nums in-place using O(1) extra memory.",
+    "constraints": [
+      "1 <= nums.length <= 3 * 10^4",
+      "-10^4 <= nums[i] <= 10^4",
+      "nums is sorted in nondecreasing order"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,1,1,2,2,3]",
+        "output": "5, nums = [1,1,2,2,3,_]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [0,0,1,1,1,1,2,3,3]",
+        "output": "7, nums = [0,0,1,1,2,3,3,_,_]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def removeDuplicates(self, nums: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int removeDuplicates(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var removeDuplicates = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int removeDuplicates(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

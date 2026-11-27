@@ -1,0 +1,110 @@
+{
+  "slug": "length-of-last-word",
+  "spec": {
+    "title": "Length of Last Word",
+    "difficulty": "Easy",
+    "leetcodeNumber": 58,
+    "descriptionSourceUrl": "https://leetcode.com/problems/length-of-last-word/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 10^4",
+      "s contains only English letters and spaces",
+      "s contains at least one word"
+    ],
+    "examples": [
+      {
+        "input": "s = \"Hello World\"",
+        "output": "5",
+        "explanation": null
+      },
+      {
+        "input": "s = \"   fly me   to   the moon  \"",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "s = \"luffy is still joyboy\"",
+        "output": "6",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def lengthOfLastWord(self, s: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int lengthOfLastWord(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var lengthOfLastWord = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int lengthOfLastWord(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the number of characters in the final maximal run of non-space characters in a nonempty string of English letters and spaces that contains at least one word.",
+    "description": "Return the length of the final word, where a word is a maximal nonempty sequence of non-space characters. The string has length from 1 to 10^4, contains only English letters and spaces, and contains at least one word."
+  },
+  "approaches": [
+    {
+      "id": "reverse-scan",
+      "name": "Reverse Scan",
+      "pattern": "Linear scan",
+      "summary": "Scan from the end, first passing any trailing spaces and then counting characters until a space or the beginning is reached. Time: The time complexity is O(n) because the scan may inspect every character once. Space: The space complexity is O(1) because only an index and a counter are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The final word may be followed by spaces, so locate its last character first.",
+        "Once inside the final word, count consecutive non-space characters.",
+        "Stop at the preceding space or the start of the string."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Only the final word affects the answer.",
+          "Words are separated solely by spaces.",
+          "Trailing spaces may appear."
+        ]
+      }
+    },
+    {
+      "id": "forward-running-count",
+      "name": "Forward Running Count",
+      "pattern": "Linear scan",
+      "summary": "Scan left to right, resetting the current length after each space and increasing it for every letter, leaving the final word's length at the end. Time: The time complexity is O(n) because every character is examined once. Space: The space complexity is O(1) because only the current length is maintained.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Track the length of the word currently being visited.",
+        "A space ends that run, so reset the tracked length.",
+        "Because at least one word exists, the remaining count after the full scan is the final word's length."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The input is a single character sequence.",
+          "A word is defined by contiguous non-space characters.",
+          "Only a running length is needed."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": [
+      {
+        "slug": "reverse-words-in-a-string",
+        "title": "Reverse Words in a String",
+        "difficulty": "Medium",
+        "reason": "Practice a related linear scan technique with a different task."
+      }
+    ]
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/length-of-last-word/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

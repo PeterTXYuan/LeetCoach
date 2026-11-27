@@ -1,0 +1,55 @@
+{
+  "slug": "insertion-sort-list",
+  "spec": {
+    "title": "Insertion Sort List",
+    "difficulty": "Medium",
+    "leetcodeNumber": 147,
+    "taskFacts": [
+      "Sort a singly linked list in ascending order using insertion sort and return its head.",
+      "Consume nodes one at a time and insert each into its correct position in the growing sorted list."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/insertion-sort-list/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= number of nodes <= 5000",
+      "-5000 <= Node.val <= 5000"
+    ],
+    "examples": [
+      {
+        "input": "head = [4,2,1,3]",
+        "output": "[1,2,3,4]",
+        "explanation": null
+      },
+      {
+        "input": "head = [-1,5,3,4,0]",
+        "output": "[-1,0,3,4,5]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def insertionSortList(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public ListNode insertionSortList(ListNode head) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var insertionSortList = function(head) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    ListNode* insertionSortList(ListNode* head) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/insertion-sort-list/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

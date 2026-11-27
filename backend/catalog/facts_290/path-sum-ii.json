@@ -1,0 +1,61 @@
+{
+  "slug": "path-sum-ii",
+  "spec": {
+    "title": "Path Sum II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 113,
+    "taskFacts": [
+      "Return all root-to-leaf paths whose node values sum to targetSum.",
+      "Return each path as its ordered node values; a leaf has no children."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/path-sum-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= number of nodes <= 5000",
+      "-1000 <= Node.val <= 1000",
+      "-1000 <= targetSum <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "root = [5,4,8,11,null,13,4,7,2,null,null,5,1], targetSum = 22",
+        "output": "[[5,4,11,2],[5,8,4,5]]",
+        "explanation": null
+      },
+      {
+        "input": "root = [1,2,3], targetSum = 5",
+        "output": "[]",
+        "explanation": null
+      },
+      {
+        "input": "root = [1,2], targetSum = 0",
+        "output": "[]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def pathSum(self, root: Optional[TreeNode], targetSum: int) -> List[List[int]]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<List<Integer>> pathSum(TreeNode root, int targetSum) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var pathSum = function(root, targetSum) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> pathSum(TreeNode* root, int targetSum) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/path-sum-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

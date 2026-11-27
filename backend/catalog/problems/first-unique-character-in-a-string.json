@@ -1,0 +1,89 @@
+{
+  "slug": "first-unique-character-in-a-string",
+  "spec": {
+    "title": "First Unique Character in a String",
+    "difficulty": "Easy",
+    "leetcodeNumber": 387,
+    "descriptionSourceUrl": "https://leetcode.com/problems/first-unique-character-in-a-string/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 10^5",
+      "s contains only lowercase English letters"
+    ],
+    "examples": [
+      {
+        "input": "s = \"leetcode\"",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "s = \"loveleetcode\"",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "s = \"aabb\"",
+        "output": "-1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def firstUniqChar(self, s: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int firstUniqChar(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var firstUniqChar = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int firstUniqChar(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the earliest character that occurs exactly once, or return -1 if none exists.",
+    "description": "Given a string s containing only lowercase English letters, return the index of its first character that appears exactly once; return -1 if every character repeats. The string length is between 1 and 100,000."
+  },
+  "approaches": [
+    {
+      "id": "frequency-counting",
+      "name": "Frequency Counting",
+      "pattern": "Counting",
+      "summary": "Count every character’s occurrences, then scan the string from left to right and return the first index whose character has frequency one. Time: The time complexity is O(n) because the string is scanned twice. Space: The space complexity is O(1) because the frequency table has a fixed 26 entries.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A character is unique only when its total frequency is one.",
+        "The first scan can determine the frequency of every character.",
+        "A left-to-right second scan finds the earliest character with frequency one.",
+        "If no such character appears, return -1."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The answer depends on each character’s total frequency.",
+          "The earliest valid position must be preserved.",
+          "The alphabet contains only 26 possible characters."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Practice a related counting technique with a different task."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/first-unique-character-in-a-string/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

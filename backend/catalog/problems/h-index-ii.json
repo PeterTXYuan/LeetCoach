@@ -1,0 +1,85 @@
+{
+  "slug": "h-index-ii",
+  "spec": {
+    "title": "H-Index II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 275,
+    "descriptionSourceUrl": "https://leetcode.com/problems/h-index-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": "Use O(log n) runtime.",
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= citations.length <= 10^5",
+      "0 <= citations[i] <= 1000",
+      "citations is sorted in ascending order"
+    ],
+    "examples": [
+      {
+        "input": "citations = [0,1,3,5,6]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "citations = [1,2,100]",
+        "output": "2",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def hIndex(self, citations: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int hIndex(int[] citations) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var hIndex = function(citations) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int hIndex(vector<int>& citations) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the maximum number of papers whose citation counts are each at least that number.",
+    "description": "Given an array `citations` of nondecreasing citation counts, return the largest integer `h` such that at least `h` papers each have at least `h` citations. The array length is between 1 and 100,000, every citation count is between 0 and 1,000, and the array is sorted in ascending order. The solution must run in O(log n) time."
+  },
+  "approaches": [
+    {
+      "id": "binary-search-first-valid-index",
+      "name": "Binary Search for the First Valid Index",
+      "pattern": "Binary Search on a Monotonic Boundary",
+      "summary": "Binary-search for the leftmost index whose citation count is at least the number of papers from that index through the end, then return that suffix length. Time: The runtime is O(log n) because each comparison halves the remaining search range. Space: The space usage is O(1) because the iterative search uses only a fixed number of variables.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "At index `i`, exactly `n - i` papers remain in the suffix.",
+        "That suffix can support an h-index of `n - i` when `citations[i] >= n - i`.",
+        "This condition changes monotonically from false to true as the index increases, so binary search can find its first true position.",
+        "The number of papers in the suffix beginning at that position is the largest valid h-index."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The input is already sorted in ascending order.",
+          "The required O(log n) runtime points to binary search.",
+          "Validity changes at a single boundary between insufficient and sufficient citation counts."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "binary-search",
+        "title": "Binary Search",
+        "difficulty": "Easy",
+        "reason": "Practice a related binary search on a monotonic boundary technique with a different task."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/h-index-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "slug": "convert-sorted-list-to-binary-search-tree",
+  "spec": {
+    "title": "Convert Sorted List to Binary Search Tree",
+    "difficulty": "Medium",
+    "leetcodeNumber": 109,
+    "taskFacts": [
+      "Convert an ascending singly linked list into any height-balanced binary search tree containing the same values.",
+      "For every node in a height-balanced tree, the child subtree heights differ by at most one."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/convert-sorted-list-to-binary-search-tree/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= number of nodes <= 2 * 10^4",
+      "-10^5 <= Node.val <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "head = [-10,-3,0,5,9]",
+        "output": "[0,-3,9,-10,null,5]",
+        "explanation": null
+      },
+      {
+        "input": "head = []",
+        "output": "[]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def sortedListToBST(self, head: Optional[ListNode]) -> Optional[TreeNode]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public TreeNode sortedListToBST(ListNode head) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var sortedListToBST = function(head) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    TreeNode* sortedListToBST(ListNode* head) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/convert-sorted-list-to-binary-search-tree/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

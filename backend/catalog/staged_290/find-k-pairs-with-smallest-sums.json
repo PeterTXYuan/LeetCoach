@@ -1,0 +1,87 @@
+{
+  "slug": "find-k-pairs-with-smallest-sums",
+  "spec": {
+    "title": "Find K Pairs with Smallest Sums",
+    "difficulty": "Medium",
+    "leetcodeNumber": 373,
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-k-pairs-with-smallest-sums/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums1.length, nums2.length <= 10^5",
+      "-10^9 <= nums1[i], nums2[i] <= 10^9",
+      "both arrays are sorted in nondecreasing order",
+      "1 <= k <= 10^4",
+      "k <= nums1.length * nums2.length"
+    ],
+    "examples": [
+      {
+        "input": "nums1 = [1,7,11], nums2 = [2,4,6], k = 3",
+        "output": "[[1,2],[1,4],[1,6]]",
+        "explanation": null
+      },
+      {
+        "input": "nums1 = [1,1,2], nums2 = [1,2,3], k = 2",
+        "output": "[[1,1],[1,1]]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def kSmallestPairs(self, nums1: List[int], nums2: List[int], k: int) -> List[List[int]]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<List<Integer>> kSmallestPairs(int[] nums1, int[] nums2, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var kSmallestPairs = function(nums1, nums2, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> kSmallestPairs(vector<int>& nums1, vector<int>& nums2, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Return the k index-based cross-array pairs with the smallest sums.",
+    "description": "Given two nondecreasing integer arrays nums1 and nums2, choose one value from each array to form index-based pairs and return the k pairs with the smallest sums. Equal values at different indices represent distinct pairs and may therefore appear multiple times. Each array has between 1 and 10^5 elements, values range from -10^9 to 10^9, 1 <= k <= 10^4, and k does not exceed nums1.length * nums2.length."
+  },
+  "approaches": [
+    {
+      "id": "min-heap-row-frontier",
+      "name": "Min-Heap Row Frontier",
+      "pattern": "K-way merge",
+      "summary": "Treat the pairs using each nums1 index as a sorted row, keep the smallest unseen pair from each relevant row in a min-heap, and advance only the row whose pair is removed. Time: The time complexity is O(k log(min(nums1.length, k))) because at most k heap removals and insertions use a heap with at most min(nums1.length, k) entries. Space: The auxiliary space complexity is O(min(nums1.length, k)) for the heap, excluding the returned pairs.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "For a fixed value from nums1, pairing it with nums2 from left to right produces nondecreasing sums.",
+        "The complete set of pairs can therefore be viewed as multiple sorted rows that need to be merged.",
+        "Only the first unseen pair in each relevant row can be that row's next contribution to the answer.",
+        "After choosing the smallest frontier pair, reveal the following pair from the same row until k pairs have been selected."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Both input arrays are already sorted.",
+          "Only the first k results are needed, while the full pair grid may be enormous.",
+          "Repeated values at different indices must remain distinct."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": [
+      {
+        "slug": "merge-k-sorted-lists",
+        "title": "Merge k Sorted Lists",
+        "difficulty": "Hard",
+        "reason": "Practice a related k-way merge technique with a different task."
+      }
+    ]
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-k-pairs-with-smallest-sums/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

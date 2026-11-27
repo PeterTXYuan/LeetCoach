@@ -1,0 +1,110 @@
+{
+  "slug": "reverse-words-in-a-string",
+  "spec": {
+    "title": "Reverse Words in a String",
+    "difficulty": "Medium",
+    "leetcodeNumber": 151,
+    "descriptionSourceUrl": "https://leetcode.com/problems/reverse-words-in-a-string/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": "Optional follow-up: if strings are mutable, perform the transformation in-place using O(1) extra space.",
+    "constraints": [
+      "1 <= s.length <= 10^4",
+      "s contains English letters, digits, and spaces",
+      "s contains at least one word"
+    ],
+    "examples": [
+      {
+        "input": "s = \"the sky is blue\"",
+        "output": "\"blue is sky the\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"  hello world  \"",
+        "output": "\"world hello\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"a good   example\"",
+        "output": "\"example good a\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def reverseWords(self, s: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String reverseWords(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var reverseWords = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string reverseWords(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Reverse the order of all words while normalizing the spaces between them.",
+    "description": "Given a string containing English letters, digits, and spaces, return its words in reverse order, joined by exactly one space. Ignore leading and trailing spaces, and treat each run of non-space characters as one word while collapsing every run of spaces between words. The string length is between 1 and 10^4, inclusive, and the string contains at least one word. If strings are mutable, an optional follow-up is to perform the transformation in-place using O(1) extra space."
+  },
+  "approaches": [
+    {
+      "id": "split-reverse-join",
+      "name": "Split, Reverse, and Join",
+      "pattern": "String parsing",
+      "summary": "Extract the words while ignoring extra spaces, reverse their order, and join them with one space. Time: The time complexity is O(n) because parsing, reversing, and joining process O(n) total characters. Space: The space complexity is O(n) because the extracted words and result contain O(n) characters.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Extra spaces do not belong in the result, so focus only on runs of non-space characters.",
+        "Collect those runs as words in their original order.",
+        "Reverse the word sequence and place one space between adjacent words."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The output reverses words, not characters.",
+          "Whitespace must be normalized.",
+          "The result size is linear in the input size."
+        ]
+      }
+    },
+    {
+      "id": "normalize-and-reverse-in-place",
+      "name": "Normalize and Reverse In Place",
+      "pattern": "In-place string manipulation",
+      "summary": "In a mutable character sequence, compact the words with single separators, reverse the compacted sequence, and then reverse each word to restore its characters. Time: The time complexity is O(n) because compaction and the reversal passes each scan at most O(n) characters. Space: The extra space complexity is O(1) because all transformations occur within the mutable input using only constant auxiliary storage.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "First remove unnecessary spaces while retaining each word's characters.",
+        "Reversing the entire normalized sequence puts the words in the required order but reverses their characters.",
+        "Reverse each individual word so its characters become correct again."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The follow-up explicitly asks for mutable in-place transformation.",
+          "Several reversals can reorder blocks without extra storage.",
+          "Space normalization can be done by compacting characters."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "length-of-last-word",
+        "title": "Length of Last Word",
+        "difficulty": "Easy",
+        "reason": "Practice a related string parsing technique with a different task."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/reverse-words-in-a-string/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

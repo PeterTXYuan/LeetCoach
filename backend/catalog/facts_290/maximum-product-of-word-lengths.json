@@ -1,0 +1,61 @@
+{
+  "slug": "maximum-product-of-word-lengths",
+  "spec": {
+    "title": "Maximum Product of Word Lengths",
+    "difficulty": "Medium",
+    "leetcodeNumber": 318,
+    "taskFacts": [
+      "Return the largest product of lengths of two words that share no lowercase letter.",
+      "Return zero when every pair shares at least one letter."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-product-of-word-lengths/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= words.length <= 1000",
+      "1 <= words[i].length <= 1000",
+      "words[i] contains only lowercase English letters"
+    ],
+    "examples": [
+      {
+        "input": "words = [\"abcw\",\"baz\",\"foo\",\"bar\",\"xtfn\",\"abcdef\"]",
+        "output": "16",
+        "explanation": null
+      },
+      {
+        "input": "words = [\"a\",\"ab\",\"abc\",\"d\",\"cd\",\"bcd\",\"abcd\"]",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "words = [\"a\",\"aa\",\"aaa\",\"aaaa\"]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxProduct(self, words: List[str]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxProduct(String[] words) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maxProduct = function(words) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxProduct(vector<string>& words) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-product-of-word-lengths/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

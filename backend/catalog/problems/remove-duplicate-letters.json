@@ -1,0 +1,84 @@
+{
+  "slug": "remove-duplicate-letters",
+  "spec": {
+    "title": "Remove Duplicate Letters",
+    "difficulty": "Medium",
+    "leetcodeNumber": 316,
+    "descriptionSourceUrl": "https://leetcode.com/problems/remove-duplicate-letters/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 10^4",
+      "s contains only lowercase English letters"
+    ],
+    "examples": [
+      {
+        "input": "s = \"bcabc\"",
+        "output": "\"abc\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"cbacdcbc\"",
+        "output": "\"acdb\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def removeDuplicateLetters(self, s: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String removeDuplicateLetters(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var removeDuplicateLetters = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string removeDuplicateLetters(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the lexicographically smallest subsequence that contains each distinct letter of the input exactly once.",
+    "description": "Given a string s of 1 to 10^4 lowercase English letters, return a subsequence containing every distinct letter present in s exactly once; among all valid subsequences, return the lexicographically smallest one."
+  },
+  "approaches": [
+    {
+      "id": "greedy-monotonic-stack",
+      "name": "Greedy Monotonic Stack",
+      "pattern": "Greedy monotonic stack",
+      "summary": "Track each letter’s remaining occurrences and build the answer with a stack, removing a larger trailing letter only when it appears again later, while skipping letters already selected. Time: The time complexity is O(n) because each character is pushed and removed at most once. Space: The auxiliary space complexity is O(1) because the stack and tracking arrays contain at most 26 lowercase letters.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A selected letter must not be added again, since every distinct letter must appear exactly once.",
+        "A larger letter at the end of the current answer can be removed when the current letter is smaller and the removed letter still occurs later.",
+        "Repeatedly making that safe removal keeps the prefix as small as possible without losing any required letter.",
+        "After processing the whole string, the stack contains one copy of every distinct letter in the desired order."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The answer must be a subsequence rather than a rearrangement.",
+          "Every distinct letter is required exactly once.",
+          "Lexicographic minimization allows a choice only when a displaced letter remains available later."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "largest-number",
+        "title": "Largest Number",
+        "difficulty": "Medium",
+        "reason": "Both problems use a global ordering rule to make a greedy string or sequence choice."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/remove-duplicate-letters/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

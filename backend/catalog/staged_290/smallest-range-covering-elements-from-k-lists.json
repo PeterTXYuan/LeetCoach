@@ -1,0 +1,108 @@
+{
+  "slug": "smallest-range-covering-elements-from-k-lists",
+  "spec": {
+    "title": "Smallest Range Covering Elements from K Lists",
+    "difficulty": "Hard",
+    "leetcodeNumber": 632,
+    "descriptionSourceUrl": "https://leetcode.com/problems/smallest-range-covering-elements-from-k-lists/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 3500",
+      "1 <= nums[i].length <= 50",
+      "-10^5 <= nums[i][j] <= 10^5",
+      "each list is sorted in nondecreasing order"
+    ],
+    "examples": [
+      {
+        "input": "nums = [[4,10,15,24,26],[0,9,12,20],[5,18,22,30]]",
+        "output": "[20,24]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [[1,2,3],[1,2,3],[1,2,3]]",
+        "output": "[1,1]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def smallestRange(self, nums: List[List[int]]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] smallestRange(List<List<Integer>> nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var smallestRange = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> smallestRange(vector<vector<int>>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the narrowest inclusive range that contains a value from every sorted list.",
+    "description": "Given k nondecreasing integer lists, return an inclusive range [left, right] containing at least one value from every list. Minimize right - left, and if multiple ranges have the same width, choose the one with the smaller left endpoint. There are 1 to 3500 lists, each list contains 1 to 50 integers, and every integer is between -10^5 and 10^5."
+  },
+  "approaches": [
+    {
+      "id": "min-heap-frontier",
+      "name": "Min-Heap Frontier",
+      "pattern": "K-way merge",
+      "summary": "Keep one current value from each list in a min-heap, track the largest current value, and repeatedly advance the list contributing the smallest value while updating the best range. Time: Time complexity is O(N log k), where N is the total number of values, because each processed value causes at most one heap removal and insertion. Space: Space complexity is O(k) because the heap stores at most one current value from each list.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A valid range needs one representative value from every list.",
+        "The current representatives define a range whose endpoints are their minimum and maximum.",
+        "To make that range narrower, only the list providing the minimum can be advanced.",
+        "Once that list is exhausted, no later range can still cover every list."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The input consists of multiple sorted lists.",
+          "The answer must cover every list at least once.",
+          "Only the smallest current value limits improvement."
+        ]
+      }
+    },
+    {
+      "id": "sorted-window",
+      "name": "Sorted Labeled Window",
+      "pattern": "Sliding window",
+      "summary": "Label every value by its source list, sort all labeled values, and shrink a sliding window whenever it contains values from all k lists. Time: Time complexity is O(N log N) because all N labeled values are sorted before a linear window scan. Space: Space complexity is O(N + k) for the labeled values and the per-list frequency counts.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "After global sorting, any candidate range corresponds to a contiguous segment of values.",
+        "A segment is valid when its labels include every source list.",
+        "Expanding gains missing labels, while shrinking removes unnecessary values from the left.",
+        "Compare valid ranges by width first and left endpoint second."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Values can be tagged by which list they came from.",
+          "The goal asks for a smallest interval satisfying a coverage condition.",
+          "Sorted values make interval candidates contiguous."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "merge-k-sorted-lists",
+        "title": "Merge k Sorted Lists",
+        "difficulty": "Hard",
+        "reason": "Practice a related k-way merge technique with a different task."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/smallest-range-covering-elements-from-k-lists/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

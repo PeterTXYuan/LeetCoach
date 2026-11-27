@@ -1,0 +1,62 @@
+{
+  "slug": "basic-calculator",
+  "spec": {
+    "title": "Basic Calculator",
+    "difficulty": "Hard",
+    "leetcodeNumber": 224,
+    "taskFacts": [
+      "Evaluate a valid expression containing nonnegative decimal integers, spaces, parentheses, plus, and minus.",
+      "Minus may be unary but plus may not; do not call eval or any built-in expression evaluator, and every intermediate fits a signed 32-bit integer."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/basic-calculator/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 3 * 10^5",
+      "s contains digits, '+', '-', '(', ')', and spaces",
+      "s is valid with no consecutive operators",
+      "all numbers and intermediate results fit signed 32-bit integers"
+    ],
+    "examples": [
+      {
+        "input": "s = \"1 + 1\"",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "s = \" 2-1 + 2 \"",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "s = \"(1+(4+5+2)-3)+(6+8)\"",
+        "output": "23",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def calculate(self, s: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int calculate(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var calculate = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int calculate(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/basic-calculator/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

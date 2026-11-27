@@ -1,0 +1,110 @@
+{
+  "slug": "integer-to-roman",
+  "spec": {
+    "title": "Integer to Roman",
+    "difficulty": "Medium",
+    "leetcodeNumber": 12,
+    "descriptionSourceUrl": "https://leetcode.com/problems/integer-to-roman/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= num <= 3999"
+    ],
+    "examples": [
+      {
+        "input": "num = 3749",
+        "output": "\"MMMDCCXLIX\"",
+        "explanation": null
+      },
+      {
+        "input": "num = 58",
+        "output": "\"LVIII\"",
+        "explanation": null
+      },
+      {
+        "input": "num = 1994",
+        "output": "\"MCMXCIV\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def intToRoman(self, num: int) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String intToRoman(int num) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var intToRoman = function(num) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string intToRoman(int num) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Convert a bounded positive integer into its conventional Roman numeral form.",
+    "description": "Given an integer from 1 through 3999, return its Roman numeral representation using the normal repetition rules for I, X, C, and M and the six subtractive pairs IV, IX, XL, XC, CD, and CM."
+  },
+  "approaches": [
+    {
+      "id": "greedy-value-symbol-pairs",
+      "name": "Greedy Value-Symbol Pairs",
+      "pattern": "Greedy",
+      "summary": "Process Roman values from largest to smallest, repeatedly appending each matching symbol and subtracting its value, with subtractive pairs included as single entries. Time: Time complexity is O(1) because the input range bounds both the number of value checks and the output length. Space: Space complexity is O(1) because the value-symbol table and resulting numeral have bounded size.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Treat every subtractive pair as one Roman token with its own value.",
+        "Consider tokens from the greatest value down so each choice consumes as much of the remaining number as possible.",
+        "Append a token while its value fits, subtracting that value each time.",
+        "Stop when the remaining value becomes zero."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The numeral system uses a fixed set of value-symbol combinations.",
+          "Larger Roman values normally appear before smaller ones.",
+          "The six subtractive forms behave like indivisible values."
+        ]
+      }
+    },
+    {
+      "id": "place-value-lookup",
+      "name": "Place-Value Lookup",
+      "pattern": "Lookup Table",
+      "summary": "Split the number into thousands, hundreds, tens, and ones, then concatenate the precomputed Roman representation for each place. Time: Time complexity is O(1) because there are exactly four decimal places within the allowed range. Space: Space complexity is O(1) because the lookup tables and output length are bounded.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Roman notation for each decimal place has only ten possible digit patterns.",
+        "Separate the number into its thousands, hundreds, tens, and ones digits.",
+        "Find the Roman fragment associated with each digit at its place.",
+        "Join the four fragments from highest place to lowest place."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The maximum value has only four decimal places.",
+          "Each place follows a small repeating Roman pattern.",
+          "Subtractive cases occur independently within hundreds, tens, and ones."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "roman-to-integer",
+        "title": "Roman to Integer",
+        "difficulty": "Easy",
+        "reason": "Practice a related greedy technique with a different task."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/integer-to-roman/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

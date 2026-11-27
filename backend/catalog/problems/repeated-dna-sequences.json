@@ -1,0 +1,106 @@
+{
+  "slug": "repeated-dna-sequences",
+  "spec": {
+    "title": "Repeated DNA Sequences",
+    "difficulty": "Medium",
+    "leetcodeNumber": 187,
+    "descriptionSourceUrl": "https://leetcode.com/problems/repeated-dna-sequences/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 10^5",
+      "s contains only A, C, G, and T"
+    ],
+    "examples": [
+      {
+        "input": "s = \"AAAAACCCCCAAAAACCCCCCAAAAAGGGTTT\"",
+        "output": "[\"AAAAACCCCC\",\"CCCCCAAAAA\"]",
+        "explanation": null
+      },
+      {
+        "input": "s = \"AAAAAAAAAAAAA\"",
+        "output": "[\"AAAAAAAAAA\"]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findRepeatedDnaSequences(self, s: str) -> List[str]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<String> findRepeatedDnaSequences(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findRepeatedDnaSequences = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<string> findRepeatedDnaSequences(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find all distinct length-10 DNA substrings that appear at least twice.",
+    "description": "Given a DNA string containing only A, C, G, and T, return every substring of length 10 that occurs more than once. Include each repeated substring exactly once; the answer may be in any order."
+  },
+  "approaches": [
+    {
+      "id": "sliding-window-hash-sets",
+      "name": "Sliding Window with Hash Sets",
+      "pattern": "Sliding Window",
+      "summary": "Scan every length-10 window, storing first occurrences in one set and adding later occurrences to a result set for automatic deduplication. Time: Time complexity is O(n) because each of the O(n) fixed-length windows is processed once. Space: Space complexity is O(n) because the sets may store O(n) distinct length-10 sequences.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A repeated sequence must be one of the string's contiguous windows of length 10.",
+        "Move a fixed-size window across the string so every candidate is considered.",
+        "Record windows already seen, and place a window in the answer set when it appears again.",
+        "Return the answer set in any order."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The target substring length is fixed at 10.",
+          "Only duplicate substrings matter.",
+          "Each repeated sequence must appear once in the answer."
+        ]
+      }
+    },
+    {
+      "id": "two-bit-rolling-code",
+      "name": "Two-Bit Rolling Code",
+      "pattern": "Rolling Hash",
+      "summary": "Encode each DNA character with two bits and update a rolling 20-bit value for every length-10 window, using sets of codes to detect and deduplicate repeats. Time: Time complexity is O(n) because each character enters the rolling code once and each completed window is checked in constant time. Space: Space complexity is O(n) because the stored window codes can grow linearly with the number of distinct windows.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Four possible DNA characters fit into two bits each, so a length-10 sequence fits into 20 bits.",
+        "Build each next window code by discarding the oldest character's bits and appending the newest character's bits.",
+        "Track codes seen before and collect any code encountered again.",
+        "Decode the collected codes, or retain their corresponding substrings, for the result."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The alphabet has exactly four symbols.",
+          "Every candidate has the same small length.",
+          "Overlapping windows invite a rolling representation."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "find-all-anagrams-in-a-string",
+        "title": "Find All Anagrams in a String",
+        "difficulty": "Medium",
+        "reason": "Practice a related sliding window technique with a different task."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/repeated-dna-sequences/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

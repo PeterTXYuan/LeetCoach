@@ -1,0 +1,106 @@
+{
+  "slug": "candy",
+  "spec": {
+    "title": "Candy",
+    "difficulty": "Hard",
+    "leetcodeNumber": 135,
+    "descriptionSourceUrl": "https://leetcode.com/problems/candy/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= ratings.length <= 2 * 10^4",
+      "0 <= ratings[i] <= 2 * 10^4"
+    ],
+    "examples": [
+      {
+        "input": "ratings = [1,0,2]",
+        "output": "5",
+        "explanation": null
+      },
+      {
+        "input": "ratings = [1,2,2]",
+        "output": "4",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def candy(self, ratings: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int candy(int[] ratings) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var candy = function(ratings) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int candy(vector<int>& ratings) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the minimum total candies that satisfies all rating comparisons between neighboring children.",
+    "description": "Each child stands in a line and must receive at least one candy. For every adjacent pair with different ratings, the child with the higher rating must receive more candy than the other child. Return the minimum possible total number of candies."
+  },
+  "approaches": [
+    {
+      "id": "two-direction-greedy",
+      "name": "Two-Direction Greedy",
+      "pattern": "Greedy",
+      "summary": "Record the candies required by increasing ratings from each direction, then give each child the larger of the two requirements. Time: The time complexity is O(n) because the ratings are scanned a constant number of times. Space: The space complexity is O(n) because an array stores one directional requirement for every child.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A child needs extra candies only when their rating is higher than an adjacent rating.",
+        "A left-to-right pass handles comparisons with the child on the left.",
+        "A right-to-left pass handles comparisons with the child on the right.",
+        "Taking the larger requirement at each position satisfies both sides without unnecessary candies."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Only adjacent children constrain one another.",
+          "Every child has a minimum allocation of one.",
+          "Each position may need to satisfy conditions from both directions."
+        ]
+      }
+    },
+    {
+      "id": "mountain-slope-greedy",
+      "name": "Mountain-Slope Greedy",
+      "pattern": "Greedy",
+      "summary": "Process each rising and falling rating slope as a mountain, summing the needed sequences while counting its peak only at the larger required height. Time: The time complexity is O(n) because each rating is processed once while tracking slope lengths. Space: The space complexity is O(1) because only counters for the current mountain and total are stored.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Increasing ratings require progressively larger candy counts.",
+        "Decreasing ratings create the same progression when viewed from the opposite direction.",
+        "A peak belongs to both slopes, so its candy count must satisfy the longer slope without being counted twice.",
+        "Equal neighboring ratings end the current mountain because neither child must exceed the other."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The rules depend on local increases, decreases, and ties.",
+          "Monotonic stretches form natural slopes around peaks.",
+          "Only the minimum total is needed, not the individual allocation."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "assign-cookies",
+        "title": "Assign Cookies",
+        "difficulty": "Easy",
+        "reason": "Practice a related greedy technique with a different task."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/candy/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

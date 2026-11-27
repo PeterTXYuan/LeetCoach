@@ -1,0 +1,59 @@
+{
+  "slug": "count-of-smaller-numbers-after-self",
+  "spec": {
+    "title": "Count of Smaller Numbers After Self",
+    "difficulty": "Hard",
+    "leetcodeNumber": 315,
+    "taskFacts": [
+      "For each array position, count values strictly smaller than nums[i] that occur to its right and return all counts."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-of-smaller-numbers-after-self/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 10^5",
+      "-10^4 <= nums[i] <= 10^4"
+    ],
+    "examples": [
+      {
+        "input": "nums = [5,2,6,1]",
+        "output": "[2,1,1,0]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [-1]",
+        "output": "[0]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [-1,-1]",
+        "output": "[0,0]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def countSmaller(self, nums: List[int]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<Integer> countSmaller(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var countSmaller = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> countSmaller(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-of-smaller-numbers-after-self/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

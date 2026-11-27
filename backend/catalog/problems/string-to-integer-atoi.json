@@ -1,0 +1,99 @@
+{
+  "slug": "string-to-integer-atoi",
+  "spec": {
+    "title": "String to Integer (atoi)",
+    "difficulty": "Medium",
+    "leetcodeNumber": 8,
+    "descriptionSourceUrl": "https://leetcode.com/problems/string-to-integer-atoi/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= s.length <= 200",
+      "s contains English letters, digits, space, '+', '-', and '.'"
+    ],
+    "examples": [
+      {
+        "input": "s = \"42\"",
+        "output": "42",
+        "explanation": null
+      },
+      {
+        "input": "s = \"   -042\"",
+        "output": "-42",
+        "explanation": null
+      },
+      {
+        "input": "s = \"1337c0d3\"",
+        "output": "1337",
+        "explanation": null
+      },
+      {
+        "input": "s = \"0-1\"",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "s = \"words and 987\"",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def myAtoi(self, s: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int myAtoi(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var myAtoi = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int myAtoi(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Parse the valid numeric prefix of a string into a signed 32-bit integer, clamping values outside the allowed range.",
+    "description": "Skip all leading spaces, then read at most one optional '+' or '-' sign followed by consecutive decimal digits. Stop when the first non-digit is reached. Return 0 if no digits are read, and clamp the result to the signed 32-bit range."
+  },
+  "approaches": [
+    {
+      "id": "single-pass-parser",
+      "name": "Single-Pass Parser",
+      "pattern": "String Parsing",
+      "summary": "Scan the string from left to right, handling leading spaces and an optional sign before accumulating consecutive digits while checking the signed 32-bit bounds. Time: Time complexity is O(n) because each relevant character is examined at most once. Space: Space complexity is O(1) because only an index, sign, and numeric accumulator are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Ignore leading spaces so parsing begins at the first meaningful character.",
+        "Record one optional sign before looking for digits.",
+        "Build the value from consecutive digits and stop at the first other character.",
+        "Return zero if no digit was found, otherwise apply the sign and clamp to the signed 32-bit range."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Only a prefix of the string can form the number.",
+          "The parsing stages have a fixed order: spaces, sign, then digits.",
+          "The result has explicit signed 32-bit limits."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "compare-version-numbers",
+        "title": "Compare Version Numbers",
+        "difficulty": "Medium",
+        "reason": "Practice a related string parsing technique with a different task."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/string-to-integer-atoi/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

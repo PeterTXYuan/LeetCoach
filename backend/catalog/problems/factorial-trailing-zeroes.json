@@ -1,0 +1,108 @@
+{
+  "slug": "factorial-trailing-zeroes",
+  "spec": {
+    "title": "Factorial Trailing Zeroes",
+    "difficulty": "Medium",
+    "leetcodeNumber": 172,
+    "descriptionSourceUrl": "https://leetcode.com/problems/factorial-trailing-zeroes/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": "Optional follow-up: solve in logarithmic time.",
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= n <= 10^4"
+    ],
+    "examples": [
+      {
+        "input": "n = 3",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "n = 5",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "n = 0",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def trailingZeroes(self, n: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int trailingZeroes(int n) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var trailingZeroes = function(n) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int trailingZeroes(int n) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count how many zeros appear at the end of the decimal representation of n!.",
+    "description": "Given an integer n with 0 <= n <= 10^4, return the number of decimal trailing zeros in n factorial, where 0! = 1."
+  },
+  "approaches": [
+    {
+      "id": "count-factors-of-five",
+      "name": "Count Factors of Five",
+      "pattern": "Mathematics",
+      "summary": "Count multiples of 5, 25, 125, and higher powers of 5, adding each power’s contribution until it exceeds n. Time: The time complexity is O(log n) because the divisor grows by a factor of 5 each iteration. Space: The space complexity is O(1) because only a few numeric variables are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A trailing zero is created by a factor pair of 2 and 5.",
+        "Factorials contain more factors of 2 than factors of 5, so only the factors of 5 need to be counted.",
+        "Multiples of higher powers of 5 contribute additional factors, so add floor(n / 5), floor(n / 25), and so on."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks about trailing zeros of a factorial.",
+          "Trailing decimal zeros correspond to factors of 10.",
+          "The logarithmic-time follow-up suggests counting powers of 5."
+        ]
+      }
+    },
+    {
+      "id": "factor-each-term",
+      "name": "Factor Each Term",
+      "pattern": "Brute Force",
+      "summary": "Inspect every integer from 1 through n and repeatedly divide out factors of 5, accumulating how many are found. Time: O(n log n) because up to n values are checked and each may be divided repeatedly. Space: O(1). This accepted baseline does not meet the optional logarithmic-time follow-up.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Each factor of 5 in the factorial can pair with an available factor of 2 to create a trailing zero.",
+        "Visit every factor included in n! and count how many times it is divisible by 5.",
+        "Return the accumulated number of factors of 5."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The input bound permits direct inspection of all factors.",
+          "The factorial itself is too large to construct safely.",
+          "Trailing zeros can be counted through prime factors."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "happy-number",
+        "title": "Happy Number",
+        "difficulty": "Easy",
+        "reason": "Both problems reduce an integer process to its mathematical structure."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/factorial-trailing-zeroes/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

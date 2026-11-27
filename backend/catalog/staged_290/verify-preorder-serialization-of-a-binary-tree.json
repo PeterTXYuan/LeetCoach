@@ -1,0 +1,111 @@
+{
+  "slug": "verify-preorder-serialization-of-a-binary-tree",
+  "spec": {
+    "title": "Verify Preorder Serialization of a Binary Tree",
+    "difficulty": "Medium",
+    "leetcodeNumber": 331,
+    "descriptionSourceUrl": "https://leetcode.com/problems/verify-preorder-serialization-of-a-binary-tree/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= preorder.length <= 10^4",
+      "tokens are integers from 0 through 100 or #, separated by commas"
+    ],
+    "examples": [
+      {
+        "input": "preorder = \"9,3,4,#,#,1,#,#,2,#,6,#,#\"",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "preorder = \"1,#\"",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "preorder = \"9,#,#,1\"",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def isValidSerialization(self, preorder: str) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean isValidSerialization(String preorder) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var isValidSerialization = function(preorder) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool isValidSerialization(string preorder) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Check whether every token fits into one complete preorder-encoded binary tree without constructing the tree.",
+    "description": "Given a validly tokenized, comma-separated preorder string, determine whether it represents exactly one binary tree. Every token is either an integer from 0 through 100 or `#` for a null child. Reconstructing the tree is forbidden. The string length is between 1 and 10^4 characters."
+  },
+  "approaches": [
+    {
+      "id": "available-child-slots",
+      "name": "Available Child Slots",
+      "pattern": "Tree Serialization / Slot Counting",
+      "summary": "Start with one slot for the root; every token consumes one slot, and each integer token creates two new child slots. The serialization is valid exactly when slots never become negative and equal zero after the final token. Time: Time is O(n) because the serialization is scanned once. Space: Auxiliary space is O(1) beyond tokenization because only the slot count is stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A tree begins with one open position for its root.",
+        "Every token must occupy one currently open position.",
+        "A null token adds nothing, while an integer node opens two child positions.",
+        "Reject an early slot deficit and accept only if no positions remain at the end."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Preorder includes explicit null markers.",
+          "Each non-null binary-tree node always contributes two child positions.",
+          "Validity depends on structural balance, not node values."
+        ]
+      }
+    },
+    {
+      "id": "completed-subtree-reduction",
+      "name": "Completed Subtree Reduction",
+      "pattern": "Stack / Subtree Reduction",
+      "summary": "Process tokens with a stack and repeatedly replace the suffix consisting of an integer followed by two completed subtrees with one `#`; the serialization is valid only if the final stack contains exactly one `#`. Time: Time is O(n) because each token is pushed once and removed at most once during reductions. Space: Space is O(n) because the stack may retain all tokens before reductions occur.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "A leaf subtree has an integer root and two null children.",
+        "Once both child subtrees are complete, their parent subtree is also complete.",
+        "Represent each completed subtree by one `#` and continue reducing outward.",
+        "The entire input is valid only when it reduces to one completed tree."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Explicit nulls reveal when a subtree finishes.",
+          "The preorder sequence can be validated without storing tree nodes.",
+          "Nested completed subtrees suggest stack-based reduction."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": [
+      {
+        "slug": "serialize-and-deserialize-binary-tree",
+        "title": "Serialize and Deserialize Binary Tree",
+        "difficulty": "Hard",
+        "reason": "Practice a related tree serialization / slot counting technique with a different task."
+      }
+    ]
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/verify-preorder-serialization-of-a-binary-tree/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

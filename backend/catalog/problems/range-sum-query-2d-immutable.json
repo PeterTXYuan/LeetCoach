@@ -1,0 +1,82 @@
+{
+  "slug": "range-sum-query-2d-immutable",
+  "spec": {
+    "title": "Range Sum Query 2D - Immutable",
+    "difficulty": "Medium",
+    "leetcodeNumber": 304,
+    "descriptionSourceUrl": "https://leetcode.com/problems/range-sum-query-2d-immutable/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": "Each sumRegion call must run in O(1) time.",
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= matrix rows, columns <= 200",
+      "-10^4 <= matrix[i][j] <= 10^4",
+      "0 <= row1 <= row2 < rows",
+      "0 <= col1 <= col2 < columns",
+      "at most 10^4 sumRegion calls"
+    ],
+    "examples": [
+      {
+        "input": "operations = [\"NumMatrix\",\"sumRegion\",\"sumRegion\",\"sumRegion\"], arguments = [[[[3,0,1,4,2],[5,6,3,2,1],[1,2,0,1,5],[4,1,0,1,7],[1,0,3,0,5]]],[2,1,4,3],[1,1,2,2],[1,2,2,4]]",
+        "output": "[null,8,11,12]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List\n\nclass NumMatrix:\n    def __init__(self, matrix: List[List[int]]):\n        pass\n\n    def sumRegion(self, row1: int, col1: int, row2: int, col2: int) -> int:\n        pass",
+      "java": "class NumMatrix {\n    public NumMatrix(int[][] matrix) {\n    }\n\n    public int sumRegion(int row1, int col1, int row2, int col2) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var NumMatrix = function(matrix) {\n};\n\nNumMatrix.prototype.sumRegion = function(row1, col1, row2, col2) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass NumMatrix {\npublic:\n    NumMatrix(vector<vector<int>>& matrix) {\n    }\n\n    int sumRegion(int row1, int col1, int row2, int col2) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Build an immutable 2D range-sum structure that answers inclusive rectangle-sum queries in constant time.",
+    "description": "Implement `NumMatrix(matrix)` for a matrix with 1 to 200 rows and columns, where each value is between -10^4 and 10^4. Implement `sumRegion(row1, col1, row2, col2)` to return the sum of the inclusive rectangle whose upper-left corner is `(row1, col1)` and lower-right corner is `(row2, col2)`. Query coordinates satisfy `0 <= row1 <= row2 < rows` and `0 <= col1 <= col2 < columns`. The matrix is immutable after construction, there are at most 10^4 queries, and every `sumRegion` call must run in O(1) time."
+  },
+  "approaches": [
+    {
+      "id": "two-dimensional-prefix-sums",
+      "name": "Two-Dimensional Prefix Sums",
+      "pattern": "2D Prefix Sum",
+      "summary": "Precompute the sum of every rectangle from the matrix origin, then combine four prefix values to obtain any requested rectangle while correcting overlap. Time: Construction takes O(rows * columns) time, and each `sumRegion` call takes O(1) time because it uses a fixed number of prefix-table lookups. Space: The prefix table uses O(rows * columns) extra space to store one cumulative value per matrix position, plus a padded boundary.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Many queries target the same immutable matrix, so work can be moved into construction.",
+        "Represent each position by the sum of the rectangle extending from the matrix origin to that position.",
+        "Express a requested rectangle as one large prefix rectangle minus the regions above and to the left.",
+        "Add back the upper-left overlap because it was subtracted twice."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The matrix never changes after construction.",
+          "There can be many rectangle-sum queries.",
+          "Each query is required to run in constant time."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "range-sum-query-immutable",
+        "title": "Range Sum Query - Immutable",
+        "difficulty": "Easy",
+        "reason": "Practice a related 2d prefix sum technique with a different task."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/range-sum-query-2d-immutable/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

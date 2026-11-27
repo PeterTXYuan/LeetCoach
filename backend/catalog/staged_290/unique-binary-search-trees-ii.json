@@ -1,0 +1,83 @@
+{
+  "slug": "unique-binary-search-trees-ii",
+  "spec": {
+    "title": "Unique Binary Search Trees II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 95,
+    "descriptionSourceUrl": "https://leetcode.com/problems/unique-binary-search-trees-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 8"
+    ],
+    "examples": [
+      {
+        "input": "n = 3",
+        "output": "[[1,null,2,null,3],[1,null,3,2],[2,1,3],[3,1,null,null,2],[3,2,null,1]]",
+        "explanation": null
+      },
+      {
+        "input": "n = 1",
+        "output": "[[1]]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def generateTrees(self, n: int) -> List[Optional[TreeNode]]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<TreeNode> generateTrees(int n) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var generateTrees = function(n) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<TreeNode*> generateTrees(int n) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Generate all structurally distinct binary search trees that use each value from 1 through n exactly once.",
+    "description": "Return every structurally distinct binary search tree containing exactly the values 1 through n. The trees may be returned in any order, and n is between 1 and 8 inclusive."
+  },
+  "approaches": [
+    {
+      "id": "recursive-interval-generation",
+      "name": "Recursive Interval Generation",
+      "pattern": "Divide and Conquer",
+      "summary": "For each value in an interval, treat it as the root, recursively generate every valid left and right subtree, and combine every pair; an empty interval contributes one null subtree. Time: The time complexity is O(n·Cₙ), where Cₙ is the nth Catalan number, because the output contains Cₙ trees with n nodes each. Space: The space complexity is O(n·Cₙ), including the returned trees and an O(n) recursion stack.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A BST root separates smaller values into its left subtree and larger values into its right subtree.",
+        "Try every value in the current interval as the root so that no valid structure is omitted.",
+        "Generate all possible subtrees on both sides and pair every left choice with every right choice.",
+        "Represent an empty interval with a single null choice so roots with a missing child are handled naturally."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for every valid structure, not merely their count.",
+          "Consecutive ordered values make each root split the remaining range into two independent intervals.",
+          "The small bound permits Catalan-number output growth."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "unique-binary-search-trees",
+        "title": "Unique Binary Search Trees",
+        "difficulty": "Medium",
+        "reason": "Practice a related divide and conquer technique with a different task."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/unique-binary-search-trees-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

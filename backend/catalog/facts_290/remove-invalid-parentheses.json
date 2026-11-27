@@ -1,0 +1,61 @@
+{
+  "slug": "remove-invalid-parentheses",
+  "spec": {
+    "title": "Remove Invalid Parentheses",
+    "difficulty": "Hard",
+    "leetcodeNumber": 301,
+    "taskFacts": [
+      "Remove the minimum number of parentheses needed to make the string valid while retaining all letters.",
+      "Return every distinct valid result using that minimum number of removals, in any order."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/remove-invalid-parentheses/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 25",
+      "s contains lowercase English letters and parentheses",
+      "s contains at most 20 parentheses"
+    ],
+    "examples": [
+      {
+        "input": "s = \"()())()\"",
+        "output": "[\"(())()\",\"()()()\"]",
+        "explanation": null
+      },
+      {
+        "input": "s = \"(a)())()\"",
+        "output": "[\"(a())()\",\"(a)()()\"]",
+        "explanation": null
+      },
+      {
+        "input": "s = \")(\"",
+        "output": "[\"\"]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def removeInvalidParentheses(self, s: str) -> List[str]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<String> removeInvalidParentheses(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var removeInvalidParentheses = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<string> removeInvalidParentheses(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/remove-invalid-parentheses/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

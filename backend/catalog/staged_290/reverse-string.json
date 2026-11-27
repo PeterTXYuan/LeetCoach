@@ -1,0 +1,83 @@
+{
+  "slug": "reverse-string",
+  "spec": {
+    "title": "Reverse String",
+    "difficulty": "Easy",
+    "leetcodeNumber": 344,
+    "descriptionSourceUrl": "https://leetcode.com/problems/reverse-string/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": "Modify the input in-place using O(1) extra memory.",
+    "constraints": [
+      "1 <= s.length <= 10^5",
+      "s[i] is a printable ASCII character"
+    ],
+    "examples": [
+      {
+        "input": "s = [\"h\",\"e\",\"l\",\"l\",\"o\"]",
+        "output": "[\"o\",\"l\",\"l\",\"e\",\"h\"]",
+        "explanation": null
+      },
+      {
+        "input": "s = [\"H\",\"a\",\"n\",\"n\",\"a\",\"h\"]",
+        "output": "[\"h\",\"a\",\"n\",\"n\",\"a\",\"H\"]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def reverseString(self, s: List[str]) -> None:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public void reverseString(char[] s) {}\n}",
+      "javascript": "var reverseString = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    void reverseString(vector<char>& s) {}\n};"
+    },
+    "summary": "Reverse the given character array directly without creating a replacement string.",
+    "description": "Given a nonempty array `s` of up to `10^5` printable ASCII characters, reverse the order of its elements in place. Modify the supplied array directly, use `O(1)` extra memory, and do not return a replacement string."
+  },
+  "approaches": [
+    {
+      "id": "two-pointer-swap",
+      "name": "Two-Pointer Swap",
+      "pattern": "Two Pointers",
+      "summary": "Place pointers at both ends, swap their characters, and move both pointers inward until they meet. Time: The time complexity is `O(n)` because each character is processed at most once. Space: The extra space complexity is `O(1)` because the swaps modify the input array using only two pointers and a temporary value.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Reversing pairs the first character with the last, the second with the second-to-last, and so on.",
+        "Track the next unmatched positions from the left and right ends.",
+        "Swap each pair and move inward until no unmatched pair remains."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The input must be modified in place.",
+          "The desired positions form symmetric pairs from opposite ends.",
+          "Only constant extra memory is allowed."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": [
+      {
+        "slug": "reverse-words-in-a-string",
+        "title": "Reverse Words in a String",
+        "difficulty": "Medium",
+        "reason": "Practice a related two pointers technique with a different task."
+      }
+    ]
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/reverse-string/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

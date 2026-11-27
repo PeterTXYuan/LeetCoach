@@ -1,0 +1,90 @@
+{
+  "slug": "fraction-to-recurring-decimal",
+  "spec": {
+    "title": "Fraction to Recurring Decimal",
+    "difficulty": "Medium",
+    "leetcodeNumber": 166,
+    "descriptionSourceUrl": "https://leetcode.com/problems/fraction-to-recurring-decimal/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "-2^31 <= numerator, denominator <= 2^31 - 1",
+      "denominator != 0",
+      "answer length < 10^4"
+    ],
+    "examples": [
+      {
+        "input": "numerator = 1, denominator = 2",
+        "output": "\"0.5\"",
+        "explanation": null
+      },
+      {
+        "input": "numerator = 2, denominator = 1",
+        "output": "\"2\"",
+        "explanation": null
+      },
+      {
+        "input": "numerator = 4, denominator = 333",
+        "output": "\"0.(012)\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def fractionToDecimal(self, numerator: int, denominator: int) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String fractionToDecimal(int numerator, int denominator) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var fractionToDecimal = function(numerator, denominator) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string fractionToDecimal(int numerator, int denominator) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Convert an integer fraction into its exact finite or recurring decimal representation.",
+    "description": "Given integer numerator and nonzero integer denominator, return their exact decimal quotient as a string. Parenthesize the repeating cycle of a nonterminating fractional part, omit parentheses for a terminating decimal, preserve the correct sign, and safely handle signed 32-bit endpoints. The inputs satisfy -2^31 <= numerator, denominator <= 2^31 - 1, denominator != 0, and the answer length is less than 10^4."
+  },
+  "approaches": [
+    {
+      "id": "long-division-remainder-map",
+      "name": "Long Division with Remainder Positions",
+      "pattern": "Long division with cycle detection",
+      "summary": "Compute the sign and integer part using widened absolute values, then perform long division while recording where each remainder first appears; a repeated remainder identifies the substring to enclose in parentheses, while remainder zero means the decimal terminates. Time: Time is O(L), where L is the number of fractional digits produced, because each distinct remainder is processed once. Space: Space is O(L) for the output and the map from remainders to their first positions.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Separate the sign from the magnitudes so division can be performed on nonnegative widened values.",
+        "Write the integer quotient first and stop immediately if there is no remainder.",
+        "Each fractional digit comes from multiplying the current remainder by ten and dividing by the denominator.",
+        "A zero remainder ends the decimal, while a remainder seen before marks the start of the repeating cycle."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Exact decimal output rules out floating-point approximation.",
+          "Repeating decimals correspond to recurring division remainders.",
+          "Signed 32-bit endpoints require wider arithmetic before taking absolute values."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "divide-two-integers",
+        "title": "Divide Two Integers",
+        "difficulty": "Medium",
+        "reason": "Practice a related long division with cycle detection technique with a different task."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/fraction-to-recurring-decimal/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

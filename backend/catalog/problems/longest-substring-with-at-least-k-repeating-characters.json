@@ -1,0 +1,107 @@
+{
+  "slug": "longest-substring-with-at-least-k-repeating-characters",
+  "spec": {
+    "title": "Longest Substring with At Least K Repeating Characters",
+    "difficulty": "Medium",
+    "leetcodeNumber": 395,
+    "descriptionSourceUrl": "https://leetcode.com/problems/longest-substring-with-at-least-k-repeating-characters/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 10^4",
+      "s contains only lowercase English letters",
+      "1 <= k <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "s = \"aaabb\", k = 3",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "s = \"ababbc\", k = 2",
+        "output": "5",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def longestSubstring(self, s: str, k: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int longestSubstring(String s, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var longestSubstring = function(s, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int longestSubstring(string s, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the longest substring whose distinct characters each appear at least k times.",
+    "description": "Given a lowercase English string s and an integer k, return the maximum length of a substring in which every character present occurs at least k times; return 0 if no nonempty substring meets this requirement."
+  },
+  "approaches": [
+    {
+      "id": "bounded-distinct-sliding-window",
+      "name": "Bounded-Distinct Sliding Window",
+      "pattern": "Sliding Window",
+      "summary": "Try each possible number of distinct characters and maintain a window whose distinct count stays within that target, recording windows where every frequency reaches k. Time: Time is O(26n), because the string is scanned once for each possible distinct-character count. Space: Space is O(26), because the window stores frequencies only for lowercase English letters.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A valid substring depends on both how many distinct characters it contains and whether each frequency reaches k.",
+        "There are only 26 possible distinct-character counts because the input uses lowercase English letters.",
+        "For a fixed distinct count, a moving window can track the number of present characters and how many already occur at least k times.",
+        "A window is valid when those two tracked counts are equal."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The answer concerns a contiguous substring.",
+          "Validity is determined by character frequencies inside the current range.",
+          "The alphabet has a fixed size of 26."
+        ]
+      }
+    },
+    {
+      "id": "split-on-insufficient-characters",
+      "name": "Divide and Conquer on Insufficient Characters",
+      "pattern": "Divide and Conquer",
+      "summary": "Count characters in a range, split around any character occurring fewer than k times there, and recursively take the best remaining segment; if none is insufficient, the whole range is valid. Time: Time is O(26n), because each recursion level scans disjoint ranges and at least one lowercase letter is excluded before descending. Space: Space is O(26) for frequency counts plus O(26) recursion-stack depth, since each descent removes a possible letter.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "If every character in a range reaches k occurrences, that entire range is valid.",
+        "A character occurring fewer than k times in a range cannot belong to any valid substring spanning one of its positions.",
+        "Those positions therefore separate the range into smaller independent candidates.",
+        "The best answer is the largest valid result among those candidates."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "A globally insufficient character acts as a separator within a candidate range.",
+          "The validity rule applies independently to resulting contiguous segments.",
+          "The alphabet bound limits how many distinct separators can arise along a recursion path."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "longest-substring-without-repeating-characters",
+        "title": "Longest Substring Without Repeating Characters",
+        "difficulty": "Medium",
+        "reason": "Practice a related sliding window technique with a different task."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/longest-substring-with-at-least-k-repeating-characters/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

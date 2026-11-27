@@ -1,0 +1,111 @@
+{
+  "slug": "count-of-smaller-numbers-after-self",
+  "spec": {
+    "title": "Count of Smaller Numbers After Self",
+    "difficulty": "Hard",
+    "leetcodeNumber": 315,
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-of-smaller-numbers-after-self/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 10^5",
+      "-10^4 <= nums[i] <= 10^4"
+    ],
+    "examples": [
+      {
+        "input": "nums = [5,2,6,1]",
+        "output": "[2,1,1,0]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [-1]",
+        "output": "[0]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [-1,-1]",
+        "output": "[0,0]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def countSmaller(self, nums: List[int]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<Integer> countSmaller(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var countSmaller = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> countSmaller(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Compute, for every element, how many strictly smaller values appear later in the array.",
+    "description": "Given an integer array nums of length 1 to 100,000, return one count per position, where each count is the number of values strictly smaller than nums[i] to its right; values range from -10,000 to 10,000, and equal values are not counted."
+  },
+  "approaches": [
+    {
+      "id": "fenwick-tree-right-to-left",
+      "name": "Fenwick Tree from Right to Left",
+      "pattern": "Fenwick Tree",
+      "summary": "Scan from right to left while a Fenwick tree stores frequencies of values already seen, querying the total frequency of values strictly below the current value before inserting it. Time: The time complexity is O(n log V) because each of the n elements performs one prefix query and one frequency update over the value range V. Space: The space complexity is O(V) for the Fenwick tree and the result array.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Moving right to left makes the tree represent exactly the values to the current element's right.",
+        "Shift each allowed value into a positive index so it can be stored in the tree.",
+        "Query only indices below the current value to exclude equal values.",
+        "Record the query result, then add the current value to the tree."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each position asks about a suffix of the array.",
+          "The comparison is strictly smaller, so duplicates need careful handling.",
+          "The bounded value range supports frequency prefix sums."
+        ]
+      }
+    },
+    {
+      "id": "merge-sort-index-counting",
+      "name": "Merge Sort with Original Indices",
+      "pattern": "Modified Merge Sort",
+      "summary": "Merge elements together with their original indices and add the number of already-merged smaller right-half elements to each left-half element's count. Time: The time complexity is O(n log n) because merge sort processes every element across O(log n) levels. Space: The space complexity is O(n) for indexed elements, merge buffers, results, and the O(log n) recursion stack.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Attach each value to its original position so counts can be written in the correct order.",
+        "Recursively solve the left and right halves.",
+        "During merging, track how many right-half values have moved ahead because they are smaller.",
+        "Add that number to each left-half element when it is merged."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The answer depends on both value order and original position.",
+          "The task asks for many cross-position comparisons.",
+          "A divide-and-conquer merge can count ordered pairs efficiently."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "sort-list",
+        "title": "Sort List",
+        "difficulty": "Medium",
+        "reason": "Practice merge-based ordering ideas on linked values before adding index counts."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-of-smaller-numbers-after-self/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

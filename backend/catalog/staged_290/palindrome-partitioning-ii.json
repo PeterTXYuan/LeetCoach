@@ -1,0 +1,111 @@
+{
+  "slug": "palindrome-partitioning-ii",
+  "spec": {
+    "title": "Palindrome Partitioning II",
+    "difficulty": "Hard",
+    "leetcodeNumber": 132,
+    "descriptionSourceUrl": "https://leetcode.com/problems/palindrome-partitioning-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 2000",
+      "s contains only lowercase English letters"
+    ],
+    "examples": [
+      {
+        "input": "s = \"aab\"",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "s = \"a\"",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "s = \"ab\"",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def minCut(self, s: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minCut(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var minCut = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minCut(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the fewest cuts that divide a string entirely into palindromic substrings.",
+    "description": "Given a string s containing only lowercase English letters, split it into contiguous palindromic substrings and return the minimum number of cuts required. The length of s is between 1 and 2000 inclusive."
+  },
+  "approaches": [
+    {
+      "id": "center-expansion-prefix-dp",
+      "name": "Center Expansion with Prefix DP",
+      "pattern": "Dynamic Programming",
+      "summary": "Maintain the best cut count for every prefix, expand around each possible palindrome center, and use each discovered palindrome to improve the prefix ending at its right boundary. Time: The time complexity is O(n²) because all odd and even palindrome expansions examine at most quadratically many substrings. Space: The space complexity is O(n) for the prefix cut array.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A valid final piece must be a palindrome ending at the last position of some prefix.",
+        "If that piece starts at index l, its prefix can reuse the best answer for the characters before l.",
+        "Every palindrome can be discovered by expanding from an odd or even center.",
+        "Use a sentinel value before the string so a palindromic prefix contributes zero cuts."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The objective asks for a minimum over string partitions.",
+          "Every permitted piece has the palindrome property.",
+          "The length allows quadratic time but favors linear extra space."
+        ]
+      }
+    },
+    {
+      "id": "palindrome-table-prefix-dp",
+      "name": "Palindrome Table with Prefix DP",
+      "pattern": "Dynamic Programming",
+      "summary": "Precompute whether every substring is palindromic, then compute each prefix's minimum cuts by trying every palindromic final piece. Time: The time complexity is O(n²) because both palindrome preprocessing and the partition transitions consider quadratically many index pairs. Space: The space complexity is O(n²) for the palindrome table, plus O(n) for minimum prefix cuts.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "First determine which substrings are valid palindrome pieces.",
+        "A substring is palindromic when its endpoints match and its interior is palindromic or empty.",
+        "For each prefix, consider every valid palindrome that could be its final piece.",
+        "Choose the transition producing the fewest cuts, treating a palindromic whole prefix as requiring none."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Substring validity is reused across many partition choices.",
+          "The answer for a prefix depends on answers for shorter prefixes.",
+          "The maximum length permits a quadratic lookup table."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "palindrome-partitioning",
+        "title": "Palindrome Partitioning",
+        "difficulty": "Medium",
+        "reason": "Practice a related dynamic programming technique with a different task."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/palindrome-partitioning-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

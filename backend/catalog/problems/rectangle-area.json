@@ -1,0 +1,86 @@
+{
+  "slug": "rectangle-area",
+  "spec": {
+    "title": "Rectangle Area",
+    "difficulty": "Medium",
+    "leetcodeNumber": 223,
+    "descriptionSourceUrl": "https://leetcode.com/problems/rectangle-area/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "-10^4 <= ax1 < ax2 <= 10^4",
+      "-10^4 <= ay1 < ay2 <= 10^4",
+      "-10^4 <= bx1 < bx2 <= 10^4",
+      "-10^4 <= by1 < by2 <= 10^4"
+    ],
+    "examples": [
+      {
+        "input": "ax1 = -3, ay1 = 0, ax2 = 3, ay2 = 4, bx1 = 0, by1 = -1, bx2 = 9, by2 = 2",
+        "output": "45",
+        "explanation": null
+      },
+      {
+        "input": "ax1 = -2, ay1 = -2, ax2 = 2, ay2 = 2, bx1 = -2, by1 = -2, bx2 = 2, by2 = 2",
+        "output": "16",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def computeArea(self, ax1: int, ay1: int, ax2: int, ay2: int, bx1: int, by1: int, bx2: int, by2: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int computeArea(int ax1, int ay1, int ax2, int ay2, int bx1, int by1, int bx2, int by2) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var computeArea = function(ax1, ay1, ax2, ay2, bx1, by1, bx2, by2) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int computeArea(int ax1, int ay1, int ax2, int ay2, int bx1, int by1, int bx2, int by2) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Compute the total area covered by two axis-aligned rectangles while counting any overlap only once.",
+    "description": "Each rectangle is defined by its bottom-left and top-right coordinates, with coordinates ranging from -10^4 to 10^4 and each lower coordinate no greater than its corresponding upper coordinate. Return the union area of the two rectangles, including zero-width or zero-height rectangles, and count shared area only once."
+  },
+  "approaches": [
+    {
+      "id": "inclusion-exclusion",
+      "name": "Inclusion-Exclusion",
+      "pattern": "Geometry",
+      "summary": "Add the two rectangle areas, then subtract their intersection area, whose width and height are clamped to zero when the rectangles do not overlap. Time: The time complexity is O(1) because the solution performs a fixed number of arithmetic and comparison operations. Space: The space complexity is O(1) because only a constant number of values are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Find each rectangle's area from its width and height.",
+        "Determine the shared horizontal and vertical lengths between the rectangles.",
+        "Multiply those shared lengths to get the overlap area.",
+        "Add both areas and subtract the overlap once."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for the union of two regions.",
+          "Both shapes are axis-aligned rectangles.",
+          "Shared area must be counted exactly once."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": [
+      {
+        "slug": "maximal-rectangle",
+        "title": "Maximal Rectangle",
+        "difficulty": "Hard",
+        "reason": "Practice area calculations and boundaries in a more complex rectangle setting."
+      }
+    ]
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/rectangle-area/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

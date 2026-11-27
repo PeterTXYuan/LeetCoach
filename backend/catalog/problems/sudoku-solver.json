@@ -1,0 +1,102 @@
+{
+  "slug": "sudoku-solver",
+  "spec": {
+    "title": "Sudoku Solver",
+    "difficulty": "Hard",
+    "leetcodeNumber": 37,
+    "descriptionSourceUrl": "https://leetcode.com/problems/sudoku-solver/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "board has 9 rows and 9 columns",
+      "each cell is a digit 1-9 or '.'",
+      "the board has exactly one solution"
+    ],
+    "examples": [
+      {
+        "input": "board = [[\"5\",\"3\",\".\",\".\",\"7\",\".\",\".\",\".\",\".\"],[\"6\",\".\",\".\",\"1\",\"9\",\"5\",\".\",\".\",\".\"],[\".\",\"9\",\"8\",\".\",\".\",\".\",\".\",\"6\",\".\"],[\"8\",\".\",\".\",\".\",\"6\",\".\",\".\",\".\",\"3\"],[\"4\",\".\",\".\",\"8\",\".\",\"3\",\".\",\".\",\"1\"],[\"7\",\".\",\".\",\".\",\"2\",\".\",\".\",\".\",\"6\"],[\".\",\"6\",\".\",\".\",\".\",\".\",\"2\",\"8\",\".\"],[\".\",\".\",\".\",\"4\",\"1\",\"9\",\".\",\".\",\"5\"],[\".\",\".\",\".\",\".\",\"8\",\".\",\".\",\"7\",\"9\"]]",
+        "output": "[[\"5\",\"3\",\"4\",\"6\",\"7\",\"8\",\"9\",\"1\",\"2\"],[\"6\",\"7\",\"2\",\"1\",\"9\",\"5\",\"3\",\"4\",\"8\"],[\"1\",\"9\",\"8\",\"3\",\"4\",\"2\",\"5\",\"6\",\"7\"],[\"8\",\"5\",\"9\",\"7\",\"6\",\"1\",\"4\",\"2\",\"3\"],[\"4\",\"2\",\"6\",\"8\",\"5\",\"3\",\"7\",\"9\",\"1\"],[\"7\",\"1\",\"3\",\"9\",\"2\",\"4\",\"8\",\"5\",\"6\"],[\"9\",\"6\",\"1\",\"5\",\"3\",\"7\",\"2\",\"8\",\"4\"],[\"2\",\"8\",\"7\",\"4\",\"1\",\"9\",\"6\",\"3\",\"5\"],[\"3\",\"4\",\"5\",\"2\",\"8\",\"6\",\"1\",\"7\",\"9\"]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def solveSudoku(self, board: List[List[str]]) -> None:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public void solveSudoku(char[][] board) {}\n}",
+      "javascript": "var solveSudoku = function(board) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    void solveSudoku(vector<vector<char>>& board) {}\n};"
+    },
+    "summary": "Complete a partially filled Sudoku grid so every row, column, and box contains each digit exactly once.",
+    "description": "Fill every `'.'` cell of the 9 × 9 board in place. Each cell must contain a digit from `1` through `9`, and every digit must appear exactly once in each row, each column, and each 3 × 3 box. The input board contains only digits or `'.'` and has exactly one solution."
+  },
+  "approaches": [
+    {
+      "id": "backtracking-with-mrv",
+      "name": "Backtracking with Minimum Remaining Values",
+      "pattern": "Backtracking / Constraint Propagation",
+      "summary": "Track the digits already used in every row, column, and box, then recursively fill the empty cell with the fewest valid candidates, undoing choices that lead to a dead end. Time: The worst-case time is O(9^E) for E empty cells because each cell can branch over as many as nine digits, although constraint checks and MRV prune the search. Space: The space is O(E) for the recursion stack, while the row, column, and box masks use constant space for the fixed 9 × 9 board.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A digit is valid only if it is absent from the cell's row, column, and 3 × 3 box.",
+        "Maintain those three constraint groups so candidate digits can be found quickly.",
+        "Choose the empty cell with the fewest candidates to expose impossible choices early.",
+        "Try each candidate recursively and restore the cell and constraints when backtracking."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The board must be completed under overlapping constraints.",
+          "A tentative digit may need to be undone later.",
+          "The fixed grid is small, but the number of possible fillings is large."
+        ]
+      }
+    },
+    {
+      "id": "sequential-backtracking",
+      "name": "Sequential Backtracking",
+      "pattern": "Backtracking",
+      "summary": "Visit empty cells in board order, try every digit allowed by the cell's row, column, and box, and backtrack whenever the remaining cells cannot be completed. Time: The worst-case time is O(9^E) for E empty cells because each recursive level may try all nine digits. Space: The space is O(E) for the recursion stack, with only constant additional state for a fixed 9 × 9 board.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Move through the board until an empty cell is found.",
+        "Test digits against the row, column, and box rules.",
+        "Place one valid digit and recursively solve the remaining cells.",
+        "If no digit works, clear the cell and return to the previous choice."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for one complete assignment of constrained cells.",
+          "Each choice affects several later choices.",
+          "The guaranteed unique solution lets the search stop at the first completion."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "valid-sudoku",
+        "title": "Valid Sudoku",
+        "difficulty": "Medium",
+        "reason": "Practice a related backtracking / constraint propagation technique with a different task."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/sudoku-solver/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "slug": "fibonacci-number",
+  "spec": {
+    "title": "Fibonacci Number",
+    "difficulty": "Easy",
+    "leetcodeNumber": 509,
+    "taskFacts": [
+      "Compute F(n) for the sequence with F(0)=0, F(1)=1, and F(n)=F(n-1)+F(n-2) for n greater than one."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/fibonacci-number/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= n <= 30"
+    ],
+    "examples": [
+      {
+        "input": "n = 2",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "n = 3",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "n = 4",
+        "output": "3",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def fib(self, n: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int fib(int n) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var fib = function(n) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int fib(int n) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/fibonacci-number/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

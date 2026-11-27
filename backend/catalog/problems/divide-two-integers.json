@@ -1,0 +1,84 @@
+{
+  "slug": "divide-two-integers",
+  "spec": {
+    "title": "Divide Two Integers",
+    "difficulty": "Medium",
+    "leetcodeNumber": 29,
+    "descriptionSourceUrl": "https://leetcode.com/problems/divide-two-integers/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "-2^31 <= dividend, divisor <= 2^31 - 1",
+      "divisor != 0"
+    ],
+    "examples": [
+      {
+        "input": "dividend = 10, divisor = 3",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "dividend = 7, divisor = -3",
+        "output": "-2",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def divide(self, dividend: int, divisor: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int divide(int dividend, int divisor) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var divide = function(dividend, divisor) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int divide(int dividend, int divisor) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Compute the truncated quotient of two signed 32-bit integers without multiplication, division, or remainder, then clamp it to the signed 32-bit range.",
+    "description": "Given a signed 32-bit dividend and a nonzero signed 32-bit divisor, return their quotient truncated toward zero. Multiplication, division, and remainder operators are forbidden, and the mathematical result must be clamped to the signed 32-bit range."
+  },
+  "approaches": [
+    {
+      "id": "binary-long-division",
+      "name": "Binary Long Division",
+      "pattern": "Bit manipulation",
+      "summary": "Work with absolute values, build the quotient from large powers of two by subtracting shifted divisor values, then apply the result's sign and clamp it to the signed 32-bit range. Time: Time is O(log |dividend|) because only the relevant binary positions are examined. Space: Space is O(1) because the method uses only a fixed number of numeric variables.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Separate the quotient's sign from the magnitude calculation.",
+        "View division as repeatedly removing power-of-two multiples of the divisor from the dividend.",
+        "Record each removable power of two in the quotient.",
+        "Apply the sign, truncate naturally through whole-number subtraction, and clamp the final value."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Arithmetic operators are explicitly restricted.",
+          "The required result is an integer truncated toward zero.",
+          "Signed 32-bit overflow must be handled."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "powx-n",
+        "title": "Pow(x, n)",
+        "difficulty": "Medium",
+        "reason": "Both problems require careful handling of signed arithmetic and integer boundary cases."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/divide-two-integers/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

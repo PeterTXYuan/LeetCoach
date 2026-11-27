@@ -1,0 +1,55 @@
+{
+  "slug": "reverse-string",
+  "spec": {
+    "title": "Reverse String",
+    "difficulty": "Easy",
+    "leetcodeNumber": 344,
+    "taskFacts": [
+      "Reverse an array of characters in place.",
+      "Modify the supplied array directly using constant extra memory; do not return a replacement string."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/reverse-string/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": "Modify the input in-place using O(1) extra memory.",
+    "constraints": [
+      "1 <= s.length <= 10^5",
+      "s[i] is a printable ASCII character"
+    ],
+    "examples": [
+      {
+        "input": "s = [\"h\",\"e\",\"l\",\"l\",\"o\"]",
+        "output": "[\"o\",\"l\",\"l\",\"e\",\"h\"]",
+        "explanation": null
+      },
+      {
+        "input": "s = [\"H\",\"a\",\"n\",\"n\",\"a\",\"h\"]",
+        "output": "[\"h\",\"a\",\"n\",\"n\",\"a\",\"H\"]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def reverseString(self, s: List[str]) -> None:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public void reverseString(char[] s) {}\n}",
+      "javascript": "var reverseString = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    void reverseString(vector<char>& s) {}\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/reverse-string/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

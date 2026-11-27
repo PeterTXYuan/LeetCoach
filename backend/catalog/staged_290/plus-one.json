@@ -1,0 +1,90 @@
+{
+  "slug": "plus-one",
+  "spec": {
+    "title": "Plus One",
+    "difficulty": "Easy",
+    "leetcodeNumber": 66,
+    "descriptionSourceUrl": "https://leetcode.com/problems/plus-one/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= digits.length <= 100",
+      "0 <= digits[i] <= 9",
+      "digits has no leading zero"
+    ],
+    "examples": [
+      {
+        "input": "digits = [1,2,3]",
+        "output": "[1,2,4]",
+        "explanation": null
+      },
+      {
+        "input": "digits = [4,3,2,1]",
+        "output": "[4,3,2,2]",
+        "explanation": null
+      },
+      {
+        "input": "digits = [9]",
+        "output": "[1,0]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def plusOne(self, digits: List[int]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] plusOne(int[] digits) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var plusOne = function(digits) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> plusOne(vector<int>& digits) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Add one to a nonnegative integer represented as an array of decimal digits.",
+    "description": "Given an array of 1 to 100 decimal digits ordered from most significant to least significant, where each digit is between 0 and 9 and the representation has no leading zero, add one to the represented nonnegative integer and return its digit array."
+  },
+  "approaches": [
+    {
+      "id": "right-to-left-carry",
+      "name": "Right-to-Left Carry",
+      "pattern": "Carry Propagation",
+      "summary": "Scan from the final digit toward the front, stopping after incrementing a digit below 9; replace each trailing 9 with 0, and prepend 1 if every digit was 9. Time: The time complexity is O(n) because the scan may visit all n digits. Space: The auxiliary space complexity is O(1) because the digits can be updated in place, excluding the returned array.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Adding one affects the least significant digit first.",
+        "A digit below 9 can be incremented without changing any earlier digit.",
+        "A 9 becomes 0 and carries one to the digit on its left.",
+        "If the carry passes every digit, the result needs a new leading 1."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The number is already separated into decimal digits.",
+          "Only a suffix of 9s can propagate the carry.",
+          "The result grows only when every digit is 9."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "add-binary",
+        "title": "Add Binary",
+        "difficulty": "Easy",
+        "reason": "Practice a related carry propagation technique with a different task."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/plus-one/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

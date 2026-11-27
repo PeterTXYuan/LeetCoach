@@ -1,0 +1,107 @@
+{
+  "slug": "remove-duplicates-from-sorted-list-ii",
+  "spec": {
+    "title": "Remove Duplicates from Sorted List II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 82,
+    "descriptionSourceUrl": "https://leetcode.com/problems/remove-duplicates-from-sorted-list-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= number of nodes <= 300",
+      "-100 <= Node.val <= 100",
+      "the list is sorted in ascending order"
+    ],
+    "examples": [
+      {
+        "input": "head = [1,2,3,3,4,4,5]",
+        "output": "[1,2,5]",
+        "explanation": null
+      },
+      {
+        "input": "head = [1,1,1,2,3]",
+        "output": "[2,3]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def deleteDuplicates(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public ListNode deleteDuplicates(ListNode head) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var deleteDuplicates = function(head) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    ListNode* deleteDuplicates(ListNode* head) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Remove all repeated values from a sorted linked list and return the remaining unique values in sorted order.",
+    "description": "Given the head of a linked list sorted in ascending order, delete every node whose value occurs more than once and return the head of the still-sorted list containing only values that originally occurred exactly once. The list may contain 0 to 300 nodes, and each node value is between -100 and 100 inclusive."
+  },
+  "approaches": [
+    {
+      "id": "dummy-head-run-scan",
+      "name": "Dummy Head and Run Scan",
+      "pattern": "Linked List / Two Pointers",
+      "summary": "Use a dummy node before the head, scan each consecutive run of equal values, and connect the result only to runs containing exactly one node. Time: The time complexity is O(n) because each node is examined a constant number of times. Space: The auxiliary space complexity is O(1) because only a few pointer variables are used.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Equal values form consecutive runs because the list is sorted.",
+        "A run of one node should remain, while a longer run should be removed completely.",
+        "A dummy node handles removals at the beginning without a separate head case.",
+        "After processing each run, preserve the link to the next valid part of the list."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The input is a sorted linked list.",
+          "Every copy of a repeated value must disappear.",
+          "Deletions may include the original head."
+        ]
+      }
+    },
+    {
+      "id": "recursive-run-removal",
+      "name": "Recursive Run Removal",
+      "pattern": "Linked List / Recursion",
+      "summary": "Process the list from left to right recursively, skipping an entire repeated-value run or retaining a single node and linking it to the processed suffix. Time: The time complexity is O(n) because every node belongs to one run that is scanned once. Space: The auxiliary space complexity is O(n) in the worst case because the recursion stack can contain one call per retained position.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Sorted order places all copies of a value next to one another.",
+        "Compare the current node with following nodes to determine whether its run is repeated.",
+        "If the run repeats, recurse from the first different value; otherwise, keep the node.",
+        "The recursive result supplies the correct head of the remaining suffix."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The decision for one value depends only on its consecutive run.",
+          "The remaining suffix is the same kind of problem.",
+          "Removing a run can expose a new suffix head."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "remove-duplicates-from-sorted-list",
+        "title": "Remove Duplicates from Sorted List",
+        "difficulty": "Easy",
+        "reason": "Practice a related linked list / two pointers technique with a different task."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/remove-duplicates-from-sorted-list-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "slug": "sqrtx",
+  "spec": {
+    "title": "Sqrt(x)",
+    "difficulty": "Easy",
+    "leetcodeNumber": 69,
+    "descriptionSourceUrl": "https://leetcode.com/problems/sqrtx/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= x <= 2^31 - 1"
+    ],
+    "examples": [
+      {
+        "input": "x = 4",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "x = 8",
+        "output": "2",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def mySqrt(self, x: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int mySqrt(int x) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var mySqrt = function(x) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int mySqrt(int x) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Compute the integer square root of a nonnegative integer without built-in exponentiation.",
+    "description": "Given a nonnegative integer x, return the greatest nonnegative integer whose square is at most x. Built-in exponentiation functions and operators are forbidden. The input satisfies 0 <= x <= 2^31 - 1."
+  },
+  "approaches": [
+    {
+      "id": "binary-search",
+      "name": "Binary Search",
+      "pattern": "binary-search-on-answer",
+      "summary": "Binary-search the ordered range of possible roots, keeping the largest candidate whose square does not exceed x. Time: The time complexity is O(log x) because each comparison halves the candidate range. Space: The space complexity is O(1) because only a constant number of variables are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The answer is an integer within a bounded range from zero through x.",
+        "As a candidate root increases, its square also increases, so candidates change once from valid to too large.",
+        "Use that monotonic boundary to find the greatest valid candidate."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for a floor value.",
+          "Candidate roots have a monotonic validity condition.",
+          "The input range is too large for checking every candidate."
+        ]
+      }
+    },
+    {
+      "id": "newtons-method",
+      "name": "Newton's Method",
+      "pattern": "iterative-numerical-refinement",
+      "summary": "Repeatedly refine an overestimate using integer division until it no longer decreases, then return the resulting floor root. Time: The time complexity is O(log x) because the estimate rapidly shrinks toward the square root. Space: The space complexity is O(1) because the refinement uses only a constant number of variables.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Start from an estimate that is not smaller than the true square root.",
+        "Combine the estimate with x divided by that estimate to move closer to the root.",
+        "Stop when another refinement cannot produce a smaller integer estimate."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The target is an integer square root.",
+          "Division can replace forbidden exponentiation operations.",
+          "A numeric estimate can be refined monotonically."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "binary-search",
+        "title": "Binary Search",
+        "difficulty": "Easy",
+        "reason": "Practice a related binary-search-on-answer technique with a different task."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/sqrtx/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

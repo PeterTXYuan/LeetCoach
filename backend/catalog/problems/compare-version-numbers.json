@@ -1,0 +1,110 @@
+{
+  "slug": "compare-version-numbers",
+  "spec": {
+    "title": "Compare Version Numbers",
+    "difficulty": "Medium",
+    "leetcodeNumber": 165,
+    "descriptionSourceUrl": "https://leetcode.com/problems/compare-version-numbers/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= version1.length, version2.length <= 500",
+      "versions contain only digits and '.' and are valid",
+      "every revision fits in a signed 32-bit integer"
+    ],
+    "examples": [
+      {
+        "input": "version1 = \"1.2\", version2 = \"1.10\"",
+        "output": "-1",
+        "explanation": null
+      },
+      {
+        "input": "version1 = \"1.01\", version2 = \"1.001\"",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "version1 = \"1.0\", version2 = \"1.0.0.0\"",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def compareVersion(self, version1: str, version2: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int compareVersion(String version1, String version2) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var compareVersion = function(version1, version2) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int compareVersion(string version1, string version2) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Compare two version strings revision by revision, treating absent trailing revisions as zero.",
+    "description": "Each version is a valid, nonempty string of digits and dots with length at most 500. Compare corresponding dot-separated revisions from left to right by their numeric values, so leading zeros do not affect equality. If one version has fewer revisions, treat its missing trailing revisions as zero. Every revision fits in a signed 32-bit integer. Return -1 if the first version is smaller, 1 if it is larger, and 0 if the versions are equal."
+  },
+  "approaches": [
+    {
+      "id": "two-pointer-revision-scan",
+      "name": "Two-Pointer Revision Scan",
+      "pattern": "Two Pointers",
+      "summary": "Scan both strings in parallel, build the next numeric revision from each, and return when the values differ; otherwise continue while either string has revisions left. Time: Time is O(n + m) because every character in both version strings is examined once. Space: Space is O(1) because only indices and the current revision values are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Version ordering depends on numeric revisions rather than the textual form of each segment.",
+        "The first pair of unequal revisions determines the result.",
+        "When one string ends, its remaining revision values are zero, so scanning can continue until both strings end."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The input contains aligned dot-separated components.",
+          "Leading zeros make textual comparison unreliable.",
+          "Missing trailing components have a fixed default value."
+        ]
+      }
+    },
+    {
+      "id": "split-and-compare",
+      "name": "Split and Compare",
+      "pattern": "String Parsing",
+      "summary": "Split each version into revision strings, parse aligned revisions as integers, substitute zero for missing entries, and compare from left to right. Time: Time is O(n + m) because splitting and parsing process all characters across both strings. Space: Space is O(n + m) because the split revision strings are stored.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Separate each version into its revision components.",
+        "Compare components by integer value so leading zeros disappear naturally.",
+        "Check as many positions as the longer version contains, using zero for absent components."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Dots explicitly divide the input into comparable units.",
+          "Each revision is guaranteed to fit in a signed 32-bit integer.",
+          "Extra zero-valued revisions do not change the version."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "string-to-integer-atoi",
+        "title": "String to Integer (atoi)",
+        "difficulty": "Medium",
+        "reason": "Practice a related two pointers technique with a different task."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/compare-version-numbers/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

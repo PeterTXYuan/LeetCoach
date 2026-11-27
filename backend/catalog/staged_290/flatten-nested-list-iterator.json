@@ -1,0 +1,106 @@
+{
+  "slug": "flatten-nested-list-iterator",
+  "spec": {
+    "title": "Flatten Nested List Iterator",
+    "difficulty": "Medium",
+    "leetcodeNumber": 341,
+    "descriptionSourceUrl": "https://leetcode.com/problems/flatten-nested-list-iterator/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nestedList.length <= 500",
+      "nested integer values are in [-10^6, 10^6]"
+    ],
+    "examples": [
+      {
+        "input": "nestedList = [[1,1],2,[1,1]]",
+        "output": "[1,1,2,1,1]",
+        "explanation": null
+      },
+      {
+        "input": "nestedList = [1,[4,[6]]]",
+        "output": "[1,4,6]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List\n\n# NestedInteger is provided by LeetCode.\nclass NestedIterator:\n    def __init__(self, nestedList: List[NestedInteger]):\n        pass\n\n    def next(self) -> int:\n        pass\n\n    def hasNext(self) -> bool:\n        pass",
+      "java": "import java.util.*;\n\n/* NestedInteger is provided by LeetCode. */\npublic class NestedIterator implements Iterator<Integer> {\n    public NestedIterator(List<NestedInteger> nestedList) {\n    }\n\n    @Override\n    public Integer next() {\n        throw new UnsupportedOperationException();\n    }\n\n    @Override\n    public boolean hasNext() {\n        return false;\n    }\n}",
+      "javascript": "/** NestedInteger is provided by LeetCode. */\nvar NestedIterator = function(nestedList) {\n};\n\nNestedIterator.prototype.hasNext = function() {\n};\n\nNestedIterator.prototype.next = function() {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// NestedInteger is provided by LeetCode.\nclass NestedIterator {\npublic:\n    NestedIterator(vector<NestedInteger> &nestedList) {\n    }\n\n    int next() {\n        throw runtime_error(\"not implemented\");\n    }\n\n    bool hasNext() {\n        return false;\n    }\n};"
+    },
+    "summary": "Build an iterator that emits every integer from a recursively nested list in left-to-right order.",
+    "description": "Implement `NestedIterator` for a recursively nested list of integers. The constructor receives the nested list, `next` returns the next integer in left-to-right order, and `hasNext` reports whether another integer remains. The outer list length is between 1 and 500, and every integer is between -10^6 and 10^6."
+  },
+  "approaches": [
+    {
+      "id": "lazy-stack-iterator",
+      "name": "Lazy Stack Iterator",
+      "pattern": "Stack-Based Lazy Traversal",
+      "summary": "Maintain a stack of pending nested elements, expanding list elements only when `hasNext` needs to locate the next integer. Time: Each nested element is pushed and popped once, so a complete traversal takes O(N) time and each returned integer costs O(1) amortized time, where N counts integers and list entries. Space: The stack uses O(D + W) space for pending elements, bounded by O(N), where D is nesting depth and W is the number of deferred siblings.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The required output is a depth-first, left-to-right sequence of integers.",
+        "Keep unfinished nested elements so traversal can pause between iterator calls.",
+        "Before reporting availability, expand pending lists until the next item is an integer or no items remain.",
+        "Return that prepared integer and continue from the saved state later."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The input has recursive list structure.",
+          "Values must preserve left-to-right order.",
+          "Iterator calls require traversal state to persist."
+        ]
+      }
+    },
+    {
+      "id": "eager-depth-first-flattening",
+      "name": "Eager Depth-First Flattening",
+      "pattern": "Depth-First Search",
+      "summary": "Traverse the entire nested structure in the constructor, append integers to a flat array in order, and answer iterator calls with an index. Time: Construction takes O(N) time because every nested element is visited once, while each `next` and `hasNext` call takes O(1) time. Space: The flattened integers require O(K) space and recursive traversal uses O(D) stack space, where K is the number of integers and D is the nesting depth.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "A depth-first traversal naturally encounters integers in the required order.",
+        "Store each encountered integer in one flat sequence.",
+        "Track the next unread position with an index.",
+        "Availability depends on whether the index is still inside the sequence."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The nested input can be flattened without changing order.",
+          "The iterator only needs sequential reads.",
+          "Preprocessing can simplify later operations."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "binary-search-tree-iterator",
+        "title": "Binary Search Tree Iterator",
+        "difficulty": "Medium",
+        "reason": "Both problems expose an incremental traversal through an iterator interface."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/flatten-nested-list-iterator/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

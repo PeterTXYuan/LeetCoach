@@ -1,0 +1,53 @@
+{
+  "slug": "design-twitter",
+  "spec": {
+    "title": "Design Twitter",
+    "difficulty": "Medium",
+    "leetcodeNumber": 355,
+    "taskFacts": [
+      "Implement Twitter with a constructor plus postTweet, getNewsFeed, follow, and unfollow operations.",
+      "A news feed returns up to the 10 most recent tweet IDs posted by the user or accounts they follow, ordered newest first; follow/unfollow changes future feed membership."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/design-twitter/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= userId, followerId, followeeId <= 500",
+      "0 <= tweetId <= 10^4",
+      "tweet IDs are unique",
+      "at most 3 * 10^4 total method calls",
+      "followerId != followeeId"
+    ],
+    "examples": [
+      {
+        "input": "operations = [\"Twitter\",\"postTweet\",\"getNewsFeed\",\"follow\",\"postTweet\",\"getNewsFeed\",\"unfollow\",\"getNewsFeed\"], arguments = [[],[1,5],[1],[1,2],[2,6],[1],[1,2],[1]]",
+        "output": "[null,null,[5],null,null,[6,5],null,[5]]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List\n\nclass Twitter:\n    def __init__(self):\n        pass\n\n    def postTweet(self, userId: int, tweetId: int) -> None:\n        pass\n\n    def getNewsFeed(self, userId: int) -> List[int]:\n        pass\n\n    def follow(self, followerId: int, followeeId: int) -> None:\n        pass\n\n    def unfollow(self, followerId: int, followeeId: int) -> None:\n        pass",
+      "java": "import java.util.*;\n\nclass Twitter {\n    public Twitter() {\n    }\n    public void postTweet(int userId, int tweetId) {\n    }\n    public List<Integer> getNewsFeed(int userId) {\n        throw new UnsupportedOperationException();\n    }\n    public void follow(int followerId, int followeeId) {\n    }\n    public void unfollow(int followerId, int followeeId) {\n    }\n}",
+      "javascript": "var Twitter = function() {\n};\nTwitter.prototype.postTweet = function(userId, tweetId) {\n};\nTwitter.prototype.getNewsFeed = function(userId) {\n};\nTwitter.prototype.follow = function(followerId, followeeId) {\n};\nTwitter.prototype.unfollow = function(followerId, followeeId) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Twitter {\npublic:\n    Twitter() {\n    }\n    void postTweet(int userId, int tweetId) {\n    }\n    vector<int> getNewsFeed(int userId) {\n        throw runtime_error(\"not implemented\");\n    }\n    void follow(int followerId, int followeeId) {\n    }\n    void unfollow(int followerId, int followeeId) {\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/design-twitter/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

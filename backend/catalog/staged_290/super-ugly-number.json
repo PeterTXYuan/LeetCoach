@@ -1,0 +1,86 @@
+{
+  "slug": "super-ugly-number",
+  "spec": {
+    "title": "Super Ugly Number",
+    "difficulty": "Medium",
+    "leetcodeNumber": 313,
+    "descriptionSourceUrl": "https://leetcode.com/problems/super-ugly-number/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 10^5",
+      "1 <= primes.length <= 100",
+      "2 <= primes[i] <= 1000",
+      "primes contains unique prime values in ascending order"
+    ],
+    "examples": [
+      {
+        "input": "n = 12, primes = [2,7,13,19]",
+        "output": "32",
+        "explanation": null
+      },
+      {
+        "input": "n = 1, primes = [2,3,5]",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def nthSuperUglyNumber(self, n: int, primes: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int nthSuperUglyNumber(int n, int[] primes) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var nthSuperUglyNumber = function(n, primes) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int nthSuperUglyNumber(int n, vector<int>& primes) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the nth positive integer whose prime factors all belong to the given list.",
+    "description": "The sequence starts with 1 and contains every positive integer with no prime factor outside the supplied primes. Given n and a list of 1 to 100 unique primes in ascending order, return the nth sequence value, which is guaranteed to fit a signed 32-bit integer. The limits are 1 <= n <= 100,000 and 2 <= primes[i] <= 1,000."
+  },
+  "approaches": [
+    {
+      "id": "dynamic-programming-multiple-pointers",
+      "name": "Dynamic Programming with Multiple Pointers",
+      "pattern": "Dynamic Programming / Multiple Pointers",
+      "summary": "Store previously found values, maintain one pointer per prime, repeatedly append the smallest prime-times-sequence candidate, and advance every pointer producing that minimum to avoid duplicates. Time: The time complexity is O(nk), where k is the number of primes, because all k candidates are checked for each generated value. Space: The space complexity is O(n + k) for the generated sequence, prime pointers, and current candidates.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Every value after 1 can be formed by multiplying an earlier sequence value by an allowed prime.",
+        "For each prime, track the earliest earlier value whose product could be the next sequence member, computing candidates in a widened integer type.",
+        "Choose the smallest tracked product to preserve sorted order.",
+        "Advance all pointers tied at that product so the same value is not added more than once."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The sequence is generated multiplicatively from a fixed factor list.",
+          "Values must be produced in sorted order without duplicates.",
+          "The large n favors reusing earlier sequence values."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "perfect-squares",
+        "title": "Perfect Squares",
+        "difficulty": "Medium",
+        "reason": "Both problems build numeric results from smaller mathematical states."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/super-ugly-number/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

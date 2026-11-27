@@ -1,0 +1,113 @@
+{
+  "slug": "basic-calculator",
+  "spec": {
+    "title": "Basic Calculator",
+    "difficulty": "Hard",
+    "leetcodeNumber": 224,
+    "descriptionSourceUrl": "https://leetcode.com/problems/basic-calculator/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 3 * 10^5",
+      "s contains digits, '+', '-', '(', ')', and spaces",
+      "s is valid with no consecutive operators",
+      "all numbers and intermediate results fit signed 32-bit integers"
+    ],
+    "examples": [
+      {
+        "input": "s = \"1 + 1\"",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "s = \" 2-1 + 2 \"",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "s = \"(1+(4+5+2)-3)+(6+8)\"",
+        "output": "23",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def calculate(self, s: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int calculate(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var calculate = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int calculate(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Evaluate a valid arithmetic expression with integers, spaces, parentheses, addition, and unary or binary subtraction.",
+    "description": "Given a valid string of length 1 to 300,000 containing nonnegative decimal integers, spaces, '+', '-', '(', and ')', compute its value without using eval or any built-in expression evaluator. Minus may be unary, plus may not be unary, and operators are never consecutive. Every number and intermediate result fits in a signed 32-bit integer."
+  },
+  "approaches": [
+    {
+      "id": "sign-context-stack",
+      "name": "Sign Context Stack",
+      "pattern": "Stack / Expression Parsing",
+      "summary": "Scan left to right, accumulating each number with its effective sign while a stack tracks the sign context introduced by enclosing parentheses. Time: Time complexity is O(n) because each of the n characters is processed once. Space: Space complexity is O(n) because deeply nested parentheses can require a linear-size sign stack.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Addition and subtraction can be handled by attaching a sign to every completed number.",
+        "An opening parenthesis inherits both the surrounding sign context and the sign immediately before it.",
+        "Unary minus uses the same pending-sign logic because the expression is guaranteed valid.",
+        "Ignore spaces and add each parsed number to the running result with its effective sign."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Only addition and subtraction appear, so operator precedence is simple.",
+          "Parentheses change the sign context of an entire nested expression.",
+          "Unary minus is allowed, making sign tracking the central challenge."
+        ]
+      }
+    },
+    {
+      "id": "operator-value-stacks",
+      "name": "Operator and Value Stacks",
+      "pattern": "Iterative Expression Parsing",
+      "summary": "Tokenize the expression iteratively, use explicit value and operator stacks, represent unary minus distinctly, and reduce operations at closing parentheses and at the end. Time: O(n) because every token is pushed and reduced a constant number of times. Space: O(n) for the explicit stacks under deeply nested parentheses.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Tokenize numbers, parentheses, binary operators, and unary minus while scanning left to right.",
+        "Keep values and pending operators on explicit stacks instead of using the language call stack.",
+        "Reduce the operators belonging to a parenthesized region when its closing parenthesis arrives.",
+        "After the scan, reduce the remaining operators to obtain the expression value."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The input can contain deeply nested parentheses.",
+          "Unary minus must be distinguished from binary subtraction.",
+          "Explicit stacks avoid recursion-depth limits on very long valid expressions."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "evaluate-reverse-polish-notation",
+        "title": "Evaluate Reverse Polish Notation",
+        "difficulty": "Medium",
+        "reason": "Practice a related stack / expression parsing technique with a different task."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/basic-calculator/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

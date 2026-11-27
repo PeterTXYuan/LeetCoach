@@ -1,0 +1,61 @@
+{
+  "slug": "plus-one",
+  "spec": {
+    "title": "Plus One",
+    "difficulty": "Easy",
+    "leetcodeNumber": 66,
+    "taskFacts": [
+      "An array stores a nonnegative integer one decimal digit at a time from most significant to least significant.",
+      "The representation has no leading zero; add one and return the resulting digit array."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/plus-one/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= digits.length <= 100",
+      "0 <= digits[i] <= 9",
+      "digits has no leading zero"
+    ],
+    "examples": [
+      {
+        "input": "digits = [1,2,3]",
+        "output": "[1,2,4]",
+        "explanation": null
+      },
+      {
+        "input": "digits = [4,3,2,1]",
+        "output": "[4,3,2,2]",
+        "explanation": null
+      },
+      {
+        "input": "digits = [9]",
+        "output": "[1,0]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def plusOne(self, digits: List[int]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] plusOne(int[] digits) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var plusOne = function(digits) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> plusOne(vector<int>& digits) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/plus-one/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

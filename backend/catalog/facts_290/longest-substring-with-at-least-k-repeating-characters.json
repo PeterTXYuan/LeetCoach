@@ -1,0 +1,56 @@
+{
+  "slug": "longest-substring-with-at-least-k-repeating-characters",
+  "spec": {
+    "title": "Longest Substring with At Least K Repeating Characters",
+    "difficulty": "Medium",
+    "leetcodeNumber": 395,
+    "taskFacts": [
+      "Return the maximum length of a substring in which every character present occurs at least k times.",
+      "Return zero when no nonempty substring satisfies the frequency requirement."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/longest-substring-with-at-least-k-repeating-characters/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 10^4",
+      "s contains only lowercase English letters",
+      "1 <= k <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "s = \"aaabb\", k = 3",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "s = \"ababbc\", k = 2",
+        "output": "5",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def longestSubstring(self, s: str, k: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int longestSubstring(String s, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var longestSubstring = function(s, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int longestSubstring(string s, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/longest-substring-with-at-least-k-repeating-characters/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

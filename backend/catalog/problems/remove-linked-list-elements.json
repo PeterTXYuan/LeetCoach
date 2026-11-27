@@ -1,0 +1,90 @@
+{
+  "slug": "remove-linked-list-elements",
+  "spec": {
+    "title": "Remove Linked List Elements",
+    "difficulty": "Easy",
+    "leetcodeNumber": 203,
+    "descriptionSourceUrl": "https://leetcode.com/problems/remove-linked-list-elements/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= number of nodes <= 10^4",
+      "1 <= Node.val <= 50",
+      "0 <= val <= 50"
+    ],
+    "examples": [
+      {
+        "input": "head = [1,2,6,3,4,5,6], val = 6",
+        "output": "[1,2,3,4,5]",
+        "explanation": null
+      },
+      {
+        "input": "head = [], val = 1",
+        "output": "[]",
+        "explanation": null
+      },
+      {
+        "input": "head = [7,7,7,7], val = 7",
+        "output": "[]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def removeElements(self, head: Optional[ListNode], val: int) -> Optional[ListNode]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public ListNode removeElements(ListNode head, int val) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var removeElements = function(head, val) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    ListNode* removeElements(ListNode* head, int val) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Remove all nodes with the target value from a singly linked list and return the new head.",
+    "description": "Given a possibly empty singly linked list, remove every node whose value equals `val` and return the resulting head. Matching nodes may be consecutive and may include the original head. The list contains between 0 and 10^4 nodes, each node value is between 1 and 50, and `val` is between 0 and 50."
+  },
+  "approaches": [
+    {
+      "id": "dummy-head-iteration",
+      "name": "Dummy Head Iteration",
+      "pattern": "Sentinel Node",
+      "summary": "Place a dummy node before the head, then scan the list and bypass each matching node while preserving every other link. Time: The time complexity is O(n) because each of the n nodes is examined once. Space: The extra space complexity is O(1) because only a few pointers and one dummy node are used.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Removing the first node can change the list's head.",
+        "A dummy node gives every real node a predecessor, including the original head.",
+        "For each next node, either bypass it when it matches or advance when it does not.",
+        "Return the node after the dummy as the resulting head."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Deleting the head is a possible edge case.",
+          "Several adjacent nodes may need removal.",
+          "The list can be filtered in one traversal."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "reverse-linked-list",
+        "title": "Reverse Linked List",
+        "difficulty": "Easy",
+        "reason": "Practice a related sentinel node technique with a different task."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/remove-linked-list-elements/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

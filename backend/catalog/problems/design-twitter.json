@@ -1,0 +1,104 @@
+{
+  "slug": "design-twitter",
+  "spec": {
+    "title": "Design Twitter",
+    "difficulty": "Medium",
+    "leetcodeNumber": 355,
+    "descriptionSourceUrl": "https://leetcode.com/problems/design-twitter/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= userId, followerId, followeeId <= 500",
+      "0 <= tweetId <= 10^4",
+      "tweet IDs are unique",
+      "at most 3 * 10^4 total method calls",
+      "followerId != followeeId"
+    ],
+    "examples": [
+      {
+        "input": "operations = [\"Twitter\",\"postTweet\",\"getNewsFeed\",\"follow\",\"postTweet\",\"getNewsFeed\",\"unfollow\",\"getNewsFeed\"], arguments = [[],[1,5],[1],[1,2],[2,6],[1],[1,2],[1]]",
+        "output": "[null,null,[5],null,null,[6,5],null,[5]]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List\n\nclass Twitter:\n    def __init__(self):\n        pass\n\n    def postTweet(self, userId: int, tweetId: int) -> None:\n        pass\n\n    def getNewsFeed(self, userId: int) -> List[int]:\n        pass\n\n    def follow(self, followerId: int, followeeId: int) -> None:\n        pass\n\n    def unfollow(self, followerId: int, followeeId: int) -> None:\n        pass",
+      "java": "import java.util.*;\n\nclass Twitter {\n    public Twitter() {\n    }\n    public void postTweet(int userId, int tweetId) {\n    }\n    public List<Integer> getNewsFeed(int userId) {\n        throw new UnsupportedOperationException();\n    }\n    public void follow(int followerId, int followeeId) {\n    }\n    public void unfollow(int followerId, int followeeId) {\n    }\n}",
+      "javascript": "var Twitter = function() {\n};\nTwitter.prototype.postTweet = function(userId, tweetId) {\n};\nTwitter.prototype.getNewsFeed = function(userId) {\n};\nTwitter.prototype.follow = function(followerId, followeeId) {\n};\nTwitter.prototype.unfollow = function(followerId, followeeId) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Twitter {\npublic:\n    Twitter() {\n    }\n    void postTweet(int userId, int tweetId) {\n    }\n    vector<int> getNewsFeed(int userId) {\n        throw runtime_error(\"not implemented\");\n    }\n    void follow(int followerId, int followeeId) {\n    }\n    void unfollow(int followerId, int followeeId) {\n    }\n};"
+    },
+    "summary": "Build a Twitter service that stores tweets and follow relationships while returning each user’s ten newest eligible tweet IDs.",
+    "description": "Implement a constructor and the operations postTweet, getNewsFeed, follow, and unfollow. Each news feed contains at most 10 tweet IDs from the requesting user and the accounts they currently follow, ordered from newest to oldest. Following or unfollowing an account affects which tweets appear in later feed requests. User IDs are between 1 and 500, tweet IDs are unique values between 0 and 10^4, and there are at most 3 × 10^4 method calls."
+  },
+  "approaches": [
+    {
+      "id": "timestamped-k-way-merge",
+      "name": "Timestamped K-Way Merge",
+      "pattern": "Heap / Priority Queue",
+      "summary": "Store each user’s tweets in chronological order with increasing timestamps, maintain follow relationships in sets, and merge the newest eligible tweet streams with a max-heap until ten tweets are selected. Time: Posting, following, and unfollowing take O(1) average time, while a feed takes O(F + 10 log F) time for F eligible user streams by heapifying their newest tweets and extracting up to ten results. Space: Persistent storage is O(N + R) for N tweets and R follow relationships, with O(F) auxiliary heap space per feed request.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A feed depends only on the requesting user and the accounts currently followed.",
+        "Assign every posted tweet an increasing timestamp so tweets from different users can be compared.",
+        "Keep each user’s tweets ordered, because only the newest remaining tweet from each eligible user is initially relevant.",
+        "Use a max-heap to repeatedly choose the newest candidate and then expose the preceding tweet from the same user."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Only the ten newest eligible items are required.",
+          "Tweets come from several individually ordered histories.",
+          "Follow relationships change which histories participate in future queries."
+        ]
+      }
+    },
+    {
+      "id": "bounded-top-ten-selection",
+      "name": "Bounded Top-Ten Selection",
+      "pattern": "Heap / Priority Queue",
+      "summary": "Store timestamped tweets and follow sets, scan every tweet from eligible users during a feed request, and retain only the ten newest candidates in a min-heap. Time: Posting, following, and unfollowing take O(1) average time, while a feed takes O(T log 10), equivalently O(T), for T eligible tweets scanned. Space: Persistent storage is O(N + R) for tweets and follow relationships, with O(10) auxiliary space for feed selection.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Record a timestamp with every tweet to define a global newest-first order.",
+        "When a feed is requested, identify the user histories that are currently eligible.",
+        "Scan their tweets while keeping only the ten strongest candidates seen so far.",
+        "Sort those retained candidates from newest to oldest for the returned feed."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The output size is capped at a small constant.",
+          "Every eligible tweet can be compared using one global timestamp.",
+          "A bounded heap avoids storing all feed candidates together."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "design-add-and-search-words-data-structure",
+        "title": "Design Add and Search Words Data Structure",
+        "difficulty": "Medium",
+        "reason": "Practice maintaining state across a multi-method data-structure API."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/design-twitter/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

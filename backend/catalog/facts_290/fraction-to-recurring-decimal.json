@@ -1,0 +1,61 @@
+{
+  "slug": "fraction-to-recurring-decimal",
+  "spec": {
+    "title": "Fraction to Recurring Decimal",
+    "difficulty": "Medium",
+    "leetcodeNumber": 166,
+    "taskFacts": [
+      "Convert a nonzero-denominator integer fraction to its exact decimal string.",
+      "Enclose the repeating fractional cycle in parentheses, emit a finite decimal when it terminates, and handle signs and signed 32-bit endpoints."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/fraction-to-recurring-decimal/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "-2^31 <= numerator, denominator <= 2^31 - 1",
+      "denominator != 0",
+      "answer length < 10^4"
+    ],
+    "examples": [
+      {
+        "input": "numerator = 1, denominator = 2",
+        "output": "\"0.5\"",
+        "explanation": null
+      },
+      {
+        "input": "numerator = 2, denominator = 1",
+        "output": "\"2\"",
+        "explanation": null
+      },
+      {
+        "input": "numerator = 4, denominator = 333",
+        "output": "\"0.(012)\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def fractionToDecimal(self, numerator: int, denominator: int) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String fractionToDecimal(int numerator, int denominator) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var fractionToDecimal = function(numerator, denominator) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string fractionToDecimal(int numerator, int denominator) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/fraction-to-recurring-decimal/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "slug": "queue-reconstruction-by-height",
+  "spec": {
+    "title": "Queue Reconstruction by Height",
+    "difficulty": "Medium",
+    "leetcodeNumber": 406,
+    "descriptionSourceUrl": "https://leetcode.com/problems/queue-reconstruction-by-height/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= people.length <= 2000",
+      "0 <= height <= 10^6",
+      "0 <= k < people.length",
+      "a valid queue is guaranteed"
+    ],
+    "examples": [
+      {
+        "input": "people = [[7,0],[4,4],[7,1],[5,0],[6,1],[5,2]]",
+        "output": "[[5,0],[7,0],[5,2],[6,1],[4,4],[7,1]]",
+        "explanation": null
+      },
+      {
+        "input": "people = [[6,0],[5,0],[4,0],[3,2],[2,2],[1,4]]",
+        "output": "[[4,0],[5,0],[2,2],[3,2],[1,4],[6,0]]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def reconstructQueue(self, people: List[List[int]]) -> List[List[int]]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[][] reconstructQueue(int[][] people) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var reconstructQueue = function(people) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> reconstructQueue(vector<vector<int>>& people) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Reconstruct any valid queue so each person has exactly the required number of equally tall or taller people ahead.",
+    "description": "Each person is represented as [height, k], where k is the number of people before them whose height is at least their height. Return any ordering that satisfies every person's pair. A valid ordering is guaranteed to exist. Constraints: 1 <= people.length <= 2000, 0 <= height <= 10^6, and 0 <= k < people.length."
+  },
+  "approaches": [
+    {
+      "id": "descending-height-insertion",
+      "name": "Descending Height Insertion",
+      "pattern": "Greedy sorting and indexed insertion",
+      "summary": "Sort people by decreasing height and, for equal heights, increasing k, then insert each person at index k in the growing queue. Time: Sorting costs O(n log n), while indexed insertions can shift O(n) elements each, making the total time O(n²). Space: The reconstructed queue uses O(n) auxiliary space, excluding sorting implementation details.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Place taller people first because shorter people cannot affect their required count.",
+        "Among people of the same height, process smaller k values first.",
+        "When a person is inserted, everyone already present is at least as tall, so index k gives exactly k qualifying people ahead.",
+        "Later insertions of shorter people do not change that count."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The condition depends only on people who are at least as tall.",
+          "Processing taller people first makes each placement locally determined.",
+          "The value k naturally acts as an insertion index."
+        ]
+      }
+    },
+    {
+      "id": "ascending-height-empty-slots",
+      "name": "Ascending Height with Empty Slots",
+      "pattern": "Greedy placement with order statistics",
+      "summary": "Sort by increasing height and, for equal heights, decreasing k, then place each person into the (k + 1)-th currently empty position using a Fenwick tree of available slots. Time: Sorting and each order-statistic slot lookup or update take O(log n), for O(n log n) total time. Space: The result and Fenwick tree require O(n) auxiliary space.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Place shorter people first while treating every unfilled position as reserved for someone at least as tall.",
+        "A person needing k qualifying people ahead must occupy the (k + 1)-th empty slot from the left.",
+        "For equal heights, place larger k first so later equal-height placements do not invalidate earlier choices.",
+        "Track empty-slot counts to locate each required position efficiently."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The maximum input size permits either quadratic insertion or an order-statistics optimization.",
+          "The requirement can be reinterpreted as selecting a ranked empty position.",
+          "A Fenwick tree supports dynamic counts and ranked-slot queries."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "non-overlapping-intervals",
+        "title": "Non-overlapping Intervals",
+        "difficulty": "Medium",
+        "reason": "Practice a related greedy sorting and indexed insertion technique with a different task."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/queue-reconstruction-by-height/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

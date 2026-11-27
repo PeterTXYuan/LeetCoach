@@ -1,0 +1,112 @@
+{
+  "slug": "scramble-string",
+  "spec": {
+    "title": "Scramble String",
+    "difficulty": "Hard",
+    "leetcodeNumber": 87,
+    "descriptionSourceUrl": "https://leetcode.com/problems/scramble-string/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "s1.length == s2.length",
+      "1 <= s1.length <= 30",
+      "both strings contain only lowercase English letters"
+    ],
+    "examples": [
+      {
+        "input": "s1 = \"great\", s2 = \"rgeat\"",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "s1 = \"abcde\", s2 = \"caebd\"",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "s1 = \"a\", s2 = \"a\"",
+        "output": "true",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def isScramble(self, s1: str, s2: str) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean isScramble(String s1, String s2) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var isScramble = function(s1, s2) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool isScramble(string s1, string s2) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether one equal-length lowercase string can be formed by recursively splitting and optionally swapping pieces of the other.",
+    "description": "Given strings s1 and s2 of equal length, return whether s2 can be obtained from s1 by repeatedly splitting a string into two nonempty pieces and optionally swapping the two children at every split. Their common length is between 1 and 30, and both strings contain only lowercase English letters."
+  },
+  "approaches": [
+    {
+      "id": "memoized-interval-matching",
+      "name": "Memoized Interval Matching",
+      "pattern": "Dynamic Programming",
+      "summary": "Recursively compare pairs of equal-length substrings, trying every split with both unchanged and swapped child pairings, while memoizing interval states and rejecting mismatched character frequencies. Time: The worst-case time complexity is O(n^4) because there are O(n^3) substring-pair states and each may examine O(n) split positions. Space: The space complexity is O(n^3) for memoized states plus O(n) for the recursion stack.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A valid match must preserve the characters contained in every recursively matched pair of pieces.",
+        "For a chosen split, the two resulting parts may correspond either in their original order or in swapped order.",
+        "The same substring pairs recur across different split choices, so their results can be reused.",
+        "Matching intervals with unequal character frequencies can be rejected before exploring their splits."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The operation is defined recursively on substrings.",
+          "Every split has unchanged and swapped cases.",
+          "The length limit permits interval-based dynamic programming."
+        ]
+      }
+    },
+    {
+      "id": "bottom-up-interval-dp",
+      "name": "Bottom-Up Interval Dynamic Programming",
+      "pattern": "Dynamic Programming",
+      "summary": "Build a table stating whether equal-length substrings starting at each pair of positions can scramble into one another, combining previously solved shorter lengths across every split and both child orders. Time: The time complexity is O(n^4) because O(n^3) interval states each try up to O(n) split positions. Space: The space complexity is O(n^3) for the table covering two start positions and a substring length.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Use single-character equality as the smallest solved case.",
+        "Process substring lengths from short to long so every child state is already known.",
+        "For each split, test both the order-preserving and swapped correspondence.",
+        "Mark a state true as soon as either correspondence succeeds."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Larger substring answers depend only on shorter substring answers.",
+          "Two starting positions and one length identify a subproblem.",
+          "The small maximum length supports a three-dimensional table."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "interleaving-string",
+        "title": "Interleaving String",
+        "difficulty": "Medium",
+        "reason": "Practice a related dynamic programming technique with a different task."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/scramble-string/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

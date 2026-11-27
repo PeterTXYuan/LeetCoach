@@ -1,0 +1,108 @@
+{
+  "slug": "frog-jump",
+  "spec": {
+    "title": "Frog Jump",
+    "difficulty": "Hard",
+    "leetcodeNumber": 403,
+    "descriptionSourceUrl": "https://leetcode.com/problems/frog-jump/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= stones.length <= 2000",
+      "0 <= stones[i] <= 2^31 - 1",
+      "stones[0] == 0",
+      "stones is strictly increasing"
+    ],
+    "examples": [
+      {
+        "input": "stones = [0,1,3,5,6,8,12,17]",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "stones = [0,1,2,3,4,8,9,11]",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def canCross(self, stones: List[int]) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean canCross(int[] stones) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var canCross = function(stones) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool canCross(vector<int>& stones) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether the frog can reach the last listed stone while varying each forward jump by at most one unit.",
+    "description": "The frog begins at position 0 and must first jump exactly 1 unit. It may land only on listed stone positions. After a positive jump of length k, its next forward jump must have positive length k-1, k, or k+1. Return whether it can reach the final stone. There are 2 to 2000 stones, positions range from 0 to 2^31 - 1, the first position is 0, and the positions are strictly increasing."
+  },
+  "approaches": [
+    {
+      "id": "reachable-jump-sets",
+      "name": "Reachable Jump Sets",
+      "pattern": "Dynamic Programming",
+      "summary": "Store, for every stone, the jump lengths that can reach it, then propagate each valid next length to later listed stones. Time: Time is O(n²) because up to O(n²) reachable stone-and-jump states may each generate three transitions. Space: Space is O(n²) because the sets may contain O(n²) distinct reachable states.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Reaching the same stone with different previous jump lengths creates different future choices.",
+        "Represent each useful state by a stone position and the jump length used to arrive there.",
+        "From every reachable state, try the three allowed positive next lengths and keep only landings on listed stones.",
+        "The answer is true exactly when the final stone receives at least one reachable jump length."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The next choices depend on the previous jump length.",
+          "Only listed positions are valid landing points.",
+          "Many paths can merge into the same state."
+        ]
+      }
+    },
+    {
+      "id": "state-breadth-first-search",
+      "name": "Breadth-First Search over Jump States",
+      "pattern": "Breadth-First Search with visited states",
+      "summary": "Explore reachable (stone, previous jump) states with an explicit queue, adding each valid landing once and succeeding when the final stone is reached. Time: O(n²) because at most O(n²) stone-and-jump states each create three transitions. Space: O(n²) for the visited states and queue.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Treat the current stone and previous jump length as the complete search state.",
+        "Begin from stone zero with a previous jump of zero, so the only first valid jump is one.",
+        "For each queued state, add unseen valid landings for the three allowed positive next lengths.",
+        "Return true as soon as a queued transition reaches the final stone."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The rules naturally form a graph of stone-and-jump states.",
+          "Repeated paths can reach an identical state.",
+          "An explicit queue avoids recursion-depth limits at the maximum stone count."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "jump-game",
+        "title": "Jump Game",
+        "difficulty": "Medium",
+        "reason": "Practice a related dynamic programming technique with a different task."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/frog-jump/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

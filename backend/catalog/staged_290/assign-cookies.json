@@ -1,0 +1,85 @@
+{
+  "slug": "assign-cookies",
+  "spec": {
+    "title": "Assign Cookies",
+    "difficulty": "Easy",
+    "leetcodeNumber": 455,
+    "descriptionSourceUrl": "https://leetcode.com/problems/assign-cookies/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= g.length <= 3 * 10^4",
+      "0 <= s.length <= 3 * 10^4",
+      "1 <= g[i], s[j] <= 2^31 - 1"
+    ],
+    "examples": [
+      {
+        "input": "g = [1,2,3], s = [1,1]",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "g = [1,2], s = [1,2,3]",
+        "output": "2",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findContentChildren(self, g: List[int], s: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int findContentChildren(int[] g, int[] s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findContentChildren = function(g, s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int findContentChildren(vector<int>& g, vector<int>& s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Maximize the number of children who receive a cookie large enough to satisfy their individual requirement.",
+    "description": "Each child may receive at most one cookie, and each cookie may be assigned to at most one child. Child i is content only if the assigned cookie has size at least g[i]. Return the maximum possible number of content children using the cookie sizes in s. The input satisfies 1 <= g.length <= 3 * 10^4, 0 <= s.length <= 3 * 10^4, and 1 <= g[i], s[j] <= 2^31 - 1."
+  },
+  "approaches": [
+    {
+      "id": "sorted-greedy-two-pointers",
+      "name": "Sorted Greedy with Two Pointers",
+      "pattern": "Greedy matching",
+      "summary": "Sort both arrays and repeatedly give the smallest available cookie that works to the least demanding remaining child, skipping cookies that are too small. Time: Time complexity is O(n log n + m log m) because both the n children and m cookies are sorted, followed by a linear scan. Space: Space complexity is O(log n + log m) for typical in-place sorting stacks, though the sorting library may use additional memory.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Consider the least demanding child who has not received a cookie.",
+        "A cookie smaller than that child's requirement cannot satisfy any remaining child, so skip it.",
+        "When a cookie is large enough, assign it to that child because using a larger requirement first cannot improve the result.",
+        "Continue until either all children or all cookies have been considered."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The goal is to maximize the number of valid one-to-one matches.",
+          "A cookie remains usable for every child with an equal or smaller requirement.",
+          "Sorting exposes a safe smallest-first greedy choice."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": [
+      {
+        "slug": "candy",
+        "title": "Candy",
+        "difficulty": "Hard",
+        "reason": "Practice a related greedy matching technique with a different task."
+      }
+    ]
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/assign-cookies/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

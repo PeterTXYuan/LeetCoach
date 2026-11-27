@@ -1,0 +1,112 @@
+{
+  "slug": "remove-invalid-parentheses",
+  "spec": {
+    "title": "Remove Invalid Parentheses",
+    "difficulty": "Hard",
+    "leetcodeNumber": 301,
+    "descriptionSourceUrl": "https://leetcode.com/problems/remove-invalid-parentheses/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 25",
+      "s contains lowercase English letters and parentheses",
+      "s contains at most 20 parentheses"
+    ],
+    "examples": [
+      {
+        "input": "s = \"()())()\"",
+        "output": "[\"(())()\",\"()()()\"]",
+        "explanation": null
+      },
+      {
+        "input": "s = \"(a)())()\"",
+        "output": "[\"(a())()\",\"(a)()()\"]",
+        "explanation": null
+      },
+      {
+        "input": "s = \")(\"",
+        "output": "[\"\"]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def removeInvalidParentheses(self, s: str) -> List[str]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<String> removeInvalidParentheses(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var removeInvalidParentheses = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<string> removeInvalidParentheses(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find all distinct valid strings produced by removing the fewest parentheses while preserving every letter.",
+    "description": "Given a string of 1 to 25 lowercase English letters and parentheses, with at most 20 parentheses, remove the minimum number of parentheses required to make it valid, retain all letters, and return every distinct minimum-removal result in any order."
+  },
+  "approaches": [
+    {
+      "id": "quota-guided-backtracking",
+      "name": "Quota-Guided Backtracking",
+      "pattern": "backtracking",
+      "summary": "First count the unmatched opening and closing parentheses that must be removed, then backtrack while enforcing those removal quotas, maintaining a nonnegative balance, and suppressing duplicate choices. Time: The time complexity is O(2^p · n), where p is the number of parentheses, because removal choices can produce exponentially many candidates and each result can take O(n) to build. Space: The auxiliary space is O(n) for the recursion stack and current construction, plus O(R · n) for R returned strings.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Scan the string to determine exactly how many unmatched opening and closing parentheses must be removed.",
+        "Consider keeping or removing each parenthesis while always retaining letters.",
+        "Reject any partial choice whose closing-parenthesis count exceeds its opening-parenthesis count.",
+        "Accept only complete strings that used both removal quotas and finish with zero balance."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Only parentheses may be removed; every letter must remain.",
+          "The minimum-removal requirement can be converted into exact removal counts.",
+          "Distinct answers are required despite repeated parentheses."
+        ]
+      }
+    },
+    {
+      "id": "level-order-removal",
+      "name": "Level-Order Removal Search",
+      "pattern": "breadth-first-search",
+      "summary": "Use breadth-first search over strings formed by deleting one parenthesis, stopping after the first level containing valid strings and collecting all distinct valid strings on that level. Time: The time complexity is O(2^p · n), where p is the number of parentheses, because exponentially many distinct removal states may be checked and validation costs O(n) per state. Space: The space complexity is O(2^p · n) because the queue and visited set may store exponentially many strings of length O(n).",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Treat one removed parenthesis as one step in a search.",
+        "Because levels represent removal counts, the first valid level uses the minimum possible removals.",
+        "Check every distinct string on that level so no valid answer is missed.",
+        "Do not explore deeper levels after finding minimum-removal results."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The objective minimizes an unweighted number of deletions.",
+          "All optimal results, rather than one result, must be returned.",
+          "The parenthesis limit permits exploration of removal subsets."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "valid-parentheses",
+        "title": "Valid Parentheses",
+        "difficulty": "Easy",
+        "reason": "Practice a related backtracking technique with a different task."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/remove-invalid-parentheses/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

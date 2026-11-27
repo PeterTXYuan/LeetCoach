@@ -1,0 +1,106 @@
+{
+  "slug": "maximum-xor-of-two-numbers-in-an-array",
+  "spec": {
+    "title": "Maximum XOR of Two Numbers in an Array",
+    "difficulty": "Medium",
+    "leetcodeNumber": 421,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 2 * 10^5",
+      "0 <= nums[i] <= 2^31 - 1"
+    ],
+    "examples": [
+      {
+        "input": "nums = [3,10,5,25,2,8]",
+        "output": "28",
+        "explanation": null
+      },
+      {
+        "input": "nums = [14,70,53,83,49,91,36,80,92,51,66,70]",
+        "output": "127",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findMaximumXOR(self, nums: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int findMaximumXOR(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findMaximumXOR = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int findMaximumXOR(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the maximum bitwise XOR produced by two entries in the array.",
+    "description": "Given an integer array nums, return the largest value of nums[i] XOR nums[j] for indices within the array; i and j may be equal."
+  },
+  "approaches": [
+    {
+      "id": "greedy-bit-prefixes",
+      "name": "Greedy Bit Prefixes",
+      "pattern": "Greedy Bitwise Construction",
+      "summary": "Build the answer from the highest bit downward, using the set of shifted number prefixes to test whether each candidate bit can be achieved by some pair. Time: Time is O(31n), which is O(n), because every number is examined once for each of the 31 relevant bits. Space: Space is O(n) because the prefix set can contain one prefix per array entry.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A larger XOR is determined first by its highest differing bit.",
+        "Build the desired result from the most significant bit toward the least significant bit.",
+        "At each position, test whether two current prefixes could produce the candidate result.",
+        "Keep a bit when such a pair exists, since lower bits cannot outweigh it."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The objective is to maximize a bitwise value.",
+          "Every array value fits within 31 nonnegative bits.",
+          "The large input size rules out checking every pair."
+        ]
+      }
+    },
+    {
+      "id": "binary-trie",
+      "name": "Binary Trie",
+      "pattern": "Bitwise Trie",
+      "summary": "Store every number as a 31-bit path in a binary trie, then query each number while preferring the opposite bit at every level to maximize its XOR partner. Time: Time is O(31n), which is O(n), because inserting and querying each entry processes 31 bits. Space: Space is O(31n), which is O(n), because each inserted number can create at most 31 trie nodes.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "XOR gains a set bit whenever the two chosen numbers have different bits.",
+        "The most significant differing bit contributes more than all lower bits combined.",
+        "Organize the numbers by their bit paths so a desirable opposite bit can be found quickly.",
+        "Query every entry for its best available partner and retain the largest result."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for the best XOR pair.",
+          "Numbers have a small fixed bit width.",
+          "Pairwise comparison would be too slow for the maximum array length."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "single-number",
+        "title": "Single Number",
+        "difficulty": "Easy",
+        "reason": "Practice a related greedy bitwise construction technique with a different task."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

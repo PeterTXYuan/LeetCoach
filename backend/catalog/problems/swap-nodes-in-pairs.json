@@ -1,0 +1,116 @@
+{
+  "slug": "swap-nodes-in-pairs",
+  "spec": {
+    "title": "Swap Nodes in Pairs",
+    "difficulty": "Medium",
+    "leetcodeNumber": 24,
+    "descriptionSourceUrl": "https://leetcode.com/problems/swap-nodes-in-pairs/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= number of nodes <= 100",
+      "0 <= Node.val <= 100"
+    ],
+    "examples": [
+      {
+        "input": "head = [1,2,3,4]",
+        "output": "[2,1,4,3]",
+        "explanation": null
+      },
+      {
+        "input": "head = []",
+        "output": "[]",
+        "explanation": null
+      },
+      {
+        "input": "head = [1]",
+        "output": "[1]",
+        "explanation": null
+      },
+      {
+        "input": "head = [1,2,3]",
+        "output": "[2,1,3]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def swapPairs(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public ListNode swapPairs(ListNode head) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var swapPairs = function(head) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    ListNode* swapPairs(ListNode* head) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Swap each adjacent pair of linked-list nodes by changing links, preserving any lone final node.",
+    "description": "Given the head of a singly linked list containing 0 to 100 nodes with values from 0 to 100, swap every adjacent pair and return the resulting head. The nodes themselves must be relinked without modifying their stored values, and an unpaired final node remains in place."
+  },
+  "approaches": [
+    {
+      "id": "iterative-pair-relinking",
+      "name": "Iterative Pair Relinking",
+      "pattern": "Linked List Pointer Rewiring",
+      "summary": "Use a sentinel before the head and repeatedly reconnect each complete pair in reversed order while preserving the link to the remaining list. Time: Time complexity is O(n) because each node is processed a constant number of times. Space: Space complexity is O(1) because only a fixed number of pointers is used.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Treat the list as consecutive groups of two nodes.",
+        "Before swapping a pair, remember where its second node and following remainder are.",
+        "Reconnect the previous portion to the reversed pair, then continue from the pair's new tail.",
+        "Stop when fewer than two nodes remain so a lone final node stays unchanged."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The operation repeats independently for adjacent pairs.",
+          "Stored values cannot be changed, so links must be rewired.",
+          "A sentinel simplifies a swap involving the original head."
+        ]
+      }
+    },
+    {
+      "id": "recursive-pair-relinking",
+      "name": "Recursive Pair Relinking",
+      "pattern": "Linked List Recursion",
+      "summary": "Reverse the first two nodes, recursively transform the list after them, and connect the first node to that transformed remainder. Time: Time complexity is O(n) because each recursive call handles one pair once. Space: Space complexity is O(n) because the recursion stack contains one frame per pair in the worst case.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "If the list has fewer than two nodes, return it unchanged.",
+        "Identify the first pair and the remainder beginning after it.",
+        "Recursively swap the remainder.",
+        "Reverse the first pair and attach it to the transformed remainder."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each pair leaves a smaller instance of the same problem.",
+          "Lists of length zero or one are natural base cases.",
+          "The new head of each processed segment is its second node."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "reverse-linked-list",
+        "title": "Reverse Linked List",
+        "difficulty": "Easy",
+        "reason": "Practice a related linked list pointer rewiring technique with a different task."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/swap-nodes-in-pairs/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

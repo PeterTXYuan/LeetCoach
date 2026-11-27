@@ -1,0 +1,57 @@
+{
+  "slug": "rectangle-area",
+  "spec": {
+    "title": "Rectangle Area",
+    "difficulty": "Medium",
+    "leetcodeNumber": 223,
+    "taskFacts": [
+      "Return the union area covered by two axis-aligned rectangles in a plane.",
+      "Each rectangle is given by bottom-left and top-right coordinates, and overlapping area must be counted once."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/rectangle-area/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "-10^4 <= ax1 < ax2 <= 10^4",
+      "-10^4 <= ay1 < ay2 <= 10^4",
+      "-10^4 <= bx1 < bx2 <= 10^4",
+      "-10^4 <= by1 < by2 <= 10^4"
+    ],
+    "examples": [
+      {
+        "input": "ax1 = -3, ay1 = 0, ax2 = 3, ay2 = 4, bx1 = 0, by1 = -1, bx2 = 9, by2 = 2",
+        "output": "45",
+        "explanation": null
+      },
+      {
+        "input": "ax1 = -2, ay1 = -2, ax2 = 2, ay2 = 2, bx1 = -2, by1 = -2, bx2 = 2, by2 = 2",
+        "output": "16",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def computeArea(self, ax1: int, ay1: int, ax2: int, ay2: int, bx1: int, by1: int, bx2: int, by2: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int computeArea(int ax1, int ay1, int ax2, int ay2, int bx1, int by1, int bx2, int by2) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var computeArea = function(ax1, ay1, ax2, ay2, bx1, by1, bx2, by2) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int computeArea(int ax1, int ay1, int ax2, int ay2, int bx1, int by1, int bx2, int by2) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/rectangle-area/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

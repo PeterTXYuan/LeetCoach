@@ -1,0 +1,55 @@
+{
+  "slug": "divide-two-integers",
+  "spec": {
+    "title": "Divide Two Integers",
+    "difficulty": "Medium",
+    "leetcodeNumber": 29,
+    "taskFacts": [
+      "Return dividend divided by nonzero divisor with the quotient truncated toward zero.",
+      "Do not use multiplication, division, or remainder operators; clamp the mathematical result to the signed 32-bit range."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/divide-two-integers/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "-2^31 <= dividend, divisor <= 2^31 - 1",
+      "divisor != 0"
+    ],
+    "examples": [
+      {
+        "input": "dividend = 10, divisor = 3",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "dividend = 7, divisor = -3",
+        "output": "-2",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def divide(self, dividend: int, divisor: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int divide(int dividend, int divisor) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var divide = function(dividend, divisor) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int divide(int dividend, int divisor) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/divide-two-integers/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

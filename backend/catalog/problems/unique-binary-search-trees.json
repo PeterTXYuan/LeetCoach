@@ -1,0 +1,104 @@
+{
+  "slug": "unique-binary-search-trees",
+  "spec": {
+    "title": "Unique Binary Search Trees",
+    "difficulty": "Medium",
+    "leetcodeNumber": 96,
+    "descriptionSourceUrl": "https://leetcode.com/problems/unique-binary-search-trees/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 19"
+    ],
+    "examples": [
+      {
+        "input": "n = 3",
+        "output": "5",
+        "explanation": null
+      },
+      {
+        "input": "n = 1",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def numTrees(self, n: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int numTrees(int n) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var numTrees = function(n) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int numTrees(int n) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count how many structurally distinct binary search trees can be formed using every value from 1 through n exactly once.",
+    "description": "Given an integer n with 1 <= n <= 19, return the number of structurally distinct binary search trees that contain exactly the values 1 through n."
+  },
+  "approaches": [
+    {
+      "id": "catalan-dynamic-programming",
+      "name": "Catalan Dynamic Programming",
+      "pattern": "Dynamic Programming / Catalan Numbers",
+      "summary": "Let dp[size] store the number of BST shapes using size values, then sum dp[leftSize] × dp[rightSize] over every possible root position. Time: The time complexity is O(n²) because each size considers every possible root position. Space: The space complexity is O(n) for the dynamic programming array.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Choosing a root divides the remaining values into a smaller left set and a larger right set.",
+        "Only the number of values on each side matters because their relative ordering is fixed.",
+        "For one root position, multiply the counts for the left and right subtrees.",
+        "Add these products across all root positions, starting with one empty-tree arrangement."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for a count rather than the trees themselves.",
+          "BST ordering makes each root determine the left and right value sets.",
+          "The same subtree sizes appear in many root choices."
+        ]
+      }
+    },
+    {
+      "id": "catalan-closed-form",
+      "name": "Catalan Closed Form",
+      "pattern": "Mathematics / Catalan Numbers",
+      "summary": "Start from the zeroth Catalan number and repeatedly apply the Catalan ratio until reaching n. Time: The time complexity is O(n) because one recurrence update is performed for each value up to n. Space: The space complexity is O(1) because only the current Catalan value is stored.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "The root-splitting count follows the Catalan number sequence.",
+        "Consecutive Catalan numbers have a direct multiplicative relationship.",
+        "Update the running value n times to obtain the required count."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Counting distinct BST shapes is a standard Catalan-number problem.",
+          "Only the final count is required.",
+          "The small bound allows exact integer arithmetic for the result."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "unique-binary-search-trees-ii",
+        "title": "Unique Binary Search Trees II",
+        "difficulty": "Medium",
+        "reason": "Practice a related dynamic programming / catalan numbers technique with a different task."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/unique-binary-search-trees/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

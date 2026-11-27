@@ -1,0 +1,60 @@
+{
+  "slug": "verify-preorder-serialization-of-a-binary-tree",
+  "spec": {
+    "title": "Verify Preorder Serialization of a Binary Tree",
+    "difficulty": "Medium",
+    "leetcodeNumber": 331,
+    "taskFacts": [
+      "Determine whether a comma-separated preorder serialization describes exactly one binary tree.",
+      "Each token is an integer node value or # for null, input tokenization is valid, and reconstructing the tree is forbidden."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/verify-preorder-serialization-of-a-binary-tree/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= preorder.length <= 10^4",
+      "tokens are integers from 0 through 100 or #, separated by commas"
+    ],
+    "examples": [
+      {
+        "input": "preorder = \"9,3,4,#,#,1,#,#,2,#,6,#,#\"",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "preorder = \"1,#\"",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "preorder = \"9,#,#,1\"",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def isValidSerialization(self, preorder: str) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean isValidSerialization(String preorder) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var isValidSerialization = function(preorder) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool isValidSerialization(string preorder) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/verify-preorder-serialization-of-a-binary-tree/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

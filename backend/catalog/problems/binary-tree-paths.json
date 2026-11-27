@@ -1,0 +1,106 @@
+{
+  "slug": "binary-tree-paths",
+  "spec": {
+    "title": "Binary Tree Paths",
+    "difficulty": "Easy",
+    "leetcodeNumber": 257,
+    "descriptionSourceUrl": "https://leetcode.com/problems/binary-tree-paths/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= number of nodes <= 100",
+      "-100 <= Node.val <= 100"
+    ],
+    "examples": [
+      {
+        "input": "root = [1,2,3,null,5]",
+        "output": "[\"1->2->5\",\"1->3\"]",
+        "explanation": null
+      },
+      {
+        "input": "root = [1]",
+        "output": "[\"1\"]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def binaryTreePaths(self, root: Optional[TreeNode]) -> List[str]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<String> binaryTreePaths(TreeNode root) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var binaryTreePaths = function(root) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<string> binaryTreePaths(TreeNode* root) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Return all paths from the root to each leaf, formatting node values with `->` separators.",
+    "description": "Given a nonempty binary tree, return every root-to-leaf path in any order. A leaf is a node with no children, and each path must join its node values using `->`. The tree contains 1 to 100 nodes, and each node value is between -100 and 100."
+  },
+  "approaches": [
+    {
+      "id": "depth-first-search",
+      "name": "Depth-First Search",
+      "pattern": "Tree Traversal / Backtracking",
+      "summary": "Traverse from the root while maintaining the current path, record its formatted value upon reaching a leaf, and backtrack before exploring another branch. Time: Time is O(nh), where n is the number of nodes and h is the tree height, because path formatting at leaves can copy up to h values. Space: Space is O(h) excluding the output, due to the current path and recursion stack.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Each required result starts at the root and ends exactly at a node with no children.",
+        "Carry the current sequence of node values while descending through the tree.",
+        "When a leaf is reached, join the current values with `->` and save the result.",
+        "Remove the current node when returning so sibling branches build the correct paths."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The result asks for complete root-to-leaf routes.",
+          "Each tree branch can be explored independently.",
+          "The current path changes as traversal descends and returns."
+        ]
+      }
+    },
+    {
+      "id": "breadth-first-search",
+      "name": "Breadth-First Search",
+      "pattern": "Tree Traversal / Queue",
+      "summary": "Process nodes with a queue that stores each node together with its formatted root-to-node path, adding the path to the result whenever the node is a leaf. Time: Time is O(nh), where n is the number of nodes and h is the tree height, because extending immutable path strings can copy up to h values per node. Space: Space is O(nh) excluding the output, because the queue may hold many root-to-node path strings whose lengths are bounded by the tree height.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Associate every visited node with the formatted path that reaches it from the root.",
+        "Start the queue with the root and its value as the initial path.",
+        "For each non-leaf node, enqueue its children with their values appended using `->`.",
+        "For each leaf, save its associated path without extending it further."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Every result corresponds to a leaf.",
+          "Traversal order does not affect the allowed output.",
+          "A queue can carry accumulated state alongside each tree node."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "path-sum",
+        "title": "Path Sum",
+        "difficulty": "Easy",
+        "reason": "Practice a related tree traversal / backtracking technique with a different task."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/binary-tree-paths/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

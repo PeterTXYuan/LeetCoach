@@ -1,0 +1,61 @@
+{
+  "slug": "scramble-string",
+  "spec": {
+    "title": "Scramble String",
+    "difficulty": "Hard",
+    "leetcodeNumber": 87,
+    "taskFacts": [
+      "A string may be recursively split into two nonempty pieces, with the two children optionally swapped at every split.",
+      "Return whether s2 can be obtained from equal-length s1 by this recursive scrambling process."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/scramble-string/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "s1.length == s2.length",
+      "1 <= s1.length <= 30",
+      "both strings contain only lowercase English letters"
+    ],
+    "examples": [
+      {
+        "input": "s1 = \"great\", s2 = \"rgeat\"",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "s1 = \"abcde\", s2 = \"caebd\"",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "s1 = \"a\", s2 = \"a\"",
+        "output": "true",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def isScramble(self, s1: str, s2: str) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean isScramble(String s1, String s2) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var isScramble = function(s1, s2) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool isScramble(string s1, string s2) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/scramble-string/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

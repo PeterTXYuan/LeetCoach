@@ -1,0 +1,85 @@
+{
+  "slug": "remove-duplicates-from-sorted-array-ii",
+  "spec": {
+    "title": "Remove Duplicates from Sorted Array II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 80,
+    "descriptionSourceUrl": "https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": "Modify nums in-place using O(1) extra memory.",
+    "constraints": [
+      "1 <= nums.length <= 3 * 10^4",
+      "-10^4 <= nums[i] <= 10^4",
+      "nums is sorted in nondecreasing order"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,1,1,2,2,3]",
+        "output": "5, nums = [1,1,2,2,3,_]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [0,0,1,1,1,1,2,3,3]",
+        "output": "7, nums = [0,0,1,1,2,3,3,_,_]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def removeDuplicates(self, nums: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int removeDuplicates(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var removeDuplicates = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int removeDuplicates(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Retain at most two copies of each value in a sorted array and return the resulting prefix length.",
+    "description": "Given a nondecreasing integer array nums with 1 <= nums.length <= 3 * 10^4 and -10^4 <= nums[i] <= 10^4, modify it in place while preserving order so that every distinct value appears at most twice. Return k and store all retained values in nums[0:k]; values at indices k and beyond are irrelevant."
+  },
+  "approaches": [
+    {
+      "id": "two-pointer-prefix",
+      "name": "Two-Pointer Prefix",
+      "pattern": "Two Pointers",
+      "summary": "Scan the array once and write a value into the retained prefix only when fewer than two copies of it have already been kept. Time: Time is O(n) because each of the n values is examined once. Space: Extra space is O(1) because the retained prefix is written directly into nums using only a few variables.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Because the array is sorted, equal values appear next to one another.",
+        "Maintain the length of the valid prefix while scanning values from left to right.",
+        "Keep the first two values automatically; afterward, keep a value only when it differs from the value two retained positions earlier.",
+        "The final prefix length is k, and anything after that prefix can be ignored."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The input is already sorted.",
+          "Duplicate occurrences have a fixed upper limit of two.",
+          "The result must occupy an in-place prefix."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "remove-duplicates-from-sorted-array",
+        "title": "Remove Duplicates from Sorted Array",
+        "difficulty": "Easy",
+        "reason": "Practice a related two pointers technique with a different task."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "slug": "powx-n",
+  "spec": {
+    "title": "Pow(x, n)",
+    "difficulty": "Medium",
+    "leetcodeNumber": 50,
+    "descriptionSourceUrl": "https://leetcode.com/problems/powx-n/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "-100.0 < x < 100.0",
+      "-2^31 <= n <= 2^31 - 1",
+      "x is nonzero or n > 0",
+      "-10^4 <= x^n <= 10^4"
+    ],
+    "examples": [
+      {
+        "input": "x = 2.00000, n = 10",
+        "output": "1024.00000",
+        "explanation": null
+      },
+      {
+        "input": "x = 2.10000, n = 3",
+        "output": "9.26100",
+        "explanation": null
+      },
+      {
+        "input": "x = 2.00000, n = -2",
+        "output": "0.25000",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def myPow(self, x: float, n: int) -> float:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public double myPow(double x, int n) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var myPow = function(x, n) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    double myPow(double x, int n) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Compute a floating-point base raised to any signed 32-bit integer exponent, including negative exponents.",
+    "description": "Given a floating-point number x and an integer n, return x raised to the power n. The base satisfies -100.0 < x < 100.0, and the exponent satisfies -2^31 <= n <= 2^31 - 1. Either x is nonzero or n is positive, and the result is within [-10^4, 10^4]."
+  },
+  "approaches": [
+    {
+      "id": "iterative-binary-exponentiation",
+      "name": "Iterative Binary Exponentiation",
+      "pattern": "Binary Exponentiation",
+      "summary": "Convert the exponent to a safely widened nonnegative magnitude, invert the base when n is negative, and repeatedly square the base while multiplying it into the result for set exponent bits. Time: The time complexity is O(log |n|) because each iteration halves the exponent magnitude. Space: The space complexity is O(1) because the method uses only a fixed number of variables.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A negative exponent can be handled by taking the reciprocal of the base and using the exponent's magnitude.",
+        "The minimum 32-bit exponent cannot be safely negated in 32-bit storage, so widen it before taking its magnitude.",
+        "Write the exponent as powers of two so repeated squaring can combine only the needed factors."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The exponent may be extremely large in magnitude.",
+          "Negative exponents require reciprocal powers.",
+          "The lowest signed 32-bit value needs careful magnitude handling."
+        ]
+      }
+    },
+    {
+      "id": "recursive-binary-exponentiation",
+      "name": "Recursive Binary Exponentiation",
+      "pattern": "Divide and Conquer",
+      "summary": "Recursively compute the power for half of a safely widened exponent magnitude, square that value, include one extra base factor for an odd exponent, and use the reciprocal for a negative original exponent. Time: The time complexity is O(log |n|) because each recursive call halves the exponent magnitude. Space: The space complexity is O(log |n|) because the recursive calls remain on the stack.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Handle the zero exponent as the value that ends the recursion.",
+        "Reduce each power problem to one with half the exponent, then square the returned value.",
+        "For an odd exponent, multiply by one additional base factor, and account for a negative exponent with a reciprocal."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The exponent naturally splits into even and odd cases.",
+          "Halving creates logarithmic recursion depth.",
+          "Negative exponents can be normalized before recursion."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "sqrtx",
+        "title": "Sqrt(x)",
+        "difficulty": "Easy",
+        "reason": "Both problems search or refine a numeric answer without using a direct power operation."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/powx-n/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

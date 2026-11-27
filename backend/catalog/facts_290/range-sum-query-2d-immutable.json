@@ -1,0 +1,53 @@
+{
+  "slug": "range-sum-query-2d-immutable",
+  "spec": {
+    "title": "Range Sum Query 2D - Immutable",
+    "difficulty": "Medium",
+    "leetcodeNumber": 304,
+    "taskFacts": [
+      "Implement NumMatrix(matrix) and sumRegion(row1,col1,row2,col2) for an immutable matrix.",
+      "Each query returns the inclusive sum inside the rectangle from its upper-left coordinate to its lower-right coordinate."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/range-sum-query-2d-immutable/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": "Each sumRegion call must run in O(1) time.",
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= matrix rows, columns <= 200",
+      "-10^4 <= matrix[i][j] <= 10^4",
+      "0 <= row1 <= row2 < rows",
+      "0 <= col1 <= col2 < columns",
+      "at most 10^4 sumRegion calls"
+    ],
+    "examples": [
+      {
+        "input": "operations = [\"NumMatrix\",\"sumRegion\",\"sumRegion\",\"sumRegion\"], arguments = [[[[3,0,1,4,2],[5,6,3,2,1],[1,2,0,1,5],[4,1,0,1,7],[1,0,3,0,5]]],[2,1,4,3],[1,1,2,2],[1,2,2,4]]",
+        "output": "[null,8,11,12]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List\n\nclass NumMatrix:\n    def __init__(self, matrix: List[List[int]]):\n        pass\n\n    def sumRegion(self, row1: int, col1: int, row2: int, col2: int) -> int:\n        pass",
+      "java": "class NumMatrix {\n    public NumMatrix(int[][] matrix) {\n    }\n\n    public int sumRegion(int row1, int col1, int row2, int col2) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var NumMatrix = function(matrix) {\n};\n\nNumMatrix.prototype.sumRegion = function(row1, col1, row2, col2) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass NumMatrix {\npublic:\n    NumMatrix(vector<vector<int>>& matrix) {\n    }\n\n    int sumRegion(int row1, int col1, int row2, int col2) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/range-sum-query-2d-immutable/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

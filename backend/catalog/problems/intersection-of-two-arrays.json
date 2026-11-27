@@ -1,0 +1,104 @@
+{
+  "slug": "intersection-of-two-arrays",
+  "spec": {
+    "title": "Intersection of Two Arrays",
+    "difficulty": "Easy",
+    "leetcodeNumber": 349,
+    "descriptionSourceUrl": "https://leetcode.com/problems/intersection-of-two-arrays/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums1.length, nums2.length <= 1000",
+      "0 <= nums1[i], nums2[i] <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "nums1 = [1,2,2,1], nums2 = [2,2]",
+        "output": "[2]",
+        "explanation": null
+      },
+      {
+        "input": "nums1 = [4,9,5], nums2 = [9,4,9,8,4]",
+        "output": "[9,4]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def intersection(self, nums1: List[int], nums2: List[int]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] intersection(int[] nums1, int[] nums2) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var intersection = function(nums1, nums2) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> intersection(vector<int>& nums1, vector<int>& nums2) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find every distinct value shared by the two input arrays.",
+    "description": "Return the distinct values that occur in both input arrays. Include each result value exactly once; the result may be in any order. Each array has between 1 and 1000 elements, and every element is between 0 and 1000."
+  },
+  "approaches": [
+    {
+      "id": "hash-set-intersection",
+      "name": "Hash Set Intersection",
+      "pattern": "hashing",
+      "summary": "Store the distinct values from one array, then collect matching values from the other array in a second set to remove duplicates. Time: Expected time is O(n + m) because each element of both arrays is processed once with expected constant-time set operations. Space: Space is O(n + m) because the sets may contain distinct values from both arrays.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The result depends only on whether a value occurs, not on how many times it occurs.",
+        "Represent the values of one array as a collection with no duplicates.",
+        "Check the other array against that collection and retain shared values without repetition."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Only distinct shared values matter.",
+          "Repeated occurrences do not affect the result.",
+          "The output order is unrestricted."
+        ]
+      }
+    },
+    {
+      "id": "bounded-value-presence",
+      "name": "Bounded Value Presence",
+      "pattern": "counting",
+      "summary": "Use the known value range to record which values appear in each array, then return the values marked present in both. Time: Time is O(n + m + U) because both arrays and the value domain of size U are scanned. Space: Space is O(U) for the presence records, where U = 1001 for values from 0 through 1000.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Each allowed value belongs to a small, fixed range.",
+        "For every possible value, only its presence or absence in each array matters.",
+        "Values present in both arrays form the distinct intersection automatically."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "All values lie between 0 and 1000.",
+          "Multiplicity is irrelevant.",
+          "The required result is a set-like intersection."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "intersection-of-two-arrays-ii",
+        "title": "Intersection of Two Arrays II",
+        "difficulty": "Easy",
+        "reason": "Practice a related hashing technique with a different task."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/intersection-of-two-arrays/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

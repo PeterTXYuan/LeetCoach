@@ -1,0 +1,55 @@
+{
+  "slug": "populating-next-right-pointers-in-each-node-ii",
+  "spec": {
+    "title": "Populating Next Right Pointers in Each Node II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 117,
+    "taskFacts": [
+      "For an arbitrary binary tree whose nodes include a next pointer, link each node to the node immediately to its right on the same level.",
+      "Set the rightmost node's next pointer to null; all next pointers begin as null and the function returns the root."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/populating-next-right-pointers-in-each-node-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": "Follow-up: use constant extra space; recursive stack space may be ignored for this follow-up.",
+    "constraints": [
+      "0 <= number of nodes <= 6000",
+      "-100 <= Node.val <= 100"
+    ],
+    "examples": [
+      {
+        "input": "root = [1,2,3,4,5,null,7]",
+        "output": "[1,#,2,3,#,4,5,7,#]",
+        "explanation": null
+      },
+      {
+        "input": "root = []",
+        "output": "[]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "# Node is provided by LeetCode.\nclass Solution:\n    def connect(self, root: 'Node') -> 'Node':\n        pass",
+      "java": "/* Node is provided by LeetCode. */\nclass Solution {\n    public Node connect(Node root) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/** Node is provided by LeetCode. */\nvar connect = function(root) {\n};",
+      "cpp": "#include <stdexcept>\nusing namespace std;\n\n// Node is provided by LeetCode.\nclass Solution {\npublic:\n    Node* connect(Node* root) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/populating-next-right-pointers-in-each-node-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

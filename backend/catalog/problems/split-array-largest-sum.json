@@ -1,0 +1,107 @@
+{
+  "slug": "split-array-largest-sum",
+  "spec": {
+    "title": "Split Array Largest Sum",
+    "difficulty": "Hard",
+    "leetcodeNumber": 410,
+    "descriptionSourceUrl": "https://leetcode.com/problems/split-array-largest-sum/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 1000",
+      "0 <= nums[i] <= 10^6",
+      "1 <= k <= min(50, nums.length)"
+    ],
+    "examples": [
+      {
+        "input": "nums = [7,2,5,10,8], k = 2",
+        "output": "18",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,2,3,4,5], k = 2",
+        "output": "9",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def splitArray(self, nums: List[int], k: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int splitArray(int[] nums, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var splitArray = function(nums, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int splitArray(vector<int>& nums, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Minimize the largest sum among exactly k nonempty contiguous parts of a nonnegative array.",
+    "description": "Given a nonnegative integer array nums with 1 to 1000 elements, where each value is between 0 and 10^6, partition it into exactly k nonempty contiguous subarrays, with 1 <= k <= min(50, nums.length), and return the minimum possible value of the largest subarray sum."
+  },
+  "approaches": [
+    {
+      "id": "binary-search-greedy",
+      "name": "Binary Search with Greedy Partitioning",
+      "pattern": "Binary Search on the Answer",
+      "summary": "Binary-search the candidate largest sum and greedily count the fewest contiguous parts needed without exceeding it; a candidate is feasible when at most k parts suffice, because nonempty parts can be split further to reach exactly k. Time: Time is O(n log(sum(nums) - max(nums) + 1)) because each binary-search check scans the array once. Space: Space is O(1) because the feasibility check uses only a few counters.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The answer cannot be below the largest element or above the total array sum.",
+        "For a proposed limit, scan left to right and start a new part whenever adding the next value would exceed that limit.",
+        "If the scan needs at most k parts, the limit is feasible and may be reduced; otherwise, it must be increased.",
+        "Continue until the smallest feasible limit remains."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The goal minimizes a maximum value.",
+          "All values are nonnegative, so larger limits never require more parts.",
+          "The required groups are contiguous and nonempty."
+        ]
+      }
+    },
+    {
+      "id": "partition-dynamic-programming",
+      "name": "Dynamic Programming over Partition Endpoints",
+      "pattern": "Partition Dynamic Programming",
+      "summary": "Let each state represent the smallest possible largest sum when partitioning a prefix into a fixed number of parts, and try every valid starting point for the final part using prefix sums. Time: Time is O(k n^2) because each of the k partition counts considers every prefix and every possible final cut. Space: Space is O(kn) for the dynamic-programming table and prefix sums.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Use prefix sums so any contiguous subarray sum can be obtained quickly.",
+        "Define a state for the best result on the first i elements split into j nonempty parts.",
+        "For each state, try every earlier cut and minimize the larger of the previous result and the final part's sum.",
+        "The state covering all elements with exactly k parts is the answer."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The partition count must be exact.",
+          "Every part is a contiguous range.",
+          "A final cut separates the problem into a smaller prefix and one last part."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "capacity-to-ship-packages-within-d-days",
+        "title": "Capacity To Ship Packages Within D Days",
+        "difficulty": "Medium",
+        "reason": "Practice a related binary search on the answer technique with a different task."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/split-array-largest-sum/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

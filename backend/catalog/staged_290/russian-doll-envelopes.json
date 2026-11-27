@@ -1,0 +1,85 @@
+{
+  "slug": "russian-doll-envelopes",
+  "spec": {
+    "title": "Russian Doll Envelopes",
+    "difficulty": "Hard",
+    "leetcodeNumber": 354,
+    "descriptionSourceUrl": "https://leetcode.com/problems/russian-doll-envelopes/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= envelopes.length <= 10^5",
+      "envelopes[i].length == 2",
+      "1 <= width_i, height_i <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "envelopes = [[5,4],[6,4],[6,7],[2,3]]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "envelopes = [[1,1],[1,1],[1,1]]",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxEnvelopes(self, envelopes: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxEnvelopes(int[][] envelopes) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maxEnvelopes = function(envelopes) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxEnvelopes(vector<vector<int>>& envelopes) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the greatest number of unrotated envelopes that can be nested using strict increases in both dimensions.",
+    "description": "Given 1 to 100,000 envelopes, each represented by [width, height] with both values between 1 and 100,000, return the maximum nesting chain length. One envelope may contain another only if its width and height are both strictly larger, and envelopes cannot be rotated."
+  },
+  "approaches": [
+    {
+      "id": "sort-and-longest-increasing-subsequence",
+      "name": "Sort and Longest Increasing Subsequence",
+      "pattern": "Sorting / Longest Increasing Subsequence",
+      "summary": "Sort by increasing width with equal widths ordered by decreasing height, then compute a strictly increasing longest subsequence over the heights. Time: Sorting and binary-search LIS each take O(n log n) time. Space: The LIS tails array uses O(n) auxiliary space.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A valid nesting chain must increase strictly in both width and height.",
+        "Sorting by width puts envelopes into a useful order, but equal widths must not be allowed into the same chain.",
+        "Ordering equal widths by decreasing height prevents them from forming a strictly increasing height subsequence.",
+        "The answer is therefore the length of the strictly increasing subsequence of heights."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for a maximum chain under two strict comparisons.",
+          "Rotation is forbidden, so width and height keep fixed roles.",
+          "Up to 100,000 envelopes suggests an O(n log n) solution."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "longest-increasing-subsequence",
+        "title": "Longest Increasing Subsequence",
+        "difficulty": "Medium",
+        "reason": "Practice a related sorting / longest increasing subsequence technique with a different task."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/russian-doll-envelopes/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

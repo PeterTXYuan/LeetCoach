@@ -1,0 +1,111 @@
+{
+  "slug": "find-pivot-index",
+  "spec": {
+    "title": "Find Pivot Index",
+    "difficulty": "Easy",
+    "leetcodeNumber": 724,
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-pivot-index/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 10^4",
+      "-1000 <= nums[i] <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,7,3,6,5,6]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,2,3]",
+        "output": "-1",
+        "explanation": null
+      },
+      {
+        "input": "nums = [2,1,-1]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def pivotIndex(self, nums: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int pivotIndex(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var pivotIndex = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int pivotIndex(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the earliest position whose left-side and right-side sums are equal.",
+    "description": "Given an integer array nums, return the leftmost index where the sum of all elements strictly to its left equals the sum of all elements strictly to its right. A side with no elements has sum zero. Return -1 if no such index exists."
+  },
+  "approaches": [
+    {
+      "id": "total-sum-running-left",
+      "name": "Total Sum and Running Left Sum",
+      "pattern": "Prefix Sum",
+      "summary": "Compute the total sum, then scan from left to right while maintaining the left sum and deriving the right sum from the total. Time: The time complexity is O(n) because the array is traversed once to total it and once to test indices. Space: The space complexity is O(1) because only a few running sums are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Start with the sum of every element so either side can be calculated efficiently.",
+        "At each index, obtain the right sum by excluding the current value and the accumulated left sum from the total.",
+        "Return immediately when both side sums match, which guarantees the leftmost answer.",
+        "After checking an index, add its value to the left sum for the next position."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each index divides the array into two sums.",
+          "The current element belongs to neither side.",
+          "The first valid index must be returned."
+        ]
+      }
+    },
+    {
+      "id": "prefix-sum-array",
+      "name": "Prefix Sum Array",
+      "pattern": "Prefix Sum",
+      "summary": "Build cumulative sums so the sum on each side of every index can be compared directly. Time: The time complexity is O(n) because building the prefix sums and checking all indices each take linear time. Space: The space complexity is O(n) because a cumulative sum is stored for every prefix.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Create cumulative sums that represent totals before or through each position.",
+        "For each index, read the left sum from the preceding prefix, using zero at the first index.",
+        "Subtract the prefix through the current index from the full sum to get the right sum.",
+        "Scan in index order and return the first equality, or -1 if none exists."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Many left-versus-right range sums are compared.",
+          "Empty boundary ranges contribute zero.",
+          "Negative values prevent relying on monotonic behavior."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": [
+      {
+        "slug": "subarray-sum-equals-k",
+        "title": "Subarray Sum Equals K",
+        "difficulty": "Medium",
+        "reason": "Practice a related prefix sum technique with a different task."
+      }
+    ]
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-pivot-index/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

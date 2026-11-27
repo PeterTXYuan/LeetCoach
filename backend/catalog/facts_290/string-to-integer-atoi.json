@@ -1,0 +1,70 @@
+{
+  "slug": "string-to-integer-atoi",
+  "spec": {
+    "title": "String to Integer (atoi)",
+    "difficulty": "Medium",
+    "leetcodeNumber": 8,
+    "taskFacts": [
+      "Parse a string as a signed 32-bit integer by skipping leading spaces, reading one optional sign, then consecutive decimal digits.",
+      "Stop at the first non-digit after that prefix, return zero when no digits are read, and clamp overflow to the signed 32-bit range."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/string-to-integer-atoi/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= s.length <= 200",
+      "s contains English letters, digits, space, '+', '-', and '.'"
+    ],
+    "examples": [
+      {
+        "input": "s = \"42\"",
+        "output": "42",
+        "explanation": null
+      },
+      {
+        "input": "s = \"   -042\"",
+        "output": "-42",
+        "explanation": null
+      },
+      {
+        "input": "s = \"1337c0d3\"",
+        "output": "1337",
+        "explanation": null
+      },
+      {
+        "input": "s = \"0-1\"",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "s = \"words and 987\"",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def myAtoi(self, s: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int myAtoi(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var myAtoi = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int myAtoi(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/string-to-integer-atoi/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

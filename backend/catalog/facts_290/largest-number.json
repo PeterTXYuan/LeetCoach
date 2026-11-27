@@ -1,0 +1,55 @@
+{
+  "slug": "largest-number",
+  "spec": {
+    "title": "Largest Number",
+    "difficulty": "Medium",
+    "leetcodeNumber": 179,
+    "taskFacts": [
+      "Arrange all nonnegative integers in an array so their decimal strings concatenate to the largest possible number.",
+      "Return the result as a string and collapse an all-zero result to a single zero."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/largest-number/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 100",
+      "0 <= nums[i] <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "nums = [10,2]",
+        "output": "\"210\"",
+        "explanation": null
+      },
+      {
+        "input": "nums = [3,30,34,5,9]",
+        "output": "\"9534330\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def largestNumber(self, nums: List[int]) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String largestNumber(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var largestNumber = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string largestNumber(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/largest-number/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "slug": "convert-sorted-list-to-binary-search-tree",
+  "spec": {
+    "title": "Convert Sorted List to Binary Search Tree",
+    "difficulty": "Medium",
+    "leetcodeNumber": 109,
+    "descriptionSourceUrl": "https://leetcode.com/problems/convert-sorted-list-to-binary-search-tree/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= number of nodes <= 2 * 10^4",
+      "-10^5 <= Node.val <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "head = [-10,-3,0,5,9]",
+        "output": "[0,-3,9,-10,null,5]",
+        "explanation": null
+      },
+      {
+        "input": "head = []",
+        "output": "[]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def sortedListToBST(self, head: Optional[ListNode]) -> Optional[TreeNode]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public TreeNode sortedListToBST(ListNode head) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var sortedListToBST = function(head) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    TreeNode* sortedListToBST(ListNode* head) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Build a height-balanced binary search tree containing all values from an ascending singly linked list.",
+    "description": "Given an ascending singly linked list with 0 to 20,000 nodes and values between -100,000 and 100,000, return any binary search tree containing the same values such that, at every node, the heights of its child subtrees differ by at most one."
+  },
+  "approaches": [
+    {
+      "id": "inorder-simulation",
+      "name": "Inorder Simulation",
+      "pattern": "Inorder Simulation",
+      "summary": "Count the list nodes, recursively build balanced subtrees by size, and consume list values in ascending inorder sequence. Time: Time complexity is O(n) because counting and consuming the n list nodes each take linear total work. Space: Space complexity is O(log n) for the recursion stack of the balanced tree, excluding the returned tree.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A balanced tree can be divided into left and right parts whose sizes differ by at most one.",
+        "An inorder traversal of a binary search tree visits its values in ascending order.",
+        "Build the left subtree first, use the current list value for the root, advance the list pointer, and then build the right subtree."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The input is already sorted.",
+          "Sequential list access should be preserved.",
+          "The output must be height-balanced."
+        ]
+      }
+    },
+    {
+      "id": "recursive-middle-split",
+      "name": "Recursive Middle Split",
+      "pattern": "Divide and Conquer",
+      "summary": "Choose the middle list node as each subtree root, then recursively build the left and right portions around it. Time: Time complexity is O(n log n) because each balanced recursion level scans a linear total number of list nodes to find middles. Space: Space complexity is O(log n) for the recursion stack of the balanced tree, excluding the returned tree.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "The middle value of a sorted range is a natural root for a balanced binary search tree.",
+        "Find the middle node of the current list portion using slow and fast pointers.",
+        "Recursively convert the portions before and after the middle node into child subtrees."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "A sorted sequence can be split around its middle.",
+          "Linked lists do not provide constant-time indexing.",
+          "Balanced recursive halves have logarithmic depth."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "validate-binary-search-tree",
+        "title": "Validate Binary Search Tree",
+        "difficulty": "Medium",
+        "reason": "Practice how sorted values and BST ordering constrain tree structure."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/convert-sorted-list-to-binary-search-tree/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}
