@@ -1,0 +1,110 @@
+{
+  "slug": "roman-to-integer",
+  "spec": {
+    "title": "Roman to Integer",
+    "difficulty": "Easy",
+    "leetcodeNumber": 13,
+    "descriptionSourceUrl": "https://leetcode.com/problems/roman-to-integer/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 15",
+      "s uses only I, V, X, L, C, D, and M.",
+      "s is a valid Roman numeral representing a value from 1 through 3999."
+    ],
+    "examples": [
+      {
+        "input": "s = \"III\"",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "s = \"LVIII\"",
+        "output": "58",
+        "explanation": null
+      },
+      {
+        "input": "s = \"MCMXCIV\"",
+        "output": "1994",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def romanToInt(self, s: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int romanToInt(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var romanToInt = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int romanToInt(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Convert a valid Roman numeral into its integer value while accounting for the six allowed subtractive pairs.",
+    "description": "The input is a valid Roman numeral of length 1 to 15 containing only I, V, X, L, C, D, and M and representing a value from 1 through 3999. Convert it to an integer, treating IV, IX, XL, XC, CD, and CM as subtractive pairs and every other symbol additively."
+  },
+  "approaches": [
+    {
+      "id": "compare-adjacent-values",
+      "name": "Compare Adjacent Values",
+      "pattern": "Linear Scan",
+      "summary": "Map each symbol to its value, then scan left to right and subtract a value when it is smaller than the following value; otherwise, add it. Time: Time complexity is O(n) because each of the n symbols is processed once. Space: Space complexity is O(1) because the fixed symbol-value mapping and running total use constant extra space.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Give each Roman symbol its numeric value.",
+        "A smaller value before a larger one indicates one of the valid subtractive pairs.",
+        "Subtract such smaller values, add all others, and include the final symbol."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Only neighboring symbols determine whether a value is subtractive.",
+          "The numeral is valid, so malformed combinations need no handling.",
+          "The result can be accumulated in one pass."
+        ]
+      }
+    },
+    {
+      "id": "match-subtractive-pairs",
+      "name": "Match Subtractive Pairs",
+      "pattern": "Greedy Parsing",
+      "summary": "Scan from left to right, consuming a recognized subtractive pair as one combined value and otherwise consuming a single symbol. Time: Time complexity is O(n) because the scan advances by one or two positions until all n symbols are consumed. Space: Space complexity is O(1) because only fixed lookup data, an index, and a running total are stored.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Record the values of the seven symbols and the six subtractive pairs.",
+        "At each position, first check whether the current and next symbols form a subtractive pair.",
+        "Add the pair's combined value and skip both symbols, or add the single symbol and advance once."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The exceptional cases are a fixed set of six two-symbol pairs.",
+          "All non-exception symbols contribute their ordinary values.",
+          "The input can be parsed sequentially without backtracking."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "add-binary",
+        "title": "Add Binary",
+        "difficulty": "Easy",
+        "reason": "Practice scanning an encoded string while maintaining a numeric result."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/roman-to-integer/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

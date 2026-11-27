@@ -1,0 +1,86 @@
+{
+  "slug": "combination-sum-iv",
+  "spec": {
+    "title": "Combination Sum IV",
+    "difficulty": "Medium",
+    "leetcodeNumber": 377,
+    "descriptionSourceUrl": "https://leetcode.com/problems/combination-sum-iv/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 200",
+      "1 <= nums[i] <= 1000",
+      "nums values are unique.",
+      "1 <= target <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,2,3], target = 4",
+        "output": "7",
+        "explanation": null
+      },
+      {
+        "input": "nums = [9], target = 3",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def combinationSum4(self, nums: List[int], target: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int combinationSum4(int[] nums, int target) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var combinationSum4 = function(nums, target) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int combinationSum4(vector<int>& nums, int target) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count how many ordered, reusable-value sequences sum exactly to the target.",
+    "description": "Given an array nums containing distinct positive integers and a positive target, return the number of ordered sequences whose elements come from nums and sum to target. Each value may be used any number of times, and sequences with different orders are counted separately. The result fits in a signed 32-bit integer. The constraints are 1 <= nums.length <= 200, 1 <= nums[i] <= 1000, all values in nums are unique, and 1 <= target <= 1000."
+  },
+  "approaches": [
+    {
+      "id": "bottom-up-dynamic-programming",
+      "name": "Bottom-Up Dynamic Programming",
+      "pattern": "Unbounded ordered sequence counting",
+      "summary": "Build the number of sequences for every sum from 0 through target, adding the counts obtained by choosing each value as the final element. Time: Time complexity is O(target × nums.length) because every sum is paired with every input value. Space: Space complexity is O(target) for the array of counts.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Treat the empty sequence as one way to form a sum of zero.",
+        "For each positive sum, consider every value that could appear last.",
+        "Removing that final value leaves a smaller sum whose count is already known.",
+        "Add those smaller counts to obtain the answer for the current sum."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for a count rather than the sequences themselves.",
+          "Values can be reused without a limit.",
+          "Different orders count as different results."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "coin-change",
+        "title": "Coin Change",
+        "difficulty": "Medium",
+        "reason": "Compare ordered sequence counts with minimum-coin optimization."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex editorial review, approved by project owner",
+    "reviewedAt": "2026-11-27T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/combination-sum-iv/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. The project owner explicitly approved this catalog editorial after the completed Codex review on 2026-11-27."
+  }
+}

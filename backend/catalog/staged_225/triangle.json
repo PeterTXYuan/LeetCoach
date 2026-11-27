@@ -1,0 +1,108 @@
+{
+  "slug": "triangle",
+  "spec": {
+    "title": "Triangle",
+    "difficulty": "Medium",
+    "leetcodeNumber": 120,
+    "descriptionSourceUrl": "https://leetcode.com/problems/triangle/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": "Optional follow-up: use O(n) extra space for n rows.",
+    "constraints": [
+      "1 <= triangle.length <= 200",
+      "triangle[0].length == 1",
+      "triangle[i].length == triangle[i-1].length + 1",
+      "-10000 <= triangle[i][j] <= 10000"
+    ],
+    "examples": [
+      {
+        "input": "triangle = [[2],[3,4],[6,5,7],[4,1,8,3]]",
+        "output": "11",
+        "explanation": null
+      },
+      {
+        "input": "triangle = [[-10]]",
+        "output": "-10",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def minimumTotal(self, triangle: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minimumTotal(List<List<Integer>> triangle) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var minimumTotal = function(triangle) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minimumTotal(vector<vector<int>>& triangle) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the smallest sum obtainable while descending from the triangle’s top to its bottom.",
+    "description": "Given a triangular array with 1 to 200 rows, return the minimum top-to-bottom path sum. From position (r, i), the next position must be either (r + 1, i) or (r + 1, i + 1). The first row contains one value, every subsequent row contains exactly one more value than the preceding row, and each value is between -10000 and 10000."
+  },
+  "approaches": [
+    {
+      "id": "bottom-up-one-dimensional-dp",
+      "name": "Bottom-Up One-Dimensional Dynamic Programming",
+      "pattern": "Dynamic Programming",
+      "summary": "Start with the last row as the current best sums, then move upward and replace each position with its value plus the smaller best sum from its two children. Time: Time is O(n²) because every value across the n rows is processed once. Space: Extra space is O(n) because one array stores the best sums for a single row.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A path’s best remaining sum depends only on the two reachable positions in the next row.",
+        "The last row already represents complete path sums from those positions.",
+        "Combine each value with the smaller of its two child sums while moving upward.",
+        "The final value at the top is the minimum complete path sum."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each position has exactly two possible next positions.",
+          "The goal asks for a minimum over overlapping subproblems.",
+          "Only one adjacent row of results is needed at a time."
+        ]
+      }
+    },
+    {
+      "id": "top-down-one-dimensional-dp",
+      "name": "Top-Down One-Dimensional Dynamic Programming",
+      "pattern": "Dynamic Programming",
+      "summary": "Process rows from top to bottom, storing the minimum sum reaching each position and updating entries in reverse order so prior-row values remain available. Time: Time is O(n²) because all positions in the triangle are evaluated once. Space: Extra space is O(n) because the reachable sums for only one row are retained.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Each position can be reached from at most two positions in the preceding row.",
+        "Store the smallest sum reaching every position in the current row.",
+        "Handle the two row edges separately because each has only one parent.",
+        "After the final row, choose its smallest accumulated sum."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Movement is restricted between adjacent rows.",
+          "Different paths can reach the same position.",
+          "The required answer is the best value among all bottom-row endpoints."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "minimum-path-sum",
+        "title": "Minimum Path Sum",
+        "difficulty": "Medium",
+        "reason": "Practice minimum-cost paths with neighboring DP states."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/triangle/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

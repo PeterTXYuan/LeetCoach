@@ -1,0 +1,61 @@
+{
+  "slug": "basic-calculator-ii",
+  "spec": {
+    "title": "Basic Calculator II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 227,
+    "taskFacts": [
+      "Evaluate a valid expression containing nonnegative integers, spaces, and +, -, *, and /.",
+      "Division truncates toward zero; do not use eval or another built-in expression evaluator."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/basic-calculator-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": "Built-in expression evaluators such as eval are forbidden.",
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 300000",
+      "s is a valid expression made of nonnegative integers, spaces, and + - * /.",
+      "Every intermediate result and the answer fit a signed 32-bit integer."
+    ],
+    "examples": [
+      {
+        "input": "s = \"3+2*2\"",
+        "output": "7",
+        "explanation": null
+      },
+      {
+        "input": "s = \" 3/2 \"",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "s = \" 3+5 / 2 \"",
+        "output": "5",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def calculate(self, s: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int calculate(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var calculate = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int calculate(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/basic-calculator-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

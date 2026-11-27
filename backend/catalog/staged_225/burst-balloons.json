@@ -1,0 +1,107 @@
+{
+  "slug": "burst-balloons",
+  "spec": {
+    "title": "Burst Balloons",
+    "difficulty": "Hard",
+    "leetcodeNumber": 312,
+    "descriptionSourceUrl": "https://leetcode.com/problems/burst-balloons/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == nums.length",
+      "1 <= n <= 300",
+      "0 <= nums[i] <= 100"
+    ],
+    "examples": [
+      {
+        "input": "nums = [3,1,5,8]",
+        "output": "167",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,5]",
+        "output": "10",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxCoins(self, nums: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxCoins(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maxCoins = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxCoins(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Choose a bursting order that maximizes the total coins collected.",
+    "description": "Given an array nums of n balloon values, burst every balloon exactly once in any order. Bursting balloon i earns its value multiplied by the values of its current immediate neighbors, with a missing neighbor treated as 1. Return the maximum total coins possible. The input satisfies n == nums.length, 1 <= n <= 300, and 0 <= nums[i] <= 100."
+  },
+  "approaches": [
+    {
+      "id": "bottom-up-interval-dp",
+      "name": "Bottom-Up Interval Dynamic Programming",
+      "pattern": "Interval DP",
+      "summary": "Add virtual boundary values of 1, then compute the best score for every interval by trying each balloon as the last one burst inside that interval. Time: Time complexity is O(n^3) because each of O(n^2) intervals tries O(n) possible final balloons. Space: Space complexity is O(n^2) for the interval DP table.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Choosing the first balloon is difficult because its neighbors change afterward.",
+        "Instead, consider which balloon is burst last within a fixed interval.",
+        "At that moment, the interval's outside balloons are known and still present.",
+        "Combine the best results from the two smaller intervals for every possible last balloon."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Removing an element changes which values become adjacent.",
+          "The score depends on the current neighbors, not the original indices.",
+          "Choosing the final action splits a range into independent subranges."
+        ]
+      }
+    },
+    {
+      "id": "top-down-interval-dp",
+      "name": "Top-Down Interval Dynamic Programming",
+      "pattern": "Interval DP with Memoization",
+      "summary": "Recursively solve each interval by selecting its final balloon, combining the two remaining subintervals, and memoizing every interval result. Time: Time complexity is O(n^3) because O(n^2) memoized intervals each examine O(n) final-balloon choices. Space: Space complexity is O(n^2) for memoization plus O(n) for the recursion stack.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Represent a subproblem as the balloons strictly between two fixed boundaries.",
+        "Try each balloon in that range as the one burst last.",
+        "Its final contribution uses the two fixed boundary values.",
+        "Memoize the best combined score so repeated intervals are solved once."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The natural subproblem is a contiguous interval.",
+          "A last choice separates the remaining work into two independent parts.",
+          "Many different bursting orders produce the same interval subproblem."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "different-ways-to-add-parentheses",
+        "title": "Different Ways to Add Parentheses",
+        "difficulty": "Medium",
+        "reason": "Practice splitting a problem into independent subintervals."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/burst-balloons/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

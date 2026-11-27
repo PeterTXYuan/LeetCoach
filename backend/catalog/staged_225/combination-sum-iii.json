@@ -1,0 +1,111 @@
+{
+  "slug": "combination-sum-iii",
+  "spec": {
+    "title": "Combination Sum III",
+    "difficulty": "Medium",
+    "leetcodeNumber": 216,
+    "descriptionSourceUrl": "https://leetcode.com/problems/combination-sum-iii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= k <= 9",
+      "1 <= n <= 60"
+    ],
+    "examples": [
+      {
+        "input": "k = 3, n = 7",
+        "output": "[[1,2,4]]",
+        "explanation": null
+      },
+      {
+        "input": "k = 3, n = 9",
+        "output": "[[1,2,6],[1,3,5],[2,3,4]]",
+        "explanation": null
+      },
+      {
+        "input": "k = 4, n = 1",
+        "output": "[]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def combinationSum3(self, k: int, n: int) -> List[List[int]]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<List<Integer>> combinationSum3(int k, int n) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var combinationSum3 = function(k, n) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> combinationSum3(int k, int n) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find all size-k combinations of distinct digits from 1 to 9 that total n.",
+    "description": "Given integers k and n, where 2 <= k <= 9 and 1 <= n <= 60, return every unique combination containing exactly k distinct values from 1 through 9 whose sum is n. Each value may appear at most once, and the combinations may be returned in any order."
+  },
+  "approaches": [
+    {
+      "id": "backtracking",
+      "name": "Backtracking",
+      "pattern": "Combination Search",
+      "summary": "Build combinations in increasing order, tracking the next eligible value, remaining slots, and remaining sum; record a combination only when both targets reach zero. Time: The worst-case time is O(2^9 * k) because subsets may be explored and each valid combination takes up to k values to copy. Space: The auxiliary space is O(k) for the current combination and recursion stack, excluding O(A * k) output space for A answers.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A valid answer must satisfy both an exact size and an exact sum.",
+        "Choosing values in increasing order prevents duplicates and automatically enforces distinctness.",
+        "After choosing a value, reduce the remaining sum and slots before exploring larger values.",
+        "Stop a branch when it cannot complete the required size or sum."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The candidates are the fixed values 1 through 9.",
+          "Every value is usable at most once.",
+          "All unique combinations must be returned."
+        ]
+      }
+    },
+    {
+      "id": "bitmask-enumeration",
+      "name": "Bitmask Enumeration",
+      "pattern": "Subset Enumeration",
+      "summary": "Enumerate every subset of 1 through 9, selecting those whose bit count is k and whose chosen values sum to n. Time: The time is O(2^9 * 9) because all 512 subsets may require checking each of the nine values. Space: The auxiliary space is O(k) for constructing a selected combination, excluding the returned results.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Each subset of the nine candidate values represents one distinct combination.",
+        "A bitmask can describe whether each value is included.",
+        "Keep only subsets containing exactly k values.",
+        "Among those subsets, return the ones whose sum equals n."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "There are only nine possible values.",
+          "Each candidate has a binary include-or-exclude choice.",
+          "The required size and sum make subsets easy to filter."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "combination-sum",
+        "title": "Combination Sum",
+        "difficulty": "Medium",
+        "reason": "Add fixed size and no-reuse constraints to combination search."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/combination-sum-iii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

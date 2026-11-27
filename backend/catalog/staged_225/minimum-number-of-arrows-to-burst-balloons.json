@@ -1,0 +1,91 @@
+{
+  "slug": "minimum-number-of-arrows-to-burst-balloons",
+  "spec": {
+    "title": "Minimum Number of Arrows to Burst Balloons",
+    "difficulty": "Medium",
+    "leetcodeNumber": 452,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= points.length <= 100000",
+      "points[i].length == 2",
+      "-2^31 <= x_start < x_end <= 2^31 - 1"
+    ],
+    "examples": [
+      {
+        "input": "points = [[10,16],[2,8],[1,6],[7,12]]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "points = [[1,2],[3,4],[5,6],[7,8]]",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "points = [[1,2],[2,3],[3,4],[4,5]]",
+        "output": "2",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findMinArrowShots(self, points: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int findMinArrowShots(int[][] points) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findMinArrowShots = function(points) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int findMinArrowShots(vector<vector<int>>& points) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the fewest vertical arrows whose x-coordinates intersect every balloon interval.",
+    "description": "You are given 1 to 100,000 balloons, where each `points[i]` contains two integers `[x_start, x_end]` satisfying `-2^31 <= x_start < x_end <= 2^31 - 1`. A balloon occupies the closed horizontal interval from `x_start` through `x_end`, so a vertical arrow fired at coordinate `x` bursts every balloon whose interval contains `x`, including at either endpoint. Return the minimum number of arrows required to burst all balloons."
+  },
+  "approaches": [
+    {
+      "id": "greedy-by-right-endpoint",
+      "name": "Greedy by Right Endpoint",
+      "pattern": "Interval Scheduling",
+      "summary": "Sort the intervals by their right endpoint, place an arrow at the earliest finishing interval’s endpoint, and add another arrow only when the next interval starts after the current arrow. Time: The time complexity is O(n log n) because sorting dominates the linear scan. Space: The auxiliary space is O(log n) for a typical in-place comparison sort’s recursion stack.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "An arrow can cover several balloons when their closed intervals share the arrow’s coordinate.",
+        "For the first uncovered balloon, its right endpoint is the latest safe position that still hits it while leaving the most room to hit later balloons.",
+        "After placing an arrow there, every interval starting at or before that coordinate is already covered.",
+        "Repeat for the remaining uncovered intervals and count the arrows.",
+        "Compare endpoints directly instead of subtracting them in a sort comparator, because endpoints span the 32-bit range."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The goal is to cover intervals with the fewest points.",
+          "Intervals are closed, so touching endpoints can share one arrow.",
+          "Only interval overlap matters; the vertical dimensions are irrelevant."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "merge-intervals",
+        "title": "Merge Intervals",
+        "difficulty": "Medium",
+        "reason": "Practice greedy choices across overlapping intervals."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

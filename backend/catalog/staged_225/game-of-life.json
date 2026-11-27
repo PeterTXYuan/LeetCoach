@@ -1,0 +1,108 @@
+{
+  "slug": "game-of-life",
+  "spec": {
+    "title": "Game of Life",
+    "difficulty": "Medium",
+    "leetcodeNumber": 289,
+    "descriptionSourceUrl": "https://leetcode.com/problems/game-of-life/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": "Optional follow-up: update the board in place while preserving simultaneous-update semantics.",
+    "constraints": [
+      "m == board.length",
+      "n == board[i].length",
+      "1 <= m, n <= 25",
+      "board[i][j] is 0 or 1."
+    ],
+    "examples": [
+      {
+        "input": "board = [[0,1,0],[0,0,1],[1,1,1],[0,0,0]]",
+        "output": "[[0,0,0],[1,0,1],[0,1,1],[0,1,0]]",
+        "explanation": null
+      },
+      {
+        "input": "board = [[1,1],[1,0]]",
+        "output": "[[1,1],[1,1]]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def gameOfLife(self, board: List[List[int]]) -> None:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public void gameOfLife(int[][] board) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var gameOfLife = function(board) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    void gameOfLife(vector<vector<int>>& board) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Apply Conway’s Game of Life rules simultaneously to every cell of a binary board.",
+    "description": "Given an m × n binary board, update every cell simultaneously using its up to eight horizontal, vertical, and diagonal neighbors. A live cell with fewer than two live neighbors dies, a live cell with two or three live neighbors remains alive, a live cell with more than three live neighbors dies, and a dead cell with exactly three live neighbors becomes alive. Mutate the given board and return nothing. Here, m equals board.length, n equals board[i].length, 1 ≤ m, n ≤ 25, and every board[i][j] is 0 or 1. An optional follow-up is to perform the update in place while preserving simultaneous-update semantics."
+  },
+  "approaches": [
+    {
+      "id": "encode-cell-transitions",
+      "name": "Encode Cell Transitions In Place",
+      "pattern": "In-place state encoding",
+      "summary": "Store temporary values for cells that change state so neighbor counts still use the original generation, then normalize all cells to 0 or 1. Time: Time is O(mn) because each cell checks at most eight neighbors and is normalized once. Space: Space is O(1) because transition states are stored directly in the board.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Every cell must be evaluated from the same original generation.",
+        "Temporary transition states can preserve both a cell’s old and new values.",
+        "While counting neighbors, interpret each temporary state by its original value.",
+        "After all decisions are recorded, convert every state to its final binary value."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The board must be mutated directly.",
+          "All updates happen simultaneously.",
+          "Each cell has only a constant number of neighbors."
+        ]
+      }
+    },
+    {
+      "id": "copy-original-board",
+      "name": "Read From an Original Copy",
+      "pattern": "Snapshot simulation",
+      "summary": "Copy the original board, count neighbors from that snapshot, and write each resulting state into the given board. Time: Time is O(mn) because each of the mn cells examines at most eight neighbors. Space: Space is O(mn) because a complete snapshot of the original board is stored.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Simultaneous updates require every decision to use unchanged cell values.",
+        "A snapshot provides the original value of every cell throughout the update.",
+        "For each position, count live neighbors in the snapshot and apply the matching rule.",
+        "Write the computed state into the original board."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Later decisions must not observe earlier updates.",
+          "The input dimensions are small enough for a full copy.",
+          "The next state depends only on nearby original cells."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "set-matrix-zeroes",
+        "title": "Set Matrix Zeroes",
+        "difficulty": "Medium",
+        "reason": "Practice in-place matrix state encoding."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/game-of-life/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

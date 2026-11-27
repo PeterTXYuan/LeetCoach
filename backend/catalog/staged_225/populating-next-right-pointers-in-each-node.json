@@ -1,0 +1,106 @@
+{
+  "slug": "populating-next-right-pointers-in-each-node",
+  "spec": {
+    "title": "Populating Next Right Pointers in Each Node",
+    "difficulty": "Medium",
+    "leetcodeNumber": 116,
+    "descriptionSourceUrl": "https://leetcode.com/problems/populating-next-right-pointers-in-each-node/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": "Optional follow-up: use constant extra space; recursive stack space may be ignored.",
+    "constraints": [
+      "The tree contains 0 to 2^12 - 1 nodes.",
+      "-1000 <= Node.val <= 1000",
+      "Every next pointer is initially null."
+    ],
+    "examples": [
+      {
+        "input": "root = [1,2,3,4,5,6,7]",
+        "output": "[1,#,2,3,#,4,5,6,7,#]",
+        "explanation": null
+      },
+      {
+        "input": "root = []",
+        "output": "[]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "# Node is provided by LeetCode.\nfrom typing import List, Optional\n\nclass Solution:\n    def connect(self, root: 'Optional[Node]') -> 'Optional[Node]':\n        pass",
+      "java": "// Node is provided by LeetCode.\nimport java.util.*;\n\nclass Solution {\n    public Node connect(Node root) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/** Node is provided by LeetCode. */\nvar connect = function(root) {\n};",
+      "cpp": "// Node is provided by LeetCode.\n#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    Node* connect(Node* root) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Connect every node in a perfect binary tree to its immediate right neighbor on the same level.",
+    "description": "Given the root of a perfect binary tree, set each Node.next pointer to the adjacent node on the same level, or to null for the final node on that level, then return root. Every internal node has exactly two children, all leaves are at the same depth, and every next pointer is initially null. The tree contains between 0 and 2^12 - 1 nodes, and each Node.val is between -1000 and 1000. An optional follow-up asks for constant extra space, with recursive stack space allowed to be ignored."
+  },
+  "approaches": [
+    {
+      "id": "level-links-constant-space",
+      "name": "Level Links with Constant Space",
+      "pattern": "Linked-list traversal",
+      "summary": "Traverse each completed level through its next pointers while linking every node's children, including the boundary between neighboring parent subtrees. Time: The time complexity is O(n) because each node is processed a constant number of times. Space: The extra space complexity is O(1) because traversal reuses the tree's next pointers and stores only a few node references.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A completed level can act like a linked list for traversing its parents from left to right.",
+        "Each parent's left child connects to its right child.",
+        "A parent's right child connects to the next parent's left child when that next parent exists.",
+        "After finishing one level, move to its leftmost child and repeat."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The tree is perfect, so every non-leaf parent has both children.",
+          "The requested links provide a direct way to traverse an already completed level.",
+          "The constant-space follow-up suggests reusing next pointers instead of a queue."
+        ]
+      }
+    },
+    {
+      "id": "breadth-first-search",
+      "name": "Breadth-First Search",
+      "pattern": "Breadth-first search",
+      "summary": "Process nodes one level at a time with a queue and connect each node to the following node within that level. Time: The time complexity is O(n) because every node enters and leaves the queue once. Space: The extra space complexity is O(w), where w is the maximum level width, because the queue can hold an entire level.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Nodes that must be connected share the same depth.",
+        "A queue naturally groups tree nodes by level.",
+        "Within each level, connect consecutive nodes and leave the last node pointing to null."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The required relationships are entirely between nodes at the same depth.",
+          "Level-order traversal exposes each level in left-to-right order.",
+          "The tree may be empty, so the root can be handled before traversal begins."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "binary-tree-level-order-traversal",
+        "title": "Binary Tree Level Order Traversal",
+        "difficulty": "Medium",
+        "reason": "Connect nodes using the structure of each tree level."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/populating-next-right-pointers-in-each-node/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

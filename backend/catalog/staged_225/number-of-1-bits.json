@@ -1,0 +1,110 @@
+{
+  "slug": "number-of-1-bits",
+  "spec": {
+    "title": "Number of 1 Bits",
+    "difficulty": "Easy",
+    "leetcodeNumber": 191,
+    "descriptionSourceUrl": "https://leetcode.com/problems/number-of-1-bits/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 2^31 - 1"
+    ],
+    "examples": [
+      {
+        "input": "n = 11",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "n = 128",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "n = 2147483645",
+        "output": "30",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def hammingWeight(self, n: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int hammingWeight(int n) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var hammingWeight = function(n) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int hammingWeight(int n) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count how many bits are set to 1 in the binary representation of a positive integer.",
+    "description": "Given a positive integer n with 1 <= n <= 2^31 - 1, return the number of set bits in its binary representation."
+  },
+  "approaches": [
+    {
+      "id": "clear-lowest-set-bit",
+      "name": "Clear the Lowest Set Bit",
+      "pattern": "Bit Manipulation",
+      "summary": "Repeatedly clear the lowest set bit with n = n & (n - 1), counting how many operations occur before n becomes zero. Time: The time complexity is O(k), where k is the number of set bits, because each iteration removes exactly one set bit. Space: The space complexity is O(1) because only a counter and the current integer are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Focus only on bits equal to 1 rather than checking every possible bit position.",
+        "Subtracting one changes the lowest set bit and the bits below it.",
+        "Combining n with n - 1 clears exactly that lowest set bit.",
+        "Count how many times a set bit can be cleared before the value reaches zero."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for the number of 1s in a binary representation.",
+          "The input is a positive integer with a fixed upper bound.",
+          "Each set bit can be removed and counted independently."
+        ]
+      }
+    },
+    {
+      "id": "scan-bits",
+      "name": "Scan the Bits",
+      "pattern": "Bit Manipulation",
+      "summary": "Inspect the least significant bit, add it to the count, and shift the integer right until no bits remain. Time: The time complexity is O(log n) because one binary digit is processed per iteration. Space: The space complexity is O(1) because the scan uses only a counter and the current integer.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "The least significant bit reveals whether the current value contributes one set bit.",
+        "After recording that bit, shift right to expose the next binary digit.",
+        "Continue until all binary digits have been processed.",
+        "Return the accumulated count."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The desired result is a count over binary digits.",
+          "The integer can be reduced one bit at a time.",
+          "The positive-input rule makes repeated right shifts terminate at zero."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "counting-bits",
+        "title": "Counting Bits",
+        "difficulty": "Easy",
+        "reason": "Reuse set-bit counting across a range of values."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/number-of-1-bits/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

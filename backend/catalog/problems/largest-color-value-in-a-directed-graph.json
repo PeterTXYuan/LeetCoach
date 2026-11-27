@@ -1,0 +1,88 @@
+{
+  "slug": "largest-color-value-in-a-directed-graph",
+  "spec": {
+    "title": "Largest Color Value in a Directed Graph",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1857,
+    "descriptionSourceUrl": "https://leetcode.com/problems/largest-color-value-in-a-directed-graph/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == colors.length",
+      "m == edges.length",
+      "1 <= n <= 100000",
+      "0 <= m <= 100000",
+      "colors contains lowercase English letters.",
+      "Each directed edge endpoint is in [0,n)."
+    ],
+    "examples": [
+      {
+        "input": "colors = \"abaca\", edges = [[0,1],[0,2],[2,3],[3,4]]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "colors = \"a\", edges = [[0,0]]",
+        "output": "-1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def largestPathValue(self, colors: str, edges: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int largestPathValue(String colors, int[][] edges) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var largestPathValue = function(colors, edges) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int largestPathValue(string colors, vector<vector<int>>& edges) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the maximum frequency of any color along a directed path, returning -1 when the graph contains a cycle.",
+    "description": "A directed graph has n nodes, and each node is assigned one lowercase English letter by colors. For any directed path, its color value is the largest number of occurrences of a single color on that path. Return the greatest color value among all directed paths, or -1 if the graph contains a directed cycle. Here, n equals colors.length, m equals edges.length, 1 <= n <= 100000, 0 <= m <= 100000, colors contains only lowercase English letters, and every edge endpoint is in [0, n)."
+  },
+  "approaches": [
+    {
+      "id": "topological-color-dp",
+      "name": "Topological Sort with Color DP",
+      "pattern": "Topological sort with dynamic programming",
+      "summary": "Process nodes in topological order while storing, for every node and color, the greatest count achievable on a path ending there; if fewer than n nodes are processed, a cycle exists. Time: Time complexity is O(26(n + m)) because each node and edge updates a fixed array of 26 colors. Space: Space complexity is O(26n + n + m) for the color table, indegrees, queue, and adjacency list.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A valid answer can be built only when every predecessor of a node has already contributed its best path information.",
+        "For each node, track the best count for all 26 possible colors instead of trying to store whole paths.",
+        "When visiting a node, add one to the entry matching its own color and propagate all entries to its outgoing neighbors.",
+        "Topological processing also detects a cycle when it cannot visit all n nodes."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The graph is directed, and cycles require a special result.",
+          "Path scores depend on accumulated color frequencies.",
+          "Only 26 lowercase colors must be tracked per node."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "course-schedule",
+        "title": "Course Schedule",
+        "difficulty": "Medium",
+        "reason": "Combine cycle detection and dynamic programming over a DAG."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex editorial review, approved by project owner",
+    "reviewedAt": "2026-11-27T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/largest-color-value-in-a-directed-graph/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. The project owner explicitly approved this catalog editorial after the completed Codex review on 2026-11-27."
+  }
+}

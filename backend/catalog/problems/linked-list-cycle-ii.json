@@ -1,0 +1,111 @@
+{
+  "slug": "linked-list-cycle-ii",
+  "spec": {
+    "title": "Linked List Cycle II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 142,
+    "descriptionSourceUrl": "https://leetcode.com/problems/linked-list-cycle-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": "Optional follow-up: use O(1) extra memory.",
+    "constraints": [
+      "The list contains 0 to 10000 nodes.",
+      "-100000 <= Node.val <= 100000",
+      "pos is -1 or a valid list index."
+    ],
+    "examples": [
+      {
+        "input": "head = [3,2,0,-4], pos = 1",
+        "output": "tail connects to node index 1",
+        "explanation": null
+      },
+      {
+        "input": "head = [1,2], pos = 0",
+        "output": "tail connects to node index 0",
+        "explanation": null
+      },
+      {
+        "input": "head = [1], pos = -1",
+        "output": "no cycle",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "# ListNode is provided by LeetCode.\nfrom typing import List, Optional\n\nclass Solution:\n    def detectCycle(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        pass",
+      "java": "// ListNode is provided by LeetCode.\nimport java.util.*;\n\nclass Solution {\n    public ListNode detectCycle(ListNode head) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/** ListNode is provided by LeetCode. */\nvar detectCycle = function(head) {\n};",
+      "cpp": "// ListNode is provided by LeetCode.\n#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    ListNode* detectCycle(ListNode* head) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the entry node of a cycle in a singly linked list, returning null when the list is acyclic.",
+    "description": "Given the head of a singly linked list containing 0 to 10,000 nodes, return the node where a cycle begins or null if no cycle exists. Node values range from -100,000 to 100,000. The test-only pos value is either -1 or a valid list index, describes where the tail connects, and is not passed to the function. Do not modify the list. An optional follow-up asks for O(1) extra memory."
+  },
+  "approaches": [
+    {
+      "id": "floyd-cycle-entry",
+      "name": "Floyd's Cycle Detection",
+      "pattern": "Fast & Slow Pointers",
+      "summary": "Move slow by one node and fast by two until they meet; then move one pointer to the head and advance both one step at a time until they meet at the cycle entry. Time: The time complexity is O(n) because the pointers traverse only a constant number of list lengths. Space: The extra space complexity is O(1) because only two pointer references are maintained.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "First determine whether a cycle exists by looking for a meeting between pointers moving at different speeds.",
+        "If the fast pointer reaches null, the list has no cycle.",
+        "After a meeting, the distance from the head to the cycle entry matches the remaining aligned distance around the cycle.",
+        "Advance one pointer from the head and the other from the meeting point until they identify the entry node."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The structure is a singly linked list with a possible cycle.",
+          "The result must be the cycle's entry, not merely whether a cycle exists.",
+          "The O(1)-space follow-up suggests a pointer-based cycle argument."
+        ]
+      }
+    },
+    {
+      "id": "visited-node-set",
+      "name": "Visited Node Set",
+      "pattern": "Hash Set",
+      "summary": "Record each node reference while traversing and return the first node encountered for a second time. Time: The time complexity is O(n) because each distinct node is processed at most once before termination. Space: The extra space complexity is O(n) because the set may store every node reference.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "A cycle causes traversal to revisit the same node object.",
+        "Track node references rather than their values, since different nodes may share a value.",
+        "The first repeated reference is the cycle entry; reaching null means no cycle exists."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Revisiting a node uniquely reveals a cycle in a singly linked list.",
+          "Node values cannot identify nodes because values are not guaranteed to be unique.",
+          "The list may be empty or acyclic."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "linked-list-cycle",
+        "title": "Linked List Cycle",
+        "difficulty": "Easy",
+        "reason": "Move from detecting a cycle to locating its entry."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex editorial review, approved by project owner",
+    "reviewedAt": "2026-11-27T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/linked-list-cycle-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. The project owner explicitly approved this catalog editorial after the completed Codex review on 2026-11-27."
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "slug": "design-add-and-search-words-data-structure",
+  "spec": {
+    "title": "Design Add and Search Words Data Structure",
+    "difficulty": "Medium",
+    "leetcodeNumber": 211,
+    "descriptionSourceUrl": "https://leetcode.com/problems/design-add-and-search-words-data-structure/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= word.length <= 25",
+      "A search word contains lowercase letters and at most two dots.",
+      "At most 10000 calls are made to addWord and search."
+    ],
+    "examples": [
+      {
+        "input": "operations = [\"WordDictionary\",\"addWord\",\"addWord\",\"addWord\",\"search\",\"search\",\"search\",\"search\"], arguments = [[],[\"bad\"],[\"dad\"],[\"mad\"],[\"pad\"],[\"bad\"],[\".ad\"],[\"b..\"]]",
+        "output": "[null,null,null,null,false,true,true,true]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "class WordDictionary:\n    def __init__(self):\n        pass\n    def addWord(self, word: str) -> None:\n        pass\n    def search(self, word: str) -> bool:\n        pass",
+      "java": "class WordDictionary {\n    public WordDictionary() {\n    }\n    public void addWord(String word) {\n    }\n    public boolean search(String word) { throw new UnsupportedOperationException(); }\n}",
+      "javascript": "var WordDictionary = function() {\n};\nWordDictionary.prototype.addWord = function(word) {\n};\nWordDictionary.prototype.search = function(word) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nclass WordDictionary {\npublic:\n    WordDictionary() {\n    }\n    void addWord(string word) {\n    }\n    bool search(string word) { throw runtime_error(\"not implemented\"); }\n};"
+    },
+    "summary": "Build a dictionary that stores lowercase words and tests patterns containing single-character wildcards.",
+    "description": "Implement `WordDictionary` with `addWord(word)` and `search(word)`. Added words contain only lowercase letters. In a search pattern, each dot matches exactly one lowercase letter, while every other character must match itself. Each word or pattern has length from 1 to 25, a search pattern contains at most two dots, and there are at most 10,000 total operation calls."
+  },
+  "approaches": [
+    {
+      "id": "trie-wildcard-search",
+      "name": "Trie with Wildcard Search",
+      "pattern": "Trie / DFS",
+      "summary": "Store words character by character in a trie, then explore every available child when a dot occurs while following the single matching child for a letter. Time: Adding takes O(L), while searching takes O(26^d · L) in the worst case, where L is the pattern length and d ≤ 2 is the number of dots. Space: The trie uses O(C) space for C stored characters, and recursive search uses O(L) stack space.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Exact letters constrain the next character, but a dot allows any lowercase letter.",
+        "Words must end at the same depth as the complete search pattern.",
+        "A prefix structure shares storage and supports branching only where wildcards appear."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Words are repeatedly added and queried.",
+          "Patterns match character by character.",
+          "A wildcard represents exactly one letter."
+        ]
+      }
+    },
+    {
+      "id": "length-bucket-enumeration",
+      "name": "Length-Bucketed Word Sets",
+      "pattern": "Hashing / Enumeration",
+      "summary": "Group stored words by length and, for a query, enumerate every replacement of its at most two dots until an exact word is found in the corresponding hash set. Time: Adding takes O(L), while searching takes O(26^d · L) because each of the d ≤ 2 dots may generate 26 choices and each candidate has length L. Space: Stored words and generated candidates require O(C + 26^d · L) space in the worst case, where C is the total number of stored characters.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Only stored words with the same length can match a pattern.",
+        "At most two wildcard positions keep the number of concrete replacements bounded.",
+        "After replacing every dot, matching becomes an exact membership test."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The alphabet contains only 26 lowercase letters.",
+          "Each query has at most two wildcards.",
+          "Exact word membership can be checked efficiently."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "implement-trie-prefix-tree",
+        "title": "Implement Trie (Prefix Tree)",
+        "difficulty": "Medium",
+        "reason": "Extend trie traversal with wildcard branches."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex editorial review, approved by project owner",
+    "reviewedAt": "2026-11-27T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/design-add-and-search-words-data-structure/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. The project owner explicitly approved this catalog editorial after the completed Codex review on 2026-11-27."
+  }
+}

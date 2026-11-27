@@ -1,0 +1,84 @@
+{
+  "slug": "reconstruct-itinerary",
+  "spec": {
+    "title": "Reconstruct Itinerary",
+    "difficulty": "Hard",
+    "leetcodeNumber": 332,
+    "descriptionSourceUrl": "https://leetcode.com/problems/reconstruct-itinerary/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= tickets.length <= 300",
+      "Each ticket has two distinct three-letter uppercase airport codes."
+    ],
+    "examples": [
+      {
+        "input": "tickets = [[\"MUC\",\"LHR\"],[\"JFK\",\"MUC\"],[\"SFO\",\"SJC\"],[\"LHR\",\"SFO\"]]",
+        "output": "[\"JFK\",\"MUC\",\"LHR\",\"SFO\",\"SJC\"]",
+        "explanation": null
+      },
+      {
+        "input": "tickets = [[\"JFK\",\"SFO\"],[\"JFK\",\"ATL\"],[\"SFO\",\"ATL\"],[\"ATL\",\"JFK\"],[\"ATL\",\"SFO\"]]",
+        "output": "[\"JFK\",\"ATL\",\"JFK\",\"SFO\",\"ATL\",\"SFO\"]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findItinerary(self, tickets: List[List[str]]) -> List[str]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<String> findItinerary(List<List<String>> tickets) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findItinerary = function(tickets) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<string> findItinerary(vector<vector<string>>& tickets) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Build the smallest itinerary from JFK that uses every ticket exactly once.",
+    "description": "Given 1 to 300 directed airline tickets, produce an itinerary that begins at JFK and uses every ticket exactly once. Each ticket connects two distinct airports represented by three-letter uppercase codes. At least one valid itinerary exists; if several complete itineraries are possible, return the lexicographically smallest one."
+  },
+  "approaches": [
+    {
+      "id": "lexical-eulerian-trail",
+      "name": "Lexicographically Ordered Eulerian Trail",
+      "pattern": "Hierholzer's Algorithm",
+      "summary": "Treat tickets as directed edges, visit the smallest available destination first, and add each airport to the route only after all of its outgoing tickets have been consumed; reversing this postorder produces the required itinerary. Time: The time complexity is O(E log E), where E is the number of tickets, because outgoing destinations must be ordered and every ticket is consumed once. Space: The space complexity is O(E), including the adjacency structure, completed route, and recursion stack.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Each ticket is a one-use directed connection, so the answer is a trail through every edge rather than merely every airport.",
+        "Choosing a locally small destination can lead to a dead end, so an airport should be finalized only after its remaining outgoing tickets are exhausted.",
+        "Processing destinations in lexical order ensures that the completed valid trail is the smallest one.",
+        "Because airports are finalized backward, reverse the collected sequence to obtain the itinerary from JFK."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Every directed edge must be used exactly once.",
+          "The route has a fixed starting airport.",
+          "Lexicographic order breaks ties among complete trails."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "course-schedule-ii",
+        "title": "Course Schedule II",
+        "difficulty": "Medium",
+        "reason": "Contrast topological ordering with an Eulerian traversal."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex editorial review, approved by project owner",
+    "reviewedAt": "2026-11-27T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/reconstruct-itinerary/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. The project owner explicitly approved this catalog editorial after the completed Codex review on 2026-11-27."
+  }
+}

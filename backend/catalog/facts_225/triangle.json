@@ -1,0 +1,57 @@
+{
+  "slug": "triangle",
+  "spec": {
+    "title": "Triangle",
+    "difficulty": "Medium",
+    "leetcodeNumber": 120,
+    "taskFacts": [
+      "Return the minimum top-to-bottom path sum in a triangular array.",
+      "From row r, column i, the next value must be at column i or i+1 of row r+1."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/triangle/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": "Optional follow-up: use O(n) extra space for n rows.",
+    "constraints": [
+      "1 <= triangle.length <= 200",
+      "triangle[0].length == 1",
+      "triangle[i].length == triangle[i-1].length + 1",
+      "-10000 <= triangle[i][j] <= 10000"
+    ],
+    "examples": [
+      {
+        "input": "triangle = [[2],[3,4],[6,5,7],[4,1,8,3]]",
+        "output": "11",
+        "explanation": null
+      },
+      {
+        "input": "triangle = [[-10]]",
+        "output": "-10",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def minimumTotal(self, triangle: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minimumTotal(List<List<Integer>> triangle) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var minimumTotal = function(triangle) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minimumTotal(vector<vector<int>>& triangle) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/triangle/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

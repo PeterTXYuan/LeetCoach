@@ -1,0 +1,80 @@
+{
+  "slug": "maximum-frequency-stack",
+  "spec": {
+    "title": "Maximum Frequency Stack",
+    "difficulty": "Hard",
+    "leetcodeNumber": 895,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-frequency-stack/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= val <= 10^9",
+      "At most 20000 calls are made to push and pop.",
+      "The structure is nonempty before each pop."
+    ],
+    "examples": [
+      {
+        "input": "operations = [\"FreqStack\",\"push\",\"push\",\"push\",\"push\",\"push\",\"push\",\"pop\",\"pop\",\"pop\",\"pop\"], arguments = [[],[5],[7],[5],[7],[4],[5],[],[],[],[]]",
+        "output": "[null,null,null,null,null,null,null,5,7,5,4]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "class FreqStack:\n    def __init__(self):\n        pass\n    def push(self, val: int) -> None:\n        pass\n    def pop(self) -> int:\n        pass",
+      "java": "class FreqStack {\n    public FreqStack() {\n    }\n    public void push(int val) {\n    }\n    public int pop() { throw new UnsupportedOperationException(); }\n}",
+      "javascript": "var FreqStack = function() {\n};\nFreqStack.prototype.push = function(val) {\n};\nFreqStack.prototype.pop = function() {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nclass FreqStack {\npublic:\n    FreqStack() {\n    }\n    void push(int val) {\n    }\n    int pop() { throw runtime_error(\"not implemented\"); }\n};"
+    },
+    "summary": "Design a stack-like structure that removes the most frequent value, breaking ties by most recent push.",
+    "description": "Implement `FreqStack` with `push(val)` and `pop()`. Each `pop()` removes and returns a value with the greatest current frequency; if multiple values share that frequency, it returns the one pushed most recently among them. Values range from 0 to 10^9, there are at most 20,000 total calls to `push` and `pop`, and the structure is guaranteed to be nonempty before every `pop`."
+  },
+  "approaches": [
+    {
+      "id": "frequency-grouped-stacks",
+      "name": "Frequency-Grouped Stacks",
+      "pattern": "Frequency Buckets",
+      "summary": "Track each value’s current count and append it to a stack associated with its new frequency, then pop from the stack for the current maximum frequency. Time: Each `push` and `pop` takes O(1) time because it performs a constant number of hash-map and stack operations. Space: The structure uses O(n) space for frequency counts and grouped stack entries across n pushes.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A value’s frequency changes by exactly one whenever it is pushed or popped.",
+        "Values reaching the same frequency can be recorded in push order, so a stack naturally preserves the required recency tie-break.",
+        "Track the largest active frequency so `pop()` immediately knows which group to use.",
+        "After removing the last entry from the largest-frequency group, reduce the tracked maximum."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Removal priority depends first on frequency and then on recency.",
+          "Both priority attributes change after every operation.",
+          "The call limit supports storing one grouped record per push."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "min-stack",
+        "title": "Min Stack",
+        "difficulty": "Medium",
+        "reason": "Design stack operations around an additional aggregate property."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex editorial review, approved by project owner",
+    "reviewedAt": "2026-11-27T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-frequency-stack/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. The project owner explicitly approved this catalog editorial after the completed Codex review on 2026-11-27."
+  }
+}

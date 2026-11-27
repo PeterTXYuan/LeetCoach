@@ -1,0 +1,112 @@
+{
+  "slug": "minimum-difficulty-of-a-job-schedule",
+  "spec": {
+    "title": "Minimum Difficulty of a Job Schedule",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1335,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-difficulty-of-a-job-schedule/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= jobDifficulty.length <= 300",
+      "0 <= jobDifficulty[i] <= 1000",
+      "1 <= d <= 10"
+    ],
+    "examples": [
+      {
+        "input": "jobDifficulty = [6,5,4,3,2,1], d = 2",
+        "output": "7",
+        "explanation": null
+      },
+      {
+        "input": "jobDifficulty = [9,9,9], d = 4",
+        "output": "-1",
+        "explanation": null
+      },
+      {
+        "input": "jobDifficulty = [1,1,1], d = 3",
+        "output": "3",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def minDifficulty(self, jobDifficulty: List[int], d: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minDifficulty(int[] jobDifficulty, int d) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var minDifficulty = function(jobDifficulty, d) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minDifficulty(vector<int>& jobDifficulty, int d) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Minimize the sum of daily maximum difficulties when scheduling ordered jobs across exactly d days.",
+    "description": "Partition the jobs, without changing their input order, into exactly d nonempty contiguous groups. Each group represents one day and costs the maximum difficulty among its jobs. Return the minimum possible sum of the daily costs, or -1 if there are fewer than d jobs."
+  },
+  "approaches": [
+    {
+      "id": "rolling-day-dp",
+      "name": "Rolling Day Dynamic Programming",
+      "pattern": "Dynamic Programming",
+      "summary": "Build schedules one day at a time, trying every valid start for the final day's contiguous jobs while tracking their maximum difficulty, and retain only the previous day's results. Time: The time complexity is O(d · n²) because each day considers every endpoint and every valid split point. Space: The space complexity is O(n) because only the current and previous day layers are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A valid schedule is determined by the boundaries between consecutive days.",
+        "For each day count and job prefix, consider where the last day begins.",
+        "As that boundary moves left, update the last day's maximum and combine it with the best earlier cost.",
+        "The answer is the minimum cost for all jobs after exactly d nonempty days."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The jobs must remain in order and each day receives a contiguous group.",
+          "Every day must be nonempty, so the number of jobs must be at least d.",
+          "The cost of a group depends on its maximum value."
+        ]
+      }
+    },
+    {
+      "id": "memoized-prefix-search",
+      "name": "Memoized Prefix Search",
+      "pattern": "Dynamic Programming",
+      "summary": "Recursively choose the end of each day's contiguous job group, maintain that day's maximum, and memoize each position-and-days-remaining state. Time: The time complexity is O(d · n²) because O(d · n) memoized states may each try O(n) group endpoints. Space: The space complexity is O(d · n) for memoized states plus an O(d) recursion stack.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Describe a remaining subproblem by the next job position and the number of days still needed.",
+        "Try every endpoint that leaves enough jobs for the remaining nonempty days.",
+        "Add the current group's maximum difficulty to the optimal cost of the remaining jobs.",
+        "Cache repeated subproblems and use the state covering all jobs and d days as the result."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Choosing a day boundary creates a smaller problem with the same structure.",
+          "Many different boundary choices reach the same position and remaining-day count.",
+          "The small day limit makes a day-based state natural."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "partition-equal-subset-sum",
+        "title": "Partition Equal Subset Sum",
+        "difficulty": "Medium",
+        "reason": "Practice partition dynamic programming with a fixed number of groups."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-difficulty-of-a-job-schedule/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

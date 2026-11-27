@@ -1,0 +1,51 @@
+{
+  "slug": "maximum-frequency-stack",
+  "spec": {
+    "title": "Maximum Frequency Stack",
+    "difficulty": "Hard",
+    "leetcodeNumber": 895,
+    "taskFacts": [
+      "Implement FreqStack push and pop.",
+      "pop removes the value with greatest current frequency; frequency ties are resolved in favor of the most recently pushed tied value."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-frequency-stack/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= val <= 10^9",
+      "At most 20000 calls are made to push and pop.",
+      "The structure is nonempty before each pop."
+    ],
+    "examples": [
+      {
+        "input": "operations = [\"FreqStack\",\"push\",\"push\",\"push\",\"push\",\"push\",\"push\",\"pop\",\"pop\",\"pop\",\"pop\"], arguments = [[],[5],[7],[5],[7],[4],[5],[],[],[],[]]",
+        "output": "[null,null,null,null,null,null,null,5,7,5,4]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "class FreqStack:\n    def __init__(self):\n        pass\n    def push(self, val: int) -> None:\n        pass\n    def pop(self) -> int:\n        pass",
+      "java": "class FreqStack {\n    public FreqStack() {\n    }\n    public void push(int val) {\n    }\n    public int pop() { throw new UnsupportedOperationException(); }\n}",
+      "javascript": "var FreqStack = function() {\n};\nFreqStack.prototype.push = function(val) {\n};\nFreqStack.prototype.pop = function() {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nclass FreqStack {\npublic:\n    FreqStack() {\n    }\n    void push(int val) {\n    }\n    int pop() { throw runtime_error(\"not implemented\"); }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-frequency-stack/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "slug": "minimum-height-trees",
+  "spec": {
+    "title": "Minimum Height Trees",
+    "difficulty": "Medium",
+    "leetcodeNumber": 310,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-height-trees/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 20000",
+      "edges.length == n - 1",
+      "Each edge has distinct endpoints in [0,n).",
+      "The distinct edges form a tree."
+    ],
+    "examples": [
+      {
+        "input": "n = 4, edges = [[1,0],[1,2],[1,3]]",
+        "output": "[1]",
+        "explanation": null
+      },
+      {
+        "input": "n = 6, edges = [[3,0],[3,1],[3,2],[3,4],[5,4]]",
+        "output": "[3,4]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findMinHeightTrees(self, n: int, edges: List[List[int]]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<Integer> findMinHeightTrees(int n, int[][] edges) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findMinHeightTrees = function(n, edges) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> findMinHeightTrees(int n, vector<vector<int>>& edges) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find all roots whose longest path to any leaf has the fewest edges.",
+    "description": "Given an undirected tree with nodes numbered 0 through n - 1, return every node that minimizes the tree's height when chosen as the root, where height is the number of edges on the longest root-to-leaf path. The input satisfies 1 <= n <= 20000, contains exactly n - 1 distinct edges, gives each edge two distinct valid endpoints, and forms a tree."
+  },
+  "approaches": [
+    {
+      "id": "leaf-layer-trimming",
+      "name": "Leaf-Layer Trimming",
+      "pattern": "Topological pruning",
+      "summary": "Repeatedly remove the current leaves; the final one or two nodes are the tree centers and therefore all minimum-height roots. Time: The time complexity is O(n) because every node and edge is processed a constant number of times. Space: The space complexity is O(n) for the adjacency lists, degree array, and leaf queue.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A root's height is controlled by its farthest leaf, so nodes near the tree's center are the best candidates.",
+        "Removing all outer leaves together preserves the center while discarding nodes that cannot be optimal roots.",
+        "Continue layer by layer until at most two nodes remain.",
+        "Handle the single-node tree directly because it has no edges or ordinary leaves."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The graph is guaranteed to be a tree.",
+          "The goal is to minimize the maximum distance from the root.",
+          "A tree has only one or two central nodes."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "course-schedule",
+        "title": "Course Schedule",
+        "difficulty": "Medium",
+        "reason": "Practice degree-based processing on a graph."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex editorial review, approved by project owner",
+    "reviewedAt": "2026-11-27T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-height-trees/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. The project owner explicitly approved this catalog editorial after the completed Codex review on 2026-11-27."
+  }
+}

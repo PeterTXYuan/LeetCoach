@@ -1,0 +1,55 @@
+{
+  "slug": "number-of-ways-to-form-a-target-string-given-a-dictionary",
+  "spec": {
+    "title": "Number of Ways to Form a Target String Given a Dictionary",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1639,
+    "taskFacts": [
+      "All words share a length. Form target left-to-right by choosing matching characters from strictly increasing column indices.",
+      "At a chosen column, any dictionary word may supply the character; return the number of choices modulo 1000000007."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/number-of-ways-to-form-a-target-string-given-a-dictionary/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= words.length, words[i].length, target.length <= 1000",
+      "All words have equal length and all strings contain lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "words = [\"acca\",\"bbbb\",\"caca\"], target = \"aba\"",
+        "output": "6",
+        "explanation": null
+      },
+      {
+        "input": "words = [\"abba\",\"baab\"], target = \"bab\"",
+        "output": "4",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def numWays(self, words: List[str], target: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int numWays(String[] words, String target) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var numWays = function(words, target) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int numWays(vector<string>& words, string target) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/number-of-ways-to-form-a-target-string-given-a-dictionary/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

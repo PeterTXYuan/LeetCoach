@@ -1,0 +1,89 @@
+{
+  "slug": "course-schedule-iii",
+  "spec": {
+    "title": "Course Schedule III",
+    "difficulty": "Hard",
+    "leetcodeNumber": 630,
+    "descriptionSourceUrl": "https://leetcode.com/problems/course-schedule-iii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= courses.length <= 10000",
+      "1 <= duration_i, lastDay_i <= 10000"
+    ],
+    "examples": [
+      {
+        "input": "courses = [[100,200],[200,1300],[1000,1250],[2000,3200]]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "courses = [[1,2]]",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "courses = [[3,2],[4,3]]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def scheduleCourse(self, courses: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int scheduleCourse(int[][] courses) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var scheduleCourse = function(courses) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int scheduleCourse(vector<vector<int>>& courses) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the largest number of non-overlapping courses that can be finished by their individual deadlines.",
+    "description": "Each course needs duration_i uninterrupted days and must be completed by lastDay_i. Starting on day 1, take at most one course at a time and return the maximum number of courses that can be completed."
+  },
+  "approaches": [
+    {
+      "id": "deadline-order-max-heap",
+      "name": "Deadline Order with a Max-Heap",
+      "pattern": "Greedy",
+      "summary": "Process courses by increasing deadline, tentatively keep each course, and whenever the accumulated duration exceeds the current deadline, remove the longest selected course to preserve as many feasible courses as possible. Time: Sorting and heap operations take O(n log n) time for n courses. Space: The heap can contain up to n selected durations, requiring O(n) space.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Earlier deadlines impose tighter limits, so consider courses in increasing order of lastDay.",
+        "Tentatively adding a course lets us evaluate whether the current selection still fits its latest deadline.",
+        "If the selection is too long, discarding its longest course frees the most time while sacrificing only one course.",
+        "After every course is processed, the number of retained durations is the maximum achievable count."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The goal maximizes the number of chosen items rather than total duration.",
+          "Every course has both a duration and a completion deadline.",
+          "A chosen course can be exchanged for a shorter one without reducing the count."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "course-schedule",
+        "title": "Course Schedule",
+        "difficulty": "Medium",
+        "reason": "Practice scheduling under deadlines with greedy replacement."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/course-schedule-iii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

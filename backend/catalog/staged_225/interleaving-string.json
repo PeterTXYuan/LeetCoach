@@ -1,0 +1,90 @@
+{
+  "slug": "interleaving-string",
+  "spec": {
+    "title": "Interleaving String",
+    "difficulty": "Medium",
+    "leetcodeNumber": 97,
+    "descriptionSourceUrl": "https://leetcode.com/problems/interleaving-string/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": "Optional follow-up: use O(s2.length) additional space.",
+    "constraints": [
+      "0 <= s1.length, s2.length <= 100",
+      "0 <= s3.length <= 200",
+      "All strings contain only lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "s1 = \"aabcc\", s2 = \"dbbca\", s3 = \"aadbbcbcac\"",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "s1 = \"aabcc\", s2 = \"dbbca\", s3 = \"aadbbbaccc\"",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "s1 = \"\", s2 = \"\", s3 = \"\"",
+        "output": "true",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def isInterleave(self, s1: str, s2: str, s3: str) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean isInterleave(String s1, String s2, String s3) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var isInterleave = function(s1, s2, s3) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool isInterleave(string s1, string s2, string s3) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether s3 is an order-preserving interleaving of s1 and s2.",
+    "description": "Return whether s3 can be formed by consuming every character of s1 and s2 from left to right while preserving each string's internal order. The strings may be empty, s1 and s2 each have length at most 100, s3 has length at most 200, and all characters are lowercase English letters."
+  },
+  "approaches": [
+    {
+      "id": "one-dimensional-dynamic-programming",
+      "name": "One-Dimensional Dynamic Programming",
+      "pattern": "Dynamic Programming",
+      "summary": "First reject unequal total lengths, then maintain whether each prefix of s2 can interleave with the current prefix of s1 to form the corresponding prefix of s3, updating the states row by row. Time: Time complexity is O(s1.length × s2.length) because every pair of prefix lengths is evaluated once. Space: Additional space is O(s2.length) because one row of interleaving states is stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "An interleaving must use every source character, so the three lengths must be compatible.",
+        "A partial result is determined by how many characters have been consumed from each source.",
+        "The next target character may come from either source when its next unused character matches.",
+        "Reuse the current row carefully so it represents choices from both the current s1 prefix and adjacent s2 prefixes."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Two sequences must preserve their individual order.",
+          "Each target position offers at most two source choices.",
+          "The result depends on pairs of source-prefix lengths."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "longest-common-subsequence",
+        "title": "Longest Common Subsequence",
+        "difficulty": "Medium",
+        "reason": "Practice two-string dynamic-programming states."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/interleaving-string/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "slug": "different-ways-to-add-parentheses",
+  "spec": {
+    "title": "Different Ways to Add Parentheses",
+    "difficulty": "Medium",
+    "leetcodeNumber": 241,
+    "taskFacts": [
+      "Return every result obtainable by parenthesizing the input numbers and +, -, and * operators in all possible ways.",
+      "Duplicate numeric results are retained when produced by different groupings."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/different-ways-to-add-parentheses/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= expression.length <= 20",
+      "expression contains digits and +, -, *.",
+      "Every input integer is 0 through 99 and has no explicit sign.",
+      "At most 10000 results are produced and each fits a 32-bit integer."
+    ],
+    "examples": [
+      {
+        "input": "expression = \"2-1-1\"",
+        "output": "[0,2]",
+        "explanation": null
+      },
+      {
+        "input": "expression = \"2*3-4*5\"",
+        "output": "[-34,-14,-10,-10,10]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def diffWaysToCompute(self, expression: str) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<Integer> diffWaysToCompute(String expression) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var diffWaysToCompute = function(expression) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> diffWaysToCompute(string expression) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/different-ways-to-add-parentheses/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

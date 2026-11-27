@@ -1,0 +1,57 @@
+{
+  "slug": "game-of-life",
+  "spec": {
+    "title": "Game of Life",
+    "difficulty": "Medium",
+    "leetcodeNumber": 289,
+    "taskFacts": [
+      "Update the binary board by applying Conway's four neighbor-count rules simultaneously to every cell.",
+      "Each cell has up to eight horizontal, vertical, and diagonal neighbors; mutate board and return nothing."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/game-of-life/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": "Optional follow-up: update the board in place while preserving simultaneous-update semantics.",
+    "constraints": [
+      "m == board.length",
+      "n == board[i].length",
+      "1 <= m, n <= 25",
+      "board[i][j] is 0 or 1."
+    ],
+    "examples": [
+      {
+        "input": "board = [[0,1,0],[0,0,1],[1,1,1],[0,0,0]]",
+        "output": "[[0,0,0],[1,0,1],[0,1,1],[0,1,0]]",
+        "explanation": null
+      },
+      {
+        "input": "board = [[1,1],[1,0]]",
+        "output": "[[1,1],[1,1]]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def gameOfLife(self, board: List[List[int]]) -> None:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public void gameOfLife(int[][] board) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var gameOfLife = function(board) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    void gameOfLife(vector<vector<int>>& board) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/game-of-life/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

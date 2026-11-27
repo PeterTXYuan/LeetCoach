@@ -1,0 +1,80 @@
+{
+  "slug": "binary-search-tree-iterator",
+  "spec": {
+    "title": "Binary Search Tree Iterator",
+    "difficulty": "Medium",
+    "leetcodeNumber": 173,
+    "descriptionSourceUrl": "https://leetcode.com/problems/binary-search-tree-iterator/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": "Optional follow-up: average O(1) time per next and hasNext.",
+    "spaceComplexityInstruction": "Optional follow-up: O(h) memory for tree height h.",
+    "constraints": [
+      "The tree contains 1 to 100000 nodes.",
+      "0 <= Node.val <= 1000000",
+      "At most 100000 total calls are made to next and hasNext."
+    ],
+    "examples": [
+      {
+        "input": "operations = [\"BSTIterator\",\"next\",\"next\",\"hasNext\",\"next\",\"hasNext\",\"next\",\"hasNext\",\"next\",\"hasNext\"], arguments = [[[7,3,15,null,null,9,20]],[],[],[],[],[],[],[],[],[]]",
+        "output": "[null,3,7,true,9,true,15,true,20,false]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "# TreeNode is provided by LeetCode.\nclass BSTIterator:\n    def __init__(self, root: Optional[TreeNode]):\n        pass\n\n    def next(self) -> int:\n        pass\n\n    def hasNext(self) -> bool:\n        pass",
+      "java": "// TreeNode is provided by LeetCode.\nclass BSTIterator {\n    public BSTIterator(TreeNode root) {\n    }\n    public int next() { throw new UnsupportedOperationException(); }\n    public boolean hasNext() { throw new UnsupportedOperationException(); }\n}",
+      "javascript": "/** TreeNode is provided by LeetCode. */\nvar BSTIterator = function(root) {\n};\nBSTIterator.prototype.next = function() {\n};\nBSTIterator.prototype.hasNext = function() {\n};",
+      "cpp": "// TreeNode is provided by LeetCode.\n#include <bits/stdc++.h>\nusing namespace std;\nclass BSTIterator {\npublic:\n    BSTIterator(TreeNode* root) {\n    }\n    int next() { throw runtime_error(\"not implemented\"); }\n    bool hasNext() { throw runtime_error(\"not implemented\"); }\n};"
+    },
+    "summary": "Design an iterator that returns every binary search tree value in inorder order while reporting whether another value remains.",
+    "description": "Implement a binary search tree iterator. Construction initializes the iterator for a tree containing 1 to 100000 nodes, where each node value is between 0 and 1000000. `next` advances the iterator and returns the next value in inorder sequence, while `hasNext` reports whether another value is available. `next` is called only when a next value exists, and the total number of calls to `next` and `hasNext` is at most 100000."
+  },
+  "approaches": [
+    {
+      "id": "lazy-inorder-stack",
+      "name": "Lazy Inorder Stack",
+      "pattern": "Controlled inorder traversal",
+      "summary": "Store the path to the next unvisited node, then after returning that node, add the leftmost path from its right subtree. Time: Construction takes O(h), each `hasNext` takes O(1), and each `next` takes O(1) amortized because every node is pushed and popped once. Space: The iterator uses O(h) memory for the stack, where h is the tree height.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Inorder traversal visits a node only after every node in its left subtree.",
+        "The next value is therefore the top node after storing a path of left children.",
+        "After consuming that node, its right subtree may contain future values, so expose that subtree's leftmost path.",
+        "The stack is nonempty exactly when another value remains."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The required order is inorder traversal of a BST.",
+          "Values must be produced incrementally across repeated calls.",
+          "The follow-up asks for O(h) memory and average O(1) operations."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "validate-binary-search-tree",
+        "title": "Validate Binary Search Tree",
+        "difficulty": "Medium",
+        "reason": "Practice ordered traversal of a BST."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/binary-search-tree-iterator/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "slug": "binary-search-tree-iterator",
+  "spec": {
+    "title": "Binary Search Tree Iterator",
+    "difficulty": "Medium",
+    "leetcodeNumber": 173,
+    "taskFacts": [
+      "Implement an iterator that yields BST values in inorder sequence.",
+      "next moves to and returns the next value; hasNext reports whether another value exists, and next is only called when valid."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/binary-search-tree-iterator/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": "Optional follow-up: average O(1) time per next and hasNext.",
+    "spaceComplexityInstruction": "Optional follow-up: O(h) memory for tree height h.",
+    "constraints": [
+      "The tree contains 1 to 100000 nodes.",
+      "0 <= Node.val <= 1000000",
+      "At most 100000 total calls are made to next and hasNext."
+    ],
+    "examples": [
+      {
+        "input": "operations = [\"BSTIterator\",\"next\",\"next\",\"hasNext\",\"next\",\"hasNext\",\"next\",\"hasNext\",\"next\",\"hasNext\"], arguments = [[[7,3,15,null,null,9,20]],[],[],[],[],[],[],[],[],[]]",
+        "output": "[null,3,7,true,9,true,15,true,20,false]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "# TreeNode is provided by LeetCode.\nclass BSTIterator:\n    def __init__(self, root: Optional[TreeNode]):\n        pass\n\n    def next(self) -> int:\n        pass\n\n    def hasNext(self) -> bool:\n        pass",
+      "java": "// TreeNode is provided by LeetCode.\nclass BSTIterator {\n    public BSTIterator(TreeNode root) {\n    }\n    public int next() { throw new UnsupportedOperationException(); }\n    public boolean hasNext() { throw new UnsupportedOperationException(); }\n}",
+      "javascript": "/** TreeNode is provided by LeetCode. */\nvar BSTIterator = function(root) {\n};\nBSTIterator.prototype.next = function() {\n};\nBSTIterator.prototype.hasNext = function() {\n};",
+      "cpp": "// TreeNode is provided by LeetCode.\n#include <bits/stdc++.h>\nusing namespace std;\nclass BSTIterator {\npublic:\n    BSTIterator(TreeNode* root) {\n    }\n    int next() { throw runtime_error(\"not implemented\"); }\n    bool hasNext() { throw runtime_error(\"not implemented\"); }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/binary-search-tree-iterator/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

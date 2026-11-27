@@ -1,0 +1,113 @@
+{
+  "slug": "coin-change-ii",
+  "spec": {
+    "title": "Coin Change II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 518,
+    "descriptionSourceUrl": "https://leetcode.com/problems/coin-change-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= coins.length <= 300",
+      "1 <= coins[i] <= 5000",
+      "coins values are unique.",
+      "0 <= amount <= 5000"
+    ],
+    "examples": [
+      {
+        "input": "amount = 5, coins = [1,2,5]",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "amount = 3, coins = [2]",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "amount = 10, coins = [10]",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def change(self, amount: int, coins: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int change(int amount, int[] coins) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var change = function(amount, coins) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int change(int amount, vector<int>& coins) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count the unordered combinations of distinct coin denominations, each usable without limit, that total the given amount.",
+    "description": "Given an amount and an array of distinct positive coin denominations, return the number of unordered combinations that sum exactly to the amount. Each denomination may be used any number of times. Return 0 if no combination is possible. The amount is between 0 and 5000, there are between 1 and 300 coins, each coin value is between 1 and 5000, and the answer fits in a signed 32-bit integer."
+  },
+  "approaches": [
+    {
+      "id": "one-dimensional-dynamic-programming",
+      "name": "One-Dimensional Dynamic Programming",
+      "pattern": "Complete Knapsack",
+      "summary": "Store the number of ways to form every subtotal, then process denominations one at a time so each unordered combination is counted exactly once while allowing the current coin to be reused. Time: Time complexity is O(n × amount) because each of the n denominations examines every reachable subtotal. Space: Space complexity is O(amount) for the one-dimensional count array.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Treat the empty selection as one way to form a total of zero.",
+        "For each denomination, extend previously counted subtotals by adding that coin.",
+        "Process denominations as the outer choice so different orders of the same coins do not create duplicate combinations.",
+        "Return the count stored for the requested amount."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for a count rather than one specific selection.",
+          "Every denomination can be used an unlimited number of times.",
+          "Order does not distinguish combinations."
+        ]
+      }
+    },
+    {
+      "id": "two-dimensional-dynamic-programming",
+      "name": "Two-Dimensional Dynamic Programming",
+      "pattern": "Complete Knapsack",
+      "summary": "Define a table entry by a prefix of the denominations and a target subtotal, combining the cases that exclude the current coin and include at least one copy of it. Time: Time complexity is O(n × amount) because the table contains one state for every denomination prefix and subtotal. Space: Space complexity is O(n × amount) for the full dynamic programming table.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Represent each subproblem by how many denominations are available and which subtotal must be formed.",
+        "A combination either omits the newest denomination or uses it at least once.",
+        "When using the newest denomination, keep it available because copies are unlimited.",
+        "The state containing all denominations and the full amount gives the answer."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The choices can be divided by whether a denomination is used.",
+          "Unlimited reuse creates overlapping subtotal subproblems.",
+          "Unordered counting requires a fixed denomination boundary."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "coin-change",
+        "title": "Coin Change",
+        "difficulty": "Medium",
+        "reason": "Compare combination counting with minimum-coin optimization."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex editorial review, approved by project owner",
+    "reviewedAt": "2026-11-27T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/coin-change-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. The project owner explicitly approved this catalog editorial after the completed Codex review on 2026-11-27."
+  }
+}

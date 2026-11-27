@@ -1,0 +1,109 @@
+{
+  "slug": "evaluate-division",
+  "spec": {
+    "title": "Evaluate Division",
+    "difficulty": "Medium",
+    "leetcodeNumber": 399,
+    "descriptionSourceUrl": "https://leetcode.com/problems/evaluate-division/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= equations.length, queries.length <= 20",
+      "Each pair has length 2.",
+      "1 <= each variable name length <= 5",
+      "0 < values[i] <= 20",
+      "Variable names contain lowercase English letters and digits."
+    ],
+    "examples": [
+      {
+        "input": "equations = [[\"a\",\"b\"],[\"b\",\"c\"]], values = [2.0,3.0], queries = [[\"a\",\"c\"],[\"b\",\"a\"],[\"a\",\"e\"],[\"a\",\"a\"],[\"x\",\"x\"]]",
+        "output": "[6.0,0.5,-1.0,1.0,-1.0]",
+        "explanation": null
+      },
+      {
+        "input": "equations = [[\"a\",\"b\"]], values = [0.5], queries = [[\"a\",\"b\"],[\"b\",\"a\"],[\"a\",\"c\"],[\"x\",\"y\"]]",
+        "output": "[0.5,2.0,-1.0,-1.0]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def calcEquation(self, equations: List[List[str]], values: List[float], queries: List[List[str]]) -> List[float]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public double[] calcEquation(List<List<String>> equations, double[] values, List<List<String>> queries) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var calcEquation = function(equations, values, queries) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<double> calcEquation(vector<vector<string>>& equations, vector<double>& values, vector<vector<string>>& queries) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine requested ratios from a consistent set of known relationships between named variables.",
+    "description": "Each equation `Ai / Bi = values[i]` defines a ratio between two named variables. For every query `Cj / Dj`, return its determined value, or `-1.0` if the ratio cannot be determined. The equations are consistent, and division by zero is never required. There are between 1 and 20 equations and between 1 and 20 queries; every equation and query pair has exactly two variables. Each variable name contains 1 to 5 lowercase English letters or digits, and every given value is greater than 0 and at most 20."
+  },
+  "approaches": [
+    {
+      "id": "weighted-graph-search",
+      "name": "Weighted Graph Search",
+      "pattern": "graph traversal",
+      "summary": "Represent each known ratio as two weighted directed edges, then search for a path between the variables in each query and multiply the edge weights along that path. Time: With V variables, E equations, and Q queries, the time complexity is O(E + Q(V + E)) because each query may traverse the entire graph. Space: The space complexity is O(V + E) for the graph, visited set, and a recursion stack of up to O(V).",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Treat variables as connected entities and each equation as a relationship with a numeric factor.",
+        "Notice that reversing a known ratio gives its reciprocal.",
+        "A chain of relationships determines a new ratio by multiplying its factors.",
+        "A query is impossible when either variable is unknown or no relationship chain connects them."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The input describes pairwise relationships between named objects.",
+          "Ratios can be composed across multiple equations.",
+          "Some queried pairs may be disconnected or entirely unknown."
+        ]
+      }
+    },
+    {
+      "id": "weighted-union-find",
+      "name": "Weighted Union-Find",
+      "pattern": "weighted disjoint set union",
+      "summary": "Group connected variables with union-find while storing each variable's ratio to its parent, allowing a query within one group to be computed from the two accumulated weights. Time: With V variables, E equations, and Q queries, the time complexity is O((E + Q) α(V)) amortized because union and weighted find operations are nearly constant time. Space: The space complexity is O(V), including parent data, stored weights, and a recursive find stack of up to O(V) before path compression.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Variables connected by equations belong to the same ratio group.",
+        "Store enough relative information to compare every variable with its group's representative.",
+        "Two variables in the same group have a determined ratio from their relative weights.",
+        "Variables that are unknown or belong to different groups cannot produce an answer."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Queries repeatedly ask about connectivity and relative values.",
+          "All supplied relationships are guaranteed to be consistent.",
+          "The relationships form groups that can be merged incrementally."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "clone-graph",
+        "title": "Clone Graph",
+        "difficulty": "Medium",
+        "reason": "Model named relationships as graph edges and traverse between nodes."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex editorial review, approved by project owner",
+    "reviewedAt": "2026-11-27T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/evaluate-division/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. The project owner explicitly approved this catalog editorial after the completed Codex review on 2026-11-27."
+  }
+}

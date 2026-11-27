@@ -1,0 +1,80 @@
+{
+  "slug": "insert-delete-getrandom-o1",
+  "spec": {
+    "title": "Insert Delete GetRandom O(1)",
+    "difficulty": "Medium",
+    "leetcodeNumber": 380,
+    "descriptionSourceUrl": "https://leetcode.com/problems/insert-delete-getrandom-o1/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": "Every operation must run in average O(1) time.",
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "-2^31 <= val <= 2^31 - 1",
+      "At most 200000 calls are made.",
+      "The set is nonempty whenever getRandom is called."
+    ],
+    "examples": [
+      {
+        "input": "operations = [\"RandomizedSet\",\"insert\",\"remove\",\"insert\",\"getRandom\",\"remove\",\"insert\",\"getRandom\"], arguments = [[],[1],[2],[2],[],[1],[2],[]]",
+        "output": "[null,true,false,true,2,true,false,2]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "class RandomizedSet:\n    def __init__(self):\n        pass\n    def insert(self, val: int) -> bool:\n        pass\n    def remove(self, val: int) -> bool:\n        pass\n    def getRandom(self) -> int:\n        pass",
+      "java": "class RandomizedSet {\n    public RandomizedSet() {\n    }\n    public boolean insert(int val) { throw new UnsupportedOperationException(); }\n    public boolean remove(int val) { throw new UnsupportedOperationException(); }\n    public int getRandom() { throw new UnsupportedOperationException(); }\n}",
+      "javascript": "var RandomizedSet = function() {\n};\nRandomizedSet.prototype.insert = function(val) {\n};\nRandomizedSet.prototype.remove = function(val) {\n};\nRandomizedSet.prototype.getRandom = function() {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nclass RandomizedSet {\npublic:\n    RandomizedSet() {\n    }\n    bool insert(int val) { throw runtime_error(\"not implemented\"); }\n    bool remove(int val) { throw runtime_error(\"not implemented\"); }\n    int getRandom() { throw runtime_error(\"not implemented\"); }\n};"
+    },
+    "summary": "Design a set that supports insertion, deletion, and uniformly random retrieval in average constant time.",
+    "description": "Implement `RandomizedSet` with `insert(val)`, `remove(val)`, and `getRandom()`. `insert` adds `val` only when absent and reports whether it was added; `remove` deletes `val` only when present and reports whether it was deleted. `getRandom` is called only when the set is nonempty and must return each currently stored value with equal probability. Values range from -2^31 through 2^31 - 1, at most 200000 operations are performed, and every operation must take average O(1) time."
+  },
+  "approaches": [
+    {
+      "id": "array-hash-map",
+      "name": "Dynamic Array and Index Map",
+      "pattern": "Randomized data structure with indexed storage",
+      "summary": "Store values densely in a dynamic array for uniform random indexing and map each value to its array index; remove a value by replacing it with the final array element before shrinking the array. Time: Each operation takes average O(1) time because hash-map access, array appends, random indexing, and swap-with-last deletion are average constant-time operations. Space: The data structure uses O(n) space because the array and hash map each store information for every present value.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Uniform random selection is straightforward when every stored value occupies one position in a dense array.",
+        "A hash map can locate any value's array position without scanning.",
+        "Deleting from the middle can remain constant-time by moving the last value into the vacated position.",
+        "After a move, update the moved value's recorded index so both structures stay consistent."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Uniform probability suggests choosing a random index from dense storage.",
+          "Average constant-time membership checks point to hashing.",
+          "Constant-time deletion hints that element order does not need to be preserved."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "lru-cache",
+        "title": "LRU Cache",
+        "difficulty": "Medium",
+        "reason": "Practice coordinating multiple data structures for constant-time operations."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex editorial review, approved by project owner",
+    "reviewedAt": "2026-11-27T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/insert-delete-getrandom-o1/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. The project owner explicitly approved this catalog editorial after the completed Codex review on 2026-11-27."
+  }
+}

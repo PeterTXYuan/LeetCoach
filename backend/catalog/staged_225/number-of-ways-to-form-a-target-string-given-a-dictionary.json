@@ -1,0 +1,107 @@
+{
+  "slug": "number-of-ways-to-form-a-target-string-given-a-dictionary",
+  "spec": {
+    "title": "Number of Ways to Form a Target String Given a Dictionary",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1639,
+    "descriptionSourceUrl": "https://leetcode.com/problems/number-of-ways-to-form-a-target-string-given-a-dictionary/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= words.length, words[i].length, target.length <= 1000",
+      "All words have equal length and all strings contain lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "words = [\"acca\",\"bbbb\",\"caca\"], target = \"aba\"",
+        "output": "6",
+        "explanation": null
+      },
+      {
+        "input": "words = [\"abba\",\"baab\"], target = \"bab\"",
+        "output": "4",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def numWays(self, words: List[str], target: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int numWays(String[] words, String target) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var numWays = function(words, target) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int numWays(vector<string>& words, string target) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count how many ways the target can be assembled from dictionary columns in strictly increasing order.",
+    "description": "Given lowercase words of equal length and a lowercase target, form the target from left to right. For each target character, choose a column whose index is strictly greater than the previously chosen column, then choose any dictionary word containing the required character in that column. Return the number of distinct choices modulo 1000000007. The number of words, common word length, and target length are each between 1 and 1000."
+  },
+  "approaches": [
+    {
+      "id": "column-frequency-rolling-dp",
+      "name": "Column Frequencies with Rolling Dynamic Programming",
+      "pattern": "Dynamic Programming",
+      "summary": "Count each letter's frequency in every column, then scan columns from left to right and update the numbers of ways to form target prefixes in descending prefix-length order. Time: Time is O(WL + LT), where W is the number of words, L is their common length, and T is the target length, due to frequency counting and the dynamic-programming transitions. Space: Space is O(26L + T) for the column frequencies and the one-dimensional dynamic-programming array.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Words matter only through how often each letter appears in each column.",
+        "After earlier columns are processed, track the number of ways to form every target prefix.",
+        "At a new column, either skip it or use one matching occurrence to extend a shorter prefix.",
+        "Update longer prefixes first so the same column cannot be selected more than once.",
+        "Apply modulo 1,000,000,007 during every count update."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Choices must use strictly increasing positions.",
+          "Many words contribute interchangeable choices at each column.",
+          "The answer counts ways to build successive target prefixes."
+        ]
+      }
+    },
+    {
+      "id": "column-prefix-dp",
+      "name": "Column and Target Prefix Dynamic Programming",
+      "pattern": "Dynamic Programming",
+      "summary": "Precompute character counts by column and let each state count ways to form a target prefix using only a prefix of the available columns, considering whether the newest column is skipped or selected. Time: Time is O(WL + LT), where W is the number of words, L is their common length, and T is the target length, because every word character and every column-prefix state is processed once. Space: Space is O(26L + LT) for the column frequencies and the full dynamic-programming table.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Compress every column into counts for its 26 possible letters.",
+        "Describe a subproblem by how much of the target and how many columns are available.",
+        "For each state, combine the ways that ignore the latest column with the ways that use it for the latest target character.",
+        "The column-prefix boundary automatically preserves strictly increasing indices."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The order restriction is tied to columns rather than words.",
+          "Each column can be used at most once in a construction.",
+          "Skip-or-select choices naturally define prefix subproblems."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "distinct-subsequences",
+        "title": "Distinct Subsequences",
+        "difficulty": "Hard",
+        "reason": "Count ordered character choices with increasing source positions."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/number-of-ways-to-form-a-target-string-given-a-dictionary/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

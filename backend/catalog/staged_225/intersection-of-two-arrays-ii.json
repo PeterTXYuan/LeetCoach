@@ -1,0 +1,106 @@
+{
+  "slug": "intersection-of-two-arrays-ii",
+  "spec": {
+    "title": "Intersection of Two Arrays II",
+    "difficulty": "Easy",
+    "leetcodeNumber": 350,
+    "descriptionSourceUrl": "https://leetcode.com/problems/intersection-of-two-arrays-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums1.length, nums2.length <= 1000",
+      "0 <= nums1[i], nums2[i] <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "nums1 = [1,2,2,1], nums2 = [2,2]",
+        "output": "[2,2]",
+        "explanation": null
+      },
+      {
+        "input": "nums1 = [4,9,5], nums2 = [9,4,9,8,4]",
+        "output": "[4,9]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def intersect(self, nums1: List[int], nums2: List[int]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] intersect(int[] nums1, int[] nums2) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var intersect = function(nums1, nums2) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> intersect(vector<int>& nums1, vector<int>& nums2) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Return each shared integer as many times as its smaller occurrence count across the two arrays.",
+    "description": "Given two integer arrays, return their multiset intersection: each value must appear in the result exactly the minimum of its occurrence counts in the two inputs. The result may be returned in any order."
+  },
+  "approaches": [
+    {
+      "id": "frequency-counting",
+      "name": "Frequency Counting",
+      "pattern": "Frequency map",
+      "summary": "Count occurrences from one array, then scan the other array and emit a value whenever its remaining count is positive, decrementing that count after each match. Time: Time complexity is O(n + m) because each element of both arrays is processed once. Space: Space complexity is O(k) for counts of up to k distinct values, excluding the output array.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Intersection with duplicates depends on occurrence counts, not only whether a value exists.",
+        "Store how many copies of each value are available from one array.",
+        "While scanning the other array, add a value only when an unused copy remains.",
+        "Decrease the stored count so no value is added too many times."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Duplicates must be preserved.",
+          "Each value is limited by the smaller frequency.",
+          "Output order does not matter."
+        ]
+      }
+    },
+    {
+      "id": "sort-and-two-pointers",
+      "name": "Sorting and Two Pointers",
+      "pattern": "Two pointers",
+      "summary": "Sort both arrays, advance pointers past unequal values, and record a match while advancing both pointers whenever the current values are equal. Time: Time complexity is O(n log n + m log m) because sorting dominates the linear two-pointer scan. Space: Space complexity is O(log n + log m) for typical in-place sorting recursion stacks, excluding the output array.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Sorting places equal values together in both arrays.",
+        "Compare the current values at one pointer in each array.",
+        "Advance the pointer at the smaller value because it cannot match the current larger value.",
+        "When values match, record one copy and advance both pointers."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Result order is arbitrary, so sorting is allowed.",
+          "Both inputs can contain repeated values.",
+          "Matching sorted sequences suggests two pointers."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "contains-duplicate",
+        "title": "Contains Duplicate",
+        "difficulty": "Easy",
+        "reason": "Practice frequency and membership tracking."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/intersection-of-two-arrays-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "slug": "target-sum",
+  "spec": {
+    "title": "Target Sum",
+    "difficulty": "Medium",
+    "leetcodeNumber": 494,
+    "descriptionSourceUrl": "https://leetcode.com/problems/target-sum/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 20",
+      "0 <= nums[i] <= 1000",
+      "sum(nums) <= 1000",
+      "-1000 <= target <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,1,1,1,1], target = 3",
+        "output": "5",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1], target = 1",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findTargetSumWays(self, nums: List[int], target: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int findTargetSumWays(int[] nums, int target) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findTargetSumWays = function(nums, target) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int findTargetSumWays(vector<int>& nums, int target) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count the ways to assign a plus or minus sign to every number so the resulting sum equals the target.",
+    "description": "Given nums, place exactly one + or - sign before each value and return the number of sign assignments whose total equals target."
+  },
+  "approaches": [
+    {
+      "id": "offset-sum-dynamic-programming",
+      "name": "Offset-Sum Dynamic Programming",
+      "pattern": "Dynamic Programming",
+      "summary": "Track how many assignments produce each reachable total, updating those counts after each number by considering both possible signs. Time: The time complexity is O(nS), where n is nums.length and S is sum(nums), because each number processes at most 2S + 1 totals. Space: The space complexity is O(S) because only the counts for the current range of reachable totals are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "After processing some values, the only information needed is the current total and how many assignments produce it.",
+        "For the next value, every existing total can lead to two new totals by choosing its positive or negative sign.",
+        "Combine assignments that reach the same total by adding their counts.",
+        "After every value has been processed, read the count associated with target."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Every element requires one of two choices.",
+          "Different choice sequences can produce the same intermediate total.",
+          "The bounded sum of all values keeps the set of possible totals small."
+        ]
+      }
+    },
+    {
+      "id": "memoized-sign-search",
+      "name": "Memoized Sign Search",
+      "pattern": "Memoized Depth-First Search",
+      "summary": "Recursively try both signs for each value and cache the number of successful completions for every index and current total. Time: The time complexity is O(nS), where n is nums.length and S is sum(nums), because there are at most n(2S + 1) cached states. Space: The space complexity is O(nS) for the cache plus O(n) for the recursion stack.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "At each index, choose either the positive or negative contribution of the current value.",
+        "Once all values have signs, the assignment is successful exactly when its total equals target.",
+        "The same index and current total may be reached through multiple earlier choices.",
+        "Cache each repeated state so its remaining assignments are counted only once."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task forms a binary choice tree over the array.",
+          "Only the index and accumulated total affect future choices.",
+          "Repeated values and totals create overlapping subproblems."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "partition-equal-subset-sum",
+        "title": "Partition Equal Subset Sum",
+        "difficulty": "Medium",
+        "reason": "Transform sign assignments into subset-sum states."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/target-sum/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "slug": "odd-even-linked-list",
+  "spec": {
+    "title": "Odd Even Linked List",
+    "difficulty": "Medium",
+    "leetcodeNumber": 328,
+    "descriptionSourceUrl": "https://leetcode.com/problems/odd-even-linked-list/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": "A submission must run in O(n) time.",
+    "spaceComplexityInstruction": "A submission must use O(1) extra space.",
+    "constraints": [
+      "The list contains 0 to 10000 nodes.",
+      "-1000000 <= Node.val <= 1000000"
+    ],
+    "examples": [
+      {
+        "input": "head = [1,2,3,4,5]",
+        "output": "[1,3,5,2,4]",
+        "explanation": null
+      },
+      {
+        "input": "head = [2,1,3,5,6,4,7]",
+        "output": "[2,3,6,7,1,5,4]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "# ListNode is provided by LeetCode.\nfrom typing import List, Optional\n\nclass Solution:\n    def oddEvenList(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        pass",
+      "java": "// ListNode is provided by LeetCode.\nimport java.util.*;\n\nclass Solution {\n    public ListNode oddEvenList(ListNode head) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/** ListNode is provided by LeetCode. */\nvar oddEvenList = function(head) {\n};",
+      "cpp": "// ListNode is provided by LeetCode.\n#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    ListNode* oddEvenList(ListNode* head) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Reorder a linked list so nodes in odd positions precede nodes in even positions without changing either group’s relative order.",
+    "description": "Given the head of a linked list containing 0 to 10,000 nodes, group the nodes at 1-based odd positions before those at even positions while preserving the relative order within each group. Node values range from -1,000,000 to 1,000,000. The solution must run in O(n) time and use O(1) extra space."
+  },
+  "approaches": [
+    {
+      "id": "two-in-place-chains",
+      "name": "Two In-Place Chains",
+      "pattern": "Linked List Pointer Rewiring",
+      "summary": "Maintain odd and even tails, alternately reconnect existing nodes into their positional groups, then attach the even group after the odd group. Time: The algorithm runs in O(n) time because each node is processed once. Space: It uses O(1) extra space because only a fixed number of pointers are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Positions, rather than node values, determine each node’s group.",
+        "The original links can be rewired to form odd-position and even-position chains simultaneously.",
+        "Saving the first even-position node allows the completed even chain to be appended after the odd chain.",
+        "Empty and very short lists already satisfy the required ordering."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The required groups are based on alternating positions.",
+          "Relative order must remain stable within both groups.",
+          "O(1) extra space suggests reusing the existing nodes."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "reorder-list",
+        "title": "Reorder List",
+        "difficulty": "Medium",
+        "reason": "Practice splitting and reconnecting linked-list chains."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/odd-even-linked-list/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

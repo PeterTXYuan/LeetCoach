@@ -1,0 +1,107 @@
+{
+  "slug": "distinct-subsequences",
+  "spec": {
+    "title": "Distinct Subsequences",
+    "difficulty": "Hard",
+    "leetcodeNumber": 115,
+    "descriptionSourceUrl": "https://leetcode.com/problems/distinct-subsequences/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length, t.length <= 1000",
+      "s and t contain English letters."
+    ],
+    "examples": [
+      {
+        "input": "s = \"rabbbit\", t = \"rabbit\"",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "s = \"babgbag\", t = \"bag\"",
+        "output": "5",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def numDistinct(self, s: str, t: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int numDistinct(String s, String t) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var numDistinct = function(s, t) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int numDistinct(string s, string t) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count how many subsequences of s equal t while preserving character order.",
+    "description": "Given strings s and t, count the distinct ways to delete zero or more characters from s so that the remaining characters, in their original order, form t. Both strings have lengths from 1 to 1000 and contain English letters. The answer fits in a signed 32-bit integer."
+  },
+  "approaches": [
+    {
+      "id": "one-dimensional-dynamic-programming",
+      "name": "One-Dimensional Dynamic Programming",
+      "pattern": "Dynamic Programming",
+      "summary": "Maintain the number of ways to form every prefix of t, updating prefix lengths from right to left for each character of s so one source character is not reused. Time: Time complexity is O(|s| · |t|) because every character of s is compared with every character of t. Space: Space complexity is O(|t|) for the array storing counts for prefixes of t.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Treat each prefix of t as a smaller counting problem.",
+        "There is one way to form the empty prefix: choose no characters.",
+        "When two current characters match, add the ways that formed the preceding prefix of t.",
+        "Update from right to left so each character from s contributes at most once.",
+        "Use a count representation wide enough for intermediate prefix counts before returning the guaranteed 32-bit answer."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task counts subsequences rather than substrings.",
+          "Relative order must remain unchanged.",
+          "Many overlapping prefix-counting subproblems appear."
+        ]
+      }
+    },
+    {
+      "id": "prefix-table-dynamic-programming",
+      "name": "Prefix-Table Dynamic Programming",
+      "pattern": "Dynamic Programming",
+      "summary": "Build a table where each cell counts the ways a prefix of s can form a prefix of t, combining the choices to skip or use the latest source character. Time: Time complexity is O(|s| · |t|) because the table contains one state for each pair of prefix lengths. Space: Space complexity is O(|s| · |t|) because all prefix-pair counts are stored.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Define a state using one prefix from each string.",
+        "Every source prefix can form the empty target in exactly one way.",
+        "Skipping the newest source character preserves the previous count.",
+        "If the newest characters match, also include ways that formed both shorter prefixes."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each character may be selected or deleted.",
+          "The result asks for a count of valid choices.",
+          "A prefix answer depends on smaller prefix answers."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "interleaving-string",
+        "title": "Interleaving String",
+        "difficulty": "Medium",
+        "reason": "Practice counting ways to align two strings."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex editorial review, approved by project owner",
+    "reviewedAt": "2026-11-27T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/distinct-subsequences/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. The project owner explicitly approved this catalog editorial after the completed Codex review on 2026-11-27."
+  }
+}

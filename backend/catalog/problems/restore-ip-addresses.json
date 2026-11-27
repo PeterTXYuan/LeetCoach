@@ -1,0 +1,111 @@
+{
+  "slug": "restore-ip-addresses",
+  "spec": {
+    "title": "Restore IP Addresses",
+    "difficulty": "Medium",
+    "leetcodeNumber": 93,
+    "descriptionSourceUrl": "https://leetcode.com/problems/restore-ip-addresses/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 20",
+      "s contains only decimal digits."
+    ],
+    "examples": [
+      {
+        "input": "s = \"25525511135\"",
+        "output": "[\"255.255.11.135\",\"255.255.111.35\"]",
+        "explanation": null
+      },
+      {
+        "input": "s = \"0000\"",
+        "output": "[\"0.0.0.0\"]",
+        "explanation": null
+      },
+      {
+        "input": "s = \"101023\"",
+        "output": "[\"1.0.10.23\",\"1.0.102.3\",\"10.1.0.23\",\"10.10.2.3\",\"101.0.2.3\"]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def restoreIpAddresses(self, s: str) -> List[str]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<String> restoreIpAddresses(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var restoreIpAddresses = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<string> restoreIpAddresses(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Return every valid IPv4 address formed by inserting exactly three dots into the given digit string.",
+    "description": "Given a string s containing only decimal digits, insert exactly three dots without deleting or reordering digits so that the result has four nonempty parts. Every part must represent a value from 0 through 255, and it may begin with 0 only when the entire part is \"0\". Return all valid addresses. The input length is between 1 and 20."
+  },
+  "approaches": [
+    {
+      "id": "bounded-backtracking",
+      "name": "Bounded Backtracking",
+      "pattern": "Backtracking",
+      "summary": "Build the address from left to right, trying parts of one to three digits and continuing only when each chosen part is valid and enough digits remain for the unfinished parts. Time: The search takes O(1) time because four parts of at most three digits create only a constant number of candidates. Space: The auxiliary space is O(1) because the recursion stack and current address contain at most four parts, excluding the returned results.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "An IPv4 address must divide the entire string into exactly four nonempty parts.",
+        "Each part can contain only one, two, or three digits because its value cannot exceed 255.",
+        "Reject a multi-digit part that starts with zero or any part whose numeric value exceeds 255.",
+        "After choosing four valid parts, accept the address only if every input digit has been used."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for every valid partition of one string.",
+          "The number and maximum length of parts are fixed.",
+          "Each candidate part can be checked independently."
+        ]
+      }
+    },
+    {
+      "id": "enumerate-dot-positions",
+      "name": "Enumerate Dot Positions",
+      "pattern": "Brute Force Enumeration",
+      "summary": "Try every possible length from one to three for the first three parts, let the remaining suffix be the fourth part, and keep the split when all four parts are valid. Time: The enumeration takes O(1) time because it checks at most 3^3 fixed dot-placement combinations. Space: The auxiliary space is O(1) because each candidate contains exactly four bounded-length parts, excluding the returned results.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "The first three part lengths completely determine where all three dots go.",
+        "Only lengths from one through three need consideration for each of those parts.",
+        "The leftover suffix must also contain one through three digits.",
+        "Keep a split only when every part follows both the numeric-range and leading-zero rules."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Exactly three separators must be placed.",
+          "Every part has a tiny fixed length range.",
+          "The fourth part is determined by the first three choices."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "generate-parentheses",
+        "title": "Generate Parentheses",
+        "difficulty": "Medium",
+        "reason": "Practice constrained backtracking that builds valid strings."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex editorial review, approved by project owner",
+    "reviewedAt": "2026-11-27T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/restore-ip-addresses/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. The project owner explicitly approved this catalog editorial after the completed Codex review on 2026-11-27."
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "slug": "delete-node-in-a-bst",
+  "spec": {
+    "title": "Delete Node in a BST",
+    "difficulty": "Medium",
+    "leetcodeNumber": 450,
+    "descriptionSourceUrl": "https://leetcode.com/problems/delete-node-in-a-bst/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": "Optional follow-up: O(tree height) time.",
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "The tree contains 0 to 10000 nodes.",
+      "-100000 <= Node.val, key <= 100000",
+      "Node values are unique and root is a valid BST."
+    ],
+    "examples": [
+      {
+        "input": "root = [5,3,6,2,4,null,7], key = 3",
+        "output": "[5,4,6,2,null,null,7]",
+        "explanation": null
+      },
+      {
+        "input": "root = [5,3,6,2,4,null,7], key = 0",
+        "output": "[5,3,6,2,4,null,7]",
+        "explanation": null
+      },
+      {
+        "input": "root = [], key = 0",
+        "output": "[]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "# TreeNode is provided by LeetCode.\nfrom typing import List, Optional\n\nclass Solution:\n    def deleteNode(self, root: Optional[TreeNode], key: int) -> Optional[TreeNode]:\n        pass",
+      "java": "// TreeNode is provided by LeetCode.\nimport java.util.*;\n\nclass Solution {\n    public TreeNode deleteNode(TreeNode root, int key) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/** TreeNode is provided by LeetCode. */\nvar deleteNode = function(root, key) {\n};",
+      "cpp": "// TreeNode is provided by LeetCode.\n#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    TreeNode* deleteNode(TreeNode* root, int key) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Remove a requested value from a binary search tree while preserving a valid BST of all remaining values.",
+    "description": "Given the root of a valid binary search tree and a key, delete the unique node whose value equals the key if it exists, then return the possibly changed root. Any structurally valid BST containing all remaining values is accepted. The tree has 0 to 10,000 nodes, every node value is unique, and both node values and the key are between -100,000 and 100,000 inclusive."
+  },
+  "approaches": [
+    {
+      "id": "iterative-bst-deletion",
+      "name": "Iterative BST Deletion",
+      "pattern": "Binary Search Tree",
+      "summary": "Follow BST ordering to find the node and its parent, then reconnect its child for the zero-or-one-child cases or replace its value with its inorder successor before removing that successor. Time: Time is O(h), where h is the tree height, because each search follows one downward path. Space: Space is O(1) because the traversal stores only a constant number of node references.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Use the BST ordering to narrow the search to one subtree at each node.",
+        "If the target has at most one child, connect its parent directly to that child.",
+        "If the target has two children, use the smallest value in its right subtree as a valid replacement.",
+        "Handle deletion of the root by returning the new top node."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The input is already a valid BST.",
+          "Node values are unique, so there is at most one target.",
+          "The root may change after deletion."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "validate-binary-search-tree",
+        "title": "Validate Binary Search Tree",
+        "difficulty": "Medium",
+        "reason": "Use BST ordering while changing tree structure."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/delete-node-in-a-bst/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

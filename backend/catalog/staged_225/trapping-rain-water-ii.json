@@ -1,0 +1,86 @@
+{
+  "slug": "trapping-rain-water-ii",
+  "spec": {
+    "title": "Trapping Rain Water II",
+    "difficulty": "Hard",
+    "leetcodeNumber": 407,
+    "descriptionSourceUrl": "https://leetcode.com/problems/trapping-rain-water-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "m == heightMap.length",
+      "n == heightMap[i].length",
+      "1 <= m, n <= 200",
+      "0 <= heightMap[i][j] <= 20000"
+    ],
+    "examples": [
+      {
+        "input": "heightMap = [[1,4,3,1,3,2],[3,2,1,3,2,4],[2,3,3,2,3,1]]",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "heightMap = [[3,3,3,3,3],[3,2,2,2,3],[3,2,1,2,3],[3,2,2,2,3],[3,3,3,3,3]]",
+        "output": "10",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def trapRainWater(self, heightMap: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int trapRainWater(int[][] heightMap) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var trapRainWater = function(heightMap) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int trapRainWater(vector<vector<int>>& heightMap) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Compute how much rainwater a bounded 2D elevation map can retain while water may escape through its boundary.",
+    "description": "Given an m-by-n elevation map where m equals heightMap.length, n equals heightMap[i].length, 1 <= m, n <= 200, and every height is between 0 and 20000 inclusive, return the total volume of retained rainwater, accounting for water escaping across the map boundary."
+  },
+  "approaches": [
+    {
+      "id": "boundary-min-heap-flood",
+      "name": "Boundary Min-Heap Flood",
+      "pattern": "Best First Search",
+      "summary": "Start from every boundary cell and expand inward from the lowest current barrier, adding water whenever that barrier exceeds a neighboring cell and carrying the higher effective height forward. Time: The time complexity is O(mn log(mn)) because each cell enters the min-heap once and each heap operation costs O(log(mn)). Space: The space complexity is O(mn) for the visited structure and min-heap.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Water can escape from any boundary cell, so the boundary forms the initial enclosure.",
+        "The lowest exposed barrier determines where water would leak next.",
+        "If that barrier is taller than an unvisited neighbor, their height difference is trapped water.",
+        "After reaching the neighbor, its effective barrier is the greater of its own height and the current barrier."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Water escapes through the outer boundary.",
+          "Each cell's water level depends on the lowest surrounding escape barrier.",
+          "The next lowest boundary must be processed first."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "trapping-rain-water",
+        "title": "Trapping Rain Water",
+        "difficulty": "Hard",
+        "reason": "Extend boundary-based water reasoning from one dimension to a grid."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/trapping-rain-water-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

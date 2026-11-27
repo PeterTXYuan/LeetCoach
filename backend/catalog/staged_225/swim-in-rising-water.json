@@ -1,0 +1,108 @@
+{
+  "slug": "swim-in-rising-water",
+  "spec": {
+    "title": "Swim in Rising Water",
+    "difficulty": "Hard",
+    "leetcodeNumber": 778,
+    "descriptionSourceUrl": "https://leetcode.com/problems/swim-in-rising-water/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "grid is n by n",
+      "1 <= n <= 50",
+      "0 <= grid[i][j] < n^2",
+      "Every elevation is unique."
+    ],
+    "examples": [
+      {
+        "input": "grid = [[0,2],[1,3]]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[0,1,2,3,4],[24,23,22,21,5],[12,13,14,15,16],[11,17,18,19,20],[10,9,8,7,6]]",
+        "output": "16",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def swimInWater(self, grid: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int swimInWater(int[][] grid) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var swimInWater = function(grid) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int swimInWater(vector<vector<int>>& grid) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the earliest water level that connects the grid’s opposite corners.",
+    "description": "Given an n by n grid with 1 <= n <= 50, each cell has a unique integer elevation satisfying 0 <= grid[i][j] < n². At time t, traversal is allowed between orthogonally adjacent cells whose elevations are at most t. Return the earliest time when the top-left and bottom-right cells are connected."
+  },
+  "approaches": [
+    {
+      "id": "elevation-ordered-union-find",
+      "name": "Elevation-Ordered Union-Find",
+      "pattern": "Incremental connectivity",
+      "summary": "Process cells from lowest to highest elevation, activate each cell, and merge it with active neighbors until the two corners belong to the same component. Time: The time complexity is O(n² α(n²)) because every cell and adjacency is processed once with near-constant amortized union-find operations. Space: The space complexity is O(n²) for elevation positions, active states, and union-find arrays.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Increasing time makes more cells traversable and never removes existing connections.",
+        "Because the unique elevations fill the range from 0 through n² - 1, cells can be considered directly in elevation order.",
+        "After activating a cell, connect it to every orthogonally adjacent active cell.",
+        "The first elevation at which both corners share a component is the earliest valid time."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Availability grows monotonically as time rises.",
+          "The question asks when two cells first become connected.",
+          "All elevations are unique and lie in a range containing exactly n² values."
+        ]
+      }
+    },
+    {
+      "id": "minimax-dijkstra",
+      "name": "Minimax Dijkstra",
+      "pattern": "Shortest path with a bottleneck cost",
+      "summary": "Explore cells by the smallest possible maximum elevation encountered on a path, updating each neighbor with the better bottleneck value. Time: The time complexity is O(n² log n) because up to n² cells are processed through a priority queue. Space: The space complexity is O(n²) for the best-known values, visited state, and priority queue.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "A path becomes usable when the water reaches its highest-elevation cell.",
+        "Therefore, each path has a cost equal to its maximum cell elevation rather than the sum of its values.",
+        "Always expanding the smallest known path cost makes that cost final for the selected cell.",
+        "The finalized cost at the bottom-right cell is the earliest connection time."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The objective minimizes the largest value encountered along a path.",
+          "Movement uses the standard four-neighbor grid graph.",
+          "Path feasibility depends on a threshold rather than an additive distance."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "rotting-oranges",
+        "title": "Rotting Oranges",
+        "difficulty": "Medium",
+        "reason": "Practice priority-driven traversal across a grid."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/swim-in-rising-water/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

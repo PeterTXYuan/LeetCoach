@@ -1,0 +1,54 @@
+{
+  "slug": "next-greater-element-ii",
+  "spec": {
+    "title": "Next Greater Element II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 503,
+    "taskFacts": [
+      "For each position in a circular array, return the first later value encountered cyclically that is strictly greater, or -1."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/next-greater-element-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 10000",
+      "-10^9 <= nums[i] <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,2,1]",
+        "output": "[2,-1,2]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,2,3,4,3]",
+        "output": "[2,3,4,-1,4]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def nextGreaterElements(self, nums: List[int]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] nextGreaterElements(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var nextGreaterElements = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> nextGreaterElements(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/next-greater-element-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

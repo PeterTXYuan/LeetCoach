@@ -1,0 +1,90 @@
+{
+  "slug": "palindrome-pairs",
+  "spec": {
+    "title": "Palindrome Pairs",
+    "difficulty": "Hard",
+    "leetcodeNumber": 336,
+    "descriptionSourceUrl": "https://leetcode.com/problems/palindrome-pairs/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": "A submission must run in O(sum of words[i].length) time.",
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= words.length <= 5000",
+      "0 <= words[i].length <= 300",
+      "words[i] contains lowercase English letters and all words are unique."
+    ],
+    "examples": [
+      {
+        "input": "words = [\"abcd\",\"dcba\",\"lls\",\"s\",\"sssll\"]",
+        "output": "[[0,1],[1,0],[3,2],[2,4]]",
+        "explanation": null
+      },
+      {
+        "input": "words = [\"bat\",\"tab\",\"cat\"]",
+        "output": "[[0,1],[1,0]]",
+        "explanation": null
+      },
+      {
+        "input": "words = [\"a\",\"\"]",
+        "output": "[[0,1],[1,0]]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def palindromePairs(self, words: List[str]) -> List[List[int]]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<List<Integer>> palindromePairs(String[] words) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var palindromePairs = function(words) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> palindromePairs(vector<string>& words) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find all ordered pairs of different word indices whose concatenation is a palindrome.",
+    "description": "Given 1 to 5000 unique words, return every ordered pair [i, j] with i != j such that words[i] followed by words[j] is a palindrome. Each word has length from 0 to 300, consists only of lowercase English letters, and may be empty."
+  },
+  "approaches": [
+    {
+      "id": "palindrome-aware-reverse-trie",
+      "name": "Palindrome-Aware Reverse Trie",
+      "pattern": "Trie with linear palindrome preprocessing",
+      "summary": "Use Manacher’s algorithm to mark palindromic prefixes and suffixes of every word, store reversed words in a trie with palindrome metadata, and query each word to emit exactly the compatible ordered pairs, including those involving the empty string. Time: The running time is O(S), where S is the sum of all word lengths, because palindrome preprocessing and trie insertion, traversal, and reporting are linear in the total input size. Space: The space usage is O(S) for the trie, palindrome markers, and stored index metadata.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A concatenation can be palindromic when one word matches the reverse of part of another word.",
+        "Any unmatched portion must itself be a palindrome, so palindromic prefixes and suffixes are the key conditions.",
+        "Precompute those conditions in linear time, then use a trie of reversed words to find all matching partners.",
+        "Treat the empty string naturally: it pairs in either order with every nonempty palindromic word."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The result depends on matching words against reversed prefixes or suffixes.",
+          "The empty string highlights that an unmatched whole word must be palindromic.",
+          "The required linear bound rules out checking every pair or rescanning substrings."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "group-anagrams",
+        "title": "Group Anagrams",
+        "difficulty": "Medium",
+        "reason": "Practice indexing string transformations for pair matching."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-27T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/palindrome-pairs/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

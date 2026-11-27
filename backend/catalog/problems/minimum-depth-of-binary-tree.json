@@ -1,0 +1,83 @@
+{
+  "slug": "minimum-depth-of-binary-tree",
+  "spec": {
+    "title": "Minimum Depth of Binary Tree",
+    "difficulty": "Easy",
+    "leetcodeNumber": 111,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-depth-of-binary-tree/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "The tree contains 0 to 100000 nodes.",
+      "-1000 <= Node.val <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "root = [3,9,20,null,null,15,7]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "root = [2,null,3,null,4,null,5,null,6]",
+        "output": "5",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "# TreeNode is provided by LeetCode.\nfrom typing import List, Optional\n\nclass Solution:\n    def minDepth(self, root: Optional[TreeNode]) -> int:\n        pass",
+      "java": "// TreeNode is provided by LeetCode.\nimport java.util.*;\n\nclass Solution {\n    public int minDepth(TreeNode root) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/** TreeNode is provided by LeetCode. */\nvar minDepth = function(root) {\n};",
+      "cpp": "// TreeNode is provided by LeetCode.\n#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minDepth(TreeNode* root) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the fewest nodes needed to travel from the root to any leaf.",
+    "description": "Given a binary tree containing 0 to 100000 nodes, return the number of nodes on its shortest root-to-leaf path; return 0 for an empty tree. A leaf has no children, so a missing child alone does not complete a path. Each node value is between -1000 and 1000."
+  },
+  "approaches": [
+    {
+      "id": "level-order-search",
+      "name": "Level-Order Search",
+      "pattern": "Breadth-First Search",
+      "summary": "Explore the tree one depth at a time and return the current depth when the first leaf is reached. Time: The time complexity is O(n) because all n nodes may be visited before reaching a leaf. Space: The space complexity is O(w), where w is the maximum number of nodes stored at one tree level.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "An empty tree has no root-to-leaf path, so its minimum depth is 0.",
+        "Nodes reached together during level-order traversal have the same depth.",
+        "The first node with neither a left nor a right child is therefore on a shortest path."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The goal asks for the shortest path in an unweighted tree.",
+          "Depth is counted by nodes rather than edges.",
+          "Only a node with no children is a leaf."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "maximum-depth-of-binary-tree",
+        "title": "Maximum Depth of Binary Tree",
+        "difficulty": "Easy",
+        "reason": "Compare shortest and longest root-to-leaf traversal conditions."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex editorial review, approved by project owner",
+    "reviewedAt": "2026-11-27T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-depth-of-binary-tree/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. The project owner explicitly approved this catalog editorial after the completed Codex review on 2026-11-27."
+  }
+}

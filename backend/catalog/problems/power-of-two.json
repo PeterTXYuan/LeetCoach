@@ -1,0 +1,110 @@
+{
+  "slug": "power-of-two",
+  "spec": {
+    "title": "Power of Two",
+    "difficulty": "Easy",
+    "leetcodeNumber": 231,
+    "descriptionSourceUrl": "https://leetcode.com/problems/power-of-two/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": "Optional follow-up: solve without loops or recursion.",
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "-2^31 <= n <= 2^31 - 1"
+    ],
+    "examples": [
+      {
+        "input": "n = 1",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "n = 16",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "n = 3",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def isPowerOfTwo(self, n: int) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean isPowerOfTwo(int n) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var isPowerOfTwo = function(n) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool isPowerOfTwo(int n) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether a given 32-bit signed integer is an exact nonnegative power of two.",
+    "description": "Given an integer n with -2^31 <= n <= 2^31 - 1, return whether there is a nonnegative integer k such that n = 2^k. An optional follow-up asks for a solution without loops or recursion."
+  },
+  "approaches": [
+    {
+      "id": "single-set-bit",
+      "name": "Single Set Bit",
+      "pattern": "Bit Manipulation",
+      "summary": "Require n to be positive, then use the fact that a power of two has exactly one set bit, so clearing its lowest set bit produces zero. Time: The time complexity is O(1) because the method uses a fixed number of bitwise operations. Space: The space complexity is O(1) because only constant extra storage is used.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A nonnegative exponent can produce 1, 2, 4, 8, and so on, so every valid value is positive.",
+        "Each such value has exactly one 1 in its binary representation.",
+        "For a positive integer, n & (n - 1) removes the lowest set bit.",
+        "The number is a power of two exactly when that operation leaves zero."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The target values are powers of two.",
+          "The input is a fixed-width integer.",
+          "The follow-up discourages iteration and recursion."
+        ]
+      }
+    },
+    {
+      "id": "repeated-halving",
+      "name": "Repeated Halving",
+      "pattern": "Simulation",
+      "summary": "Reject nonpositive values, repeatedly divide even values by two, and accept only if the remaining value becomes one. Time: The time complexity is O(log n) for positive n because each iteration halves the value. Space: The space complexity is O(1) because the process keeps only the current value.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Valid powers of two are positive and eventually reduce to one when divided by two.",
+        "Any odd value greater than one cannot be divided into an exact power-of-two chain.",
+        "Repeatedly remove factors of two while the value is even.",
+        "Accept if the final value is one; otherwise reject it."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The definition describes repeated multiplication by two.",
+          "Divisibility by two separates valid and invalid positive values.",
+          "The small integer range makes repeated halving inexpensive."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "counting-bits",
+        "title": "Counting Bits",
+        "difficulty": "Easy",
+        "reason": "Recognize integers with exactly one set bit."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex editorial review, approved by project owner",
+    "reviewedAt": "2026-11-27T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/power-of-two/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. The project owner explicitly approved this catalog editorial after the completed Codex review on 2026-11-27."
+  }
+}

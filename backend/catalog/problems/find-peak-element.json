@@ -1,0 +1,85 @@
+{
+  "slug": "find-peak-element",
+  "spec": {
+    "title": "Find Peak Element",
+    "difficulty": "Medium",
+    "leetcodeNumber": 162,
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-peak-element/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-27T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": "A submission must run in O(log n) time.",
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 1000",
+      "-2^31 <= nums[i] <= 2^31 - 1",
+      "nums[i] != nums[i+1] for every adjacent pair."
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,2,3,1]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,2,1,3,5,6,4]",
+        "output": "1 or 5",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findPeakElement(self, nums: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int findPeakElement(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findPeakElement = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int findPeakElement(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find and return the index of any value that is strictly larger than both of its neighbors.",
+    "description": "Given an integer array `nums`, return the index of any peak element. A peak is strictly greater than its immediate neighbors, with positions outside the array treated as negative infinity. Every adjacent pair has unequal values. The input length is between 1 and 1000, each value is between -2^31 and 2^31 - 1, and the solution must run in O(log n) time."
+  },
+  "approaches": [
+    {
+      "id": "binary-search-on-slope",
+      "name": "Binary Search on the Slope",
+      "pattern": "Binary Search",
+      "summary": "Compare the middle element with its right neighbor, keeping the half that must contain a peak until one index remains. Time: The time complexity is O(log n) because each comparison discards half of the remaining search range. Space: The space complexity is O(1) because the iterative search uses only a few variables.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A peak exists because values outside the array behave like negative infinity and adjacent values are different.",
+        "Comparing a middle value with the value to its right reveals whether the local slope rises or falls.",
+        "If the slope rises, a peak must occur to the right; otherwise, the middle index or an index to its left contains a peak.",
+        "Continue narrowing the range until a single valid peak index remains."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The required O(log n) runtime suggests binary search.",
+          "Adjacent unequal values make every local slope strictly rising or falling.",
+          "Only one valid peak index is needed, even when several peaks exist."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "binary-search",
+        "title": "Binary Search",
+        "difficulty": "Easy",
+        "reason": "Use local slope information to discard half the search space."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex editorial review, approved by project owner",
+    "reviewedAt": "2026-11-27T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-peak-element/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. The project owner explicitly approved this catalog editorial after the completed Codex review on 2026-11-27."
+  }
+}
