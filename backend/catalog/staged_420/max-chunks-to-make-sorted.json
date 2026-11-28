@@ -1,0 +1,106 @@
+{
+  "slug": "max-chunks-to-make-sorted",
+  "spec": {
+    "title": "Max Chunks To Make Sorted",
+    "difficulty": "Medium",
+    "leetcodeNumber": 769,
+    "descriptionSourceUrl": "https://leetcode.com/problems/max-chunks-to-make-sorted/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == arr.length",
+      "1 <= n <= 10",
+      "0 <= arr[i] < n",
+      "all arr[i] values are distinct"
+    ],
+    "examples": [
+      {
+        "input": "arr = [4,3,2,1,0]",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "arr = [1,0,2,3,4]",
+        "output": "4",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxChunksToSorted(self, arr: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxChunksToSorted(int[] arr) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maxChunksToSorted = function(arr) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxChunksToSorted(vector<int>& arr) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the greatest number of contiguous chunks whose independent sorting produces the fully sorted permutation.",
+    "description": "Given an array `arr` that is a permutation of every integer from `0` through `n - 1`, split it into as many nonempty contiguous chunks as possible. After sorting every chunk independently and concatenating the chunks in their original order, the result must equal the globally sorted array. Return the maximum possible number of chunks. Here, `n == arr.length`, `1 <= n <= 10`, `0 <= arr[i] < n`, and all values in `arr` are distinct."
+  },
+  "approaches": [
+    {
+      "id": "prefix-maximum-boundaries",
+      "name": "Prefix Maximum Boundaries",
+      "pattern": "Greedy prefix invariant",
+      "summary": "Scan from left to right, track the largest value seen, and end a chunk whenever that maximum equals the current index because the prefix then contains exactly the values belonging there. Time: The time complexity is O(n) because each array element is examined once. Space: The space complexity is O(1) because only the running maximum and chunk count are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "In the final sorted array, indices `0` through `i` must contain values `0` through `i`.",
+        "Because the array is a permutation, a prefix has exactly those required values when its maximum value is `i`.",
+        "Each such position can safely end a chunk, and taking every safe boundary maximizes the number of chunks."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The array is a permutation of consecutive integers.",
+          "The target sorted value at each index equals that index.",
+          "The task asks for the maximum number of valid contiguous partitions."
+        ]
+      }
+    },
+    {
+      "id": "prefix-suffix-boundaries",
+      "name": "Prefix and Suffix Boundary Check",
+      "pattern": "Prefix-suffix preprocessing",
+      "summary": "Precompute prefix maxima and suffix minima, then place every boundary where all values on the left are smaller than all values on the right. Time: The time complexity is O(n) because the prefix, suffix, and boundary scans are each linear. Space: The space complexity is O(n) because prefix-maximum and suffix-minimum arrays are stored.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "A chunk boundary is valid only if no value on its left belongs after a value on its right.",
+        "This condition holds when the maximum value in the left prefix is smaller than the minimum value in the remaining suffix.",
+        "Count every valid boundary, then include the final chunk."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Chunks must remain in their original relative order.",
+          "Validity across a boundary depends on the extremes of its two sides.",
+          "All values are distinct, so boundary comparisons are strict."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "partition-labels",
+        "title": "Partition Labels",
+        "difficulty": "Medium",
+        "reason": "Both greedily identify safe boundaries between array segments."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/max-chunks-to-make-sorted/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

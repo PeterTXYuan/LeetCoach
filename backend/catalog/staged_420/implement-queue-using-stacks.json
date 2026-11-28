@@ -1,0 +1,100 @@
+{
+  "slug": "implement-queue-using-stacks",
+  "spec": {
+    "title": "Implement Queue using Stacks",
+    "difficulty": "Easy",
+    "leetcodeNumber": 232,
+    "descriptionSourceUrl": "https://leetcode.com/problems/implement-queue-using-stacks/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= x <= 9",
+      "At most 100 calls are made to push, pop, peek, and empty",
+      "pop and peek are called only when the queue is nonempty"
+    ],
+    "examples": [
+      {
+        "input": "[\"MyQueue\",\"push\",\"push\",\"peek\",\"pop\",\"empty\"], [[],[1],[2],[],[],[]]",
+        "output": "[null,null,null,1,1,false]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "class MyQueue:\n    def __init__(self):\n        pass\n\n    def push(self, x: int) -> None:\n        pass\n\n    def pop(self) -> int:\n        pass\n\n    def peek(self) -> int:\n        pass\n\n    def empty(self) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass MyQueue {\n    public MyQueue() {}\n    public void push(int x) {}\n    public int pop() { throw new UnsupportedOperationException(); }\n    public int peek() { throw new UnsupportedOperationException(); }\n    public boolean empty() { throw new UnsupportedOperationException(); }\n}",
+      "javascript": "var MyQueue = function() {};\nMyQueue.prototype.push = function(x) {};\nMyQueue.prototype.pop = function() {};\nMyQueue.prototype.peek = function() {};\nMyQueue.prototype.empty = function() {};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass MyQueue {\npublic:\n    MyQueue() {}\n    void push(int x) {}\n    int pop() { throw runtime_error(\"not implemented\"); }\n    int peek() { throw runtime_error(\"not implemented\"); }\n    bool empty() { throw runtime_error(\"not implemented\"); }\n};"
+    },
+    "summary": "Build a first-in, first-out queue that supports insertion, removal, front inspection, and emptiness checks using only stacks.",
+    "description": "Implement a FIFO queue with push, pop, peek, and empty using only standard stack operations. Values satisfy 1 <= x <= 9, and at most 100 method calls are made. Calls to pop and peek occur only when the queue is nonempty. The optional follow-up asks for amortized O(1) operations."
+  },
+  "approaches": [
+    {
+      "id": "two-stacks-lazy-transfer",
+      "name": "Two Stacks with Lazy Transfer",
+      "pattern": "Maintain one stack for incoming values and another for outgoing values, transferring elements only when the outgoing stack is empty.",
+      "summary": "Push each new value onto an input stack, and when pop or peek needs the front, move all values to an output stack only if that stack is empty. Time: Push and empty take O(1), while pop and peek take amortized O(1) because each value moves between stacks at most once. Space: The space complexity is O(n) because the two stacks together store all n queued values.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A queue removes values in the opposite order from a stack.",
+        "Reversing a stack places the oldest queued value on top.",
+        "Keep that reversed order available until it is exhausted to avoid repeated work."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The required order is FIFO, but the permitted storage is LIFO.",
+          "The follow-up explicitly asks for amortized O(1) operations.",
+          "Every stored value must remain available until removed."
+        ]
+      }
+    },
+    {
+      "id": "two-stacks-eager-reorder",
+      "name": "Two Stacks with Eager Reordering",
+      "pattern": "Keep the oldest queued value permanently on top by rebuilding the main stack after every insertion.",
+      "summary": "For each push, move existing values to a temporary stack, place the new value at the bottom, and restore the previous values so the queue front remains on top. Time: Push takes O(n) because it moves all existing values twice, while pop, peek, and empty each take O(1). Space: The space complexity is O(n) because the stacks store the n queued values during reordering.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Make the top of one stack represent the front of the queue.",
+        "A new value belongs behind every value already present.",
+        "Temporarily moving the existing values exposes the bottom position for insertion."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Only stack operations are allowed.",
+          "The queue front can be kept directly accessible.",
+          "The small call limit permits a straightforward eager-reordering solution."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "design-circular-queue",
+        "title": "Design Circular Queue",
+        "difficulty": "Medium",
+        "reason": "Practice queue behavior with a different internal representation."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/implement-queue-using-stacks/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

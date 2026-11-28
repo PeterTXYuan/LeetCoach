@@ -1,0 +1,104 @@
+{
+  "slug": "average-of-levels-in-binary-tree",
+  "spec": {
+    "title": "Average of Levels in Binary Tree",
+    "difficulty": "Easy",
+    "leetcodeNumber": 637,
+    "descriptionSourceUrl": "https://leetcode.com/problems/average-of-levels-in-binary-tree/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= number of nodes <= 10^4",
+      "-2^31 <= Node.val <= 2^31 - 1"
+    ],
+    "examples": [
+      {
+        "input": "root = [3,9,20,null,null,15,7]",
+        "output": "[3.00000,14.50000,11.00000]",
+        "explanation": null
+      },
+      {
+        "input": "root = [3,9,20,15,7]",
+        "output": "[3.00000,14.50000,11.00000]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def averageOfLevels(self, root: Optional['TreeNode']) -> List[float]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<Double> averageOfLevels(TreeNode root) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var averageOfLevels = function(root) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<double> averageOfLevels(TreeNode* root) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Compute the arithmetic mean of the node values at every depth of a nonempty binary tree.",
+    "description": "Given a nonempty binary tree, return one arithmetic mean for each level, ordered from the root level downward. Each mean is the sum of the values on that level divided by its number of nodes. Answers within 10^-5 of the exact values are accepted. The tree contains between 1 and 10^4 nodes, and each node value is between -2^31 and 2^31 - 1."
+  },
+  "approaches": [
+    {
+      "id": "level-order-bfs",
+      "name": "Level-Order Breadth-First Search",
+      "pattern": "Breadth-First Search",
+      "summary": "Process the tree one level at a time with a queue, accumulating that level's sum and dividing it by the number of nodes processed. Time: The time complexity is O(n) because every node is visited once. Space: The auxiliary space complexity is O(w), where w is the maximum number of nodes on any level, because the queue holds one frontier at a time.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Nodes at the same depth contribute to the same average.",
+        "A queue naturally groups processing by level.",
+        "For each group, add its values and divide by the group's size."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The result contains one value per tree level.",
+          "All nodes at the same depth must be grouped.",
+          "The tree is guaranteed to be nonempty."
+        ]
+      }
+    },
+    {
+      "id": "depth-aggregation-dfs",
+      "name": "Depth Aggregation with Depth-First Search",
+      "pattern": "Depth-First Search",
+      "summary": "Traverse recursively while recording a running sum and node count for each depth, then divide each depth's sum by its count. Time: The time complexity is O(n) because the traversal processes every node once. Space: The auxiliary space complexity is O(h), where h is the tree height, for the recursion stack and per-depth aggregates.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Each depth needs only its total value and node count.",
+        "During traversal, use the current depth to update the matching aggregates.",
+        "After visiting all nodes, convert every total and count into an average."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The desired groups are identified by node depth.",
+          "Each group can be summarized by a sum and count.",
+          "The answer order follows increasing depth."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "binary-tree-level-order-traversal",
+        "title": "Binary Tree Level Order Traversal",
+        "difficulty": "Medium",
+        "reason": "Reuse level grouping with an aggregate instead of returning values."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/average-of-levels-in-binary-tree/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "slug": "shortest-subarray-with-sum-at-least-k",
+  "spec": {
+    "title": "Shortest Subarray with Sum at Least K",
+    "difficulty": "Hard",
+    "leetcodeNumber": 862,
+    "taskFacts": [
+      "Return the length of the shortest nonempty contiguous subarray whose sum is at least k, or -1 if none exists.",
+      "Array values may be negative."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 10^5",
+      "-10^5 <= nums[i] <= 10^5",
+      "1 <= k <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1], k = 1",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,2], k = 4",
+        "output": "-1",
+        "explanation": null
+      },
+      {
+        "input": "nums = [2,-1,2], k = 3",
+        "output": "3",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def shortestSubarray(self, nums: List[int], k: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int shortestSubarray(int[] nums, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var shortestSubarray = function(nums, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int shortestSubarray(vector<int>& nums, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

@@ -21,6 +21,7 @@ STAGED_160 = BACKEND_DIR / "catalog" / "staged_160"
 STAGED_225 = BACKEND_DIR / "catalog" / "staged_225"
 STAGED_290 = BACKEND_DIR / "catalog" / "staged_290"
 STAGED_355 = BACKEND_DIR / "catalog" / "staged_355"
+STAGED_420 = BACKEND_DIR / "catalog" / "staged_420"
 
 
 def columns(item):
@@ -49,12 +50,13 @@ class CatalogPilot110Tests(DatabaseTestCase):
     def test_staged_import_is_disposable_repeatable_and_preserves_60(self):
         self.assertEqual(len(list(STAGED_110.glob("*.json"))), 50)
         approved = load_catalog(APPROVED_CATALOG)
-        self.assertEqual(len(approved["problems"]), 315)
+        self.assertEqual(len(approved["problems"]), 380)
         new_slugs = {path.stem for path in STAGED_110.glob("*.json")}
         later_slugs = ({path.stem for path in STAGED_160.glob("*.json")}
                        | {path.stem for path in STAGED_225.glob("*.json")}
                        | {path.stem for path in STAGED_290.glob("*.json")}
-                       | {path.stem for path in STAGED_355.glob("*.json")})
+                       | {path.stem for path in STAGED_355.glob("*.json")}
+                       | {path.stem for path in STAGED_420.glob("*.json")})
         original_20 = {section: {slug: value for slug, value in records.items()
                                  if slug not in new_slugs and slug not in later_slugs}
                        for section, records in approved.items()}

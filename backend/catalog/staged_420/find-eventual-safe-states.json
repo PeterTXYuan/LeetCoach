@@ -1,0 +1,111 @@
+{
+  "slug": "find-eventual-safe-states",
+  "spec": {
+    "title": "Find Eventual Safe States",
+    "difficulty": "Medium",
+    "leetcodeNumber": 802,
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-eventual-safe-states/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == graph.length",
+      "1 <= n <= 10^4",
+      "0 <= graph[i].length <= n",
+      "0 <= graph[i][j] < n",
+      "each adjacency list is strictly increasing",
+      "self-loops may occur",
+      "1 <= total edges <= 4 * 10^4"
+    ],
+    "examples": [
+      {
+        "input": "graph = [[1,2],[2,3],[5],[0],[5],[],[]]",
+        "output": "[2,4,5,6]",
+        "explanation": null
+      },
+      {
+        "input": "graph = [[1,2,3,4],[1,2],[3,4],[0,4],[]]",
+        "output": "[4]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def eventualSafeNodes(self, graph: List[List[int]]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<Integer> eventualSafeNodes(int[][] graph) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var eventualSafeNodes = function(graph) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> eventualSafeNodes(vector<vector<int>>& graph) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Identify all vertices whose every possible directed path eventually ends at a terminal vertex.",
+    "description": "Given a directed graph with n = graph.length vertices, return in ascending order every vertex from which every possible path reaches a vertex with no outgoing edges instead of continuing through a cycle forever. The graph has 1 to 10^4 vertices and 1 to 4 × 10^4 total edges; each adjacency list has between 0 and n entries, is strictly increasing, contains only vertex indices from 0 to n - 1, and may include self-loops."
+  },
+  "approaches": [
+    {
+      "id": "reverse-topological-elimination",
+      "name": "Reverse Topological Elimination",
+      "pattern": "reverse graph / topological processing",
+      "summary": "Reverse every edge, begin with terminal vertices, and repeatedly mark a predecessor safe once all of its outgoing edges lead to already safe vertices; then scan vertex indices in order to produce the result. Time: Time complexity is O(n + E) because every vertex and directed edge is processed a constant number of times. Space: Space complexity is O(n + E) for the reversed graph, remaining-outdegree counts, queue, and safety markers.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A terminal vertex is safe because a path starting there cannot continue.",
+        "A nonterminal vertex becomes safe only after every one of its outgoing choices is known to be safe.",
+        "Reversing the edges lets each newly safe vertex notify all vertices that point to it.",
+        "Starting from terminal vertices and propagating backward finds exactly the vertices that cannot reach a cycle."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The condition applies to every possible path, not merely one path.",
+          "Terminal vertices provide natural safe starting points.",
+          "Vertices that can remain in a directed cycle are unsafe."
+        ]
+      }
+    },
+    {
+      "id": "dfs-state-coloring",
+      "name": "DFS State Coloring",
+      "pattern": "depth-first search / cycle detection",
+      "summary": "Run depth-first search with states for unvisited, currently exploring, safe, and unsafe vertices, declaring a vertex safe only when every outgoing neighbor is safe. Time: Time complexity is O(n + E) because memoized states ensure each vertex and edge is examined only a constant number of times. Space: Space complexity is O(n) for vertex states plus an O(n) worst-case recursion stack.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "A vertex is unsafe if any outgoing choice reaches a cycle or another unsafe vertex.",
+        "Reaching a vertex already on the current search path reveals a directed cycle.",
+        "After a vertex is classified, its result can be reused by later searches.",
+        "Checking vertices in increasing index order naturally builds the required ascending answer."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The graph may contain cycles and self-loops.",
+          "Safety depends on all outgoing neighbors.",
+          "Previously determined vertex results can be reused."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "course-schedule",
+        "title": "Course Schedule",
+        "difficulty": "Medium",
+        "reason": "Both distinguish vertices affected by directed cycles."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-eventual-safe-states/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

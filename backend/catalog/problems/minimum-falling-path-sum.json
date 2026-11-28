@@ -1,0 +1,107 @@
+{
+  "slug": "minimum-falling-path-sum",
+  "spec": {
+    "title": "Minimum Falling Path Sum",
+    "difficulty": "Medium",
+    "leetcodeNumber": 931,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-falling-path-sum/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == matrix.length == matrix[i].length",
+      "1 <= n <= 100",
+      "-100 <= matrix[i][j] <= 100"
+    ],
+    "examples": [
+      {
+        "input": "matrix = [[2,1,3],[6,5,4],[7,8,9]]",
+        "output": "13",
+        "explanation": null
+      },
+      {
+        "input": "matrix = [[-19,57],[-40,-5]]",
+        "output": "-59",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def minFallingPathSum(self, matrix: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minFallingPathSum(int[][] matrix) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var minFallingPathSum = function(matrix) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minFallingPathSum(vector<vector<int>>& matrix) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the minimum sum of a valid top-to-bottom path through a square matrix.",
+    "description": "Given an n × n matrix where 1 ≤ n ≤ 100 and each value is between -100 and 100, choose exactly one value from every row. The path may begin in any column of the first row, and each subsequent column may stay the same or move one position left or right. Return the minimum possible sum."
+  },
+  "approaches": [
+    {
+      "id": "bottom-up-dynamic-programming",
+      "name": "Bottom-Up Dynamic Programming",
+      "pattern": "Dynamic Programming",
+      "summary": "Process rows from bottom to top, storing for each cell its value plus the smallest reachable total from the row below, then take the minimum total in the first row. Time: Time complexity is O(n²) because every matrix cell is processed once with at most three transitions. Space: Space complexity is O(n) because one array stores the best totals for a single row.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A choice in one row only affects which three columns are available in the next row.",
+        "For each cell, define the best total of a path that starts there and reaches the last row.",
+        "Build these totals upward using the valid cells directly below.",
+        "The smallest total among the first-row starting positions is the answer."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The path moves through rows in a fixed order.",
+          "Each position has only three possible next positions.",
+          "Many paths share the same remaining subproblems."
+        ]
+      }
+    },
+    {
+      "id": "top-down-memoization",
+      "name": "Top-Down Memoization",
+      "pattern": "Dynamic Programming",
+      "summary": "Recursively compute the minimum path sum from each valid cell, cache repeated states, and compare every possible starting column in the first row. Time: Time complexity is O(n²) because memoization evaluates each row-and-column state once. Space: Space complexity is O(n²) for the memo table plus O(n) for the recursion stack.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Represent a subproblem by the current row and column.",
+        "From each cell, consider the valid positions in the following row.",
+        "Cache each result so overlapping suffix paths are solved only once.",
+        "Try every first-row column and keep the smallest result."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The result from a cell depends only on its position.",
+          "Different starting paths can reach the same cell.",
+          "The row index always advances, forming an acyclic state graph."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "unique-paths",
+        "title": "Unique Paths",
+        "difficulty": "Medium",
+        "reason": "Both use row-by-row grid dynamic programming."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-falling-path-sum/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

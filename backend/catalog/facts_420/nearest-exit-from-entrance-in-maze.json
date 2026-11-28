@@ -1,0 +1,62 @@
+{
+  "slug": "nearest-exit-from-entrance-in-maze",
+  "spec": {
+    "title": "Nearest Exit from Entrance in Maze",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1926,
+    "taskFacts": [
+      "From the given open entrance, move through four-directionally adjacent open cells and return the fewest steps to a different open boundary cell.",
+      "The entrance itself is never an exit; return -1 if no exit is reachable."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/nearest-exit-from-entrance-in-maze/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= maze rows, columns <= 100",
+      "maze cells are . or +",
+      "entrance has two in-bounds coordinates",
+      "entrance is an open cell"
+    ],
+    "examples": [
+      {
+        "input": "maze = [[\"+\",\"+\",\".\",\"+\"],[\".\",\".\",\".\",\"+\"],[\"+\",\"+\",\"+\",\".\"]], entrance = [1,2]",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "maze = [[\"+\",\"+\",\"+\"],[\".\",\".\",\".\"],[\"+\",\"+\",\"+\"]], entrance = [1,0]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "maze = [[\".\",\"+\"]], entrance = [0,0]",
+        "output": "-1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def nearestExit(self, maze: List[List[str]], entrance: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int nearestExit(char[][] maze, int[] entrance) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var nearestExit = function(maze, entrance) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int nearestExit(vector<vector<char>>& maze, vector<int>& entrance) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/nearest-exit-from-entrance-in-maze/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

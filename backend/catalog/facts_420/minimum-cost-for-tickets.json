@@ -1,0 +1,58 @@
+{
+  "slug": "minimum-cost-for-tickets",
+  "spec": {
+    "title": "Minimum Cost For Tickets",
+    "difficulty": "Medium",
+    "leetcodeNumber": 983,
+    "taskFacts": [
+      "Cover every strictly increasing travel day with one-day, seven-day, or thirty-day passes and return the minimum cost.",
+      "A pass bought on day d covers d through d + duration - 1 inclusive."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-cost-for-tickets/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= days.length <= 365",
+      "1 <= days[i] <= 365",
+      "days is strictly increasing",
+      "costs.length == 3",
+      "1 <= costs[i] <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "days = [1,4,6,7,8,20], costs = [2,7,15]",
+        "output": "11",
+        "explanation": null
+      },
+      {
+        "input": "days = [1,2,3,4,5,6,7,8,9,10,30,31], costs = [2,7,15]",
+        "output": "17",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def mincostTickets(self, days: List[int], costs: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int mincostTickets(int[] days, int[] costs) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var mincostTickets = function(days, costs) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int mincostTickets(vector<int>& days, vector<int>& costs) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-cost-for-tickets/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

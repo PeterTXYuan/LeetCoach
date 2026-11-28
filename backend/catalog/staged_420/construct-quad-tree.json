@@ -1,0 +1,108 @@
+{
+  "slug": "construct-quad-tree",
+  "spec": {
+    "title": "Construct Quad Tree",
+    "difficulty": "Medium",
+    "leetcodeNumber": 427,
+    "descriptionSourceUrl": "https://leetcode.com/problems/construct-quad-tree/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == grid.length == grid[i].length",
+      "n is a power of two",
+      "1 <= n <= 64",
+      "grid[i][j] is 0 or 1"
+    ],
+    "examples": [
+      {
+        "input": "grid = [[0,1],[1,0]]",
+        "output": "[[0,1],[1,0],[1,1],[1,1],[1,0]]",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[1,1,1,1,0,0,0,0],[1,1,1,1,0,0,0,0],[1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1],[1,1,1,1,0,0,0,0],[1,1,1,1,0,0,0,0],[1,1,1,1,0,0,0,0],[1,1,1,1,0,0,0,0]]",
+        "output": "[[0,1],[1,1],[0,1],[1,1],[1,0],null,null,null,null,[1,0],[1,0],[1,1],[1,1]]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def construct(self, grid: List[List[int]]) -> 'Node':\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public Node construct(int[][] grid) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var construct = function(grid) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    Node* construct(vector<vector<int>>& grid) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Build a quad tree that recursively represents uniform and mixed regions of a square binary grid.",
+    "description": "Given an n × n grid containing only 0 and 1, represent the entire grid as a quad tree. The size n is a power of two with 1 ≤ n ≤ 64. A region containing one repeated value becomes a leaf whose Boolean val matches that value. A mixed region becomes an internal node with four equally sized children ordered top-left, top-right, bottom-left, then bottom-right; its val may be either Boolean value."
+  },
+  "approaches": [
+    {
+      "id": "prefix-sum-recursion",
+      "name": "Prefix Sum and Recursive Subdivision",
+      "pattern": "Divide and Conquer",
+      "summary": "Precompute a 2D prefix sum, then recursively test each region in constant time and split every mixed region into four quadrants. Time: The time complexity is O(n²) because prefix-sum construction and all processed quad-tree regions take O(n²) total work. Space: The auxiliary space complexity is O(n²) for the prefix sums, plus an O(log n) recursion stack.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A region is uniform when its sum is either zero or equal to its area.",
+        "A 2D prefix sum gives the sum of any square region in constant time.",
+        "Create a leaf for a uniform region; otherwise divide it into four equal squares.",
+        "Recursively build the children in the required quadrant order."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The grid size is a power of two.",
+          "Every mixed square splits into four equal quadrants.",
+          "Uniformity depends only on a region's count of ones."
+        ]
+      }
+    },
+    {
+      "id": "direct-scan-recursion",
+      "name": "Direct Scan and Recursive Subdivision",
+      "pattern": "Divide and Conquer",
+      "summary": "Recursively scan each region for uniformity, creating a leaf when all cells match and otherwise subdividing it into four quadrants. Time: The worst-case time complexity is O(n² log n) because cells may be rescanned at every subdivision level. Space: The auxiliary space complexity is O(log n) for the recursion stack, excluding the returned tree.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Check whether every cell in the current square has the same value.",
+        "If they match, represent the whole square with one leaf.",
+        "If they differ, split the square into four equal quadrants.",
+        "Build the four child regions in the specified order."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The output is defined recursively by square regions.",
+          "A uniform square stops further subdivision.",
+          "Power-of-two dimensions guarantee exact repeated splits."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
+        "title": "Construct Binary Tree from Preorder and Inorder Traversal",
+        "difficulty": "Medium",
+        "reason": "Both recursively construct a tree from structured input regions."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/construct-quad-tree/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

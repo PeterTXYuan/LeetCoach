@@ -1,0 +1,55 @@
+{
+  "slug": "24-game",
+  "spec": {
+    "title": "24 Game",
+    "difficulty": "Hard",
+    "leetcodeNumber": 679,
+    "taskFacts": [
+      "Using all four card values exactly once, decide whether binary +, -, *, and real-number / operations with arbitrary parentheses can produce 24.",
+      "Unary minus and concatenating digits are forbidden."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/24-game/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "cards.length == 4",
+      "1 <= cards[i] <= 9"
+    ],
+    "examples": [
+      {
+        "input": "cards = [4,1,8,7]",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "cards = [1,2,1,2]",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def judgePoint24(self, cards: List[int]) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean judgePoint24(int[] cards) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var judgePoint24 = function(cards) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool judgePoint24(vector<int>& cards) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/24-game/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

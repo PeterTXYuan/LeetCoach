@@ -1,0 +1,59 @@
+{
+  "slug": "valid-square",
+  "spec": {
+    "title": "Valid Square",
+    "difficulty": "Medium",
+    "leetcodeNumber": 593,
+    "taskFacts": [
+      "Return whether four unordered 2D points are the four distinct corners of a square with equal nonzero sides and four right angles."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/valid-square/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "p1.length == p2.length == p3.length == p4.length == 2",
+      "-10^4 <= x_i, y_i <= 10^4"
+    ],
+    "examples": [
+      {
+        "input": "p1 = [0,0], p2 = [1,1], p3 = [1,0], p4 = [0,1]",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "p1 = [0,0], p2 = [1,1], p3 = [1,0], p4 = [0,12]",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "p1 = [1,0], p2 = [-1,0], p3 = [0,1], p4 = [0,-1]",
+        "output": "true",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def validSquare(self, p1: List[int], p2: List[int], p3: List[int], p4: List[int]) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean validSquare(int[] p1, int[] p2, int[] p3, int[] p4) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var validSquare = function(p1, p2, p3, p4) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool validSquare(vector<int>& p1, vector<int>& p2, vector<int>& p3, vector<int>& p4) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/valid-square/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

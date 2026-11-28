@@ -1,0 +1,109 @@
+{
+  "slug": "concatenated-words",
+  "spec": {
+    "title": "Concatenated Words",
+    "difficulty": "Hard",
+    "leetcodeNumber": 472,
+    "descriptionSourceUrl": "https://leetcode.com/problems/concatenated-words/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= words.length <= 10^4",
+      "1 <= words[i].length <= 30",
+      "words[i] contains lowercase English letters",
+      "all words are unique",
+      "1 <= total input characters <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "words = [\"cat\",\"cats\",\"catsdogcats\",\"dog\",\"dogcatsdog\",\"hippopotamuses\",\"rat\",\"ratcatdogcat\"]",
+        "output": "[\"catsdogcats\",\"dogcatsdog\",\"ratcatdogcat\"]",
+        "explanation": null
+      },
+      {
+        "input": "words = [\"cat\",\"dog\",\"catdog\"]",
+        "output": "[\"catdog\"]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findAllConcatenatedWordsInADict(self, words: List[str]) -> List[str]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<String> findAllConcatenatedWordsInADict(String[] words) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findAllConcatenatedWordsInADict = function(words) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<string> findAllConcatenatedWordsInADict(vector<string>& words) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find all words that split into at least two reusable shorter words from the dictionary.",
+    "description": "Return every unique lowercase dictionary word that can be formed entirely by concatenating at least two shorter words from the same dictionary; a component word may be reused."
+  },
+  "approaches": [
+    {
+      "id": "length-ordered-trie-dp",
+      "name": "Length-Ordered Trie with Dynamic Programming",
+      "pattern": "Trie + Dynamic Programming",
+      "summary": "Process words from shortest to longest, use a trie of previously processed words to find valid component endings, and track the greatest number of components reaching each position before inserting the current word. Time: The time complexity is O(SL), where S is the total number of input characters and L is the maximum word length, because each starting position may scan the remaining suffix through the trie. Space: The space complexity is O(S + L), because the trie stores all characters and the current word uses a linear dynamic-programming array.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A valid component must be shorter than the word being tested, so process words in increasing length.",
+        "For each word, record which character positions can be reached by complete dictionary components.",
+        "Extend every reachable position through the trie and update how many components reach each matching endpoint.",
+        "Accept the word only when its final position is reachable with at least two components, then add it to the trie."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each word is a word-break candidate.",
+          "Components come from one shared dictionary and may repeat.",
+          "The maximum word length is small enough for quadratic work per word."
+        ]
+      }
+    },
+    {
+      "id": "trie-dfs-memoization",
+      "name": "Trie DFS with Memoization",
+      "pattern": "Trie + Memoized DFS",
+      "summary": "Store all words in a trie, recursively try every dictionary prefix from each position, and memoize whether the remaining suffix can complete a split while enforcing at least two components. Time: The time complexity is O(SL), because each memoized position may scan up to the remaining word length through the trie. Space: The space complexity is O(S + L), because the trie stores all characters while memoization and the recursion stack each use linear space in the word length.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "View each word as a sequence of positions where component boundaries might occur.",
+        "From a position, follow trie edges and branch whenever a complete dictionary word ends.",
+        "Memoize suffix results so the same position is not solved repeatedly.",
+        "Count chosen components and accept only a complete split containing at least two shorter words."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks whether complete prefix-based splits exist.",
+          "Repeated suffix states suggest memoization.",
+          "A trie can test many dictionary prefixes without generating every substring."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "word-break",
+        "title": "Word Break",
+        "difficulty": "Medium",
+        "reason": "Both split strings into dictionary words."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/concatenated-words/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

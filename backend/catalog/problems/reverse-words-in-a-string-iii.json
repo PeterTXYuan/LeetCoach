@@ -1,0 +1,107 @@
+{
+  "slug": "reverse-words-in-a-string-iii",
+  "spec": {
+    "title": "Reverse Words in a String III",
+    "difficulty": "Easy",
+    "leetcodeNumber": 557,
+    "descriptionSourceUrl": "https://leetcode.com/problems/reverse-words-in-a-string-iii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 5 * 10^4",
+      "s contains printable ASCII characters",
+      "s has no leading or trailing spaces",
+      "s contains at least one word",
+      "words are separated by exactly one space"
+    ],
+    "examples": [
+      {
+        "input": "s = \"Let's take LeetCode contest\"",
+        "output": "\"s'teL ekat edoCteeL tsetnoc\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"Mr Ding\"",
+        "output": "\"rM gniD\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def reverseWords(self, s: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String reverseWords(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var reverseWords = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string reverseWords(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Reverse each word’s characters without changing the order of words or the single spaces separating them.",
+    "description": "Given a string of printable ASCII characters containing at least one word, reverse the characters within every word. Preserve the original word order and the exactly one space between adjacent words. The string has no leading or trailing spaces, and its length is between 1 and 5 × 10^4."
+  },
+  "approaches": [
+    {
+      "id": "scan-and-reverse-each-word",
+      "name": "Scan and Reverse Each Word",
+      "pattern": "String Traversal",
+      "summary": "Scan the string to find each space-delimited word, reverse that word, and preserve every separator in its original position. Time: Time complexity is O(n) because each of the n characters is processed a constant number of times. Space: Space complexity is O(n) for the resulting string in environments where strings are immutable.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Spaces divide the string into independent words.",
+        "Reversing one word does not affect the position of any other word.",
+        "Find each word’s boundaries and reverse only the characters inside them."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each word is transformed independently.",
+          "Word order and separators must remain unchanged.",
+          "Exactly one space makes word boundaries unambiguous."
+        ]
+      }
+    },
+    {
+      "id": "split-reverse-and-join",
+      "name": "Split, Reverse, and Join",
+      "pattern": "Tokenization",
+      "summary": "Split the string at spaces, reverse the characters of every resulting word, and join the words with one space. Time: Time complexity is O(n) because splitting, reversing all words, and joining process O(n) total characters. Space: Space complexity is O(n) because the words and reconstructed result contain O(n) characters.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Separate the input into its words using spaces.",
+        "Reverse the characters of each word independently.",
+        "Join the transformed words with a single space to restore the required layout."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The separator format is fixed and regular.",
+          "The same transformation applies to every word.",
+          "Rebuilding the string is allowed by the constraints."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "reverse-string",
+        "title": "Reverse String",
+        "difficulty": "Easy",
+        "reason": "Reuse in-place or indexed character reversal on each word."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/reverse-words-in-a-string-iii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

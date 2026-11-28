@@ -1,0 +1,57 @@
+{
+  "slug": "diagonal-traverse",
+  "spec": {
+    "title": "Diagonal Traverse",
+    "difficulty": "Medium",
+    "leetcodeNumber": 498,
+    "taskFacts": [
+      "Return every matrix element in the alternating up-right and down-left diagonal order defined from the top-left cell."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/diagonal-traverse/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "m == mat.length",
+      "n == mat[i].length",
+      "1 <= m, n <= 10^4",
+      "1 <= m * n <= 10^4",
+      "-10^5 <= mat[i][j] <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "mat = [[1,2,3],[4,5,6],[7,8,9]]",
+        "output": "[1,2,4,7,5,3,6,8,9]",
+        "explanation": null
+      },
+      {
+        "input": "mat = [[1,2],[3,4]]",
+        "output": "[1,2,3,4]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findDiagonalOrder(self, mat: List[List[int]]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] findDiagonalOrder(int[][] mat) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findDiagonalOrder = function(mat) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> findDiagonalOrder(vector<vector<int>>& mat) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/diagonal-traverse/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

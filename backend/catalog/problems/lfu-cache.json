@@ -1,0 +1,81 @@
+{
+  "slug": "lfu-cache",
+  "spec": {
+    "title": "LFU Cache",
+    "difficulty": "Hard",
+    "leetcodeNumber": 460,
+    "descriptionSourceUrl": "https://leetcode.com/problems/lfu-cache/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": "Both get and put must run in O(1) average time.",
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= capacity <= 10^4",
+      "0 <= key <= 10^5",
+      "0 <= value <= 10^9",
+      "At most 2 * 10^5 calls are made to get and put"
+    ],
+    "examples": [
+      {
+        "input": "[\"LFUCache\",\"put\",\"put\",\"get\",\"put\",\"get\",\"get\",\"put\",\"get\",\"get\",\"get\"], [[2],[1,1],[2,2],[1],[3,3],[2],[3],[4,4],[1],[3],[4]]",
+        "output": "[null,null,null,1,null,-1,3,null,-1,3,4]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "class LFUCache:\n    def __init__(self, capacity: int):\n        pass\n    def get(self, key: int) -> int:\n        pass\n    def put(self, key: int, value: int) -> None:\n        pass",
+      "java": "import java.util.*;\n\nclass LFUCache {\n    public LFUCache(int capacity) {}\n    public int get(int key) { throw new UnsupportedOperationException(); }\n    public void put(int key, int value) {}\n}",
+      "javascript": "var LFUCache = function(capacity) {};\nLFUCache.prototype.get = function(key) {};\nLFUCache.prototype.put = function(key, value) {};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass LFUCache {\npublic:\n    LFUCache(int capacity) {}\n    int get(int key) { throw runtime_error(\"not implemented\"); }\n    void put(int key, int value) {}\n};"
+    },
+    "summary": "Build a fixed-capacity cache that updates access frequencies and evicts the least frequently and least recently used key.",
+    "description": "Implement `get` and `put` for a cache with fixed capacity. A successful `get` returns the stored value, while a missing key returns `-1`. Accessing an existing key with either operation increases its frequency. A newly inserted key has frequency one. When inserting into a full cache, remove a key with the lowest frequency; if several keys share that frequency, remove the least recently used one. The capacity is between 1 and 10^4, keys are between 0 and 10^5, values are between 0 and 10^9, and there are at most 2 × 10^5 operations."
+  },
+  "approaches": [
+    {
+      "id": "frequency-buckets-with-lru-order",
+      "name": "Frequency Buckets with LRU Order",
+      "pattern": "Hash Maps + Doubly Linked Lists",
+      "summary": "Store each key's value, frequency, and list node in a hash map, while maintaining one recency-ordered doubly linked list per frequency and tracking the current minimum frequency. Time: Each `get` and `put` runs in O(1) average time because hash-map lookups and linked-list moves, insertions, and removals are constant-time on average. Space: The cache uses O(capacity) space because every stored key appears once in the key map and once in a frequency bucket.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Eviction depends first on the smallest access count and then on recency among keys with that count.",
+        "Group keys by frequency so the minimum-frequency candidates can be located without scanning all entries.",
+        "Keep each frequency group in recency order so its oldest key is immediately available for eviction.",
+        "Track the smallest active frequency and reset it to one whenever a new key is inserted."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Eviction uses two priorities: frequency, then recency.",
+          "Both operations must be O(1) on average.",
+          "A successful access moves a key between frequency groups."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "lru-cache",
+        "title": "LRU Cache",
+        "difficulty": "Medium",
+        "reason": "Compare recency-only eviction with frequency-then-recency eviction."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/lfu-cache/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

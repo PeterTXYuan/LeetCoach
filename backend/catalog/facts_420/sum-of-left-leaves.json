@@ -1,0 +1,54 @@
+{
+  "slug": "sum-of-left-leaves",
+  "spec": {
+    "title": "Sum of Left Leaves",
+    "difficulty": "Easy",
+    "leetcodeNumber": 404,
+    "taskFacts": [
+      "Return the sum of all leaf nodes that are left children in the given binary tree."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/sum-of-left-leaves/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= number of nodes <= 1000",
+      "-1000 <= Node.val <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "root = [3,9,20,null,null,15,7]",
+        "output": "24",
+        "explanation": "The left leaves have values 9 and 15."
+      },
+      {
+        "input": "root = [1]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def sumOfLeftLeaves(self, root: Optional['TreeNode']) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int sumOfLeftLeaves(TreeNode root) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var sumOfLeftLeaves = function(root) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int sumOfLeftLeaves(TreeNode* root) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/sum-of-left-leaves/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

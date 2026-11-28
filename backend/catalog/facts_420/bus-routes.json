@@ -1,0 +1,57 @@
+{
+  "slug": "bus-routes",
+  "spec": {
+    "title": "Bus Routes",
+    "difficulty": "Hard",
+    "leetcodeNumber": 815,
+    "taskFacts": [
+      "Each route is a bus that cycles through its listed distinct stops. Starting off a bus at source, return the fewest buses needed to reach target, or -1 if impossible."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/bus-routes/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= routes.length <= 500",
+      "1 <= routes[i].length <= 10^5",
+      "stops within a route are distinct",
+      "total listed stops <= 10^5",
+      "0 <= stop, source, target < 10^6"
+    ],
+    "examples": [
+      {
+        "input": "routes = [[1,2,7],[3,6,7]], source = 1, target = 6",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "routes = [[7,12],[4,5,15],[6],[15,19],[9,12,13]], source = 15, target = 12",
+        "output": "-1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def numBusesToDestination(self, routes: List[List[int]], source: int, target: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int numBusesToDestination(int[][] routes, int source, int target) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var numBusesToDestination = function(routes, source, target) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int numBusesToDestination(vector<vector<int>>& routes, int source, int target) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/bus-routes/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

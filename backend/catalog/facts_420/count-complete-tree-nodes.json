@@ -1,0 +1,61 @@
+{
+  "slug": "count-complete-tree-nodes",
+  "spec": {
+    "title": "Count Complete Tree Nodes",
+    "difficulty": "Medium",
+    "leetcodeNumber": 222,
+    "taskFacts": [
+      "Return the number of nodes in a complete binary tree, whose last level is filled from the left.",
+      "The optional follow-up asks for an algorithm faster than a full O(n) traversal."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-complete-tree-nodes/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= number of nodes <= 5 * 10^4",
+      "0 <= Node.val <= 5 * 10^4",
+      "root is a complete binary tree"
+    ],
+    "examples": [
+      {
+        "input": "root = [1,2,3,4,5,6]",
+        "output": "6",
+        "explanation": null
+      },
+      {
+        "input": "root = []",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "root = [1]",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def countNodes(self, root: Optional['TreeNode']) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int countNodes(TreeNode root) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var countNodes = function(root) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int countNodes(TreeNode* root) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-complete-tree-nodes/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

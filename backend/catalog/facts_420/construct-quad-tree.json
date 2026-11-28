@@ -1,0 +1,58 @@
+{
+  "slug": "construct-quad-tree",
+  "spec": {
+    "title": "Construct Quad Tree",
+    "difficulty": "Medium",
+    "leetcodeNumber": 427,
+    "taskFacts": [
+      "Represent a square binary grid as a quad tree.",
+      "A uniform region becomes a leaf holding that Boolean value; a mixed region becomes an internal node with four equal quadrants in top-left, top-right, bottom-left, bottom-right order.",
+      "An internal node's val may be either Boolean value."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/construct-quad-tree/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == grid.length == grid[i].length",
+      "n is a power of two",
+      "1 <= n <= 64",
+      "grid[i][j] is 0 or 1"
+    ],
+    "examples": [
+      {
+        "input": "grid = [[0,1],[1,0]]",
+        "output": "[[0,1],[1,0],[1,1],[1,1],[1,0]]",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[1,1,1,1,0,0,0,0],[1,1,1,1,0,0,0,0],[1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1],[1,1,1,1,0,0,0,0],[1,1,1,1,0,0,0,0],[1,1,1,1,0,0,0,0],[1,1,1,1,0,0,0,0]]",
+        "output": "[[0,1],[1,1],[0,1],[1,1],[1,0],null,null,null,null,[1,0],[1,0],[1,1],[1,1]]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def construct(self, grid: List[List[int]]) -> 'Node':\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public Node construct(int[][] grid) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var construct = function(grid) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    Node* construct(vector<vector<int>>& grid) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/construct-quad-tree/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

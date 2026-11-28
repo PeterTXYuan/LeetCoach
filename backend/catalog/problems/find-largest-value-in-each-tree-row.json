@@ -1,0 +1,104 @@
+{
+  "slug": "find-largest-value-in-each-tree-row",
+  "spec": {
+    "title": "Find Largest Value in Each Tree Row",
+    "difficulty": "Medium",
+    "leetcodeNumber": 515,
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-largest-value-in-each-tree-row/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= number of nodes <= 10^4",
+      "-2^31 <= Node.val <= 2^31 - 1"
+    ],
+    "examples": [
+      {
+        "input": "root = [1,3,2,5,3,null,9]",
+        "output": "[1,3,9]",
+        "explanation": null
+      },
+      {
+        "input": "root = [1,2,3]",
+        "output": "[1,3]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def largestValues(self, root: Optional['TreeNode']) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<Integer> largestValues(TreeNode root) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var largestValues = function(root) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> largestValues(TreeNode* root) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Return the maximum node value found at every depth of a binary tree.",
+    "description": "Given a binary tree, return an array where each entry is the largest node value at the corresponding depth, starting with the root at depth 0. If the tree is empty, return an empty array. The tree may contain up to 10^4 nodes, and node values range from -2^31 to 2^31 - 1."
+  },
+  "approaches": [
+    {
+      "id": "level-order-traversal",
+      "name": "Level-Order Traversal",
+      "pattern": "Breadth-First Search",
+      "summary": "Traverse the tree one level at a time, track the maximum value among nodes in the current level, and append that maximum to the result. Time: The time complexity is O(n) because every node is processed once. Space: The space complexity is O(w) because the queue holds at most the tree's maximum width w.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Each required result corresponds to one tree depth.",
+        "Process all nodes at the same depth as one group.",
+        "Track the largest value in each group and append it to the result."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The output needs one value per depth.",
+          "Nodes on the same level must be compared.",
+          "An empty tree produces an empty result."
+        ]
+      }
+    },
+    {
+      "id": "depth-first-traversal",
+      "name": "Depth-First Traversal",
+      "pattern": "Depth-First Search",
+      "summary": "Traverse the tree while carrying each node's depth, adding the first value seen at a depth and replacing it whenever a larger value is found. Time: The time complexity is O(n) because every node is visited once. Space: The space complexity is O(h) for the recursion stack, where h is the tree height, plus O(h) for the result.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "A node's depth identifies which result entry it affects.",
+        "The first node reached at a new depth can initialize that depth's maximum.",
+        "Later nodes at the same depth can update the stored maximum."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The result can be indexed by depth.",
+          "Traversal order does not affect a level's maximum.",
+          "The tree height bounds the recursion depth."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "binary-tree-level-order-traversal",
+        "title": "Binary Tree Level Order Traversal",
+        "difficulty": "Medium",
+        "reason": "Reuse breadth-first levels while computing one statistic per row."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-largest-value-in-each-tree-row/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

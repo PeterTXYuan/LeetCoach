@@ -1,0 +1,53 @@
+{
+  "slug": "arranging-coins",
+  "spec": {
+    "title": "Arranging Coins",
+    "difficulty": "Easy",
+    "leetcodeNumber": 441,
+    "taskFacts": [
+      "Using n coins, form consecutive rows containing 1, 2, 3, and so on coins; return the number of completely filled rows."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/arranging-coins/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 2^31 - 1"
+    ],
+    "examples": [
+      {
+        "input": "n = 5",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "n = 8",
+        "output": "3",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def arrangeCoins(self, n: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int arrangeCoins(int n) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var arrangeCoins = function(n) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int arrangeCoins(int n) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/arranging-coins/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

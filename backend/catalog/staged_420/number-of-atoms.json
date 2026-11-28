@@ -1,0 +1,112 @@
+{
+  "slug": "number-of-atoms",
+  "spec": {
+    "title": "Number of Atoms",
+    "difficulty": "Hard",
+    "leetcodeNumber": 726,
+    "descriptionSourceUrl": "https://leetcode.com/problems/number-of-atoms/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= formula.length <= 1000",
+      "formula contains English letters, digits, parentheses",
+      "formula is always valid"
+    ],
+    "examples": [
+      {
+        "input": "formula = \"H2O\"",
+        "output": "\"H2O\"",
+        "explanation": null
+      },
+      {
+        "input": "formula = \"Mg(OH)2\"",
+        "output": "\"H2MgO2\"",
+        "explanation": null
+      },
+      {
+        "input": "formula = \"K4(ON(SO3)2)2\"",
+        "output": "\"K4N2O14S4\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def countOfAtoms(self, formula: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String countOfAtoms(String formula) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var countOfAtoms = function(formula) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string countOfAtoms(string formula) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Parse a valid nested chemical formula and return aggregated atom counts in lexicographic order.",
+    "description": "A formula consists of concatenated element names, optional positive counts, and nested parenthesized groups with optional positive multipliers. Element names begin with an uppercase English letter and may continue with lowercase English letters. Aggregate the total count of every atom, then output atom names in lexicographic order, appending a count only when it is greater than one. The formula contains only English letters, digits, and parentheses, has length from 1 to 1000, and is always valid."
+  },
+  "approaches": [
+    {
+      "id": "recursive-descent-counting",
+      "name": "Recursive Descent Counting",
+      "pattern": "Recursive parsing",
+      "summary": "Recursively parse each parenthesized region into a frequency map, multiplying a completed group before merging it into its parent. Time: Time is O(n + k log k), where n is the formula length and sorting the k distinct atom names costs O(k log k). Space: Space is O(n + k) for nested recursion and stored atom counts.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Treat each level of parentheses as a smaller valid formula.",
+        "Read an element name and its following count as one unit, using one when no count appears.",
+        "After parsing a group, multiply all of its counts by the number following its closing parenthesis.",
+        "Combine all counts, sort the distinct names, and omit counts equal to one."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Nested parentheses suggest parsing matching subexpressions.",
+          "Numbers modify the atom or group immediately before them.",
+          "The required output order calls for sorting distinct atom names."
+        ]
+      }
+    },
+    {
+      "id": "stack-of-frequency-maps",
+      "name": "Stack of Frequency Maps",
+      "pattern": "Stack-based parsing",
+      "summary": "Scan left to right while maintaining one frequency map per nesting level, collapsing and multiplying a map whenever its group closes. Time: Time is O(n + k log k), where scanning consumes the formula and sorting orders the k distinct atom names. Space: Space is O(n + k) because the stack can contain linearly many nested group maps and atom entries.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Maintain a current collection of atom counts for each open nesting level.",
+        "Add each parsed element and its optional count to the map on top of the stack.",
+        "When a group ends, multiply its map by the following count and merge it into the enclosing map.",
+        "Sort the final atom names and append only counts greater than one."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Parentheses create nested scopes that fit a stack.",
+          "Closing a group requires applying one multiplier to all counts inside it.",
+          "All repeated atoms must be merged before formatting."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "basic-calculator",
+        "title": "Basic Calculator",
+        "difficulty": "Hard",
+        "reason": "Both parse nested expressions with operators or multipliers."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/number-of-atoms/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

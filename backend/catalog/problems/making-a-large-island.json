@@ -1,0 +1,112 @@
+{
+  "slug": "making-a-large-island",
+  "spec": {
+    "title": "Making A Large Island",
+    "difficulty": "Hard",
+    "leetcodeNumber": 827,
+    "descriptionSourceUrl": "https://leetcode.com/problems/making-a-large-island/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == grid.length == grid[i].length",
+      "1 <= n <= 500",
+      "grid[i][j] is 0 or 1"
+    ],
+    "examples": [
+      {
+        "input": "grid = [[1,0],[0,1]]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[1,1],[1,0]]",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[1,1],[1,1]]",
+        "output": "4",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def largestIsland(self, grid: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int largestIsland(int[][] grid) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var largestIsland = function(grid) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int largestIsland(vector<vector<int>>& grid) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Maximize the area of a four-directionally connected island by optionally turning one water cell into land.",
+    "description": "Given an n by n binary grid, where 1 represents land and 0 represents water, change at most one 0 to 1 and return the largest possible four-directionally connected island area. The grid satisfies 1 <= n <= 500, every row has length n, and every cell is either 0 or 1."
+  },
+  "approaches": [
+    {
+      "id": "component-labeling",
+      "name": "Component Labeling",
+      "pattern": "Connected Components",
+      "summary": "Label each existing island and record its area, then evaluate every zero by combining the distinct neighboring island areas with the changed cell. Time: The time complexity is O(n²) because every cell is processed a constant number of times. Space: The space complexity is O(n²) for component labels, stored areas, and the iterative traversal frontier.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Changing one zero can only connect islands that touch that cell.",
+        "The area of each existing island can be computed once and reused.",
+        "When evaluating a zero, count each neighboring island only once.",
+        "If no zero is changed, the largest existing island remains a valid answer."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The grid uses four-directional connectivity.",
+          "Only one cell may change.",
+          "Many candidate cells reuse the same island areas."
+        ]
+      }
+    },
+    {
+      "id": "disjoint-set-union",
+      "name": "Disjoint Set Union",
+      "pattern": "Union-Find",
+      "summary": "Build sets for adjacent land cells, store each set's size, and test every zero by summing the sizes of its distinct neighboring roots plus one. Time: The time complexity is O(n² α(n²)) because union and find operations have near-constant amortized cost for all cells and edges. Space: The space complexity is O(n²) for the parent and component-size arrays.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Adjacent land cells belong to the same connected component.",
+        "Each component needs a representative and a reusable size.",
+        "A changed zero merges only the distinct components beside it.",
+        "The unchanged grid must also be considered because the change is optional."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The answer depends on connected-component sizes.",
+          "A single cell can merge several neighboring components.",
+          "Repeated connectivity queries suggest a disjoint-set structure."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "number-of-islands",
+        "title": "Number of Islands",
+        "difficulty": "Medium",
+        "reason": "Reuse component labeling, then reason about connecting components."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/making-a-large-island/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

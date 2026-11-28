@@ -1,0 +1,90 @@
+{
+  "slug": "shortest-subarray-with-sum-at-least-k",
+  "spec": {
+    "title": "Shortest Subarray with Sum at Least K",
+    "difficulty": "Hard",
+    "leetcodeNumber": 862,
+    "descriptionSourceUrl": "https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 10^5",
+      "-10^5 <= nums[i] <= 10^5",
+      "1 <= k <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1], k = 1",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,2], k = 4",
+        "output": "-1",
+        "explanation": null
+      },
+      {
+        "input": "nums = [2,-1,2], k = 3",
+        "output": "3",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def shortestSubarray(self, nums: List[int], k: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int shortestSubarray(int[] nums, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var shortestSubarray = function(nums, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int shortestSubarray(vector<int>& nums, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the minimum length of a nonempty contiguous subarray whose sum reaches at least k.",
+    "description": "Given an integer array nums, return the length of its shortest nonempty contiguous subarray with sum at least k, or -1 if no such subarray exists. Values in nums may be negative. The constraints are 1 <= nums.length <= 10^5, -10^5 <= nums[i] <= 10^5, and 1 <= k <= 10^9."
+  },
+  "approaches": [
+    {
+      "id": "prefix-sums-monotonic-deque",
+      "name": "Prefix Sums with a Monotonic Deque",
+      "pattern": "Prefix Sum + Monotonic Deque",
+      "summary": "Build prefix sums and maintain candidate starting indices in increasing prefix-sum order, removing candidates when they form a qualifying subarray or can never be better than a newer index. Time: The time complexity is O(n) because every prefix-sum index enters and leaves the deque at most once. Space: The space complexity is O(n) for the prefix sums and deque.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A subarray sum can be written as the difference between two prefix sums.",
+        "For each ending position, a valid starting position has a prefix sum at most the current prefix sum minus k.",
+        "Once the earliest candidate produces a valid sum, removing it helps test whether a shorter valid subarray exists.",
+        "A newer index with an equal or smaller prefix sum dominates an older index because it offers at least as much sum with a shorter span."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The answer concerns sums of contiguous ranges.",
+          "Negative values make a standard sliding window unreliable.",
+          "The shortest valid range requires efficient removal of dominated starting points."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "minimum-size-subarray-sum",
+        "title": "Minimum Size Subarray Sum",
+        "difficulty": "Medium",
+        "reason": "Negative values require a stronger structure than the positive-only window."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "slug": "find-and-replace-pattern",
+  "spec": {
+    "title": "Find and Replace Pattern",
+    "difficulty": "Medium",
+    "leetcodeNumber": 890,
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-and-replace-pattern/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= pattern.length <= 20",
+      "1 <= words.length <= 50",
+      "words[i].length == pattern.length",
+      "pattern and words contain lowercase English letters"
+    ],
+    "examples": [
+      {
+        "input": "words = [\"abc\",\"deq\",\"mee\",\"aqq\",\"dkd\",\"ccc\"], pattern = \"abb\"",
+        "output": "[\"mee\",\"aqq\"]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findAndReplacePattern(self, words: List[str], pattern: str) -> List[str]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<String> findAndReplacePattern(String[] words, String pattern) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findAndReplacePattern = function(words, pattern) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<string> findAndReplacePattern(vector<string>& words, string pattern) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find every word that has the same repeated-letter structure as the given pattern.",
+    "description": "Given a pattern and a list of lowercase English words, return in any order all words that match the pattern under a one-to-one renaming of letters: equal pattern letters must correspond to equal word letters, and distinct pattern letters must correspond to distinct word letters. The pattern length is between 1 and 20, the list contains between 1 and 50 words, and every word has the same length as the pattern."
+  },
+  "approaches": [
+    {
+      "id": "bidirectional-mapping",
+      "name": "Bidirectional Mapping",
+      "pattern": "Hash Map / Bijection",
+      "summary": "Check each word by maintaining mappings in both directions, rejecting it whenever either letter would conflict with an earlier pairing. Time: The time complexity is O(nm), where n is the number of words and m is the pattern length, because each character of each word is checked once. Space: The auxiliary space is O(1) because both mappings contain at most the 26 lowercase English letters.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A valid word must preserve every equality relationship between positions in the pattern.",
+        "Mapping only from the pattern is insufficient because two different pattern letters could otherwise share one word letter.",
+        "For each word, verify both mapping directions at every position.",
+        "Keep the word only if no pairing conflicts occur."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The match depends on repeated-letter structure rather than literal letters.",
+          "The phrase “one-to-one renaming” indicates a bijection.",
+          "Every candidate has the same length as the pattern."
+        ]
+      }
+    },
+    {
+      "id": "canonical-signature",
+      "name": "Canonical Signature",
+      "pattern": "Canonicalization",
+      "summary": "Convert the pattern and each word into a signature based on where each letter first appears, then keep words whose signatures equal the pattern’s signature. Time: The time complexity is O(nm), where n is the number of words and m is their common length, because each signature scans all characters once. Space: The auxiliary space is O(m) for the signatures, while first-occurrence tracking is bounded by the 26-letter alphabet.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Words match when their positions have the same equality pattern.",
+        "Assign the same identifier whenever a previously seen letter reappears.",
+        "Two strings satisfy the required renaming exactly when their identifier sequences are equal."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Only the arrangement of equal letters matters.",
+          "Letter names can be replaced by first-appearance identifiers.",
+          "The short, equal-length strings are easy to canonicalize."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Both compare strings through normalized letter relationships."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-and-replace-pattern/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

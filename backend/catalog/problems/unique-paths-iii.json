@@ -1,0 +1,112 @@
+{
+  "slug": "unique-paths-iii",
+  "spec": {
+    "title": "Unique Paths III",
+    "difficulty": "Hard",
+    "leetcodeNumber": 980,
+    "descriptionSourceUrl": "https://leetcode.com/problems/unique-paths-iii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= grid.length * grid[0].length <= 20",
+      "grid has exactly one start and one end",
+      "grid values are -1, 0, 1, or 2"
+    ],
+    "examples": [
+      {
+        "input": "grid = [[1,0,0,0],[0,0,0,0],[0,0,2,-1]]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[1,0,0,0],[0,0,0,0],[0,0,0,2]]",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[0,1],[2,0]]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def uniquePathsIII(self, grid: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int uniquePathsIII(int[][] grid) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var uniquePathsIII = function(grid) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int uniquePathsIII(vector<vector<int>>& grid) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count paths from the unique start to the unique end that cover every traversable grid cell exactly once.",
+    "description": "The grid contains only empty cells (0), obstacles (-1), one start (1), and one end (2). Count the simple paths that move one cell at a time in the four cardinal directions, begin at the sole start, finish at the sole end, never enter an obstacle or revisit a cell, and visit every non-obstacle cell exactly once. The grid contains between 1 and 20 cells in total."
+  },
+  "approaches": [
+    {
+      "id": "backtracking-cell-count",
+      "name": "Backtracking with Remaining-Cell Count",
+      "pattern": "Backtracking",
+      "summary": "Explore every valid next cell from the start, temporarily mark visited cells, and count a path only when it reaches the end after covering all traversable cells. Time: The worst-case time is O(3^V), where V is the number of non-obstacle cells, because each step can branch to several unvisited neighbors. Space: The space complexity is O(V) for the recursion stack along one simple path.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Count all non-obstacle cells so a completed path can be checked by its visited-cell total.",
+        "From the start, try each adjacent in-bounds cell that is neither blocked nor already visited.",
+        "Mark a chosen cell before exploring it, then unmark it when returning so other paths remain possible.",
+        "On reaching the end, contribute one only if every non-obstacle cell has been visited."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The path must visit each usable cell exactly once.",
+          "Movement is limited to four neighboring cells.",
+          "The grid has at most 20 cells, allowing exponential search."
+        ]
+      }
+    },
+    {
+      "id": "bitmask-state-dp",
+      "name": "Bitmask Dynamic Programming",
+      "pattern": "Bitmask DP",
+      "summary": "Represent the visited traversable cells with a bitmask and memoize the number of valid completions for each current-cell and visited-mask state. Time: The time complexity is O(V · 2^V) because there are at most V · 2^V states and each examines at most four neighbors. Space: The space complexity is O(V · 2^V) for memoized states, plus O(V) recursion stack space.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Assign a bit position to every non-obstacle cell.",
+        "Describe a partial path by its current cell and the set of cells already visited.",
+        "For each state, continue to every adjacent usable cell whose bit is not set.",
+        "Accept a state at the end only when its mask contains every traversable cell."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The total number of cells is at most 20.",
+          "Visited subsets completely characterize which cells remain available.",
+          "Different path prefixes can reach the same cell with the same visited set."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "unique-paths",
+        "title": "Unique Paths",
+        "difficulty": "Medium",
+        "reason": "Add obstacles and an exact-visit constraint to grid path counting."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/unique-paths-iii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

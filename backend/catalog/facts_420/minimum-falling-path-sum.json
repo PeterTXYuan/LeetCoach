@@ -1,0 +1,55 @@
+{
+  "slug": "minimum-falling-path-sum",
+  "spec": {
+    "title": "Minimum Falling Path Sum",
+    "difficulty": "Medium",
+    "leetcodeNumber": 931,
+    "taskFacts": [
+      "Choose one value from each row of a square matrix, beginning anywhere in the first row, while each next column differs by at most one; return the minimum possible sum."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-falling-path-sum/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == matrix.length == matrix[i].length",
+      "1 <= n <= 100",
+      "-100 <= matrix[i][j] <= 100"
+    ],
+    "examples": [
+      {
+        "input": "matrix = [[2,1,3],[6,5,4],[7,8,9]]",
+        "output": "13",
+        "explanation": null
+      },
+      {
+        "input": "matrix = [[-19,57],[-40,-5]]",
+        "output": "-59",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def minFallingPathSum(self, matrix: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minFallingPathSum(int[][] matrix) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var minFallingPathSum = function(matrix) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minFallingPathSum(vector<vector<int>>& matrix) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-falling-path-sum/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

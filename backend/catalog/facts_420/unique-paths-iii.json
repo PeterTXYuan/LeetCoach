@@ -1,0 +1,61 @@
+{
+  "slug": "unique-paths-iii",
+  "spec": {
+    "title": "Unique Paths III",
+    "difficulty": "Hard",
+    "leetcodeNumber": 980,
+    "taskFacts": [
+      "Count four-directional simple paths from the sole start cell to the sole end cell that visit every non-obstacle cell exactly once.",
+      "Cells are start 1, end 2, empty 0, or obstacle -1."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/unique-paths-iii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= grid.length * grid[0].length <= 20",
+      "grid has exactly one start and one end",
+      "grid values are -1, 0, 1, or 2"
+    ],
+    "examples": [
+      {
+        "input": "grid = [[1,0,0,0],[0,0,0,0],[0,0,2,-1]]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[1,0,0,0],[0,0,0,0],[0,0,0,2]]",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[0,1],[2,0]]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def uniquePathsIII(self, grid: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int uniquePathsIII(int[][] grid) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var uniquePathsIII = function(grid) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int uniquePathsIII(vector<vector<int>>& grid) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/unique-paths-iii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

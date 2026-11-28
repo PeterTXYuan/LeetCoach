@@ -1,0 +1,60 @@
+{
+  "slug": "string-compression",
+  "spec": {
+    "title": "String Compression",
+    "difficulty": "Medium",
+    "leetcodeNumber": 443,
+    "taskFacts": [
+      "Compress each maximal run in the character array to its character followed by the decimal count when the run length exceeds one.",
+      "Write the encoding into chars in place, return its new length, and ignore cells beyond that length."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/string-compression/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": "The algorithm must use O(1) extra space and modify chars in place.",
+    "constraints": [
+      "1 <= chars.length <= 2000",
+      "chars[i] is a lowercase letter, uppercase letter, digit, or symbol"
+    ],
+    "examples": [
+      {
+        "input": "chars = [\"a\",\"a\",\"b\",\"b\",\"c\",\"c\",\"c\"]",
+        "output": "6",
+        "explanation": "The meaningful prefix becomes a2b2c3."
+      },
+      {
+        "input": "chars = [\"a\"]",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "chars = [\"a\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\"]",
+        "output": "4",
+        "explanation": "The meaningful prefix becomes ab12."
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def compress(self, chars: List[str]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int compress(char[] chars) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var compress = function(chars) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int compress(vector<char>& chars) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/string-compression/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

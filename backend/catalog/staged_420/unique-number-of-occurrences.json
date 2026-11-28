@@ -1,0 +1,89 @@
+{
+  "slug": "unique-number-of-occurrences",
+  "spec": {
+    "title": "Unique Number of Occurrences",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1207,
+    "descriptionSourceUrl": "https://leetcode.com/problems/unique-number-of-occurrences/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= arr.length <= 1000",
+      "-1000 <= arr[i] <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "arr = [1,2,2,1,1,3]",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "arr = [1,2]",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "arr = [-3,0,1,-3,1,1,1,-3,10,0]",
+        "output": "true",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def uniqueOccurrences(self, arr: List[int]) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean uniqueOccurrences(int[] arr) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var uniqueOccurrences = function(arr) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool uniqueOccurrences(vector<int>& arr) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether all distinct values in the array occur a unique number of times.",
+    "description": "Given an integer array, return true if no two distinct integers have the same occurrence count; otherwise, return false."
+  },
+  "approaches": [
+    {
+      "id": "frequency-map-and-set",
+      "name": "Frequency Map and Set",
+      "pattern": "Counting with uniqueness check",
+      "summary": "Count each integer with a frequency map, then insert the counts into a set and reject any count already present. Time: The time complexity is O(n) because the array and the collected frequencies are each processed once. Space: The space complexity is O(k) for the frequency map and set, where k is the number of distinct integers.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "First count how many times each distinct integer appears.",
+        "The question then becomes whether the collected counts contain duplicates.",
+        "Track seen counts in a set and return false when a count repeats.",
+        "If every count is new, return true."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The result depends on occurrence counts rather than array order.",
+          "Both distinct values and distinct frequencies must be tracked.",
+          "A duplicate among frequencies determines the answer."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "top-k-frequent-elements",
+        "title": "Top K Frequent Elements",
+        "difficulty": "Medium",
+        "reason": "Both start by counting array-value frequencies."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/unique-number-of-occurrences/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

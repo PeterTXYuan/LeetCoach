@@ -1,0 +1,56 @@
+{
+  "slug": "max-chunks-to-make-sorted",
+  "spec": {
+    "title": "Max Chunks To Make Sorted",
+    "difficulty": "Medium",
+    "leetcodeNumber": 769,
+    "taskFacts": [
+      "Split a permutation of 0 through n-1 into the maximum number of contiguous chunks such that sorting each chunk independently and concatenating them yields the globally sorted array."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/max-chunks-to-make-sorted/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == arr.length",
+      "1 <= n <= 10",
+      "0 <= arr[i] < n",
+      "all arr[i] values are distinct"
+    ],
+    "examples": [
+      {
+        "input": "arr = [4,3,2,1,0]",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "arr = [1,0,2,3,4]",
+        "output": "4",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxChunksToSorted(self, arr: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxChunksToSorted(int[] arr) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maxChunksToSorted = function(arr) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxChunksToSorted(vector<int>& arr) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/max-chunks-to-make-sorted/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

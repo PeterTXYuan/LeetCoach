@@ -1,0 +1,89 @@
+{
+  "slug": "string-compression",
+  "spec": {
+    "title": "String Compression",
+    "difficulty": "Medium",
+    "leetcodeNumber": 443,
+    "descriptionSourceUrl": "https://leetcode.com/problems/string-compression/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": "The algorithm must use O(1) extra space and modify chars in place.",
+    "constraints": [
+      "1 <= chars.length <= 2000",
+      "chars[i] is a lowercase letter, uppercase letter, digit, or symbol"
+    ],
+    "examples": [
+      {
+        "input": "chars = [\"a\",\"a\",\"b\",\"b\",\"c\",\"c\",\"c\"]",
+        "output": "6",
+        "explanation": "The meaningful prefix becomes a2b2c3."
+      },
+      {
+        "input": "chars = [\"a\"]",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "chars = [\"a\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\"]",
+        "output": "4",
+        "explanation": "The meaningful prefix becomes ab12."
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def compress(self, chars: List[str]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int compress(char[] chars) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var compress = function(chars) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int compress(vector<char>& chars) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Compress consecutive equal characters in place and return the length of the resulting meaningful prefix.",
+    "description": "For every maximal run of equal characters, write the character once, followed by the run length in decimal digits only when the length is greater than one. Store the encoding directly in `chars`, return its new length, and disregard all positions beyond that length. The input contains 1 to 2000 characters, each of which may be a lowercase letter, uppercase letter, digit, or symbol."
+  },
+  "approaches": [
+    {
+      "id": "two-pointer-run-scan",
+      "name": "Two-Pointer Run Scan",
+      "pattern": "Two pointers",
+      "summary": "Scan one maximal run at a time with a read pointer while a write pointer places the run character and, when needed, each digit of its count into the array. Time: The time complexity is O(n) because every input character and every written count digit is processed a constant number of times. Space: The extra space complexity is O(1) because only pointers, counters, and temporary scalar values are used while modifying `chars` in place.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Consecutive equal characters form independent maximal runs.",
+        "For each run, determine its character and length before writing its encoding.",
+        "Always write the character, then write the decimal count only when the run contains multiple characters.",
+        "The final write position is the new meaningful length."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The operation is defined by maximal consecutive runs.",
+          "The result must overwrite the original array.",
+          "Run counts may require multiple decimal digits."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "longest-substring-without-repeating-characters",
+        "title": "Longest Substring Without Repeating Characters",
+        "difficulty": "Medium",
+        "reason": "Both scan a string with boundaries that move through runs or windows."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/string-compression/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

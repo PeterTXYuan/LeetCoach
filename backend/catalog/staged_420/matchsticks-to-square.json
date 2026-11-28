@@ -1,0 +1,106 @@
+{
+  "slug": "matchsticks-to-square",
+  "spec": {
+    "title": "Matchsticks to Square",
+    "difficulty": "Medium",
+    "leetcodeNumber": 473,
+    "descriptionSourceUrl": "https://leetcode.com/problems/matchsticks-to-square/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= matchsticks.length <= 15",
+      "1 <= matchsticks[i] <= 10^8"
+    ],
+    "examples": [
+      {
+        "input": "matchsticks = [1,1,2,2,2]",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "matchsticks = [3,3,3,3,4]",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def makesquare(self, matchsticks: List[int]) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean makesquare(int[] matchsticks) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var makesquare = function(matchsticks) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool makesquare(vector<int>& matchsticks) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether all matchsticks can form four equal-length square sides, using each stick exactly once and without breaking any.",
+    "description": "Given 1 to 15 matchsticks with positive lengths up to 10^8, decide whether every matchstick can be used exactly once, without breaking any stick, to form the four equal sides of a square."
+  },
+  "approaches": [
+    {
+      "id": "descending-backtracking",
+      "name": "Descending Backtracking",
+      "pattern": "Backtracking",
+      "summary": "If the total length is divisible by four, sort the sticks from longest to shortest and recursively assign each one to a side without letting any side exceed the target length. Time: The time complexity is O(4^n) in the worst case because each of the n matchsticks may be considered for any of four sides. Space: The space complexity is O(n) for the recursion stack, apart from the input sorting storage.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A square requires four sides with the same total length, so the overall sum must be divisible by four.",
+        "Each matchstick must belong whole to exactly one of the four sides.",
+        "Trying longer sticks first exposes impossible assignments earlier.",
+        "A valid assignment is found when all sticks are placed and every side reaches the target sum."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The input has at most 15 matchsticks.",
+          "Every item must be assigned to one of four equal-sum groups.",
+          "Sticks cannot be split or omitted."
+        ]
+      }
+    },
+    {
+      "id": "subset-mask-dp",
+      "name": "Subset-Mask Dynamic Programming",
+      "pattern": "Bitmask Dynamic Programming",
+      "summary": "Represent each used-stick subset with a bitmask and track the current side length modulo the required side length, extending only states that do not exceed one side. Time: The time complexity is O(n·2^n) because each of the 2^n subsets may try adding each of the n matchsticks. Space: The space complexity is O(2^n) for the state stored for every subset mask.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Reject totals that cannot be divided into four equal side lengths.",
+        "A bitmask can represent exactly which matchsticks have already been used.",
+        "For each reachable subset, the sum modulo the target gives the filled length of the current side.",
+        "Using all sticks in a reachable state proves that four complete sides can be formed."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The small input size supports subset states.",
+          "Each matchstick is either used or unused in a state.",
+          "The goal is an exact partition into four equal sums."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "partition-equal-subset-sum",
+        "title": "Partition Equal Subset Sum",
+        "difficulty": "Medium",
+        "reason": "Both partition all values into equal-target groups."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/matchsticks-to-square/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

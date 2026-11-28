@@ -1,0 +1,94 @@
+{
+  "slug": "exclusive-time-of-functions",
+  "spec": {
+    "title": "Exclusive Time of Functions",
+    "difficulty": "Medium",
+    "leetcodeNumber": 636,
+    "descriptionSourceUrl": "https://leetcode.com/problems/exclusive-time-of-functions/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 100",
+      "2 <= logs.length <= 500",
+      "0 <= function_id < n",
+      "0 <= timestamp <= 10^9",
+      "no two start events share a timestamp",
+      "no two end events share a timestamp",
+      "every start has a matching end"
+    ],
+    "examples": [
+      {
+        "input": "n = 2, logs = [\"0:start:0\",\"1:start:2\",\"1:end:5\",\"0:end:6\"]",
+        "output": "[3,4]",
+        "explanation": null
+      },
+      {
+        "input": "n = 1, logs = [\"0:start:0\",\"0:start:2\",\"0:end:5\",\"0:start:6\",\"0:end:6\",\"0:end:7\"]",
+        "output": "[8]",
+        "explanation": null
+      },
+      {
+        "input": "n = 2, logs = [\"0:start:0\",\"0:start:2\",\"0:end:5\",\"1:start:6\",\"1:end:6\",\"0:end:7\"]",
+        "output": "[7,1]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def exclusiveTime(self, n: int, logs: List[str]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] exclusiveTime(int n, List<String> logs) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var exclusiveTime = function(n, logs) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> exclusiveTime(int n, vector<string>& logs) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Compute the exclusive execution time of every function from a sequence of nested call logs.",
+    "description": "Given n function IDs and well-formed start/end logs from a single-threaded program, return each function ID's total execution time excluding time spent in nested calls. Start timestamps are inclusive, and end timestamps are also inclusive. Functions may be called repeatedly or recursively. Constraints: 1 <= n <= 100; 2 <= logs.length <= 500; 0 <= function_id < n; 0 <= timestamp <= 10^9; no two start events share a timestamp; no two end events share a timestamp; every start has a matching end."
+  },
+  "approaches": [
+    {
+      "id": "call-stack-with-previous-time",
+      "name": "Call Stack with Previous Time",
+      "pattern": "Stack Simulation",
+      "summary": "Process logs chronologically, using a stack to track the active function and a previous-time pointer to assign each elapsed interval only to the function currently running. Time: Time complexity is O(L), where L is the number of logs, because every log is processed once. Space: Space complexity is O(L + n) because the nested call stack can contain O(L) entries and the result array contains n totals.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Only the function at the top of the call stack is executing at any moment.",
+        "Before handling a new event, credit the elapsed time since the previous boundary to the currently active function.",
+        "On a start event, push the new function and begin its interval at that timestamp.",
+        "On an end event, include the ending timestamp, pop the function, and move the next boundary to one unit later."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The logs describe properly nested function calls.",
+          "Only one function runs at a time.",
+          "Both start and end timestamps are inclusive."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-parentheses",
+        "title": "Valid Parentheses",
+        "difficulty": "Easy",
+        "reason": "Nested start/end events follow stack discipline."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/exclusive-time-of-functions/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

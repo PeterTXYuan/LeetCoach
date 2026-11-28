@@ -1,0 +1,83 @@
+{
+  "slug": "sort-an-array",
+  "spec": {
+    "title": "Sort an Array",
+    "difficulty": "Medium",
+    "leetcodeNumber": 912,
+    "descriptionSourceUrl": "https://leetcode.com/problems/sort-an-array/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": "The solution must run in O(n log n) time without a built-in sorting function.",
+    "spaceComplexityInstruction": "Use as little auxiliary space as practical.",
+    "constraints": [
+      "1 <= nums.length <= 5 * 10^4",
+      "-5 * 10^4 <= nums[i] <= 5 * 10^4"
+    ],
+    "examples": [
+      {
+        "input": "nums = [5,2,3,1]",
+        "output": "[1,2,3,5]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [5,1,1,2,0,0]",
+        "output": "[0,0,1,1,2,5]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def sortArray(self, nums: List[int]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] sortArray(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var sortArray = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> sortArray(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Reorder the given integers into ascending order without using a built-in sort.",
+    "description": "Given an integer array nums with 1 to 50,000 elements, where each value is between -50,000 and 50,000, return all integers in ascending order. Do not call a built-in sorting function. The solution must run in O(n log n) time and use as little auxiliary space as practical."
+  },
+  "approaches": [
+    {
+      "id": "in-place-heap-sort",
+      "name": "In-Place Heap Sort",
+      "pattern": "Heap Sort",
+      "summary": "Arrange the array as a max-heap, repeatedly move its largest value to the remaining suffix, and restore the heap until the entire array is sorted. Time: Time complexity is O(n log n) because heap construction is O(n) and up to n removals each take O(log n). Space: Auxiliary space is O(1) because the heap and all swaps are maintained directly in the input array.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The required O(n log n) bound rules out simple quadratic sorting methods for large inputs.",
+        "A heap keeps the largest remaining value available while fitting inside the original array.",
+        "Placing each maximum at the end builds the ascending order from right to left."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "A strict O(n log n) time requirement is stated.",
+          "Built-in sorting is forbidden.",
+          "Minimal auxiliary space is preferred."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "kth-largest-element-in-an-array",
+        "title": "Kth Largest Element in an Array",
+        "difficulty": "Medium",
+        "reason": "Heap and partition techniques connect full sorting with order statistics."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/sort-an-array/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

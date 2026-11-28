@@ -1,0 +1,57 @@
+{
+  "slug": "top-k-frequent-words",
+  "spec": {
+    "title": "Top K Frequent Words",
+    "difficulty": "Medium",
+    "leetcodeNumber": 692,
+    "taskFacts": [
+      "Return the k most frequent distinct words ordered by decreasing frequency, breaking equal-frequency ties in lexicographically ascending order.",
+      "The optional follow-up targets O(n log k) time and O(n) space."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/top-k-frequent-words/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= words.length <= 500",
+      "1 <= words[i].length <= 10",
+      "words[i] contains lowercase English letters",
+      "1 <= k <= number of distinct words"
+    ],
+    "examples": [
+      {
+        "input": "words = [\"i\",\"love\",\"leetcode\",\"i\",\"love\",\"coding\"], k = 2",
+        "output": "[\"i\",\"love\"]",
+        "explanation": null
+      },
+      {
+        "input": "words = [\"the\",\"day\",\"is\",\"sunny\",\"the\",\"the\",\"the\",\"sunny\",\"is\",\"is\"], k = 4",
+        "output": "[\"the\",\"is\",\"sunny\",\"day\"]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def topKFrequent(self, words: List[str], k: int) -> List[str]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<String> topKFrequent(String[] words, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var topKFrequent = function(words, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<string> topKFrequent(vector<string>& words, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/top-k-frequent-words/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

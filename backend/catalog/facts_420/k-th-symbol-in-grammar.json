@@ -1,0 +1,59 @@
+{
+  "slug": "k-th-symbol-in-grammar",
+  "spec": {
+    "title": "K-th Symbol in Grammar",
+    "difficulty": "Medium",
+    "leetcodeNumber": 779,
+    "taskFacts": [
+      "Rows begin with 0; each next row replaces every 0 with 01 and every 1 with 10. Return the one-indexed k-th symbol in row n."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/k-th-symbol-in-grammar/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 30",
+      "1 <= k <= 2^(n - 1)"
+    ],
+    "examples": [
+      {
+        "input": "n = 1, k = 1",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "n = 2, k = 1",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "n = 2, k = 2",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def kthGrammar(self, n: int, k: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int kthGrammar(int n, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var kthGrammar = function(n, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int kthGrammar(int n, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/k-th-symbol-in-grammar/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

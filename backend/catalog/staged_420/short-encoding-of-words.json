@@ -1,0 +1,105 @@
+{
+  "slug": "short-encoding-of-words",
+  "spec": {
+    "title": "Short Encoding of Words",
+    "difficulty": "Medium",
+    "leetcodeNumber": 820,
+    "descriptionSourceUrl": "https://leetcode.com/problems/short-encoding-of-words/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= words.length <= 2000",
+      "1 <= words[i].length <= 7",
+      "words[i] contains lowercase English letters"
+    ],
+    "examples": [
+      {
+        "input": "words = [\"time\",\"me\",\"bell\"]",
+        "output": "10",
+        "explanation": null
+      },
+      {
+        "input": "words = [\"t\"]",
+        "output": "2",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def minimumLengthEncoding(self, words: List[str]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minimumLengthEncoding(String[] words) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var minimumLengthEncoding = function(words) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minimumLengthEncoding(vector<string>& words) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the shortest hash-delimited reference string whose delimiter-ending suffixes cover every given word.",
+    "description": "Given 1 to 2000 lowercase English words, each containing 1 to 7 letters, return the minimum length of a reference string delimited by `#` such that every input word occurs as a complete suffix immediately before some delimiter."
+  },
+  "approaches": [
+    {
+      "id": "reverse-trie-leaves",
+      "name": "Reverse Trie Leaves",
+      "pattern": "Trie",
+      "summary": "Insert every word from last character to first into a trie, then sum the depth plus one delimiter for each terminal node that has no children. Time: Time is O(S), where S is the total number of input characters, because each character is inserted once. Space: Space is O(S) because the trie can contain one node per input character.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A word needs no separate entry when it is a suffix of another word.",
+        "Suffixes share characters when the words are examined from right to left.",
+        "After reversed words are grouped, only words ending at leaf nodes contribute their length plus one `#`."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Coverage depends on whole-word suffixes.",
+          "Words contain only short lowercase strings.",
+          "Several words may share one encoded ending."
+        ]
+      }
+    },
+    {
+      "id": "remove-proper-suffixes",
+      "name": "Remove Covered Suffixes",
+      "pattern": "Hash Set",
+      "summary": "Keep the distinct words in a set, remove every proper suffix of each word, and add one delimiter to the length of every remaining word. Time: Time is O(SL), where S is the total number of characters and L is the maximum word length, because generating suffix strings may copy up to L characters per suffix. Space: Space is O(S) for the distinct words and temporary suffix strings.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Duplicate words never require additional reference text.",
+        "Any word that is a proper suffix of another word is already covered by that longer entry.",
+        "The remaining words must each contribute their full length and one `#`."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Only complete suffix relationships affect the answer.",
+          "Duplicate entries do not change the minimum.",
+          "The maximum word length is just 7."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "implement-trie-prefix-tree",
+        "title": "Implement Trie (Prefix Tree)",
+        "difficulty": "Medium",
+        "reason": "A reversed trie turns suffix sharing into prefix sharing."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/short-encoding-of-words/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

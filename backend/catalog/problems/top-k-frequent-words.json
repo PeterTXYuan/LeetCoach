@@ -1,0 +1,108 @@
+{
+  "slug": "top-k-frequent-words",
+  "spec": {
+    "title": "Top K Frequent Words",
+    "difficulty": "Medium",
+    "leetcodeNumber": 692,
+    "descriptionSourceUrl": "https://leetcode.com/problems/top-k-frequent-words/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= words.length <= 500",
+      "1 <= words[i].length <= 10",
+      "words[i] contains lowercase English letters",
+      "1 <= k <= number of distinct words"
+    ],
+    "examples": [
+      {
+        "input": "words = [\"i\",\"love\",\"leetcode\",\"i\",\"love\",\"coding\"], k = 2",
+        "output": "[\"i\",\"love\"]",
+        "explanation": null
+      },
+      {
+        "input": "words = [\"the\",\"day\",\"is\",\"sunny\",\"the\",\"the\",\"the\",\"sunny\",\"is\",\"is\"], k = 4",
+        "output": "[\"the\",\"is\",\"sunny\",\"day\"]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def topKFrequent(self, words: List[str], k: int) -> List[str]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<String> topKFrequent(String[] words, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var topKFrequent = function(words, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<string> topKFrequent(vector<string>& words, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the k distinct words that rank highest by frequency and then by lexicographic order.",
+    "description": "Given an array of lowercase English words, return the k most frequent distinct words. Order the result by decreasing frequency, and order words with equal frequencies lexicographically ascending. The optional follow-up asks for O(n log k) time and O(n) space. The input contains 1 to 500 words, each word has 1 to 10 lowercase English letters, and k is between 1 and the number of distinct words."
+  },
+  "approaches": [
+    {
+      "id": "frequency-map-bounded-heap",
+      "name": "Frequency Map and Bounded Heap",
+      "pattern": "Top K with Heap",
+      "summary": "Count every word, keep only the best k distinct words in a heap whose root is the worst retained candidate, then order those k words by the required ranking. Time: The time complexity is O(n + u log k + k log k), which meets the O(n log k) target because u, the number of distinct words, is at most n. Space: The space complexity is O(u + k), or O(n), for the frequency map, heap, and output ordering.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "First determine each distinct word's frequency.",
+        "A word ranks higher when it is more frequent, or when tied, lexicographically smaller.",
+        "Only k candidates must remain after all distinct words have been considered.",
+        "Finally, arrange the retained words from highest to lowest rank."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The result asks for only the top k distinct items.",
+          "Each item has a primary rank and a tie-breaking rank.",
+          "The follow-up explicitly targets a logarithmic dependence on k."
+        ]
+      }
+    },
+    {
+      "id": "frequency-map-full-sort",
+      "name": "Frequency Map and Full Sort",
+      "pattern": "Counting and Sorting",
+      "summary": "Count every distinct word, sort all distinct words by decreasing frequency and lexicographically ascending ties, and return the first k. Time: The time complexity is O(n + u log u) because counting scans all n words and sorting compares the u distinct words. Space: The space complexity is O(u), excluding sorting implementation details, because frequencies and the distinct-word list are stored.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Count how often each word occurs.",
+        "Treat frequency as the primary ordering key and the word itself as the tie-breaker.",
+        "Sort the distinct words using that combined ranking.",
+        "Take the first k entries from the ordered list."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The required output order is fully specified.",
+          "The input size is small enough for sorting all distinct words.",
+          "Frequency counting turns repeated values into one ranked entry each."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "top-k-frequent-elements",
+        "title": "Top K Frequent Elements",
+        "difficulty": "Medium",
+        "reason": "Add lexicographic tie-breaking to a familiar top-k frequency task."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/top-k-frequent-words/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

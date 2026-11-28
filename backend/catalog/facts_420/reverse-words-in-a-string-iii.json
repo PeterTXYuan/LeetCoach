@@ -1,0 +1,57 @@
+{
+  "slug": "reverse-words-in-a-string-iii",
+  "spec": {
+    "title": "Reverse Words in a String III",
+    "difficulty": "Easy",
+    "leetcodeNumber": 557,
+    "taskFacts": [
+      "Reverse the characters within every word while preserving word order and the single spaces between words."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/reverse-words-in-a-string-iii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 5 * 10^4",
+      "s contains printable ASCII characters",
+      "s has no leading or trailing spaces",
+      "s contains at least one word",
+      "words are separated by exactly one space"
+    ],
+    "examples": [
+      {
+        "input": "s = \"Let's take LeetCode contest\"",
+        "output": "\"s'teL ekat edoCteeL tsetnoc\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"Mr Ding\"",
+        "output": "\"rM gniD\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def reverseWords(self, s: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String reverseWords(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var reverseWords = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string reverseWords(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/reverse-words-in-a-string-iii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

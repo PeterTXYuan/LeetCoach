@@ -1,0 +1,110 @@
+{
+  "slug": "keys-and-rooms",
+  "spec": {
+    "title": "Keys and Rooms",
+    "difficulty": "Medium",
+    "leetcodeNumber": 841,
+    "descriptionSourceUrl": "https://leetcode.com/problems/keys-and-rooms/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == rooms.length",
+      "2 <= n <= 1000",
+      "0 <= rooms[i].length <= 1000",
+      "1 <= total number of keys <= 3000",
+      "0 <= key < n",
+      "keys within each room are distinct"
+    ],
+    "examples": [
+      {
+        "input": "rooms = [[1],[2],[3],[]]",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "rooms = [[1,3],[3,0,1],[2],[0]]",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def canVisitAllRooms(self, rooms: List[List[int]]) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean canVisitAllRooms(List<List<Integer>> rooms) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var canVisitAllRooms = function(rooms) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool canVisitAllRooms(vector<vector<int>>& rooms) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether keys collected from room 0 allow every room to be entered.",
+    "description": "There are n numbered rooms from 0 to n - 1, and rooms[i] contains the distinct keys found in room i. Starting in room 0, whenever a room is entered, collect all of its keys; each key is a valid room number and allows that room to be entered. Return whether every room can eventually be entered. Here, n equals rooms.length, 2 <= n <= 1000, each room contains at most 1000 keys, and the total number of keys is between 1 and 3000."
+  },
+  "approaches": [
+    {
+      "id": "iterative-graph-traversal",
+      "name": "Iterative Graph Traversal",
+      "pattern": "Graph Reachability",
+      "summary": "Treat rooms as vertices and keys as directed edges, then explore from room 0 while marking each newly reachable room. Time: Time complexity is O(n + K) because every room and each of the K keys is processed at most once. Space: Space complexity is O(n) for the visited set and traversal stack.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A key creates a path from the current room to another room.",
+        "Only rooms reachable from room 0 can contribute more keys.",
+        "Track visited rooms so each room is explored once.",
+        "Every room is enterable exactly when the visited count reaches n."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks whether all locations are reachable from one starting location.",
+          "Keys describe directed connections between rooms.",
+          "Repeated keys to already visited rooms should not affect reachability."
+        ]
+      }
+    },
+    {
+      "id": "recursive-depth-first-search",
+      "name": "Recursive Depth-First Search",
+      "pattern": "Graph Reachability",
+      "summary": "Recursively visit every unvisited room whose key is found, beginning with room 0, and then check whether all rooms were reached. Time: Time complexity is O(n + K) because the search visits every reachable room once and examines each of the K keys once. Space: Space complexity is O(n) for the visited set and a recursion stack that can contain up to n rooms.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "View each room as a node and each contained key as an outgoing edge.",
+        "Begin the search at room 0 because no other room is initially available.",
+        "Recursively follow keys only when their rooms have not been visited.",
+        "After the search, verify that every room was marked visited."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Reachability starts from a single fixed room.",
+          "Discovering one room may reveal access to additional rooms.",
+          "A visited set prevents cycles from causing repeated searches."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "clone-graph",
+        "title": "Clone Graph",
+        "difficulty": "Medium",
+        "reason": "Both are graph reachability traversals over implicit adjacency."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/keys-and-rooms/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

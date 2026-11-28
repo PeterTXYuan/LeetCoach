@@ -1,0 +1,107 @@
+{
+  "slug": "max-number-of-k-sum-pairs",
+  "spec": {
+    "title": "Max Number of K-Sum Pairs",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1679,
+    "descriptionSourceUrl": "https://leetcode.com/problems/max-number-of-k-sum-pairs/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 10^5",
+      "1 <= nums[i] <= 10^9",
+      "1 <= k <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,2,3,4], k = 5",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "nums = [3,1,3,4,3], k = 6",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxOperations(self, nums: List[int], k: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxOperations(int[] nums, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maxOperations = function(nums, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxOperations(vector<int>& nums, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the greatest number of disjoint pairs whose elements sum to k.",
+    "description": "Given an integer array nums and an integer k, repeatedly choose and remove two remaining elements whose sum is k, then return the maximum number of such removals. Each element can be used at most once. The limits are 1 <= nums.length <= 10^5, 1 <= nums[i] <= 10^9, and 1 <= k <= 10^9."
+  },
+  "approaches": [
+    {
+      "id": "complement-frequency-map",
+      "name": "Complement Frequency Map",
+      "pattern": "Hashing",
+      "summary": "Scan the array while tracking unmatched values; pair a number immediately when its complement has already been seen, otherwise save it for a future match. Time: The expected time complexity is O(n) because each number requires constant-time hash-map operations. Space: The space complexity is O(n) because the map may store every number when no pairs exist.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A valid removal needs two unused values x and k - x.",
+        "When a number arrives, check whether an unmatched complement is available.",
+        "If so, consume that complement and count one pair; otherwise keep the current number unmatched.",
+        "Every counted pair uses two distinct elements, so the final count is maximal."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The goal is to form disjoint pairs.",
+          "Each pair must satisfy a fixed target sum.",
+          "The input size favors a linear-time solution."
+        ]
+      }
+    },
+    {
+      "id": "sort-and-two-pointers",
+      "name": "Sort and Two Pointers",
+      "pattern": "Two Pointers",
+      "summary": "Sort the numbers, compare the smallest and largest remaining values, and move pointers according to whether their sum is below, above, or equal to k. Time: The time complexity is O(n log n) because sorting dominates the linear pointer scan. Space: The auxiliary space complexity is O(log n) for the sorting recursion stack, assuming an in-place comparison sort.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "After sorting, the smallest and largest unused values bound the possible pair sums.",
+        "If their sum is too small, the smallest value cannot pair with any available value.",
+        "If their sum is too large, the largest value cannot pair with any available value.",
+        "When the sum equals k, use both values and count one pair."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Only pairs matter, so ordered values can be compared from both ends.",
+          "Each element may participate in at most one removal.",
+          "A fixed target sum supports monotonic pointer movement after sorting."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "two-sum",
+        "title": "Two Sum",
+        "difficulty": "Easy",
+        "reason": "Extend target-sum matching to the maximum number of disjoint pairs."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/max-number-of-k-sum-pairs/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

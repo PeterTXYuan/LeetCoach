@@ -1,0 +1,72 @@
+{
+  "slug": "minimum-number-of-days-to-make-m-bouquets",
+  "spec": {
+    "title": "Minimum Number of Days to Make m Bouquets",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1482,
+    "taskFacts": [
+      "Return the earliest day when m disjoint bouquets can each be made from k adjacent flowers that have bloomed by that day.",
+      "Each flower may be used once; return -1 when there are too few flowers."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n == bloomDay.length <= 10^5",
+      "1 <= bloomDay[i] <= 10^9",
+      "1 <= m <= 10^6",
+      "1 <= k <= n"
+    ],
+    "examples": [
+      {
+        "input": "bloomDay = [1,10,3,10,2], m = 3, k = 1",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "bloomDay = [1,10,3,10,2], m = 3, k = 2",
+        "output": "-1",
+        "explanation": null
+      },
+      {
+        "input": "bloomDay = [7,7,7,7,12,7,7], m = 2, k = 3",
+        "output": "12",
+        "explanation": null
+      },
+      {
+        "input": "bloomDay = [1000000000,1000000000], m = 1, k = 1",
+        "output": "1000000000",
+        "explanation": null
+      },
+      {
+        "input": "bloomDay = [1,10,2,9,3,8,4,7,5,6], m = 4, k = 2",
+        "output": "9",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def minDays(self, bloomDay: List[int], m: int, k: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minDays(int[] bloomDay, int m, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var minDays = function(bloomDay, m, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minDays(vector<int>& bloomDay, int m, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

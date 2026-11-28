@@ -1,0 +1,60 @@
+{
+  "slug": "making-a-large-island",
+  "spec": {
+    "title": "Making A Large Island",
+    "difficulty": "Hard",
+    "leetcodeNumber": 827,
+    "taskFacts": [
+      "In an n by n binary grid with four-directional connectivity, change at most one zero to one and return the largest possible island area."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/making-a-large-island/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == grid.length == grid[i].length",
+      "1 <= n <= 500",
+      "grid[i][j] is 0 or 1"
+    ],
+    "examples": [
+      {
+        "input": "grid = [[1,0],[0,1]]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[1,1],[1,0]]",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[1,1],[1,1]]",
+        "output": "4",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def largestIsland(self, grid: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int largestIsland(int[][] grid) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var largestIsland = function(grid) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int largestIsland(vector<vector<int>>& grid) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/making-a-large-island/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

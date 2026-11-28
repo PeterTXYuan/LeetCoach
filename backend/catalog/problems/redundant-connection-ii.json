@@ -1,0 +1,86 @@
+{
+  "slug": "redundant-connection-ii",
+  "spec": {
+    "title": "Redundant Connection II",
+    "difficulty": "Hard",
+    "leetcodeNumber": 685,
+    "descriptionSourceUrl": "https://leetcode.com/problems/redundant-connection-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == edges.length",
+      "3 <= n <= 1000",
+      "edges[i].length == 2",
+      "1 <= u_i, v_i <= n"
+    ],
+    "examples": [
+      {
+        "input": "edges = [[1,2],[1,3],[2,3]]",
+        "output": "[2,3]",
+        "explanation": null
+      },
+      {
+        "input": "edges = [[1,2],[2,3],[3,4],[4,1],[1,5]]",
+        "output": "[4,1]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findRedundantDirectedConnection(self, edges: List[List[int]]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] findRedundantDirectedConnection(int[][] edges) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findRedundantDirectedConnection = function(edges) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> findRedundantDirectedConnection(vector<vector<int>>& edges) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the latest extra directed edge whose removal makes the graph a rooted tree.",
+    "description": "The graph has labels 1 through n and was formed by adding one directed edge to a rooted directed tree. Return an edge whose removal restores a rooted tree; if several edges are valid, return the one that appears last in the input. Here n equals edges.length, 3 <= n <= 1000, every edge contains two labels, and each label is between 1 and n."
+  },
+  "approaches": [
+    {
+      "id": "two-parent-check-and-union-find",
+      "name": "Two-Parent Check and Union-Find",
+      "pattern": "Union Find",
+      "summary": "First identify whether a node has two incoming edges, then use union-find while provisionally ignoring the later such edge; a detected cycle determines whether to remove the cycle edge, the earlier parent edge, or the ignored later edge. Time: The time complexity is O(n α(n)) because each of the n edges causes only constant work and union-find operations. Space: The space complexity is O(n) for parent tracking and the union-find structure.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A valid rooted tree gives every node except the root exactly one parent and contains no directed cycle.",
+        "The extra edge therefore creates either a cycle, a node with two parents, or both conditions together.",
+        "When two incoming edges exist, temporarily exclude the later one and check whether the remaining edges still contain a cycle.",
+        "Use the cycle result to choose the unique required edge while preserving the last-in-input tie rule."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The graph differs from a tree by exactly one edge.",
+          "A node may have two incoming edges.",
+          "Cycles and parent conflicts are the only structural failures."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "redundant-connection",
+        "title": "Redundant Connection",
+        "difficulty": "Medium",
+        "reason": "Add edge direction and possible two-parent conflicts to cycle detection."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/redundant-connection-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

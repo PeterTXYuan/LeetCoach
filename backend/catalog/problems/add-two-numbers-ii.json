@@ -1,0 +1,112 @@
+{
+  "slug": "add-two-numbers-ii",
+  "spec": {
+    "title": "Add Two Numbers II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 445,
+    "descriptionSourceUrl": "https://leetcode.com/problems/add-two-numbers-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= length of each list <= 100",
+      "0 <= Node.val <= 9",
+      "input numbers have no leading zeros except the number zero"
+    ],
+    "examples": [
+      {
+        "input": "l1 = [7,2,4,3], l2 = [5,6,4]",
+        "output": "[7,8,0,7]",
+        "explanation": null
+      },
+      {
+        "input": "l1 = [2,4,3], l2 = [5,6,4]",
+        "output": "[8,0,7]",
+        "explanation": null
+      },
+      {
+        "input": "l1 = [0], l2 = [0]",
+        "output": "[0]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def addTwoNumbers(self, l1: Optional['ListNode'], l2: Optional['ListNode']) -> Optional['ListNode']:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public ListNode addTwoNumbers(ListNode l1, ListNode l2) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var addTwoNumbers = function(l1, l2) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    ListNode* addTwoNumbers(ListNode* l1, ListNode* l2) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Add two forward-order numbers represented by nonempty linked lists and return their sum as a forward-order list.",
+    "description": "Each nonempty linked list represents a nonnegative integer, with one digit per node and the most-significant digit first. Each list has 1 to 100 nodes, and every node value is between 0 and 9. Inputs have no leading zeros unless the represented number is zero. Return the sum in the same most-significant-digit-first linked-list form. For the optional follow-up, do not reverse either input list."
+  },
+  "approaches": [
+    {
+      "id": "digit-stacks",
+      "name": "Digit Stacks",
+      "pattern": "stack",
+      "summary": "Push each list's digits onto a stack, add from the least-significant end with a carry, and prepend every resulting digit to the answer. Time: Time is O(m + n) because every digit in both lists is processed once. Space: Space is O(m + n) for the two stacks and the returned list.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Addition must begin with the least-significant digits, but those digits appear at the ends of the lists.",
+        "Stacks expose the digits in the required right-to-left order without changing either input.",
+        "Add the top digits and the carry, then place each new result digit at the front.",
+        "Continue until both stacks and the final carry are exhausted."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Digits are stored most-significant first.",
+          "Addition naturally proceeds from right to left.",
+          "The follow-up rules out reversing the inputs."
+        ]
+      }
+    },
+    {
+      "id": "aligned-recursion",
+      "name": "Length-Aligned Recursion",
+      "pattern": "recursion",
+      "summary": "Align the lists by length, recurse to the tails, add corresponding digits while carrying toward the front, and prepend a final carry if needed. Time: Time is O(m + n) because the length scans and recursive addition visit each node only a constant number of times. Space: Auxiliary space is O(max(m, n)) for the recursion stack, excluding the returned list.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Find the length difference so digits with equal place values can be paired.",
+        "Treat unmatched leading digits of the longer list as positions without a digit from the shorter list.",
+        "Recurse toward the least-significant end before computing any sums.",
+        "Return the carry toward the front and add a new leading node if a carry remains."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The inputs are singly linked and ordered from high place value to low.",
+          "Carry information must travel opposite the list direction.",
+          "The list lengths may differ."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "add-two-numbers",
+        "title": "Add Two Numbers",
+        "difficulty": "Medium",
+        "reason": "Compare addition when linked-list digits use the opposite order."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/add-two-numbers-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

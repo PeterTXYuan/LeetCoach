@@ -1,0 +1,101 @@
+{
+  "slug": "minimum-number-of-days-to-make-m-bouquets",
+  "spec": {
+    "title": "Minimum Number of Days to Make m Bouquets",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1482,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n == bloomDay.length <= 10^5",
+      "1 <= bloomDay[i] <= 10^9",
+      "1 <= m <= 10^6",
+      "1 <= k <= n"
+    ],
+    "examples": [
+      {
+        "input": "bloomDay = [1,10,3,10,2], m = 3, k = 1",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "bloomDay = [1,10,3,10,2], m = 3, k = 2",
+        "output": "-1",
+        "explanation": null
+      },
+      {
+        "input": "bloomDay = [7,7,7,7,12,7,7], m = 2, k = 3",
+        "output": "12",
+        "explanation": null
+      },
+      {
+        "input": "bloomDay = [1000000000,1000000000], m = 1, k = 1",
+        "output": "1000000000",
+        "explanation": null
+      },
+      {
+        "input": "bloomDay = [1,10,2,9,3,8,4,7,5,6], m = 4, k = 2",
+        "output": "9",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def minDays(self, bloomDay: List[int], m: int, k: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minDays(int[] bloomDay, int m, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var minDays = function(bloomDay, m, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minDays(vector<int>& bloomDay, int m, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the earliest day on which enough adjacent, non-overlapping groups of bloomed flowers can form all required bouquets.",
+    "description": "Given bloomDay, return the earliest day when exactly the available flowers can support at least m disjoint bouquets, each containing k adjacent flowers that have bloomed by that day. A flower can belong to at most one bouquet. Return -1 if the n flowers are insufficient to supply m groups of k flowers."
+  },
+  "approaches": [
+    {
+      "id": "binary-search-on-day",
+      "name": "Binary Search on the Day",
+      "pattern": "Binary Search on Answer",
+      "summary": "Binary-search the possible day range, and for each candidate day scan the flowers to count how many disjoint groups of k consecutive bloomed flowers can be formed. Time: The time complexity is O(n log R), where R is the range of bloom days, because each binary-search step performs one O(n) scan. Space: The space complexity is O(1) because the scan and binary search use only a few counters.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "First check whether m groups of k flowers would require more than n flowers; if so, return -1.",
+        "For a chosen day, treat flowers blooming by that day as available and count consecutive available flowers.",
+        "Whenever a run reaches k flowers, form one bouquet and restart the run so no flower is reused.",
+        "Feasibility never changes from true back to false as the day increases, so binary search for the first feasible day."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for the earliest value satisfying a condition.",
+          "A candidate day can be checked with a single linear scan.",
+          "More flowers become available as the chosen day increases."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "koko-eating-bananas",
+        "title": "Koko Eating Bananas",
+        "difficulty": "Medium",
+        "reason": "Both binary-search the smallest feasible numeric answer."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

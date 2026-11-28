@@ -1,0 +1,104 @@
+{
+  "slug": "sum-of-left-leaves",
+  "spec": {
+    "title": "Sum of Left Leaves",
+    "difficulty": "Easy",
+    "leetcodeNumber": 404,
+    "descriptionSourceUrl": "https://leetcode.com/problems/sum-of-left-leaves/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= number of nodes <= 1000",
+      "-1000 <= Node.val <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "root = [3,9,20,null,null,15,7]",
+        "output": "24",
+        "explanation": "The left leaves have values 9 and 15."
+      },
+      {
+        "input": "root = [1]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def sumOfLeftLeaves(self, root: Optional['TreeNode']) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int sumOfLeftLeaves(TreeNode root) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var sumOfLeftLeaves = function(root) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int sumOfLeftLeaves(TreeNode* root) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Compute the total value of every leaf that is a left child in a binary tree.",
+    "description": "Given a binary tree with 1 to 1000 nodes and node values from -1000 to 1000, return the sum of all leaf nodes that are left children; the root is not a left child."
+  },
+  "approaches": [
+    {
+      "id": "depth-first-search",
+      "name": "Depth-First Search",
+      "pattern": "Tree Traversal",
+      "summary": "Traverse the tree recursively, adding a node’s value when it is the left child of its parent and has no children. Time: Time complexity is O(n) because every node is visited once. Space: Space complexity is O(h) for the recursion stack, where h is the tree height.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A qualifying node must be both a leaf and a left child.",
+        "While visiting a parent, check whether its left child is a leaf.",
+        "Add each qualifying value and continue through both subtrees."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The input is a binary tree.",
+          "The answer depends on each node’s relationship to its parent.",
+          "Every subtree may contain qualifying leaves."
+        ]
+      }
+    },
+    {
+      "id": "breadth-first-search",
+      "name": "Breadth-First Search",
+      "pattern": "Tree Traversal",
+      "summary": "Process nodes level by level with a queue, adding the value of each left child that has no children. Time: Time complexity is O(n) because every node is processed once. Space: Space complexity is O(w) because the queue stores up to the tree’s maximum width w.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Start with the root in a queue.",
+        "For each node, test whether its left child is a leaf and add it if so.",
+        "Enqueue existing children to inspect the rest of the tree."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The tree can be explored level by level.",
+          "Only left children that are leaves contribute.",
+          "All nodes may need examination."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "binary-tree-paths",
+        "title": "Binary Tree Paths",
+        "difficulty": "Easy",
+        "reason": "Practice carrying parent-to-child context through a tree."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/sum-of-left-leaves/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

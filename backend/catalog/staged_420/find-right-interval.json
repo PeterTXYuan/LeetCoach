@@ -1,0 +1,91 @@
+{
+  "slug": "find-right-interval",
+  "spec": {
+    "title": "Find Right Interval",
+    "difficulty": "Medium",
+    "leetcodeNumber": 436,
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-right-interval/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= intervals.length <= 2 * 10^4",
+      "intervals[i].length == 2",
+      "-10^6 <= start_i <= end_i <= 10^6",
+      "all start_i values are distinct"
+    ],
+    "examples": [
+      {
+        "input": "intervals = [[1,2]]",
+        "output": "[-1]",
+        "explanation": null
+      },
+      {
+        "input": "intervals = [[3,4],[2,3],[1,2]]",
+        "output": "[-1,0,1]",
+        "explanation": null
+      },
+      {
+        "input": "intervals = [[1,4],[2,3],[3,4]]",
+        "output": "[-1,2,-1]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findRightInterval(self, intervals: List[List[int]]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] findRightInterval(int[][] intervals) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findRightInterval = function(intervals) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> findRightInterval(vector<vector<int>>& intervals) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "For every interval, return the original index with the least start not below that interval’s end, or -1 when no such interval exists.",
+    "description": "Given intervals [start, end] with distinct starts, determine for each interval the original index of the interval whose start is the smallest value greater than or equal to the current end. Return -1 if no qualifying start exists. The selected interval may be the current interval itself."
+  },
+  "approaches": [
+    {
+      "id": "sorted-starts-binary-search",
+      "name": "Sorted Starts with Binary Search",
+      "pattern": "Sort the distinct starts while retaining their original indices, then binary-search for each interval end.",
+      "summary": "Store each start with its original index, sort these pairs by start, and use lower-bound binary search to find the first start at least as large as each end. Time: Time complexity is O(n log n) because sorting costs O(n log n) and n binary searches each cost O(log n). Space: Space complexity is O(n) for the sorted start-index pairs and the result.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Each answer depends only on finding a start value that meets a lower bound set by the current end.",
+        "Sorting the distinct starts places every possible answer in increasing order.",
+        "For each end, binary search finds the first qualifying start, which is necessarily the smallest one.",
+        "Use the stored original index for a match, or -1 if the search passes all starts."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The desired start is the smallest value meeting a threshold.",
+          "All starts are distinct, so a qualifying start maps to one index.",
+          "Repeated lower-bound queries suggest sorting and binary search."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "insert-interval",
+        "title": "Insert Interval",
+        "difficulty": "Medium",
+        "reason": "Practice sorting and querying interval boundaries."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-right-interval/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

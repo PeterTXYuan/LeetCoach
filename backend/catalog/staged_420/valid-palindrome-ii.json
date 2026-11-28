@@ -1,0 +1,89 @@
+{
+  "slug": "valid-palindrome-ii",
+  "spec": {
+    "title": "Valid Palindrome II",
+    "difficulty": "Easy",
+    "leetcodeNumber": 680,
+    "descriptionSourceUrl": "https://leetcode.com/problems/valid-palindrome-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 10^5",
+      "s contains only lowercase English letters"
+    ],
+    "examples": [
+      {
+        "input": "s = \"aba\"",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "s = \"abca\"",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "s = \"abc\"",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def validPalindrome(self, s: str) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean validPalindrome(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var validPalindrome = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool validPalindrome(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether deleting at most one character from a lowercase string can make it a palindrome.",
+    "description": "Given a lowercase English string of length 1 to 100,000, return whether it is already a palindrome or can become one after deleting no more than one character."
+  },
+  "approaches": [
+    {
+      "id": "two-pointers-skip-one",
+      "name": "Two Pointers with One Deletion",
+      "pattern": "Two Pointers",
+      "summary": "Scan inward from both ends; at the first mismatch, check whether skipping either mismatched character leaves a palindromic range. Time: The time complexity is O(n) because the scan and at most two remaining-range checks examine the string linearly. Space: The space complexity is O(1) because only pointer indices are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Compare characters from the two ends and move inward while they match.",
+        "If every pair matches, no deletion is needed.",
+        "At the first mismatch, the single deletion must remove either the left character or the right character.",
+        "Accept if at least one resulting inner range is a palindrome."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The target property is symmetry around the string's center.",
+          "Only one deletion is allowed, so the first mismatch creates just two possibilities.",
+          "The large input size favors a linear scan."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-palindrome",
+        "title": "Valid Palindrome",
+        "difficulty": "Easy",
+        "reason": "Extend the two-pointer palindrome check with one permitted deletion."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/valid-palindrome-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

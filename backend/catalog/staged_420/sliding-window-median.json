@@ -1,0 +1,102 @@
+{
+  "slug": "sliding-window-median",
+  "spec": {
+    "title": "Sliding Window Median",
+    "difficulty": "Hard",
+    "leetcodeNumber": 480,
+    "descriptionSourceUrl": "https://leetcode.com/problems/sliding-window-median/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= k <= nums.length <= 10^5",
+      "-2^31 <= nums[i] <= 2^31 - 1",
+      "answers within 10^-5 of the exact median are accepted"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,3,-1,-3,5,3,6,7], k = 3",
+        "output": "[1.00000,-1.00000,-1.00000,3.00000,5.00000,6.00000]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def medianSlidingWindow(self, nums: List[int], k: int) -> List[float]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public double[] medianSlidingWindow(int[] nums, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var medianSlidingWindow = function(nums, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<double> medianSlidingWindow(vector<int>& nums, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Compute the median of every length-k window as it moves across the nonempty array.",
+    "description": "Given a nonempty array nums and an integer k with 1 <= k <= nums.length, return the median of each consecutive length-k window as it advances one position at a time. For odd k, the median is the middle value after sorting the window; for even k, it is the average of the two middle values. Answers within 10^-5 of the exact median are accepted."
+  },
+  "approaches": [
+    {
+      "id": "two-heaps-lazy-deletion",
+      "name": "Two Heaps with Lazy Deletion",
+      "pattern": "two-heaps",
+      "summary": "Maintain the lower half in a max-heap and the upper half in a min-heap, postponing removal of expired values until they reach a heap top; rebalance the heaps so their top values determine each median. Time: The time complexity is O(n log k) because each value is inserted, removed, and rebalanced through heaps containing O(k) active values. Space: The space complexity is O(k) for the heaps and delayed-removal bookkeeping.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Only one value enters and one value leaves when the window moves, so reuse the previous window's state.",
+        "Split the current values into a lower half and an upper half whose boundary contains the median.",
+        "Keep the two halves balanced after adding the incoming value and marking the outgoing value for removal.",
+        "Read one boundary value for odd k or average both boundary values for even k."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The median is needed repeatedly for overlapping windows.",
+          "Each shift changes only two window memberships.",
+          "Fast access to the middle value or values is central."
+        ]
+      }
+    },
+    {
+      "id": "sorted-window",
+      "name": "Maintain a Sorted Window",
+      "pattern": "ordered-multiset",
+      "summary": "Keep the current window in sorted order, remove the outgoing value, insert the incoming value at its sorted position, and read the middle element or elements. Time: The time complexity is O(nk) because inserting into and removing from an array-backed sorted window can shift O(k) values per window. Space: The space complexity is O(k) for the sorted window.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Sort the first window so its median is directly accessible.",
+        "When the window advances, remove one occurrence of the value that leaves.",
+        "Insert the new value while preserving sorted order.",
+        "Take the center value for odd k or average the two center values for even k."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Every answer comes from a fixed-size consecutive window.",
+          "Sorted order makes the median positions explicit.",
+          "Consecutive windows differ by one removed and one added value."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "find-median-from-data-stream",
+        "title": "Find Median from Data Stream",
+        "difficulty": "Hard",
+        "reason": "Both maintain a dynamic median while values change."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/sliding-window-median/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "slug": "find-largest-value-in-each-tree-row",
+  "spec": {
+    "title": "Find Largest Value in Each Tree Row",
+    "difficulty": "Medium",
+    "leetcodeNumber": 515,
+    "taskFacts": [
+      "Return the largest node value at each depth of a binary tree."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-largest-value-in-each-tree-row/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= number of nodes <= 10^4",
+      "-2^31 <= Node.val <= 2^31 - 1"
+    ],
+    "examples": [
+      {
+        "input": "root = [1,3,2,5,3,null,9]",
+        "output": "[1,3,9]",
+        "explanation": null
+      },
+      {
+        "input": "root = [1,2,3]",
+        "output": "[1,3]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def largestValues(self, root: Optional['TreeNode']) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<Integer> largestValues(TreeNode root) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var largestValues = function(root) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> largestValues(TreeNode* root) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-largest-value-in-each-tree-row/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

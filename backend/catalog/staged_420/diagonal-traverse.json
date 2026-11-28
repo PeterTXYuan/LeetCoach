@@ -1,0 +1,109 @@
+{
+  "slug": "diagonal-traverse",
+  "spec": {
+    "title": "Diagonal Traverse",
+    "difficulty": "Medium",
+    "leetcodeNumber": 498,
+    "descriptionSourceUrl": "https://leetcode.com/problems/diagonal-traverse/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "m == mat.length",
+      "n == mat[i].length",
+      "1 <= m, n <= 10^4",
+      "1 <= m * n <= 10^4",
+      "-10^5 <= mat[i][j] <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "mat = [[1,2,3],[4,5,6],[7,8,9]]",
+        "output": "[1,2,4,7,5,3,6,8,9]",
+        "explanation": null
+      },
+      {
+        "input": "mat = [[1,2],[3,4]]",
+        "output": "[1,2,3,4]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findDiagonalOrder(self, mat: List[List[int]]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] findDiagonalOrder(int[][] mat) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findDiagonalOrder = function(mat) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> findDiagonalOrder(vector<vector<int>>& mat) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Return all matrix values while alternating direction across diagonals beginning at the top-left cell.",
+    "description": "Given an m × n matrix, return every element exactly once in diagonal order, starting at the top-left and alternating between up-right and down-left after each diagonal. The matrix has m rows of equal length n, where 1 ≤ m, n ≤ 10^4, 1 ≤ m × n ≤ 10^4, and each value is between -10^5 and 10^5."
+  },
+  "approaches": [
+    {
+      "id": "simulate-direction-and-boundaries",
+      "name": "Simulate Direction and Boundaries",
+      "pattern": "Matrix Simulation",
+      "summary": "Walk one cell at a time in the current diagonal direction, switching direction and choosing the next valid boundary cell whenever the next move leaves the matrix. Time: The time complexity is O(mn) because each matrix element is visited once. Space: The auxiliary space complexity is O(1) because only the current position and direction are stored, excluding the output array.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Begin at the top-left cell and record its value.",
+        "Move up-right or down-left while the next cell remains inside the matrix.",
+        "At an edge, move to the correct adjacent row or column and reverse direction.",
+        "Continue until all m × n values have been recorded."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The output follows a fixed path through a matrix.",
+          "Movement alternates between two diagonal directions.",
+          "Crossing a boundary determines the next starting cell."
+        ]
+      }
+    },
+    {
+      "id": "enumerate-diagonals-by-sum",
+      "name": "Enumerate Diagonals by Coordinate Sum",
+      "pattern": "Diagonal Grouping",
+      "summary": "Process diagonals by increasing row-plus-column sum, traversing each diagonal in the direction determined by its parity. Time: The time complexity is O(mn) because every cell belongs to exactly one processed diagonal. Space: The auxiliary space complexity is O(1) because diagonal cells can be written directly to the output using only index variables.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Notice that every cell on one diagonal has the same row-plus-column sum.",
+        "Process those sums from 0 through m + n - 2.",
+        "Choose the diagonal's starting boundary and traverse it in the direction set by the sum's parity.",
+        "Append each visited value directly to the result."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Cells on the same diagonal share a coordinate sum.",
+          "Diagonals are visited in increasing coordinate-sum order.",
+          "Traversal direction alternates for consecutive diagonals."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "spiral-matrix",
+        "title": "Spiral Matrix",
+        "difficulty": "Medium",
+        "reason": "Both require careful matrix-direction simulation."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/diagonal-traverse/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

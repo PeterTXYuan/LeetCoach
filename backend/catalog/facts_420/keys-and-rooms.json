@@ -1,0 +1,58 @@
+{
+  "slug": "keys-and-rooms",
+  "spec": {
+    "title": "Keys and Rooms",
+    "difficulty": "Medium",
+    "leetcodeNumber": 841,
+    "taskFacts": [
+      "Starting in room 0, collect all keys found in entered rooms and return whether every numbered room can be entered."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/keys-and-rooms/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == rooms.length",
+      "2 <= n <= 1000",
+      "0 <= rooms[i].length <= 1000",
+      "1 <= total number of keys <= 3000",
+      "0 <= key < n",
+      "keys within each room are distinct"
+    ],
+    "examples": [
+      {
+        "input": "rooms = [[1],[2],[3],[]]",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "rooms = [[1,3],[3,0,1],[2],[0]]",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def canVisitAllRooms(self, rooms: List[List[int]]) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean canVisitAllRooms(List<List<Integer>> rooms) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var canVisitAllRooms = function(rooms) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool canVisitAllRooms(vector<vector<int>>& rooms) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/keys-and-rooms/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

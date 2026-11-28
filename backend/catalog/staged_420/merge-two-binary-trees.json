@@ -1,0 +1,106 @@
+{
+  "slug": "merge-two-binary-trees",
+  "spec": {
+    "title": "Merge Two Binary Trees",
+    "difficulty": "Easy",
+    "leetcodeNumber": 617,
+    "descriptionSourceUrl": "https://leetcode.com/problems/merge-two-binary-trees/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= number of nodes in each tree <= 2000",
+      "-10^4 <= Node.val <= 10^4"
+    ],
+    "examples": [
+      {
+        "input": "root1 = [1,3,2,5], root2 = [2,1,3,null,4,null,7]",
+        "output": "[3,4,5,5,4,null,7]",
+        "explanation": null
+      },
+      {
+        "input": "root1 = [1], root2 = [1,2]",
+        "output": "[2,2]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def mergeTrees(self, root1: Optional['TreeNode'], root2: Optional['TreeNode']) -> Optional['TreeNode']:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public TreeNode mergeTrees(TreeNode root1, TreeNode root2) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var mergeTrees = function(root1, root2) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    TreeNode* mergeTrees(TreeNode* root1, TreeNode* root2) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Merge two binary trees by combining values at matching positions and preserving positions present in only one tree.",
+    "description": "Overlay two binary trees starting at their roots. At each position, add the node values when both trees contain a node; when exactly one tree contains a node, use that node's value and descendants at the corresponding positions. If both positions are null, the merged position is null. Either input tree may contain from 0 to 2000 nodes, and each node value is between -10^4 and 10^4. Return the root of the merged tree."
+  },
+  "approaches": [
+    {
+      "id": "recursive-depth-first-merge",
+      "name": "Recursive Depth-First Merge",
+      "pattern": "Tree recursion",
+      "summary": "Recursively build each merged node from the two current positions, summing values when both exist and continuing with their corresponding left and right children. Time: Time is O(n1 + n2) because every node across both input trees is processed at most once. Space: Space is O(n1 + n2) for the output tree plus O(h) for the recursion stack, where h is the greatest input-tree height.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Treat the roots as the first pair of matching positions.",
+        "If both positions are null, there is no merged node to create.",
+        "Otherwise, use the sum of the available values for the current merged node.",
+        "Apply the same reasoning to the matching left children and matching right children."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The result is defined independently at corresponding tree positions.",
+          "Left and right subtrees follow the same rule as the roots.",
+          "Null positions provide a natural recursion base case."
+        ]
+      }
+    },
+    {
+      "id": "iterative-breadth-first-merge",
+      "name": "Iterative Breadth-First Merge",
+      "pattern": "Breadth-first traversal",
+      "summary": "Use a queue of paired input positions and their output node, creating merged children level by level from each corresponding child pair. Time: Time is O(n1 + n2) because each node in the two input trees enters one merge operation at most once. Space: Space is O(n1 + n2) for the output tree and O(w) auxiliary queue space, where w is the maximum number of pending merged positions.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Create the merged root from the values available at the two input roots.",
+        "Store the input pair and its merged node in a queue.",
+        "For each pair, form a left child when either left position exists and do the same for the right child.",
+        "Continue until no paired positions remain to process."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The merge can be performed one tree level at a time.",
+          "Each output node depends only on one pair of input positions.",
+          "A queue avoids recursion on potentially deep trees."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "same-tree",
+        "title": "Same Tree",
+        "difficulty": "Easy",
+        "reason": "Practice synchronized traversal of two tree positions."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/merge-two-binary-trees/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

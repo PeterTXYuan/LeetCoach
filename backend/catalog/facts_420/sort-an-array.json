@@ -1,0 +1,54 @@
+{
+  "slug": "sort-an-array",
+  "spec": {
+    "title": "Sort an Array",
+    "difficulty": "Medium",
+    "leetcodeNumber": 912,
+    "taskFacts": [
+      "Return the integers in ascending order without calling a built-in sorting function."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/sort-an-array/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": "The solution must run in O(n log n) time without a built-in sorting function.",
+    "spaceComplexityInstruction": "Use as little auxiliary space as practical.",
+    "constraints": [
+      "1 <= nums.length <= 5 * 10^4",
+      "-5 * 10^4 <= nums[i] <= 5 * 10^4"
+    ],
+    "examples": [
+      {
+        "input": "nums = [5,2,3,1]",
+        "output": "[1,2,3,5]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [5,1,1,2,0,0]",
+        "output": "[0,0,1,1,2,5]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def sortArray(self, nums: List[int]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] sortArray(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var sortArray = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> sortArray(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/sort-an-array/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

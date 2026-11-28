@@ -1,0 +1,106 @@
+{
+  "slug": "n-ary-tree-preorder-traversal",
+  "spec": {
+    "title": "N-ary Tree Preorder Traversal",
+    "difficulty": "Easy",
+    "leetcodeNumber": 589,
+    "descriptionSourceUrl": "https://leetcode.com/problems/n-ary-tree-preorder-traversal/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= number of nodes <= 10^4",
+      "0 <= Node.val <= 10^4",
+      "tree height <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "root = [1,null,3,2,4,null,5,6]",
+        "output": "[1,3,5,6,2,4]",
+        "explanation": null
+      },
+      {
+        "input": "root = [1,null,2,3,4,5,null,null,6,7,null,8,null,9,10,null,null,11,null,12,null,13,null,null,14]",
+        "output": "[1,2,3,6,7,11,14,4,8,12,5,9,13,10]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def preorder(self, root: Optional['Node']) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<Integer> preorder(Node root) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var preorder = function(root) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> preorder(Node* root) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Return every value in an N-ary tree using root-first, left-to-right preorder.",
+    "description": "Given an N-ary tree, return its node values in preorder: visit each node before its children, and visit children from left to right. The tree may be empty. It contains at most 10^4 nodes, each value is between 0 and 10^4, and its height is at most 1000. The optional follow-up asks for an iterative traversal."
+  },
+  "approaches": [
+    {
+      "id": "iterative-stack",
+      "name": "Iterative Stack",
+      "pattern": "Preorder traversal with an explicit stack",
+      "summary": "Push the root, then repeatedly visit the top node and push its children from right to left so they are processed from left to right. Time: The time complexity is O(n) because each of the n nodes is pushed, removed, and visited once. Space: The space complexity is O(n) because the explicit stack can hold up to O(n) nodes.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Preorder records a node before exploring any of its children.",
+        "A stack provides the next node to visit without recursion.",
+        "Because a stack reverses insertion order, add children from right to left.",
+        "Return an empty list when the root is absent."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The required order is root before descendants.",
+          "Sibling order must remain left to right.",
+          "The follow-up explicitly requests an iterative solution."
+        ]
+      }
+    },
+    {
+      "id": "recursive-depth-first-search",
+      "name": "Recursive Depth-First Search",
+      "pattern": "Recursive preorder traversal",
+      "summary": "Visit the current node, append its value, and recursively traverse each child from left to right. Time: The time complexity is O(n) because each of the n nodes is visited once. Space: The space complexity is O(h) for the recursion stack, where h is the tree height and can be O(n).",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Handle an absent node without adding a value.",
+        "Record the current node before exploring its children.",
+        "Recurse through the children in their given left-to-right order."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The traversal is naturally defined in terms of each node's children.",
+          "Preorder means processing the current node first.",
+          "Tree height determines recursive call depth."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "binary-tree-preorder-traversal",
+        "title": "Binary Tree Preorder Traversal",
+        "difficulty": "Easy",
+        "reason": "Compare preorder traversal when each node may have many children."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/n-ary-tree-preorder-traversal/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

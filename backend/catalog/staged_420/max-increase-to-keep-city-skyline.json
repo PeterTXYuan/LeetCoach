@@ -1,0 +1,85 @@
+{
+  "slug": "max-increase-to-keep-city-skyline",
+  "spec": {
+    "title": "Max Increase to Keep City Skyline",
+    "difficulty": "Medium",
+    "leetcodeNumber": 807,
+    "descriptionSourceUrl": "https://leetcode.com/problems/max-increase-to-keep-city-skyline/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == grid.length == grid[r].length",
+      "2 <= n <= 50",
+      "0 <= grid[r][c] <= 100"
+    ],
+    "examples": [
+      {
+        "input": "grid = [[3,0,8,4],[2,4,5,7],[9,2,6,3],[0,3,1,0]]",
+        "output": "35",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[0,0,0],[0,0,0],[0,0,0]]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxIncreaseKeepingSkyline(self, grid: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxIncreaseKeepingSkyline(int[][] grid) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maxIncreaseKeepingSkyline = function(grid) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxIncreaseKeepingSkyline(vector<vector<int>>& grid) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the largest total increase in nonnegative building heights that preserves every row and column maximum.",
+    "description": "Given an n × n grid of nonnegative building heights, any building may be increased, but the maximum height visible in each row and each column must remain unchanged. Return the maximum possible sum of all height increases. Here, n equals the number of rows and every row length, 2 ≤ n ≤ 50, and each height is between 0 and 100 inclusive."
+  },
+  "approaches": [
+    {
+      "id": "row-column-maxima",
+      "name": "Row and Column Maxima",
+      "pattern": "Precomputation",
+      "summary": "Precompute each row maximum and column maximum, then raise every building to the smaller of its row and column limits and sum the increases. Time: The time complexity is O(n²) because every grid cell is examined a constant number of times. Space: The space complexity is O(n) for the row-maximum and column-maximum arrays.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Preserving the skyline means each original row maximum and column maximum must stay unchanged.",
+        "A building cannot exceed either the maximum of its row or the maximum of its column.",
+        "Its greatest allowed height is therefore the smaller of those two maxima.",
+        "Add the difference between that allowed height and the original height for every cell."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The restrictions are defined independently by rows and columns.",
+          "Each cell is bounded by two intersecting maxima.",
+          "The goal asks for the sum of all independent increases."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "container-with-most-water",
+        "title": "Container With Most Water",
+        "difficulty": "Medium",
+        "reason": "Both reason about limits imposed by surrounding maximum heights."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/max-increase-to-keep-city-skyline/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

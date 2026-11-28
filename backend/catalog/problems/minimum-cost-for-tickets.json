@@ -1,0 +1,109 @@
+{
+  "slug": "minimum-cost-for-tickets",
+  "spec": {
+    "title": "Minimum Cost For Tickets",
+    "difficulty": "Medium",
+    "leetcodeNumber": 983,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-cost-for-tickets/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= days.length <= 365",
+      "1 <= days[i] <= 365",
+      "days is strictly increasing",
+      "costs.length == 3",
+      "1 <= costs[i] <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "days = [1,4,6,7,8,20], costs = [2,7,15]",
+        "output": "11",
+        "explanation": null
+      },
+      {
+        "input": "days = [1,2,3,4,5,6,7,8,9,10,30,31], costs = [2,7,15]",
+        "output": "17",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def mincostTickets(self, days: List[int], costs: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int mincostTickets(int[] days, int[] costs) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var mincostTickets = function(days, costs) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int mincostTickets(vector<int>& days, vector<int>& costs) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the least expensive combination of passes that covers every travel day.",
+    "description": "Given a strictly increasing array of travel days and three pass costs, return the minimum cost needed to cover every travel day using one-day, seven-day, or thirty-day passes. A pass purchased on day d covers every day from d through d + duration - 1, inclusive. There are between 1 and 365 travel days, each day is between 1 and 365, costs contains exactly three values, and each cost is between 1 and 1000."
+  },
+  "approaches": [
+    {
+      "id": "bottom-up-travel-day-dp",
+      "name": "Bottom-Up Travel-Day Dynamic Programming",
+      "pattern": "Dynamic Programming",
+      "summary": "Process travel days from right to left, trying each pass at the current uncovered day and combining its cost with the optimal cost after its coverage ends. Time: Time complexity is O(n) because three forward pointers advance across the n travel days without moving backward. Space: Space complexity is O(n) for the array of optimal costs at travel-day indices.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Define the state as the minimum cost required from one travel-day index onward.",
+        "At the first uncovered travel day, consider buying each of the three pass durations.",
+        "For each choice, locate the first travel day beyond that pass's inclusive coverage.",
+        "Add the pass cost to the saved answer for the remaining travel days and keep the minimum."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each purchase covers a consecutive interval of days.",
+          "Only listed travel days must be covered.",
+          "The best choice depends on the first day still uncovered."
+        ]
+      }
+    },
+    {
+      "id": "top-down-memoized-travel-index",
+      "name": "Top-Down Memoization by Travel Index",
+      "pattern": "Dynamic Programming",
+      "summary": "Recursively choose a pass for the earliest uncovered travel day and memoize the minimum cost for every travel-day index. Time: Time complexity is O(n log n) because each of the n memoized states performs three binary searches for the next uncovered travel day. Space: Space complexity is O(n) for the memo table and recursion stack.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Represent a subproblem by the index of the earliest travel day not yet covered.",
+        "Try each available pass starting on that travel day.",
+        "Skip to the first travel day outside the chosen pass's coverage interval.",
+        "Memoize the smallest total so repeated subproblems are solved once."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The same remaining suffix can arise from different pass choices.",
+          "Travel days are strictly increasing, enabling fast boundary searches.",
+          "Every decision leaves another suffix of travel days to cover."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "house-robber",
+        "title": "House Robber",
+        "difficulty": "Medium",
+        "reason": "Both choose among overlapping future states with dynamic programming."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-cost-for-tickets/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

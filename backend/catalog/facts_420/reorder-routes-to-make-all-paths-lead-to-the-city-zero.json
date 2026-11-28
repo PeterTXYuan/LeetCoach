@@ -1,0 +1,62 @@
+{
+  "slug": "reorder-routes-to-make-all-paths-lead-to-the-city-zero",
+  "spec": {
+    "title": "Reorder Routes to Make All Paths Lead to the City Zero",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1466,
+    "taskFacts": [
+      "The n cities form an undirected tree whose edges currently have directions. Return the minimum number of directions to reverse so every city can reach city 0."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/reorder-routes-to-make-all-paths-lead-to-the-city-zero/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= n <= 5 * 10^4",
+      "connections.length == n - 1",
+      "connections[i].length == 2",
+      "0 <= endpoints < n",
+      "the endpoints of each edge differ"
+    ],
+    "examples": [
+      {
+        "input": "n = 6, connections = [[0,1],[1,3],[2,3],[4,0],[4,5]]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "n = 5, connections = [[1,0],[1,2],[3,2],[3,4]]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "n = 3, connections = [[1,0],[2,0]]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def minReorder(self, n: int, connections: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minReorder(int n, int[][] connections) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var minReorder = function(n, connections) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minReorder(int n, vector<vector<int>>& connections) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/reorder-routes-to-make-all-paths-lead-to-the-city-zero/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

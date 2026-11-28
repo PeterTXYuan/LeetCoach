@@ -1,0 +1,111 @@
+{
+  "slug": "k-th-symbol-in-grammar",
+  "spec": {
+    "title": "K-th Symbol in Grammar",
+    "difficulty": "Medium",
+    "leetcodeNumber": 779,
+    "descriptionSourceUrl": "https://leetcode.com/problems/k-th-symbol-in-grammar/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 30",
+      "1 <= k <= 2^(n - 1)"
+    ],
+    "examples": [
+      {
+        "input": "n = 1, k = 1",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "n = 2, k = 1",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "n = 2, k = 2",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def kthGrammar(self, n: int, k: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int kthGrammar(int n, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var kthGrammar = function(n, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int kthGrammar(int n, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Return the one-indexed k-th symbol in row n of a recursively generated binary grammar.",
+    "description": "Start with row 1 containing 0. To form each subsequent row, replace every 0 with 01 and every 1 with 10, then return the one-indexed k-th symbol in row n. The inputs satisfy 1 <= n <= 30 and 1 <= k <= 2^(n - 1)."
+  },
+  "approaches": [
+    {
+      "id": "bit-parity",
+      "name": "Parity of Set Bits",
+      "pattern": "Bit Manipulation",
+      "summary": "The symbol equals the parity of the number of set bits in k - 1, so count those bits and return 0 for even parity or 1 for odd parity. Time: The time complexity is O(log k) because each binary digit of k - 1 is examined once. Space: The space complexity is O(1) because only a few counters are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Index the row from zero by considering position k - 1.",
+        "Each binary choice toward a right child flips the inherited symbol.",
+        "Right-child choices correspond to set bits in the binary form of k - 1.",
+        "Return whether the number of such flips is odd."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each symbol expands into two opposite symbols.",
+          "Only one position is needed, not the complete row.",
+          "The requested position can be viewed through binary choices."
+        ]
+      }
+    },
+    {
+      "id": "recursive-parent",
+      "name": "Trace the Parent Symbol",
+      "pattern": "Recursion",
+      "summary": "Recursively locate the parent at position (k + 1) / 2 in the preceding row, keeping its value for an odd position and flipping it for an even position. Time: The time complexity is O(n) because the recursion moves up exactly one row per call. Space: The space complexity is O(n) because the recursive call stack can contain one frame per row.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Every pair in a row comes from one symbol in the preceding row.",
+        "Positions 2p - 1 and 2p share the parent at position p.",
+        "The first child matches its parent, while the second child is its opposite.",
+        "Repeat until reaching the initial symbol 0."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Every row is defined entirely by the previous row.",
+          "A requested position has one direct parent position.",
+          "The replacement rules make sibling symbols opposites."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "counting-bits",
+        "title": "Counting Bits",
+        "difficulty": "Easy",
+        "reason": "Bit parity gives a compact view of the recursively generated row."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/k-th-symbol-in-grammar/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

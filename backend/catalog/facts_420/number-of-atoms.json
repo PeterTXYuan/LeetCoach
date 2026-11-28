@@ -1,0 +1,61 @@
+{
+  "slug": "number-of-atoms",
+  "spec": {
+    "title": "Number of Atoms",
+    "difficulty": "Hard",
+    "leetcodeNumber": 726,
+    "taskFacts": [
+      "Parse a valid chemical formula with element names, optional positive counts, concatenation, and nested parenthesized groups with optional multipliers.",
+      "Return atom names in lexicographic order, appending a count only when it exceeds one."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/number-of-atoms/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= formula.length <= 1000",
+      "formula contains English letters, digits, parentheses",
+      "formula is always valid"
+    ],
+    "examples": [
+      {
+        "input": "formula = \"H2O\"",
+        "output": "\"H2O\"",
+        "explanation": null
+      },
+      {
+        "input": "formula = \"Mg(OH)2\"",
+        "output": "\"H2MgO2\"",
+        "explanation": null
+      },
+      {
+        "input": "formula = \"K4(ON(SO3)2)2\"",
+        "output": "\"K4N2O14S4\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def countOfAtoms(self, formula: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String countOfAtoms(String formula) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var countOfAtoms = function(formula) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string countOfAtoms(string formula) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/number-of-atoms/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

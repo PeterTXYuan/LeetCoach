@@ -1,0 +1,55 @@
+{
+  "slug": "max-increase-to-keep-city-skyline",
+  "spec": {
+    "title": "Max Increase to Keep City Skyline",
+    "difficulty": "Medium",
+    "leetcodeNumber": 807,
+    "taskFacts": [
+      "Increase any nonnegative building heights without changing the maximum height visible along any row or column; return the maximum total increase."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/max-increase-to-keep-city-skyline/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == grid.length == grid[r].length",
+      "2 <= n <= 50",
+      "0 <= grid[r][c] <= 100"
+    ],
+    "examples": [
+      {
+        "input": "grid = [[3,0,8,4],[2,4,5,7],[9,2,6,3],[0,3,1,0]]",
+        "output": "35",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[0,0,0],[0,0,0],[0,0,0]]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxIncreaseKeepingSkyline(self, grid: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxIncreaseKeepingSkyline(int[][] grid) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maxIncreaseKeepingSkyline = function(grid) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxIncreaseKeepingSkyline(vector<vector<int>>& grid) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/max-increase-to-keep-city-skyline/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

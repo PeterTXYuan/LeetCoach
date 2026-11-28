@@ -1,0 +1,106 @@
+{
+  "slug": "minesweeper",
+  "spec": {
+    "title": "Minesweeper",
+    "difficulty": "Medium",
+    "leetcodeNumber": 529,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minesweeper/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= board rows, columns <= 50",
+      "board cells are M, E, B, or a digit from 1 through 8",
+      "click has two in-bounds coordinates",
+      "the clicked cell is M or E"
+    ],
+    "examples": [
+      {
+        "input": "board = [[\"E\",\"E\",\"E\",\"E\",\"E\"],[\"E\",\"E\",\"M\",\"E\",\"E\"],[\"E\",\"E\",\"E\",\"E\",\"E\"],[\"E\",\"E\",\"E\",\"E\",\"E\"]], click = [3,0]",
+        "output": "[[\"B\",\"1\",\"E\",\"1\",\"B\"],[\"B\",\"1\",\"M\",\"1\",\"B\"],[\"B\",\"1\",\"1\",\"1\",\"B\"],[\"B\",\"B\",\"B\",\"B\",\"B\"]]",
+        "explanation": null
+      },
+      {
+        "input": "board = [[\"B\",\"1\",\"E\",\"1\",\"B\"],[\"B\",\"1\",\"M\",\"1\",\"B\"],[\"B\",\"1\",\"1\",\"1\",\"B\"],[\"B\",\"B\",\"B\",\"B\",\"B\"]], click = [1,2]",
+        "output": "[[\"B\",\"1\",\"E\",\"1\",\"B\"],[\"B\",\"1\",\"X\",\"1\",\"B\"],[\"B\",\"1\",\"1\",\"1\",\"B\"],[\"B\",\"B\",\"B\",\"B\",\"B\"]]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def updateBoard(self, board: List[List[str]], click: List[int]) -> List[List[str]]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public char[][] updateBoard(char[][] board, int[] click) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var updateBoard = function(board, click) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<char>> updateBoard(vector<vector<char>>& board, vector<int>& click) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Reveal the clicked Minesweeper cell and any connected safe region required by the game rules.",
+    "description": "Given a board with 1 to 50 rows and columns and an in-bounds click on an unrevealed mine M or empty cell E, update the board. If the clicked cell is a mine, change it to X. Otherwise, show the number of adjacent mines when that number is positive; when it is zero, change the cell to B and reveal its unrevealed neighbors in all eight directions recursively. Board cells may be M, E, B, or a digit from 1 through 8."
+  },
+  "approaches": [
+    {
+      "id": "breadth-first-reveal",
+      "name": "Breadth-First Reveal",
+      "pattern": "Breadth-First Search",
+      "summary": "Handle a mine immediately; otherwise, explore reachable unrevealed cells with a queue, writing a mine count for boundary cells and B for cells whose neighbors must also be revealed. Time: Time is O(mn) because each of the m × n cells is processed at most once and checks at most eight neighbors. Space: Space is O(mn) because the queue can contain up to all board cells.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Separate the mine click from the empty-cell reveal case.",
+        "For an empty cell, count mines among its eight neighboring positions.",
+        "A positive count ends expansion at that cell, while a zero count reveals it as B and continues through neighboring E cells."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The board forms an eight-directional grid graph.",
+          "Zero-mine cells trigger a connected-region reveal.",
+          "Numbered cells act as boundaries of the revealed region."
+        ]
+      }
+    },
+    {
+      "id": "depth-first-reveal",
+      "name": "Depth-First Reveal",
+      "pattern": "Depth-First Search",
+      "summary": "Handle a mine immediately; otherwise, recursively reveal an unrevealed cell, stopping with its adjacent-mine count or marking it B and visiting all eight neighbors. Time: Time is O(mn) because every cell is revealed at most once and each reveal examines at most eight neighbors. Space: Space is O(mn) in the worst case because the recursion stack may contain a path through all board cells.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Treat the clicked mine as a direct one-cell update.",
+        "For each visited E cell, determine how many neighboring cells contain mines.",
+        "Write the count when it is positive; otherwise write B before recursively revealing adjacent E cells."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The reveal rule is naturally recursive.",
+          "Marking a cell changes it from E and prevents repeated visits.",
+          "Expansion stops wherever an adjacent mine count is nonzero."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "rotting-oranges",
+        "title": "Rotting Oranges",
+        "difficulty": "Medium",
+        "reason": "Both expand through a grid from an initial frontier."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minesweeper/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "slug": "bus-routes",
+  "spec": {
+    "title": "Bus Routes",
+    "difficulty": "Hard",
+    "leetcodeNumber": 815,
+    "descriptionSourceUrl": "https://leetcode.com/problems/bus-routes/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= routes.length <= 500",
+      "1 <= routes[i].length <= 10^5",
+      "stops within a route are distinct",
+      "total listed stops <= 10^5",
+      "0 <= stop, source, target < 10^6"
+    ],
+    "examples": [
+      {
+        "input": "routes = [[1,2,7],[3,6,7]], source = 1, target = 6",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "routes = [[7,12],[4,5,15],[6],[15,19],[9,12,13]], source = 15, target = 12",
+        "output": "-1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def numBusesToDestination(self, routes: List[List[int]], source: int, target: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int numBusesToDestination(int[][] routes, int source, int target) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var numBusesToDestination = function(routes, source, target) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int numBusesToDestination(vector<vector<int>>& routes, int source, int target) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the minimum number of buses needed to travel from the source stop to the target stop.",
+    "description": "Each route represents one bus that repeatedly cycles through its listed stops, and every stop within a route is distinct. You begin at source before boarding any bus and may transfer between buses at shared stops. Return the fewest buses required to reach target, or -1 when no journey exists. There are 1 to 500 routes, each route contains 1 to 10^5 stops, and the total number of listed stops is at most 10^5. Every stop, including source and target, is an integer from 0 through 999999."
+  },
+  "approaches": [
+    {
+      "id": "stop-indexed-bfs",
+      "name": "Stop-Indexed Breadth-First Search",
+      "pattern": "Breadth-first search on implicit connections",
+      "summary": "Build a mapping from each stop to its buses, then perform breadth-first search by bus count while processing every reached bus and stop at most once. Time: The time complexity is O(S + R), where S is the total number of listed stops and R is the number of routes, because the index is built once and each bus and listed stop is processed at most once. Space: The space complexity is O(S + R) for the stop-to-bus index, visited sets, and breadth-first search queue.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Treat taking one new bus as one level of a breadth-first search.",
+        "Use shared stops to discover which buses can be boarded after reaching a stop.",
+        "Mark buses and stops as processed so large routes are not scanned repeatedly.",
+        "The first search level that reaches target gives the minimum number of buses."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for a minimum number of equal-cost boardings.",
+          "Routes connect indirectly whenever they share a stop.",
+          "The total number of listed stops supports indexing all stop memberships."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "word-ladder",
+        "title": "Word Ladder",
+        "difficulty": "Hard",
+        "reason": "Both find the fewest transitions through an implicit graph."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/bus-routes/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

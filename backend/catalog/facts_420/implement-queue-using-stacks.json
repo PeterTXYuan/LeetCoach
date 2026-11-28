@@ -1,0 +1,51 @@
+{
+  "slug": "implement-queue-using-stacks",
+  "spec": {
+    "title": "Implement Queue using Stacks",
+    "difficulty": "Easy",
+    "leetcodeNumber": 232,
+    "taskFacts": [
+      "Implement a FIFO queue with push, pop, peek, and empty using only standard stack operations.",
+      "All pop and peek calls are valid; the optional follow-up asks for amortized O(1) operations."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/implement-queue-using-stacks/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= x <= 9",
+      "At most 100 calls are made to push, pop, peek, and empty",
+      "pop and peek are called only when the queue is nonempty"
+    ],
+    "examples": [
+      {
+        "input": "[\"MyQueue\",\"push\",\"push\",\"peek\",\"pop\",\"empty\"], [[],[1],[2],[],[],[]]",
+        "output": "[null,null,null,1,1,false]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "class MyQueue:\n    def __init__(self):\n        pass\n\n    def push(self, x: int) -> None:\n        pass\n\n    def pop(self) -> int:\n        pass\n\n    def peek(self) -> int:\n        pass\n\n    def empty(self) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass MyQueue {\n    public MyQueue() {}\n    public void push(int x) {}\n    public int pop() { throw new UnsupportedOperationException(); }\n    public int peek() { throw new UnsupportedOperationException(); }\n    public boolean empty() { throw new UnsupportedOperationException(); }\n}",
+      "javascript": "var MyQueue = function() {};\nMyQueue.prototype.push = function(x) {};\nMyQueue.prototype.pop = function() {};\nMyQueue.prototype.peek = function() {};\nMyQueue.prototype.empty = function() {};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass MyQueue {\npublic:\n    MyQueue() {}\n    void push(int x) {}\n    int pop() { throw runtime_error(\"not implemented\"); }\n    int peek() { throw runtime_error(\"not implemented\"); }\n    bool empty() { throw runtime_error(\"not implemented\"); }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/implement-queue-using-stacks/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

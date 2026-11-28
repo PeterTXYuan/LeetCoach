@@ -1,0 +1,110 @@
+{
+  "slug": "best-time-to-buy-and-sell-stock-ii",
+  "spec": {
+    "title": "Best Time to Buy and Sell Stock II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 122,
+    "descriptionSourceUrl": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= prices.length <= 3 * 10^4",
+      "0 <= prices[i] <= 10^4"
+    ],
+    "examples": [
+      {
+        "input": "prices = [7,1,5,3,6,4]",
+        "output": "7",
+        "explanation": null
+      },
+      {
+        "input": "prices = [1,2,3,4,5]",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "prices = [7,6,4,3,1]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxProfit(self, prices: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxProfit(int[] prices) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maxProfit = function(prices) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxProfit(vector<int>& prices) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the maximum profit obtainable from repeated stock trades across the given price sequence.",
+    "description": "Given an array of daily stock prices, maximize total profit using any number of buy-and-sell transactions. You may hold at most one share at a time, and you may sell and buy on the same day."
+  },
+  "approaches": [
+    {
+      "id": "sum-positive-differences",
+      "name": "Greedy Positive Differences",
+      "pattern": "Greedy",
+      "summary": "Add every positive increase between consecutive days, which captures the profit of each upward price movement without overlapping holdings. Time: Time complexity is O(n) because the prices are scanned once. Space: Space complexity is O(1) because only the accumulated profit is stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Any multi-day price increase can be split into consecutive daily gains without changing its total profit.",
+        "A price decrease should not contribute because skipping it preserves more profit.",
+        "Sum each positive difference between neighboring prices."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Any number of transactions is allowed.",
+          "Only one share can be held at a time.",
+          "Profit can be collected from every upward movement."
+        ]
+      }
+    },
+    {
+      "id": "two-state-dynamic-programming",
+      "name": "Two-State Dynamic Programming",
+      "pattern": "Dynamic Programming",
+      "summary": "Track the best profit after each day in two states: holding one share or holding none. Time: Time complexity is O(n) because both states are updated once per price. Space: Space complexity is O(1) because only the previous holding and non-holding values are needed.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "After each day, the account either holds one share or holds no share.",
+        "The holding state comes from continuing to hold or buying at the current price.",
+        "The non-holding state comes from staying out of the market or selling at the current price.",
+        "The final answer is the non-holding profit after the last day."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each day offers buy, sell, or wait choices.",
+          "The one-share limit creates two natural states.",
+          "Only the previous day's best states affect the next day."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "best-time-to-buy-and-sell-stock",
+        "title": "Best Time to Buy and Sell Stock",
+        "difficulty": "Easy",
+        "reason": "Compare unlimited transactions with the single-transaction baseline."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "slug": "two-city-scheduling",
+  "spec": {
+    "title": "Two City Scheduling",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1029,
+    "descriptionSourceUrl": "https://leetcode.com/problems/two-city-scheduling/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 * n == costs.length",
+      "2 <= costs.length <= 100",
+      "costs.length is even",
+      "1 <= aCost_i, bCost_i <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "costs = [[10,20],[30,200],[400,50],[30,20]]",
+        "output": "110",
+        "explanation": null
+      },
+      {
+        "input": "costs = [[259,770],[448,54],[926,667],[184,139],[840,118],[577,469]]",
+        "output": "1859",
+        "explanation": null
+      },
+      {
+        "input": "costs = [[515,563],[451,713],[537,709],[343,819],[855,779],[457,60],[650,359],[631,42]]",
+        "output": "3086",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def twoCitySchedCost(self, costs: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int twoCitySchedCost(int[][] costs) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var twoCitySchedCost = function(costs) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int twoCitySchedCost(vector<vector<int>>& costs) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Assign every candidate to one of two cities, with equal group sizes, at minimum total airfare.",
+    "description": "Given an even-length costs array representing 2n candidates, where each pair [aCost_i, bCost_i] gives one candidate's airfare to cities A and B, send exactly n candidates to each city and minimize the total cost. The input satisfies 2 * n == costs.length, 2 <= costs.length <= 100, and 1 <= aCost_i, bCost_i <= 1000."
+  },
+  "approaches": [
+    {
+      "id": "greedy-cost-difference",
+      "name": "Greedy by Cost Difference",
+      "pattern": "Greedy sorting",
+      "summary": "Sort candidates by the difference between their costs for cities A and B, then send the first n to A and the remaining n to B. Time: Time complexity is O(n log n) because sorting the 2n candidates dominates the work. Space: Space complexity is O(n) when storing a sorted copy of all candidates.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Exactly half of the candidates must go to each city.",
+        "For each candidate, compare how much more expensive city A is than city B.",
+        "Ordering these differences reveals who benefits most from each city.",
+        "Choose city A for one half of the ordering and city B for the other half."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Every item has exactly two possible costs.",
+          "Both groups must have the same fixed size.",
+          "Only the relative cost difference affects which assignment is preferable."
+        ]
+      }
+    },
+    {
+      "id": "dynamic-programming-assignment-counts",
+      "name": "Dynamic Programming by Assignment Counts",
+      "pattern": "Dynamic programming",
+      "summary": "Process candidates one at a time while tracking the minimum cost for each feasible number sent to city A, with the city B count determined by how many candidates have been processed. Time: Time complexity is O(n²) because 2n candidates are processed across at most n city-A counts. Space: Space complexity is O(n) because a rolling array stores one minimum cost for each possible city-A count.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "A valid final assignment sends exactly n candidates to city A and n to city B.",
+        "After processing some candidates, the number sent to one city determines the number sent to the other.",
+        "Record the cheapest cost for every feasible city-A count.",
+        "For each new candidate, consider paying either airfare while keeping both counts within n."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task has a fixed quota for each of two choices.",
+          "Each candidate contributes one of two independent costs.",
+          "The constraints permit a state based on processed candidates and assignment count."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "assign-cookies",
+        "title": "Assign Cookies",
+        "difficulty": "Easy",
+        "reason": "Both use sorting to make globally constrained greedy assignments."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/two-city-scheduling/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

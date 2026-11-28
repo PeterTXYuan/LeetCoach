@@ -1,0 +1,50 @@
+{
+  "slug": "design-circular-deque",
+  "spec": {
+    "title": "Design Circular Deque",
+    "difficulty": "Medium",
+    "leetcodeNumber": 641,
+    "taskFacts": [
+      "Implement a fixed-capacity double-ended queue with insertion and deletion at both ends, front/rear accessors returning -1 when empty, and empty/full predicates."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/design-circular-deque/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= k <= 1000",
+      "0 <= value <= 1000",
+      "At most 2000 calls are made to the public methods"
+    ],
+    "examples": [
+      {
+        "input": "[\"MyCircularDeque\",\"insertLast\",\"insertLast\",\"insertFront\",\"insertFront\",\"getRear\",\"isFull\",\"deleteLast\",\"insertFront\",\"getFront\"], [[3],[1],[2],[3],[4],[],[],[],[4],[]]",
+        "output": "[null,true,true,true,false,2,true,true,true,4]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "class MyCircularDeque:\n    def __init__(self, k: int):\n        pass\n    def insertFront(self, value: int) -> bool:\n        pass\n    def insertLast(self, value: int) -> bool:\n        pass\n    def deleteFront(self) -> bool:\n        pass\n    def deleteLast(self) -> bool:\n        pass\n    def getFront(self) -> int:\n        pass\n    def getRear(self) -> int:\n        pass\n    def isEmpty(self) -> bool:\n        pass\n    def isFull(self) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass MyCircularDeque {\n    public MyCircularDeque(int k) {}\n    public boolean insertFront(int value) { throw new UnsupportedOperationException(); }\n    public boolean insertLast(int value) { throw new UnsupportedOperationException(); }\n    public boolean deleteFront() { throw new UnsupportedOperationException(); }\n    public boolean deleteLast() { throw new UnsupportedOperationException(); }\n    public int getFront() { throw new UnsupportedOperationException(); }\n    public int getRear() { throw new UnsupportedOperationException(); }\n    public boolean isEmpty() { throw new UnsupportedOperationException(); }\n    public boolean isFull() { throw new UnsupportedOperationException(); }\n}",
+      "javascript": "var MyCircularDeque = function(k) {};\nMyCircularDeque.prototype.insertFront = function(value) {};\nMyCircularDeque.prototype.insertLast = function(value) {};\nMyCircularDeque.prototype.deleteFront = function() {};\nMyCircularDeque.prototype.deleteLast = function() {};\nMyCircularDeque.prototype.getFront = function() {};\nMyCircularDeque.prototype.getRear = function() {};\nMyCircularDeque.prototype.isEmpty = function() {};\nMyCircularDeque.prototype.isFull = function() {};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass MyCircularDeque {\npublic:\n    MyCircularDeque(int k) {}\n    bool insertFront(int value) { throw runtime_error(\"not implemented\"); }\n    bool insertLast(int value) { throw runtime_error(\"not implemented\"); }\n    bool deleteFront() { throw runtime_error(\"not implemented\"); }\n    bool deleteLast() { throw runtime_error(\"not implemented\"); }\n    int getFront() { throw runtime_error(\"not implemented\"); }\n    int getRear() { throw runtime_error(\"not implemented\"); }\n    bool isEmpty() { throw runtime_error(\"not implemented\"); }\n    bool isFull() { throw runtime_error(\"not implemented\"); }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/design-circular-deque/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

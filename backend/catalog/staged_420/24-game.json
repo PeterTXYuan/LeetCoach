@@ -1,0 +1,105 @@
+{
+  "slug": "24-game",
+  "spec": {
+    "title": "24 Game",
+    "difficulty": "Hard",
+    "leetcodeNumber": 679,
+    "descriptionSourceUrl": "https://leetcode.com/problems/24-game/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "cards.length == 4",
+      "1 <= cards[i] <= 9"
+    ],
+    "examples": [
+      {
+        "input": "cards = [4,1,8,7]",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "cards = [1,2,1,2]",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def judgePoint24(self, cards: List[int]) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean judgePoint24(int[] cards) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var judgePoint24 = function(cards) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool judgePoint24(vector<int>& cards) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether four given card values can be combined to equal 24.",
+    "description": "Use every one of the four card values exactly once and decide whether binary addition, subtraction, multiplication, and real-number division, arranged with arbitrary parentheses, can produce 24; unary minus and digit concatenation are not allowed."
+  },
+  "approaches": [
+    {
+      "id": "pairwise-value-backtracking",
+      "name": "Pairwise Value Backtracking",
+      "pattern": "Backtracking",
+      "summary": "Repeatedly choose two current values, replace them with each possible result of a permitted binary operation, and accept if the final value is sufficiently close to 24. Time: Time is O(1) because the search explores a bounded number of combinations for exactly four cards. Space: Space is O(1) because the recursion depth and stored values are bounded by four cards.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Any fully parenthesized expression combines two smaller expressions at its final operation.",
+        "Represent each partial expression only by its numeric value.",
+        "Try every pair and every valid binary result, skipping division by zero.",
+        "When one value remains, compare it with 24 using a small tolerance for floating-point error."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Exactly four operands make exhaustive search practical.",
+          "Arbitrary parentheses suggest recursively combining subexpressions.",
+          "Real-number division calls for tolerant equality checks."
+        ]
+      }
+    },
+    {
+      "id": "permutations-operators-parentheses",
+      "name": "Enumerate Expression Structures",
+      "pattern": "Exhaustive Enumeration",
+      "summary": "Enumerate every card ordering, operator assignment, and binary parenthesization, then evaluate each resulting expression while rejecting division by zero. Time: Time is O(1) because four cards yield a fixed number of permutations, operator choices, and parenthesizations. Space: Space is O(1) because each fixed-size expression requires only bounded evaluation state.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "A legal expression is determined by an ordering of the four cards, three binary operators, and a full parenthesization.",
+        "Cover all operand orders because subtraction and division are not commutative.",
+        "Evaluate every valid structure and stop when a result is sufficiently close to 24."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The operand count is a tiny fixed constant.",
+          "Only four binary operators are available.",
+          "Arbitrary parentheses correspond to a small set of binary expression shapes."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "expression-add-operators",
+        "title": "Expression Add Operators",
+        "difficulty": "Hard",
+        "reason": "Both search arithmetic expressions over fixed operands."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/24-game/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

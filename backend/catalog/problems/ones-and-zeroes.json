@@ -1,0 +1,86 @@
+{
+  "slug": "ones-and-zeroes",
+  "spec": {
+    "title": "Ones and Zeroes",
+    "difficulty": "Medium",
+    "leetcodeNumber": 474,
+    "descriptionSourceUrl": "https://leetcode.com/problems/ones-and-zeroes/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= strs.length <= 600",
+      "1 <= strs[i].length <= 100",
+      "strs[i] contains only 0 and 1",
+      "1 <= m, n <= 100"
+    ],
+    "examples": [
+      {
+        "input": "strs = [\"10\",\"0001\",\"111001\",\"1\",\"0\"], m = 5, n = 3",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "strs = [\"10\",\"0\",\"1\"], m = 1, n = 1",
+        "output": "2",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findMaxForm(self, strs: List[str], m: int, n: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int findMaxForm(String[] strs, int m, int n) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findMaxForm = function(strs, m, n) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int findMaxForm(vector<string>& strs, int m, int n) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Choose as many binary strings as possible without exceeding the available zeros and ones.",
+    "description": "Given 1 to 600 binary strings, each containing only 0 and 1 and having length from 1 to 100, return the maximum number that can be selected while using at most m zeros and n ones in total, where 1 <= m, n <= 100."
+  },
+  "approaches": [
+    {
+      "id": "two-dimensional-knapsack",
+      "name": "Two-Dimensional 0/1 Knapsack",
+      "pattern": "Dynamic Programming",
+      "summary": "Count the zeros and ones in each string, then update a table of the best selection count for every pair of resource limits in descending order so each string is considered at most once. Time: The time complexity is O(C + k*m*n), where C is the total number of characters and k is the number of strings, due to counting characters and updating all resource states. Space: The space complexity is O(m*n) for the dynamic programming table.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Treat zeros and ones as two separate limited resources.",
+        "For each string, determine how many units of each resource it consumes.",
+        "Track the largest selection count possible for every zero and one budget.",
+        "Process budgets from large to small so the current string cannot be selected more than once."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each item has two resource costs.",
+          "Every string may be selected at most once.",
+          "The goal is to maximize a count under small bounded capacities."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "coin-change",
+        "title": "Coin Change",
+        "difficulty": "Medium",
+        "reason": "Practice resource-budget dynamic programming."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/ones-and-zeroes/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

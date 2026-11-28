@@ -1,0 +1,91 @@
+{
+  "slug": "nearest-exit-from-entrance-in-maze",
+  "spec": {
+    "title": "Nearest Exit from Entrance in Maze",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1926,
+    "descriptionSourceUrl": "https://leetcode.com/problems/nearest-exit-from-entrance-in-maze/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= maze rows, columns <= 100",
+      "maze cells are . or +",
+      "entrance has two in-bounds coordinates",
+      "entrance is an open cell"
+    ],
+    "examples": [
+      {
+        "input": "maze = [[\"+\",\"+\",\".\",\"+\"],[\".\",\".\",\".\",\"+\"],[\"+\",\"+\",\"+\",\".\"]], entrance = [1,2]",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "maze = [[\"+\",\"+\",\"+\"],[\".\",\".\",\".\"],[\"+\",\"+\",\"+\"]], entrance = [1,0]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "maze = [[\".\",\"+\"]], entrance = [0,0]",
+        "output": "-1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def nearestExit(self, maze: List[List[str]], entrance: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int nearestExit(char[][] maze, int[] entrance) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var nearestExit = function(maze, entrance) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int nearestExit(vector<vector<char>>& maze, vector<int>& entrance) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the minimum number of four-directional moves from the open entrance to any other open boundary cell, or return -1 if none is reachable.",
+    "description": "The maze contains open cells (`.`) and blocked cells (`+`). Starting at the given in-bounds open entrance, you may move to four-directionally adjacent open cells. Return the fewest steps needed to reach an open boundary cell different from the entrance. The entrance never counts as an exit, even when it lies on the boundary; return `-1` when no exit is reachable."
+  },
+  "approaches": [
+    {
+      "id": "breadth-first-search",
+      "name": "Breadth-First Search",
+      "pattern": "Unweighted shortest path in a grid",
+      "summary": "Explore reachable open cells level by level from the entrance and return the distance when a different boundary cell is first reached. Time: Time complexity is O(rows × columns) because each cell is processed at most once. Space: Space complexity is O(rows × columns) for the queue and visited tracking.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Treat each open cell as a node connected to its open four-directional neighbors.",
+        "Because every move costs one step, level-order exploration finds cells in increasing distance from the entrance.",
+        "Check whether each reached cell is on the boundary while explicitly excluding the entrance.",
+        "If the search ends without finding such a cell, return -1."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for the fewest moves.",
+          "All allowed moves have equal cost.",
+          "The maze forms an implicit grid graph."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "shortest-path-in-binary-matrix",
+        "title": "Shortest Path in Binary Matrix",
+        "difficulty": "Medium",
+        "reason": "Both use BFS for a minimum-step grid path."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/nearest-exit-from-entrance-in-maze/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

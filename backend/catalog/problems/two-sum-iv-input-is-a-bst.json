@@ -1,0 +1,108 @@
+{
+  "slug": "two-sum-iv-input-is-a-bst",
+  "spec": {
+    "title": "Two Sum IV - Input is a BST",
+    "difficulty": "Easy",
+    "leetcodeNumber": 653,
+    "descriptionSourceUrl": "https://leetcode.com/problems/two-sum-iv-input-is-a-bst/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= number of nodes <= 10^4",
+      "-10^4 <= Node.val <= 10^4",
+      "root is a valid binary search tree",
+      "-10^5 <= k <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "root = [5,3,6,2,4,null,7], k = 9",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "root = [5,3,6,2,4,null,7], k = 28",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findTarget(self, root: Optional['TreeNode'], k: int) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean findTarget(TreeNode root, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findTarget = function(root, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool findTarget(TreeNode* root, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether a valid binary search tree contains two distinct nodes whose values add up to the target.",
+    "description": "Given the root of a valid binary search tree and an integer k, return whether two distinct nodes have values whose sum is k. The tree contains between 1 and 10^4 nodes, each node value is between -10^4 and 10^4, and k is between -10^5 and 10^5."
+  },
+  "approaches": [
+    {
+      "id": "dfs-with-seen-values",
+      "name": "DFS with Seen Values",
+      "pattern": "Tree Traversal + Hash Set",
+      "summary": "Traverse the tree while storing visited values, and return true when the complement of the current value has already been seen. Time: The time complexity is O(n) because each of the n nodes is visited at most once. Space: The space complexity is O(n) for the stored values and the recursion stack, which can reach O(n) in a skewed tree.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "For a node value x, the needed partner is k - x.",
+        "Track values from nodes that have already been visited.",
+        "Check for the partner before storing x so that one node cannot pair with itself.",
+        "Return true on the first match; otherwise return false after the traversal finishes."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks whether any pair reaches a target sum.",
+          "The two values must come from distinct nodes.",
+          "A hash set supports fast complement checks."
+        ]
+      }
+    },
+    {
+      "id": "inorder-two-pointers",
+      "name": "Inorder Traversal with Two Pointers",
+      "pattern": "BST Inorder Traversal + Two Pointers",
+      "summary": "Collect the BST values in sorted order with an inorder traversal, then move two pointers inward according to how their sum compares with k. Time: The time complexity is O(n) because inorder traversal and the two-pointer scan each process at most n values. Space: The space complexity is O(n) for the sorted values plus an O(h) recursion stack, where h is the tree height.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "An inorder traversal of a binary search tree produces values in sorted order.",
+        "Start one pointer at the smallest value and one at the largest.",
+        "Move the left pointer right when the sum is too small, or the right pointer left when it is too large.",
+        "A match exists only while the pointers refer to different nodes."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The input is guaranteed to be a binary search tree.",
+          "Sorted values allow a two-pointer pair-sum search.",
+          "Distinct nodes correspond to two different positions in the traversal."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "two-sum",
+        "title": "Two Sum",
+        "difficulty": "Easy",
+        "reason": "Apply pair-sum reasoning to values stored in a tree."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/two-sum-iv-input-is-a-bst/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

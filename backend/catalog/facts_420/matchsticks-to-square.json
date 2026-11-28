@@ -1,0 +1,54 @@
+{
+  "slug": "matchsticks-to-square",
+  "spec": {
+    "title": "Matchsticks to Square",
+    "difficulty": "Medium",
+    "leetcodeNumber": 473,
+    "taskFacts": [
+      "Decide whether every matchstick can be used exactly once, without breaking any, to form the four equal sides of a square."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/matchsticks-to-square/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= matchsticks.length <= 15",
+      "1 <= matchsticks[i] <= 10^8"
+    ],
+    "examples": [
+      {
+        "input": "matchsticks = [1,1,2,2,2]",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "matchsticks = [3,3,3,3,4]",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def makesquare(self, matchsticks: List[int]) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean makesquare(int[] matchsticks) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var makesquare = function(matchsticks) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool makesquare(vector<int>& matchsticks) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/matchsticks-to-square/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

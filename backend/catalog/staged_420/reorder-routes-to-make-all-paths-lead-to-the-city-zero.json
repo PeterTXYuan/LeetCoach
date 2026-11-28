@@ -1,0 +1,91 @@
+{
+  "slug": "reorder-routes-to-make-all-paths-lead-to-the-city-zero",
+  "spec": {
+    "title": "Reorder Routes to Make All Paths Lead to the City Zero",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1466,
+    "descriptionSourceUrl": "https://leetcode.com/problems/reorder-routes-to-make-all-paths-lead-to-the-city-zero/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= n <= 5 * 10^4",
+      "connections.length == n - 1",
+      "connections[i].length == 2",
+      "0 <= endpoints < n",
+      "the endpoints of each edge differ"
+    ],
+    "examples": [
+      {
+        "input": "n = 6, connections = [[0,1],[1,3],[2,3],[4,0],[4,5]]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "n = 5, connections = [[1,0],[1,2],[3,2],[3,4]]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "n = 3, connections = [[1,0],[2,0]]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def minReorder(self, n: int, connections: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minReorder(int n, int[][] connections) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var minReorder = function(n, connections) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minReorder(int n, vector<vector<int>>& connections) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the fewest road reversals needed so every city in the tree can travel to city 0.",
+    "description": "There are n cities connected by n - 1 directed roads whose underlying undirected graph is a tree. Return the minimum number of road directions that must be reversed so every city has a path to city 0. The constraints are 2 <= n <= 5 * 10^4, connections.length == n - 1, every connection contains two endpoints in [0, n), and an edge never connects a city to itself."
+  },
+  "approaches": [
+    {
+      "id": "rooted-tree-traversal",
+      "name": "Rooted Tree Traversal",
+      "pattern": "Root the underlying tree at city 0 and count roads directed away from the root.",
+      "summary": "Store each road in both traversal directions, marking whether moving outward from city 0 follows the road's current direction, then traverse the tree once and count every marked road because each such road must be reversed. Time: The time complexity is O(n) because the traversal processes each of the n - 1 roads a constant number of times. Space: The space complexity is O(n) for the adjacency list, visited state, and traversal stack or queue.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Ignore road directions temporarily so the tree can be explored from city 0.",
+        "For each tree edge, determine whether its current direction points toward or away from city 0 in the rooted tree.",
+        "Count the edges pointing away from city 0, since each uniquely blocks its subtree from reaching city 0."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The underlying graph is a tree.",
+          "Every city has one unique undirected path to city 0.",
+          "Each incorrectly oriented edge contributes exactly one required reversal."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "min-cost-to-connect-all-points",
+        "title": "Min Cost to Connect All Points",
+        "difficulty": "Medium",
+        "reason": "Both reason over tree-like connectivity, though one counts directions."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/reorder-routes-to-make-all-paths-lead-to-the-city-zero/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

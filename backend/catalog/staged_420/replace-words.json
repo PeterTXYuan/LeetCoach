@@ -1,0 +1,90 @@
+{
+  "slug": "replace-words",
+  "spec": {
+    "title": "Replace Words",
+    "difficulty": "Medium",
+    "leetcodeNumber": 648,
+    "descriptionSourceUrl": "https://leetcode.com/problems/replace-words/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= dictionary.length <= 1000",
+      "1 <= dictionary[i].length <= 100",
+      "dictionary roots use lowercase English letters",
+      "1 <= sentence.length <= 10^6",
+      "sentence contains lowercase letters and single separating spaces",
+      "1 <= word count <= 1000",
+      "1 <= each word length <= 1000",
+      "sentence has no leading or trailing spaces"
+    ],
+    "examples": [
+      {
+        "input": "dictionary = [\"cat\",\"bat\",\"rat\"], sentence = \"the cattle was rattled by the battery\"",
+        "output": "\"the cat was rat by the bat\"",
+        "explanation": null
+      },
+      {
+        "input": "dictionary = [\"a\",\"b\",\"c\"], sentence = \"aadsfasf absbs bbab cadsfafs\"",
+        "output": "\"a a b c\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def replaceWords(self, dictionary: List[str], sentence: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String replaceWords(List<String> dictionary, String sentence) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var replaceWords = function(dictionary, sentence) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string replaceWords(vector<string>& dictionary, string sentence) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Shorten every sentence word to its shortest matching dictionary root while preserving single-space separation.",
+    "description": "For each word in the sentence, replace it with the shortest dictionary root that is a prefix of that word. If no root is a prefix, keep the original word. The input has lowercase English words separated by single spaces, with no leading or trailing spaces, and the output must preserve this spacing structure."
+  },
+  "approaches": [
+    {
+      "id": "prefix-trie",
+      "name": "Prefix Trie",
+      "pattern": "Trie",
+      "summary": "Store all roots in a trie, then scan each sentence word from left to right until reaching the first complete root; use that root as the replacement, or retain the word if no root is reached. Time: The time complexity is O(R + S), where R is the total number of characters in all roots and S is the sentence length, because each relevant character is processed once. Space: The space complexity is O(R + S), caused by the trie and the constructed output.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A replacement can only be a prefix of the current word.",
+        "Among matching prefixes, the earliest complete root is necessarily the shortest.",
+        "A shared prefix structure lets all candidate roots be checked during one left-to-right scan.",
+        "Words whose scans never reach a complete root remain unchanged."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Many dictionary strings are tested as prefixes.",
+          "The shortest matching prefix is required.",
+          "All strings contain only lowercase English letters."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "implement-trie-prefix-tree",
+        "title": "Implement Trie (Prefix Tree)",
+        "difficulty": "Medium",
+        "reason": "A trie finds the earliest dictionary prefix of each word."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/replace-words/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

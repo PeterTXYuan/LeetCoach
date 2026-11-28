@@ -1,0 +1,51 @@
+{
+  "slug": "encode-and-decode-tinyurl",
+  "spec": {
+    "title": "Encode and Decode TinyURL",
+    "difficulty": "Medium",
+    "leetcodeNumber": 535,
+    "taskFacts": [
+      "Design a stateful codec whose encode method maps a valid long URL to a short URL and whose decode method recovers the exact original URL.",
+      "The encoding format is unrestricted; decode is called only with short URLs produced by the same codec object."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/encode-and-decode-tinyurl/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= url.length <= 10^4",
+      "url is valid",
+      "decode receives a short URL previously returned by the same object"
+    ],
+    "examples": [
+      {
+        "input": "url = \"https://leetcode.com/problems/design-tinyurl\"",
+        "output": "\"https://leetcode.com/problems/design-tinyurl\"",
+        "explanation": "Encoding followed by decoding must recover the input URL."
+      }
+    ],
+    "submissionTemplates": {
+      "python": "class Codec:\n    def encode(self, longUrl: str) -> str:\n        pass\n\n    def decode(self, shortUrl: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\npublic class Codec {\n    public String encode(String longUrl) { throw new UnsupportedOperationException(); }\n    public String decode(String shortUrl) { throw new UnsupportedOperationException(); }\n}",
+      "javascript": "var encode = function(longUrl) {};\nvar decode = function(shortUrl) {};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string encode(string longUrl) { throw runtime_error(\"not implemented\"); }\n    string decode(string shortUrl) { throw runtime_error(\"not implemented\"); }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/encode-and-decode-tinyurl/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

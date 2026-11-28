@@ -1,0 +1,52 @@
+{
+  "slug": "find-and-replace-pattern",
+  "spec": {
+    "title": "Find and Replace Pattern",
+    "difficulty": "Medium",
+    "leetcodeNumber": 890,
+    "taskFacts": [
+      "Return the words matching pattern under a one-to-one renaming of letters; equal pattern letters must map equally and distinct pattern letters must map distinctly.",
+      "Matches may be returned in any order."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-and-replace-pattern/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T08:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= pattern.length <= 20",
+      "1 <= words.length <= 50",
+      "words[i].length == pattern.length",
+      "pattern and words contain lowercase English letters"
+    ],
+    "examples": [
+      {
+        "input": "words = [\"abc\",\"deq\",\"mee\",\"aqq\",\"dkd\",\"ccc\"], pattern = \"abb\"",
+        "output": "[\"mee\",\"aqq\"]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findAndReplacePattern(self, words: List[str], pattern: str) -> List[str]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<String> findAndReplacePattern(String[] words, String pattern) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findAndReplacePattern = function(words, pattern) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<string> findAndReplacePattern(vector<string>& words, string pattern) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T08:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-and-replace-pattern/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}
