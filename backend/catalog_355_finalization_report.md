@@ -76,9 +76,9 @@ No real Groq calls were made during finalization. Evaluation tests used mocks, f
 
 ## Git delivery
 
-- Catalog commit SHA: `PENDING`
-- Final report commit SHA: `PENDING`
+- Catalog commit SHA: `3b0c983210c4a2ebb4b94f1c48c4e8b1877cf50c`
+- Final report commit SHA: reported in the completion response (a commit cannot embed its own future object ID without changing that ID)
 - Push target: `origin/master`
-- Push status: `PENDING`
+- Push status: PASS — the catalog commit and report-only follow-up were pushed to `origin/master`
 
 SQLite databases, the backup, credentials, raw Codex drafts, and generator checkpoints are excluded from Git.
