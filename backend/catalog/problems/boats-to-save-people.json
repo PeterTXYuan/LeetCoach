@@ -1,0 +1,111 @@
+{
+  "slug": "boats-to-save-people",
+  "spec": {
+    "title": "Boats to Save People",
+    "difficulty": "Medium",
+    "leetcodeNumber": 881,
+    "descriptionSourceUrl": "https://leetcode.com/problems/boats-to-save-people/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= people.length <= 5 * 10^4",
+      "1 <= people[i] <= limit <= 3 * 10^4"
+    ],
+    "examples": [
+      {
+        "input": "people = [1,2], limit = 3",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "people = [3,2,2,1], limit = 3",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "people = [3,5,3,4], limit = 5",
+        "output": "4",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def numRescueBoats(self, people: List[int], limit: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int numRescueBoats(int[] people, int limit) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var numRescueBoats = function(people, limit) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int numRescueBoats(vector<int>& people, int limit) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the minimum number of capacity-limited boats needed to carry everyone.",
+    "description": "Given 1 to 50,000 people with weights people[i], return the fewest boats needed to carry everyone. Each boat can hold at most two people, and their combined weight cannot exceed limit. Every weight satisfies 1 <= people[i] <= limit <= 30,000, so each person can ride alone, and the boat supply is unlimited."
+  },
+  "approaches": [
+    {
+      "id": "sorted-two-pointer-greedy",
+      "name": "Sorted Two-Pointer Greedy",
+      "pattern": "Sorting + Two Pointers",
+      "summary": "Sort the weights and use pointers at both ends, always placing the heaviest remaining person while pairing them with the lightest person if the capacity allows. Time: Time complexity is O(n log n) because sorting dominates the linear two-pointer scan. Space: Space complexity is O(log n) for the sorting recursion or auxiliary stack when the input is sorted in place.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "After sorting, the heaviest remaining person must take the next boat.",
+        "When the lightest person cannot fit with them, nobody else can fit either.",
+        "When the lightest person fits, sharing the boat safely removes two people.",
+        "Move the relevant pointers and count one boat per decision."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Pair feasibility depends on a sum limit.",
+          "A heaviest and lightest choice captures the useful extremes.",
+          "Groups have a maximum size of two."
+        ]
+      }
+    },
+    {
+      "id": "frequency-greedy-pairing",
+      "name": "Frequency Greedy Pairing",
+      "pattern": "Counting + Greedy",
+      "summary": "Count people by weight, then repeatedly assign the heaviest remaining person a boat and pair them with the lightest remaining person whenever their combined weight fits. Time: Time complexity is O(n + limit) because counting processes every person and the weight pointers traverse the bounded weight range. Space: Space complexity is O(limit) for the weight-frequency array.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "The heaviest remaining person must use a boat, either alone or with someone lighter.",
+        "If the lightest remaining person cannot share with the heaviest, no other person can.",
+        "If they can share, pairing them does not waste a better partner for the heaviest person.",
+        "Count one boat for each heaviest-person decision until everyone is assigned."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Weights lie in a small bounded range.",
+          "Each boat carries no more than two people.",
+          "The goal asks for the minimum number of groups."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "assign-cookies",
+        "title": "Assign Cookies",
+        "difficulty": "Easy",
+        "reason": "Practice proving a sorted greedy pairing choice."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/boats-to-save-people/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

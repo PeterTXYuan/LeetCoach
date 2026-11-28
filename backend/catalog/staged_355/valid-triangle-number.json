@@ -1,0 +1,84 @@
+{
+  "slug": "valid-triangle-number",
+  "spec": {
+    "title": "Valid Triangle Number",
+    "difficulty": "Medium",
+    "leetcodeNumber": 611,
+    "descriptionSourceUrl": "https://leetcode.com/problems/valid-triangle-number/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 1000",
+      "0 <= nums[i] <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "nums = [2,2,3,4]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "nums = [4,2,3,4]",
+        "output": "4",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def triangleNumber(self, nums: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int triangleNumber(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var triangleNumber = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int triangleNumber(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count distinct index triplets whose values form a nondegenerate triangle.",
+    "description": "Given an array nums with 1 to 1000 nonnegative integers, each at most 1000, count the index triplets whose three values can be side lengths of a nondegenerate triangle. Equal values at different indices represent distinct choices."
+  },
+  "approaches": [
+    {
+      "id": "sort-and-two-pointers",
+      "name": "Sort and Two Pointers",
+      "pattern": "Sorting + Two Pointers",
+      "summary": "Sort the values, treat each positive value as the largest side, and use two pointers to count all smaller pairs whose sum exceeds it. Time: Time complexity is O(n²) because each largest-side position is processed by one linear two-pointer scan after O(n log n) sorting. Space: Space complexity is O(log n) auxiliary space for the sorting call stack, depending on the sorting implementation.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A nondegenerate triangle is valid exactly when its two smaller sides sum to more than its largest side.",
+        "Sorting makes it possible to choose the largest side explicitly and compare the remaining values in order.",
+        "For each largest side, move two pointers inward; when their sum is large enough, every value between them and the right pointer also forms a valid pair.",
+        "Add those pairs at once, while naturally counting equal values at different positions separately."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The condition depends on the relative order of three side lengths.",
+          "The task asks for a count of index triplets, including duplicates at separate indices.",
+          "The input size allows quadratic work but discourages checking every triplet."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "3sum",
+        "title": "3Sum",
+        "difficulty": "Medium",
+        "reason": "Reuse sorting and two pointers to count value triples."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/valid-triangle-number/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

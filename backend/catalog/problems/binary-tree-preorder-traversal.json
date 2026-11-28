@@ -1,0 +1,115 @@
+{
+  "slug": "binary-tree-preorder-traversal",
+  "spec": {
+    "title": "Binary Tree Preorder Traversal",
+    "difficulty": "Easy",
+    "leetcodeNumber": 144,
+    "descriptionSourceUrl": "https://leetcode.com/problems/binary-tree-preorder-traversal/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": "Follow-up: produce the traversal iteratively.",
+    "constraints": [
+      "0 <= number of nodes <= 100",
+      "-100 <= Node.val <= 100"
+    ],
+    "examples": [
+      {
+        "input": "root = [1,null,2,3]",
+        "output": "[1,2,3]",
+        "explanation": null
+      },
+      {
+        "input": "root = [1,2,3,4,5,null,8,null,null,6,7,9]",
+        "output": "[1,2,4,5,6,7,3,8,9]",
+        "explanation": null
+      },
+      {
+        "input": "root = []",
+        "output": "[]",
+        "explanation": null
+      },
+      {
+        "input": "root = [1]",
+        "output": "[1]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "# TreeNode is provided by LeetCode.\nfrom typing import List, Optional\n\nclass Solution:\n    def preorderTraversal(self, root: Optional['TreeNode']) -> List[int]:\n        pass",
+      "java": "/* TreeNode is provided by LeetCode. */\nimport java.util.*;\n\nclass Solution {\n    public List<Integer> preorderTraversal(TreeNode root) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/** TreeNode is provided by LeetCode. */\nvar preorderTraversal = function(root) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// TreeNode is provided by LeetCode.\nclass Solution {\npublic:\n    vector<int> preorderTraversal(TreeNode* root) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Return all binary-tree values in root-left-right preorder, or an empty list when the tree is empty.",
+    "description": "Given a binary tree containing 0 to 100 nodes with values from -100 to 100, return its preorder traversal values by visiting each node before its left subtree and then its right subtree. An empty tree returns an empty list. The follow-up asks for an iterative traversal."
+  },
+  "approaches": [
+    {
+      "id": "iterative-stack",
+      "name": "Iterative Stack",
+      "pattern": "Depth-First Search",
+      "summary": "Use a stack to process the root first, pushing the right child before the left child so the left subtree is visited next. Time: Time complexity is O(n) because each of the n nodes is processed once. Space: Auxiliary space is O(h) for the stack, where h is the tree height, and O(n) in the worst case.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Preorder requires recording a node before exploring either child.",
+        "A stack can remember subtrees that still need to be visited.",
+        "Because a stack is last-in, first-out, adding the right child first keeps the left child next.",
+        "If the root is absent, return an empty result immediately."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The required order is root, left, right.",
+          "The follow-up explicitly requests iteration.",
+          "The input may be an empty tree."
+        ]
+      }
+    },
+    {
+      "id": "recursive-depth-first-search",
+      "name": "Recursive Depth-First Search",
+      "pattern": "Depth-First Search",
+      "summary": "Visit the current node, recursively traverse its left subtree, and then recursively traverse its right subtree. Time: Time complexity is O(n) because the traversal visits every node once. Space: Auxiliary space is O(h) for the recursion stack, which becomes O(n) for a skewed tree.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Treat an empty subtree as a completed traversal.",
+        "Record the current node before making recursive calls.",
+        "Traverse the left subtree before the right subtree to preserve preorder."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The traversal order directly matches recursive tree structure.",
+          "Each subtree follows the same root-left-right rule.",
+          "Tree height determines recursion depth."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "binary-tree-paths",
+        "title": "Binary Tree Paths",
+        "difficulty": "Easy",
+        "reason": "Practice explicit and recursive depth-first tree traversal."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/binary-tree-preorder-traversal/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

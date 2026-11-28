@@ -1,0 +1,108 @@
+{
+  "slug": "3sum-closest",
+  "spec": {
+    "title": "3Sum Closest",
+    "difficulty": "Medium",
+    "leetcodeNumber": 16,
+    "descriptionSourceUrl": "https://leetcode.com/problems/3sum-closest/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "3 <= nums.length <= 500",
+      "-1000 <= nums[i] <= 1000",
+      "-10^4 <= target <= 10^4",
+      "exactly one closest sum exists"
+    ],
+    "examples": [
+      {
+        "input": "nums = [-1,2,1,-4], target = 1",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "nums = [0,0,0], target = 1",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def threeSumClosest(self, nums: List[int], target: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int threeSumClosest(int[] nums, int target) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var threeSumClosest = function(nums, target) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int threeSumClosest(vector<int>& nums, int target) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the uniquely closest sum obtainable from three values at distinct indices.",
+    "description": "Given an integer array nums and an integer target, choose three values from distinct indices and return their sum such that its distance from target is as small as possible. Exactly one closest sum exists. The input satisfies 3 <= nums.length <= 500, -1000 <= nums[i] <= 1000, and -10^4 <= target <= 10^4."
+  },
+  "approaches": [
+    {
+      "id": "sort-and-two-pointers",
+      "name": "Sort and Two Pointers",
+      "pattern": "Sorting + Two Pointers",
+      "summary": "Sort the array, fix each first value, and move two pointers inward based on whether the current three-value sum is below or above the target while tracking the closest sum seen. Time: Time complexity is O(n^2) because each fixed first index performs one linear two-pointer scan after O(n log n) sorting. Space: Space complexity is O(log n) for the recursion stack of a typical in-place comparison sort.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Sorting gives a predictable way to make a three-value sum larger or smaller.",
+        "Fix one value so the remaining choice becomes a pair search.",
+        "Compare each candidate's distance from the target with the best distance seen so far.",
+        "Move the left pointer for a sum that is too small, or the right pointer for a sum that is too large; an exact match can be returned immediately."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task chooses exactly three values from an array.",
+          "The goal depends on how close a sum is to a target.",
+          "The array length makes checking every triple unnecessarily expensive."
+        ]
+      }
+    },
+    {
+      "id": "enumerate-all-triples",
+      "name": "Enumerate All Triples",
+      "pattern": "Brute Force Enumeration",
+      "summary": "Examine every combination of three distinct indices and retain the sum with the smallest absolute difference from the target. Time: Time complexity is O(n^3) because all index triples are evaluated. Space: Space complexity is O(1) because only the best sum and a few temporary values are stored.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "A valid choice is any set of three different indices.",
+        "Compute the sum for each possible triple.",
+        "Measure each sum's absolute difference from the target.",
+        "Keep the candidate with the smallest difference; uniqueness guarantees a single final answer."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "There are only three indices to choose.",
+          "A direct solution can enumerate every valid combination.",
+          "The constraints allow this as a simple baseline, though it is slower than the sorted method."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "3sum",
+        "title": "3Sum",
+        "difficulty": "Medium",
+        "reason": "Reuse sorting, a fixed value, and inward-moving pointers."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/3sum-closest/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

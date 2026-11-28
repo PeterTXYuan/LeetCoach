@@ -1,0 +1,90 @@
+{
+  "slug": "shortest-path-in-binary-matrix",
+  "spec": {
+    "title": "Shortest Path in Binary Matrix",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1091,
+    "descriptionSourceUrl": "https://leetcode.com/problems/shortest-path-in-binary-matrix/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "grid is n by n",
+      "1 <= n <= 100",
+      "grid[i][j] is 0 or 1"
+    ],
+    "examples": [
+      {
+        "input": "grid = [[0,1],[1,0]]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[0,0,0],[1,1,0],[1,1,0]]",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[1,0,0],[1,1,0],[1,1,0]]",
+        "output": "-1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def shortestPathBinaryMatrix(self, grid: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int shortestPathBinaryMatrix(int[][] grid) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var shortestPathBinaryMatrix = function(grid) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int shortestPathBinaryMatrix(vector<vector<int>>& grid) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the minimum number of zero-valued cells needed to cross the square grid from the top-left corner to the bottom-right using any of eight directions.",
+    "description": "Given an n by n binary grid, return the number of cells in the shortest clear path from the top-left cell to the bottom-right cell. A clear path may contain only cells whose value is 0, and each move may cross either an edge or a corner to any of the eight neighboring cells. Return -1 when no clear path exists. The grid size satisfies 1 <= n <= 100, and every cell contains either 0 or 1."
+  },
+  "approaches": [
+    {
+      "id": "breadth-first-search",
+      "name": "Breadth-First Search",
+      "pattern": "shortest path in an unweighted grid",
+      "summary": "Explore all reachable zero-valued cells level by level from the top-left, marking cells as visited, and return the first distance that reaches the bottom-right. Time: Time complexity is O(n²) because each grid cell is visited at most once and has at most eight neighbors. Space: Space complexity is O(n²) for the queue and visited state in the worst case.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "First check whether both endpoint cells are clear; otherwise no valid path can exist.",
+        "Treat each zero-valued cell as a node connected to its clear neighbors in all eight directions.",
+        "Because every move has equal cost, exploring nodes by distance guarantees that the first arrival at the destination is shortest.",
+        "Count the starting cell as distance 1 and return -1 if the search finishes without reaching the destination."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for a shortest path when every move has the same cost.",
+          "Movement is allowed among eight neighboring cells.",
+          "Blocked binary cells naturally form an unweighted grid graph."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "open-the-lock",
+        "title": "Open the Lock",
+        "difficulty": "Medium",
+        "reason": "Practice BFS shortest paths in an unweighted state graph."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/shortest-path-in-binary-matrix/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

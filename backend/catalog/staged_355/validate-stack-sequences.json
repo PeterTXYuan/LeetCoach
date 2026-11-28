@@ -1,0 +1,108 @@
+{
+  "slug": "validate-stack-sequences",
+  "spec": {
+    "title": "Validate Stack Sequences",
+    "difficulty": "Medium",
+    "leetcodeNumber": 946,
+    "descriptionSourceUrl": "https://leetcode.com/problems/validate-stack-sequences/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= pushed.length <= 1000",
+      "0 <= pushed[i] <= 1000",
+      "pushed values are unique",
+      "popped is a permutation of pushed"
+    ],
+    "examples": [
+      {
+        "input": "pushed = [1,2,3,4,5], popped = [4,5,3,2,1]",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "pushed = [1,2,3,4,5], popped = [4,3,5,1,2]",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def validateStackSequences(self, pushed: List[int], popped: List[int]) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean validateStackSequences(int[] pushed, int[] popped) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var validateStackSequences = function(pushed, popped) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool validateStackSequences(vector<int>& pushed, vector<int>& popped) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Check whether the requested pop order can result from an initially empty stack while values are pushed in their given order.",
+    "description": "Given arrays pushed and popped, determine whether popped can be produced by pushing every value from pushed in order and interleaving legal pops from one initially empty stack. The arrays contain the same distinct values: pushed has length from 1 to 1000, each pushed value is between 0 and 1000, pushed values are unique, and popped is a permutation of pushed."
+  },
+  "approaches": [
+    {
+      "id": "greedy-stack-simulation",
+      "name": "Greedy Stack Simulation",
+      "pattern": "Simulation",
+      "summary": "Push values in order, and after each push repeatedly pop while the stack top matches the next required value in popped; the sequence is valid exactly when every requested value is matched. Time: The time complexity is O(n) because each value is pushed and popped at most once. Space: The space complexity is O(n) because the simulated stack can contain all n values.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The push order is fixed, so process pushed from left to right.",
+        "Whenever the stack top equals the next requested pop, performing that pop immediately cannot hurt a valid sequence.",
+        "Continue matching until no immediate pop is possible, then push the next value.",
+        "The sequence is valid if all values in popped are matched."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task explicitly describes one stack with interleaved pushes and pops.",
+          "The push order is fixed while the pop times are flexible.",
+          "Distinct values make each next requested pop unambiguous."
+        ]
+      }
+    },
+    {
+      "id": "in-place-stack-simulation",
+      "name": "In-Place Stack Simulation",
+      "pattern": "Simulation",
+      "summary": "Use the beginning of pushed as the simulated stack, track its current size, and greedily remove matching top values until all requested pops are processed. Time: The time complexity is O(n) because each value enters and leaves the simulated stack at most once. Space: The auxiliary space complexity is O(1) because the pushed array itself stores the simulated stack.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "A separate stack is only temporary storage for values already read from pushed.",
+        "That storage can be represented inside pushed using a pointer for the current stack size.",
+        "After adding each value, shrink the simulated stack while its top matches the next value in popped.",
+        "All requested pops must be consumed for the sequence to be valid."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The input array can double as stack storage.",
+          "Only the active stack prefix must be tracked.",
+          "The same greedy matching rule applies without a separate container."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "asteroid-collision",
+        "title": "Asteroid Collision",
+        "difficulty": "Medium",
+        "reason": "Practice simulating conditional removals with a stack."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/validate-stack-sequences/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

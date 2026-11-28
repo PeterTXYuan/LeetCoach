@@ -1,0 +1,90 @@
+{
+  "slug": "maximum-width-of-binary-tree",
+  "spec": {
+    "title": "Maximum Width of Binary Tree",
+    "difficulty": "Medium",
+    "leetcodeNumber": 662,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-width-of-binary-tree/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= number of nodes <= 3000",
+      "-100 <= Node.val <= 100",
+      "the answer fits a signed 32-bit integer"
+    ],
+    "examples": [
+      {
+        "input": "root = [1,3,2,5,3,null,9]",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "root = [1,3,2,5,null,null,9,6,null,7]",
+        "output": "7",
+        "explanation": null
+      },
+      {
+        "input": "root = [1,3,2,5]",
+        "output": "2",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "# TreeNode is provided by LeetCode.\nfrom typing import List, Optional\n\nclass Solution:\n    def widthOfBinaryTree(self, root: Optional['TreeNode']) -> int:\n        pass",
+      "java": "/* TreeNode is provided by LeetCode. */\nimport java.util.*;\n\nclass Solution {\n    public int widthOfBinaryTree(TreeNode root) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/** TreeNode is provided by LeetCode. */\nvar widthOfBinaryTree = function(root) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// TreeNode is provided by LeetCode.\nclass Solution {\npublic:\n    int widthOfBinaryTree(TreeNode* root) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the largest complete-tree span formed by the real nodes on any level.",
+    "description": "Given a binary tree with 1 to 3000 nodes and node values from -100 to 100, return the maximum width among all levels. A level’s width counts every complete-tree position from its leftmost real node through its rightmost real node, including null positions between them. The result fits a signed 32-bit integer."
+  },
+  "approaches": [
+    {
+      "id": "indexed-level-order-traversal",
+      "name": "Indexed Level-Order Traversal",
+      "pattern": "Breadth-First Search",
+      "summary": "Traverse the tree level by level, assign complete-tree position indices to real nodes, and use each level’s first and last indices to calculate its width; rebasing indices at every level keeps them small. Time: The time complexity is O(n) because each of the n real nodes is processed once. Space: The space complexity is O(n) because the queue can contain a whole level of real nodes in the worst case.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Ordinary node counts do not capture the null gaps that contribute to a level’s width.",
+        "Complete-tree indices preserve each node’s logical position even when some ancestors have missing children.",
+        "For each level, subtract the first position from the last position and add one.",
+        "Track the largest width while rebasing each level’s indices to avoid unnecessary growth."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Width includes missing positions between real nodes.",
+          "The answer is computed independently for each tree level.",
+          "Complete-tree positions naturally represent structural gaps."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "binary-tree-level-order-traversal",
+        "title": "Binary Tree Level Order Traversal",
+        "difficulty": "Medium",
+        "reason": "Add complete-tree position indices to an ordinary level traversal."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-width-of-binary-tree/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

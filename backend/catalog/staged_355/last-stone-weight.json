@@ -1,0 +1,106 @@
+{
+  "slug": "last-stone-weight",
+  "spec": {
+    "title": "Last Stone Weight",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1046,
+    "descriptionSourceUrl": "https://leetcode.com/problems/last-stone-weight/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= stones.length <= 30",
+      "1 <= stones[i] <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "stones = [2,7,4,1,8,1]",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "stones = [1]",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def lastStoneWeight(self, stones: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int lastStoneWeight(int[] stones) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var lastStoneWeight = function(stones) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int lastStoneWeight(vector<int>& stones) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Simulate smashing the two heaviest stones until at most one stone remains, then return its weight or zero.",
+    "description": "Given positive stone weights, repeatedly remove the two heaviest stones. If their weights are equal, discard both; otherwise, insert the positive difference between them. Return the remaining stone's weight, or 0 if no stones remain."
+  },
+  "approaches": [
+    {
+      "id": "max-heap-simulation",
+      "name": "Max-Heap Simulation",
+      "pattern": "Heap / Priority Queue",
+      "summary": "Store all weights in a max-heap, repeatedly extract the two largest, and reinsert their difference when it is positive. Time: Time complexity is O(n log n) because heap construction and at most n − 1 smash operations each require logarithmic heap work. Space: Space complexity is O(n) because the heap stores up to n stone weights.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Each operation depends only on the two largest current weights.",
+        "A max-heap provides direct access to those weights without repeatedly sorting everything.",
+        "After removing both weights, add their difference only when it is positive.",
+        "When the heap has fewer than two entries, return its only weight or 0."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The two largest values must be chosen repeatedly.",
+          "Values can be removed and a new value can be inserted.",
+          "Only the final remaining value matters."
+        ]
+      }
+    },
+    {
+      "id": "repeated-sorting",
+      "name": "Repeated Sorting",
+      "pattern": "Simulation / Sorting",
+      "summary": "Sort the current weights before each smash, remove the two largest, and append their positive difference when needed. Time: Time complexity is O(n² log n) because up to n − 1 rounds sort a list of at most n weights. Space: Space complexity is O(n) for the mutable list and sorting storage.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Keep a collection containing exactly the stones that still exist.",
+        "Sort it so the two heaviest stones are easy to identify and remove.",
+        "Append the positive difference when the removed weights are unequal.",
+        "Stop when zero or one stone remains and return the required result."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The constraints are small enough for repeated sorting.",
+          "Each round reduces the stone count by at least one.",
+          "The process is a direct simulation of changing values."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "kth-largest-element-in-an-array",
+        "title": "Kth Largest Element in an Array",
+        "difficulty": "Medium",
+        "reason": "Practice repeatedly accessing the largest values with a heap."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/last-stone-weight/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "slug": "intersection-of-two-linked-lists",
+  "spec": {
+    "title": "Intersection of Two Linked Lists",
+    "difficulty": "Easy",
+    "leetcodeNumber": 160,
+    "taskFacts": [
+      "Return the first shared node object of two singly linked lists, or null when they never merge.",
+      "Node identity, not equal values, determines intersection; both lists are acyclic and their structure must remain unchanged."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/intersection-of-two-linked-lists/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": "Follow-up: run in O(m + n) time.",
+    "spaceComplexityInstruction": "Follow-up: use O(1) extra space.",
+    "constraints": [
+      "1 <= listA length, listB length <= 3 * 10^4",
+      "1 <= Node.val <= 10^5",
+      "0 <= skipA <= listA length",
+      "0 <= skipB <= listB length",
+      "the lists contain no cycles"
+    ],
+    "examples": [
+      {
+        "input": "intersectVal = 8, listA = [4,1,8,4,5], listB = [5,6,1,8,4,5], skipA = 2, skipB = 3",
+        "output": "Intersected at '8'",
+        "explanation": null
+      },
+      {
+        "input": "intersectVal = 2, listA = [1,9,1,2,4], listB = [3,2,4], skipA = 3, skipB = 1",
+        "output": "Intersected at '2'",
+        "explanation": null
+      },
+      {
+        "input": "intersectVal = 0, listA = [2,6,4], listB = [1,5], skipA = 3, skipB = 2",
+        "output": "No intersection",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "# ListNode is provided by LeetCode.\nfrom typing import Optional\n\nclass Solution:\n    def getIntersectionNode(self, headA: 'ListNode', headB: 'ListNode') -> Optional['ListNode']:\n        pass",
+      "java": "/* ListNode is provided by LeetCode. */\nclass Solution {\n    public ListNode getIntersectionNode(ListNode headA, ListNode headB) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/** ListNode is provided by LeetCode. */\nvar getIntersectionNode = function(headA, headB) {\n};",
+      "cpp": "#include <stdexcept>\nusing namespace std;\n\n// ListNode is provided by LeetCode.\nclass Solution {\npublic:\n    ListNode* getIntersectionNode(ListNode* headA, ListNode* headB) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/intersection-of-two-linked-lists/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

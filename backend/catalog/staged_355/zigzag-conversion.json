@@ -1,0 +1,105 @@
+{
+  "slug": "zigzag-conversion",
+  "spec": {
+    "title": "Zigzag Conversion",
+    "difficulty": "Medium",
+    "leetcodeNumber": 6,
+    "descriptionSourceUrl": "https://leetcode.com/problems/zigzag-conversion/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 1000",
+      "s contains English letters, comma, and period",
+      "1 <= numRows <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "s = \"PAYPALISHIRING\", numRows = 3",
+        "output": "\"PAHNAPLSIIGYIR\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"PAYPALISHIRING\", numRows = 4",
+        "output": "\"PINALSIGYAHRPI\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"A\", numRows = 1",
+        "output": "\"A\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def convert(self, s: str, numRows: int) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String convert(String s, int numRows) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var convert = function(s, numRows) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string convert(string s, int numRows) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Rearrange a string by tracing a repeating vertical-and-diagonal zigzag across the given number of rows, then concatenate the rows.",
+    "description": "Given a string s and numRows, write the characters in a repeating pattern that moves downward through the rows and then diagonally upward, and return the rows read from top to bottom. If numRows is 1, return s unchanged. The string length and numRows are each between 1 and 1000 inclusive, and s contains English letters, commas, and periods."
+  },
+  "approaches": [
+    {
+      "id": "row-by-row-simulation",
+      "name": "Row-by-Row Simulation",
+      "pattern": "Simulation",
+      "summary": "Maintain one buffer per row, append each character to the current row, and reverse the row direction whenever the top or bottom row is reached. Time: Time complexity is O(n) because each of the n characters is appended once and included once in the result. Space: Space complexity is O(n) because the row buffers and final output store the converted text.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The zigzag can be viewed as a cursor moving among numbered rows.",
+        "Each character belongs to the row where the cursor currently sits.",
+        "At the first and last rows, the cursor changes between moving down and moving up.",
+        "Joining the completed row buffers from top to bottom produces the answer."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The path repeatedly changes direction at two boundaries.",
+          "The output groups characters by their visited row.",
+          "Characters are processed in their original order."
+        ]
+      }
+    },
+    {
+      "id": "cycle-based-row-traversal",
+      "name": "Cycle-Based Row Traversal",
+      "pattern": "Index Traversal",
+      "summary": "Use the zigzag cycle length to visit the vertical and diagonal character positions belonging to each output row directly. Time: Time complexity is O(n) because every character position is added to the result exactly once. Space: Space complexity is O(n) for the output string, with O(1) additional working space.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "For more than one row, the movement repeats after 2 × numRows − 2 characters.",
+        "Each row has one regular position per cycle from the downward part.",
+        "Interior rows also have a second position per cycle from the upward diagonal.",
+        "Reading those valid positions row by row gives the converted string."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The movement has a fixed repeating cycle.",
+          "The requested result is already ordered by row.",
+          "Interior rows receive characters from both halves of each cycle."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/zigzag-conversion/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

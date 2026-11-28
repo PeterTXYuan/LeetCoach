@@ -1,0 +1,91 @@
+{
+  "slug": "shortest-bridge",
+  "spec": {
+    "title": "Shortest Bridge",
+    "difficulty": "Medium",
+    "leetcodeNumber": 934,
+    "descriptionSourceUrl": "https://leetcode.com/problems/shortest-bridge/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "grid is n by n",
+      "2 <= n <= 100",
+      "grid[i][j] is 0 or 1",
+      "grid contains exactly two islands"
+    ],
+    "examples": [
+      {
+        "input": "grid = [[0,1],[1,0]]",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[0,1,0],[0,0,0],[0,0,1]]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[1,1,1,1,1],[1,0,0,0,1],[1,0,1,0,1],[1,0,0,0,1],[1,1,1,1,1]]",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def shortestBridge(self, grid: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int shortestBridge(int[][] grid) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var shortestBridge = function(grid) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int shortestBridge(vector<vector<int>>& grid) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the minimum number of water cells needed to join the grid’s two islands.",
+    "description": "Given an n by n binary grid containing exactly two islands, where land cells are connected only in the four cardinal directions, return the fewest cells with value 0 that must be changed to 1 to connect the islands. Here, 2 <= n <= 100 and every grid[i][j] is either 0 or 1."
+  },
+  "approaches": [
+    {
+      "id": "mark-and-expand-bfs",
+      "name": "Mark One Island and Expand with BFS",
+      "pattern": "Graph Traversal / Multi-Source BFS",
+      "summary": "First traverse and mark every cell of one island, then run a multi-source breadth-first expansion from all of its cells until the second island is reached; each completed water layer represents one additional conversion. Time: Time complexity is O(n^2) because each grid cell is processed only a constant number of times. Space: Space complexity is O(n^2) for the visited state and traversal queues, including any stack used to mark the first island.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Treat each grid cell as a node connected to its four neighboring cells.",
+        "Identify all cells belonging to either one of the two islands.",
+        "View surrounding water as layers whose distance from that island equals the number of required conversions.",
+        "The first layer that touches the other island gives the minimum answer."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The grid contains exactly two connected land components.",
+          "All moves use the four cardinal directions.",
+          "The goal asks for a minimum number of equal-cost cell changes."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "number-of-islands",
+        "title": "Number of Islands",
+        "difficulty": "Medium",
+        "reason": "Identify one component before expanding toward another."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/shortest-bridge/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "slug": "longest-palindromic-subsequence",
+  "spec": {
+    "title": "Longest Palindromic Subsequence",
+    "difficulty": "Medium",
+    "leetcodeNumber": 516,
+    "descriptionSourceUrl": "https://leetcode.com/problems/longest-palindromic-subsequence/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 1000",
+      "s contains only lowercase English letters"
+    ],
+    "examples": [
+      {
+        "input": "s = \"bbbab\"",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "s = \"cbbd\"",
+        "output": "2",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def longestPalindromeSubseq(self, s: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int longestPalindromeSubseq(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var longestPalindromeSubseq = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int longestPalindromeSubseq(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the maximum length of a palindromic subsequence in the given string.",
+    "description": "Given a lowercase English string s with 1 to 1000 characters, return the length of its longest subsequence that reads identically forward and backward; a subsequence may omit characters but must preserve their relative order."
+  },
+  "approaches": [
+    {
+      "id": "interval-dynamic-programming",
+      "name": "Interval Dynamic Programming",
+      "pattern": "Interval Dynamic Programming",
+      "summary": "For each interval, include both endpoints when they match; otherwise, take the better result after excluding either endpoint. Time: The time complexity is O(n²) because all O(n²) intervals are processed once. Space: The space complexity is O(n²) for the table containing one value per interval.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A single character is always a palindrome of length 1.",
+        "Consider how matching endpoint characters can surround a palindrome from the inner interval.",
+        "When the endpoints differ, an optimal subsequence must omit at least one of them.",
+        "Build answers for shorter intervals before using them for longer intervals."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The objective asks for a longest subsequence.",
+          "Palindromic structure depends on matching outer characters.",
+          "The string length supports quadratic dynamic programming."
+        ]
+      }
+    },
+    {
+      "id": "reverse-string-lcs",
+      "name": "Longest Common Subsequence with the Reverse",
+      "pattern": "Longest Common Subsequence",
+      "summary": "Reverse the string and compute the longest common subsequence length between the original and reversed strings. Time: The time complexity is O(n²) because the LCS table compares every pair of positions. Space: The space complexity is O(n) because two LCS rows are sufficient at a time.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "A palindrome reads the same in both directions.",
+        "Reversing the string turns palindromic order into common subsequence order.",
+        "Find the longest sequence that appears in both the original string and its reversal."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The target must read identically forward and backward.",
+          "Relative order matters, but characters may be skipped.",
+          "The task closely resembles longest common subsequence."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "longest-palindromic-substring",
+        "title": "Longest Palindromic Substring",
+        "difficulty": "Medium",
+        "reason": "Contrast subsequence interval DP with contiguous palindrome reasoning."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/longest-palindromic-subsequence/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

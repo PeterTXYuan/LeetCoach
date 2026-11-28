@@ -1,0 +1,106 @@
+{
+  "slug": "shortest-palindrome",
+  "spec": {
+    "title": "Shortest Palindrome",
+    "difficulty": "Hard",
+    "leetcodeNumber": 214,
+    "descriptionSourceUrl": "https://leetcode.com/problems/shortest-palindrome/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= s.length <= 5 * 10^4",
+      "s contains only lowercase English letters"
+    ],
+    "examples": [
+      {
+        "input": "s = \"aacecaaa\"",
+        "output": "\"aaacecaaa\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"abcd\"",
+        "output": "\"dcbabcd\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def shortestPalindrome(self, s: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String shortestPalindrome(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var shortestPalindrome = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string shortestPalindrome(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the fewest characters to prepend so the resulting string is a palindrome.",
+    "description": "Given a string s of 0 to 50,000 lowercase English letters, add characters only to its front and return the shortest palindrome obtainable."
+  },
+  "approaches": [
+    {
+      "id": "prefix-function",
+      "name": "Prefix Function",
+      "pattern": "String Matching",
+      "summary": "Combine s with its reverse using a separator, then use the final prefix-function value to find the longest palindromic prefix and prepend the reverse of the remaining suffix. Time: Time complexity is O(n) because reversing, prefix-function construction, and result assembly each scan O(n) characters. Space: Space complexity is O(n) for the reversed string, combined string, prefix-function array, and output.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Only a prefix of s can remain unchanged at the center of the final palindrome.",
+        "To minimize added characters, keep the longest prefix that is already a palindrome.",
+        "Match prefixes of s against suffixes of its reverse to determine that prefix efficiently.",
+        "Reverse the unmatched suffix and place it before s."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Characters may be added only at the front.",
+          "The shortest result requires the longest palindromic prefix.",
+          "The length bound suggests a linear-time string-matching method."
+        ]
+      }
+    },
+    {
+      "id": "manacher-longest-prefix",
+      "name": "Manacher's Algorithm",
+      "pattern": "Palindrome Detection",
+      "summary": "Use palindrome radii to identify the longest palindrome beginning at index zero, then prepend the reverse of the suffix outside that prefix. Time: Time complexity is O(n) because Manacher's algorithm computes all palindrome radii in linear time and the result takes O(n) time to build. Space: Space complexity is O(n) for the transformed representation, radius array, reversed suffix, and output.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Any characters not covered by a palindromic prefix must be mirrored at the front.",
+        "Therefore, the best choice is the longest palindrome that starts at the first character.",
+        "Palindrome radii reveal every palindromic region without checking each substring separately.",
+        "Reverse and prepend the portion after the chosen prefix."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The answer depends on a palindrome anchored at the start.",
+          "A quadratic search is too slow for the maximum length.",
+          "All palindrome lengths can be found in linear time."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "palindromic-substrings",
+        "title": "Palindromic Substrings",
+        "difficulty": "Medium",
+        "reason": "Practice recognizing palindromic regions before optimizing the prefix search."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/shortest-palindrome/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

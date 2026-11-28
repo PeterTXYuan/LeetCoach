@@ -1,0 +1,108 @@
+{
+  "slug": "01-matrix",
+  "spec": {
+    "title": "01 Matrix",
+    "difficulty": "Medium",
+    "leetcodeNumber": 542,
+    "descriptionSourceUrl": "https://leetcode.com/problems/01-matrix/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= rows, columns <= 10^4",
+      "1 <= rows * columns <= 10^4",
+      "mat[i][j] is 0 or 1",
+      "mat contains at least one 0"
+    ],
+    "examples": [
+      {
+        "input": "mat = [[0,0,0],[0,1,0],[0,0,0]]",
+        "output": "[[0,0,0],[0,1,0],[0,0,0]]",
+        "explanation": null
+      },
+      {
+        "input": "mat = [[0,0,0],[0,1,0],[1,1,1]]",
+        "output": "[[0,0,0],[0,1,0],[1,2,1]]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def updateMatrix(self, mat: List[List[int]]) -> List[List[int]]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[][] updateMatrix(int[][] mat) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var updateMatrix = function(mat) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> updateMatrix(vector<vector<int>>& mat) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Compute each binary-matrix cell’s minimum edge-adjacent distance to a zero, where every move costs one.",
+    "description": "Given a binary matrix with at least one zero, return a matrix of the same dimensions in which each cell contains its shortest distance to any zero using only moves across shared edges. Each such move has cost one. The matrix has between 1 and 10^4 rows and columns, its total number of cells is between 1 and 10^4, and every entry is either 0 or 1."
+  },
+  "approaches": [
+    {
+      "id": "multi-source-bfs",
+      "name": "Multi-Source Breadth-First Search",
+      "pattern": "Multi-source shortest paths in an unweighted grid",
+      "summary": "Start breadth-first search from all zero cells simultaneously, then assign each remaining cell its distance when the expanding layers first reach it. Time: Time complexity is O(rows × columns) because each cell and each of its constant-number edge adjacencies is processed at most once. Space: Space complexity is O(rows × columns) for the result, visited state, and breadth-first queue.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Treat cells as vertices connected to their edge-adjacent neighbors.",
+        "All zero cells are equally valid destinations, so consider them simultaneous starting points.",
+        "Breadth-first layers correspond to distances of zero, one, two, and so on.",
+        "The first layer that reaches a cell gives its shortest possible distance."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Every grid move has the same cost.",
+          "Distances are needed from every cell to the nearest member of a set.",
+          "The matrix contains at least one valid source cell."
+        ]
+      }
+    },
+    {
+      "id": "two-pass-dynamic-programming",
+      "name": "Two-Pass Dynamic Programming",
+      "pattern": "Grid distance propagation with complementary scan directions",
+      "summary": "Initialize zeros with distance zero and other cells with a large value, then scan forward using upper and left neighbors and backward using lower and right neighbors. Time: Time complexity is O(rows × columns) because the matrix is traversed a constant number of times. Space: Space complexity is O(rows × columns) for the returned distance matrix, with O(1) additional working space.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "A cell’s distance can be one more than the distance of an edge-adjacent neighbor.",
+        "One scan direction can only use distances already established above or to the left.",
+        "A reverse scan incorporates information arriving from below or to the right.",
+        "Taking the best value from both scans covers shortest paths approaching from any direction."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The grid uses four-directional movement with unit cost.",
+          "A distance can be propagated from neighboring cells.",
+          "Opposite scan directions cover dependencies from all sides."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "rotting-oranges",
+        "title": "Rotting Oranges",
+        "difficulty": "Medium",
+        "reason": "Reuse multi-source BFS layers on a grid."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/01-matrix/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

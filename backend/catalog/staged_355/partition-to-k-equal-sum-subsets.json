@@ -1,0 +1,107 @@
+{
+  "slug": "partition-to-k-equal-sum-subsets",
+  "spec": {
+    "title": "Partition to K Equal Sum Subsets",
+    "difficulty": "Medium",
+    "leetcodeNumber": 698,
+    "descriptionSourceUrl": "https://leetcode.com/problems/partition-to-k-equal-sum-subsets/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= k <= nums.length <= 16",
+      "1 <= nums[i] <= 10^4",
+      "each distinct value occurs at most four times"
+    ],
+    "examples": [
+      {
+        "input": "nums = [4,3,2,3,5,2,1], k = 4",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,2,3,4], k = 3",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def canPartitionKSubsets(self, nums: List[int], k: int) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean canPartitionKSubsets(int[] nums, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var canPartitionKSubsets = function(nums, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool canPartitionKSubsets(vector<int>& nums, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Decide whether all elements can form exactly k nonempty subsets having the same sum.",
+    "description": "Given an array nums and an integer k, determine whether every element can be assigned exactly once among exactly k nonempty subsets whose sums are all equal. The limits are 1 <= k <= nums.length <= 16 and 1 <= nums[i] <= 10^4, and each distinct value appears at most four times."
+  },
+  "approaches": [
+    {
+      "id": "bitmask-remainder-dp",
+      "name": "Bitmask Remainder DP",
+      "pattern": "Bitmask Dynamic Programming",
+      "summary": "Track reachable sets of used elements while carrying the current subset sum modulo the target. Time: The time complexity is O(n * 2^n) because each of the 2^n masks may try all n elements. Space: The space complexity is O(2^n) for the state stored for every mask.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Equal subset sums require the total sum to be divisible by k.",
+        "Because every value is positive, no subset may exceed the resulting target sum.",
+        "A mask can represent exactly which elements have already been placed.",
+        "Resetting the running sum after reaching the target naturally counts completed subsets."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The array length is small enough for subset-mask states.",
+          "Every element must be used exactly once.",
+          "All required groups share one target sum."
+        ]
+      }
+    },
+    {
+      "id": "symmetric-bucket-backtracking",
+      "name": "Symmetric Bucket Backtracking",
+      "pattern": "Backtracking with Symmetry Pruning",
+      "summary": "Search assignments into k target-sum buckets while removing equivalent bucket choices. Time: The worst-case time complexity is O(k^n) because each of n elements may be considered for any of k buckets. Space: The space complexity is O(n + k) for the O(n) recursion stack and the k bucket sums.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "A valid division fixes each bucket's sum at total divided by k.",
+        "Placing large values early exposes impossible choices sooner.",
+        "Buckets with the same current sum represent interchangeable choices.",
+        "With positive values, reaching the target prevents further additions to that bucket."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for an assignment into a small fixed number of equal-sum groups.",
+          "The input size permits exponential search.",
+          "Group order does not matter, creating strong symmetry."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "partition-equal-subset-sum",
+        "title": "Partition Equal Subset Sum",
+        "difficulty": "Medium",
+        "reason": "Start with the two-equal-subsets version of the state space."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/partition-to-k-equal-sum-subsets/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

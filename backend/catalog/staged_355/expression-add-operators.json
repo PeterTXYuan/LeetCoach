@@ -1,0 +1,90 @@
+{
+  "slug": "expression-add-operators",
+  "spec": {
+    "title": "Expression Add Operators",
+    "difficulty": "Hard",
+    "leetcodeNumber": 282,
+    "descriptionSourceUrl": "https://leetcode.com/problems/expression-add-operators/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= num.length <= 10",
+      "num contains only digits",
+      "-2^31 <= target <= 2^31 - 1"
+    ],
+    "examples": [
+      {
+        "input": "num = \"123\", target = 6",
+        "output": "[\"1*2*3\",\"1+2+3\"]",
+        "explanation": null
+      },
+      {
+        "input": "num = \"232\", target = 8",
+        "output": "[\"2*3+2\",\"2+3*2\"]",
+        "explanation": null
+      },
+      {
+        "input": "num = \"3456237490\", target = 9191",
+        "output": "[]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def addOperators(self, num: str, target: int) -> List[str]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<String> addOperators(String num, int target) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var addOperators = function(num, target) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<string> addOperators(string num, int target) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Generate every operator-inserted expression over the digit string that evaluates to the target.",
+    "description": "Given a string num containing only digits, insert binary +, -, or * operators between any chosen adjacent digits and return every expression whose value equals target. Consecutive digits may form a multi-digit operand, but no operand may have a leading zero. The input satisfies 1 <= num.length <= 10 and -2^31 <= target <= 2^31 - 1."
+  },
+  "approaches": [
+    {
+      "id": "backtracking-with-last-term",
+      "name": "Backtracking with Incremental Evaluation",
+      "pattern": "Backtracking",
+      "summary": "Try every valid next operand and operator while tracking the expression value and its most recent additive term, allowing multiplication to replace that term with its product and thereby preserve precedence. Time: The time complexity is O(n * 4^n), since each digit boundary can extend the current operand or introduce one of three operators, and completed expressions can take O(n) time to materialize. Space: The auxiliary space is O(n) for the recursion stack and the current expression path, excluding the returned expressions.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Choose each possible nonempty digit slice as the next operand.",
+        "Stop extending an operand when it would create a leading zero.",
+        "Track both the running value and the latest signed term so multiplication can be applied before addition or subtraction.",
+        "When all digits are consumed, keep the expression only if its value equals target."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The answer requires enumerating every valid expression.",
+          "Operand boundaries and operators create a small decision tree.",
+          "Multiplication precedence makes a plain running total insufficient."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "different-ways-to-add-parentheses",
+        "title": "Different Ways to Add Parentheses",
+        "difficulty": "Medium",
+        "reason": "Practice recursive expression decomposition before tracking precedence incrementally."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/expression-add-operators/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

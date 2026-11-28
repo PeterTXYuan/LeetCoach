@@ -1,0 +1,104 @@
+{
+  "slug": "reverse-bits",
+  "spec": {
+    "title": "Reverse Bits",
+    "difficulty": "Easy",
+    "leetcodeNumber": 190,
+    "descriptionSourceUrl": "https://leetcode.com/problems/reverse-bits/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": "Follow-up: optimize repeated calls to this function.",
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= n <= 2^31 - 2",
+      "n is even"
+    ],
+    "examples": [
+      {
+        "input": "n = 43261596",
+        "output": "964176192",
+        "explanation": null
+      },
+      {
+        "input": "n = 2147483644",
+        "output": "1073741822",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def reverseBits(self, n: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int reverseBits(int n) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var reverseBits = function(n) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    uint32_t reverseBits(uint32_t n) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Reverse every bit position in a 32-bit integer and return the resulting bit pattern.",
+    "description": "Given an integer under the platform's 32-bit bit-pattern contract, reverse the order of all 32 bits and return the resulting integer. The input satisfies 0 <= n <= 2^31 - 2 and n is even. For repeated calls, optimize the work performed per call."
+  },
+  "approaches": [
+    {
+      "id": "precomputed-byte-reversal",
+      "name": "Precomputed Byte Reversal",
+      "pattern": "Lookup Table",
+      "summary": "Precompute the reversed form of every 8-bit value, then reverse the four bytes of each input through table lookups and place them in opposite byte positions. Time: Each call takes O(1) time because it performs four fixed byte lookups. Space: The lookup table uses O(1) space because it always contains 256 entries.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A 32-bit value can be divided into four equal 8-bit pieces.",
+        "Each possible 8-bit piece has one fixed reversed form that can be reused across calls.",
+        "After reversing each piece, placing the pieces in opposite order reverses all 32 bits."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The bit width is fixed at 32.",
+          "The follow-up emphasizes repeated calls.",
+          "Small fixed-size bit groups have reusable results."
+        ]
+      }
+    },
+    {
+      "id": "fixed-width-bit-scan",
+      "name": "Fixed-Width Bit Scan",
+      "pattern": "Bit Manipulation",
+      "summary": "Process exactly 32 source bits from least significant to most significant while building the result from left to right. Time: The algorithm takes O(1) time because it always performs exactly 32 iterations. Space: The algorithm uses O(1) space because it keeps only a few integer variables.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Reversal maps the lowest source bit to the highest result position, and vice versa.",
+        "Reading one source bit at a time exposes bits in the order needed for the reversed result.",
+        "Exactly 32 steps preserve leading zeros as part of the bit pattern."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for a complete bit-order reversal.",
+          "Leading zero positions still belong to the 32-bit pattern.",
+          "A fixed-width scan has a constant number of steps."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "counting-bits",
+        "title": "Counting Bits",
+        "difficulty": "Easy",
+        "reason": "Practice fixed-width bit extraction and reuse."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/reverse-bits/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "slug": "integer-to-english-words",
+  "spec": {
+    "title": "Integer to English Words",
+    "difficulty": "Hard",
+    "leetcodeNumber": 273,
+    "descriptionSourceUrl": "https://leetcode.com/problems/integer-to-english-words/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= num <= 2^31 - 1"
+    ],
+    "examples": [
+      {
+        "input": "num = 123",
+        "output": "\"One Hundred Twenty Three\"",
+        "explanation": null
+      },
+      {
+        "input": "num = 12345",
+        "output": "\"Twelve Thousand Three Hundred Forty Five\"",
+        "explanation": null
+      },
+      {
+        "input": "num = 1234567",
+        "output": "\"One Million Two Hundred Thirty Four Thousand Five Hundred Sixty Seven\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def numberToWords(self, num: int) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String numberToWords(int num) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var numberToWords = function(num) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string numberToWords(int num) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Convert a nonnegative 32-bit integer into its conventional English words representation.",
+    "description": "Given an integer num with 0 <= num <= 2^31 - 1, return its conventional English words representation."
+  },
+  "approaches": [
+    {
+      "id": "recursive-three-digit-chunks",
+      "name": "Recursive Three-Digit Chunks",
+      "pattern": "Recursive decomposition",
+      "summary": "Recursively separate the number into groups of three digits, convert each nonzero group using words for values below one thousand, and attach the corresponding scale name such as Thousand, Million, or Billion. Time: The time complexity is O(log num) because each decimal digit belongs to one processed three-digit group. Space: The auxiliary space complexity is O(log num) for the recursion stack and constructed word fragments.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "English number names naturally divide at powers of one thousand.",
+        "Each three-digit group can be expressed using hundreds, tens, and ones.",
+        "Groups with value zero should be omitted, while the entire value zero needs its own word.",
+        "Combine the nonzero groups from the largest scale to the smallest."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The input is bounded to standard 32-bit scale names.",
+          "English wording repeats the same pattern within every three-digit group.",
+          "Zero-valued groups do not appear in the final phrase."
+        ]
+      }
+    },
+    {
+      "id": "iterative-three-digit-chunks",
+      "name": "Iterative Three-Digit Chunks",
+      "pattern": "Chunk decomposition",
+      "summary": "Repeatedly extract three-digit groups from right to left, translate each nonzero group with fixed word tables, add its scale name, and prepend it to the result. Time: The time complexity is O(log num) because the algorithm processes a constant-size group for every three decimal digits. Space: The auxiliary space complexity is O(log num) for the accumulated output fragments.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Split the number into groups by repeatedly taking the remainder modulo one thousand.",
+        "Translate each group independently with fixed words for small values and tens.",
+        "Associate each group position with its scale name.",
+        "Assemble translated groups in descending scale order and handle zero separately."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The wording is organized around groups of three digits.",
+          "Only a small fixed vocabulary is needed inside each group.",
+          "Scale names depend solely on the group position."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "integer-to-roman",
+        "title": "Integer to Roman",
+        "difficulty": "Medium",
+        "reason": "Practice decomposing a number into named place-value groups."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/integer-to-english-words/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

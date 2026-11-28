@@ -1,0 +1,108 @@
+{
+  "slug": "count-of-range-sum",
+  "spec": {
+    "title": "Count of Range Sum",
+    "difficulty": "Hard",
+    "leetcodeNumber": 327,
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-of-range-sum/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 10^5",
+      "-2^31 <= nums[i] <= 2^31 - 1",
+      "-10^5 <= lower <= upper <= 10^5",
+      "the answer fits a signed 32-bit integer"
+    ],
+    "examples": [
+      {
+        "input": "nums = [-2,5,-1], lower = -2, upper = 2",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "nums = [0], lower = 0, upper = 0",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def countRangeSum(self, nums: List[int], lower: int, upper: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int countRangeSum(int[] nums, int lower, int upper) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var countRangeSum = function(nums, lower, upper) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int countRangeSum(vector<int>& nums, int lower, int upper) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count contiguous index ranges whose sums fall within an inclusive interval.",
+    "description": "Given an integer array nums and values lower and upper with lower <= upper, return the number of contiguous index ranges whose inclusive sum is between lower and upper, inclusive. The constraints are 1 <= nums.length <= 10^5, -2^31 <= nums[i] <= 2^31 - 1, and -10^5 <= lower <= upper <= 10^5. The answer fits a signed 32-bit integer, but prefix sums may require a wider numeric type."
+  },
+  "approaches": [
+    {
+      "id": "prefix-sums-merge-sort",
+      "name": "Prefix Sums with Merge Sort",
+      "pattern": "Divide and Conquer",
+      "summary": "Build wide prefix sums, recursively sort each half, and use two monotonic pointers to count cross-half prefix-sum differences within the target interval before merging. Time: The time complexity is O(n log n) because each merge-sort level performs linear counting and merging. Space: The space complexity is O(n), dominated by the merge buffer, while the recursion stack uses O(log n).",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A range sum equals the difference between two prefix sums.",
+        "The task therefore becomes counting ordered prefix-sum pairs whose difference lies from lower through upper.",
+        "When two groups of prefix sums are sorted, valid bounds move only forward, allowing all cross-group pairs to be counted efficiently.",
+        "Merge the groups so the same property remains available at higher levels."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The input size rules out checking every range.",
+          "Range sums naturally become differences of prefix sums.",
+          "The inclusive lower and upper bounds form a pair-counting interval."
+        ]
+      }
+    },
+    {
+      "id": "coordinate-compression-fenwick-tree",
+      "name": "Coordinate Compression with Fenwick Tree",
+      "pattern": "Prefix Sum and Ordered Frequency Structure",
+      "summary": "Process wide prefix sums in order, compress their relevant values, and use a Fenwick tree to count earlier prefix sums within the interval that would make the current range sum valid. Time: The time complexity is O(n log n) because compression requires sorting and each prefix sum performs logarithmic tree queries and an update. Space: The space complexity is O(n) for the prefix values, compressed coordinates, and Fenwick tree.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "For a current prefix sum p, a valid earlier prefix sum must lie between p - upper and p - lower, inclusive.",
+        "Only earlier prefix sums may be counted because their indices must come first.",
+        "A frequency structure over sorted coordinates can report how many earlier values lie in that interval.",
+        "Insert each prefix sum after querying so later positions can use it."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The desired count depends on earlier values falling inside a numeric interval.",
+          "Prefix sums can be large even though the final answer is bounded.",
+          "The fixed input permits offline coordinate compression."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "count-of-smaller-numbers-after-self",
+        "title": "Count of Smaller Numbers After Self",
+        "difficulty": "Hard",
+        "reason": "Practice counting cross-half ordering relationships during merge sort."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-of-range-sum/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

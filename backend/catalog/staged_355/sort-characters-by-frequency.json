@@ -1,0 +1,111 @@
+{
+  "slug": "sort-characters-by-frequency",
+  "spec": {
+    "title": "Sort Characters By Frequency",
+    "difficulty": "Medium",
+    "leetcodeNumber": 451,
+    "descriptionSourceUrl": "https://leetcode.com/problems/sort-characters-by-frequency/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 5 * 10^5",
+      "s contains uppercase letters, lowercase letters, and digits"
+    ],
+    "examples": [
+      {
+        "input": "s = \"tree\"",
+        "output": "\"eert\"",
+        "explanation": "eetr is also valid."
+      },
+      {
+        "input": "s = \"cccaaa\"",
+        "output": "\"aaaccc\"",
+        "explanation": "cccaaa is also valid."
+      },
+      {
+        "input": "s = \"Aabb\"",
+        "output": "\"bbAa\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def frequencySort(self, s: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String frequencySort(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var frequencySort = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string frequencySort(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Rearrange a case-sensitive alphanumeric string into contiguous character groups ordered by decreasing frequency.",
+    "description": "Given a string containing uppercase letters, lowercase letters, and digits, return a rearrangement in which more frequent characters appear before less frequent characters. Every occurrence of a character must belong to one contiguous group. Characters with equal frequencies may appear in any order, and uppercase and lowercase characters are distinct. The string length is between 1 and 500,000."
+  },
+  "approaches": [
+    {
+      "id": "frequency-buckets",
+      "name": "Frequency Buckets",
+      "pattern": "Bucket sort",
+      "summary": "Count each character, place characters into buckets indexed by frequency, then emit each character the required number of times while scanning the buckets from highest to lowest frequency. Time: Time is O(n + k), where n is the string length and k is the number of distinct characters, because counting and outputting process n characters and the nonempty frequency data covers k characters. Space: Space is O(n + k), including the result and the frequency map and buckets.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Count how many times each case-sensitive character occurs.",
+        "Group distinct characters by their frequency.",
+        "Visit frequencies from greatest to least.",
+        "Append all copies of each visited character together."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The output is ordered by frequency rather than character value.",
+          "Equal-frequency groups may be arranged arbitrarily.",
+          "All copies of a character must stay together."
+        ]
+      }
+    },
+    {
+      "id": "sort-distinct-characters",
+      "name": "Sort Distinct Characters",
+      "pattern": "Counting and sorting",
+      "summary": "Count every character, sort the distinct characters by decreasing count, and append a complete group for each character in that order. Time: Time is O(n + k log k), where n is the string length and k is the number of distinct characters, due to counting, sorting the distinct characters, and constructing the result. Space: Space is O(n + k), including the result, character counts, and sorted distinct-character list.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Build a frequency count for each distinct character.",
+        "Collect the distinct characters into a list.",
+        "Sort that list from highest frequency to lowest.",
+        "Write each character as one repeated block."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Only distinct character groups need to be ordered.",
+          "Frequency supplies the sorting key.",
+          "Tie order does not affect validity."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "top-k-frequent-elements",
+        "title": "Top K Frequent Elements",
+        "difficulty": "Medium",
+        "reason": "Reuse frequency counting with buckets or a heap."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/sort-characters-by-frequency/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

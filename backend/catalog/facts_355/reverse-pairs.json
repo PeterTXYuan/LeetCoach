@@ -1,0 +1,55 @@
+{
+  "slug": "reverse-pairs",
+  "spec": {
+    "title": "Reverse Pairs",
+    "difficulty": "Hard",
+    "leetcodeNumber": 493,
+    "taskFacts": [
+      "Count index pairs i < j for which nums[i] is greater than twice nums[j].",
+      "The comparison must avoid overflow when values are near signed 32-bit limits."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/reverse-pairs/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 5 * 10^4",
+      "-2^31 <= nums[i] <= 2^31 - 1"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,3,2,3,1]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "nums = [2,4,3,5,1]",
+        "output": "3",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def reversePairs(self, nums: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int reversePairs(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var reversePairs = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int reversePairs(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/reverse-pairs/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

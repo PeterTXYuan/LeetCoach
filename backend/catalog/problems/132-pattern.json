@@ -1,0 +1,111 @@
+{
+  "slug": "132-pattern",
+  "spec": {
+    "title": "132 Pattern",
+    "difficulty": "Medium",
+    "leetcodeNumber": 456,
+    "descriptionSourceUrl": "https://leetcode.com/problems/132-pattern/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 2 * 10^5",
+      "-10^9 <= nums[i] <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,2,3,4]",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "nums = [3,1,4,2]",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "nums = [-1,3,2,0]",
+        "output": "true",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def find132pattern(self, nums: List[int]) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean find132pattern(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var find132pattern = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool find132pattern(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Decide whether the array contains three ordered indices whose values form a 132 pattern.",
+    "description": "Given an integer array nums with 1 <= nums.length <= 2 * 10^5 and -10^9 <= nums[i] <= 10^9, determine whether there are indices i < j < k such that nums[i] < nums[k] < nums[j]."
+  },
+  "approaches": [
+    {
+      "id": "reverse-monotonic-stack",
+      "name": "Reverse Monotonic Stack",
+      "pattern": "Monotonic stack",
+      "summary": "Scan from right to left, maintaining possible large values in a decreasing stack and the best confirmed middle value; a smaller current value completes the pattern. Time: The time complexity is O(n) because each value is pushed and popped at most once. Space: The space complexity is O(n) because the monotonic stack may contain every array value.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "View nums[j] as the largest of the three values and nums[k] as the middle value.",
+        "Scanning from right to left makes every stored candidate occur after the current index.",
+        "When a larger value removes smaller stack values, those removed values become valid middle candidates.",
+        "If the current value is smaller than a confirmed middle candidate, all index and value conditions are satisfied."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The required indices must preserve a specific order.",
+          "The three values have a non-monotonic relative ordering.",
+          "The large input size suggests a linear-time scan."
+        ]
+      }
+    },
+    {
+      "id": "prefix-minimum-ordered-set",
+      "name": "Prefix Minimum with Ordered Set",
+      "pattern": "Prefix minimum and ordered set",
+      "summary": "Treat each position as j, track the smallest value before it, and use an ordered set of later values to find a value strictly between the prefix minimum and nums[j]. Time: The time complexity is O(n log n) because each ordered-set query and removal costs O(log n). Space: The space complexity is O(n) because the ordered set stores values from the remaining suffix.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "For a fixed middle index j, the best nums[i] candidate is the minimum value before j.",
+        "A valid nums[k] must lie strictly between that prefix minimum and nums[j].",
+        "Keep the values after j searchable while advancing j from left to right.",
+        "If the suffix contains a value in the open interval, the required pattern exists."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "One index naturally divides the array into a prefix and suffix.",
+          "The condition asks whether a value exists inside a strict interval.",
+          "The constraints permit an O(n log n) alternative."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "daily-temperatures",
+        "title": "Daily Temperatures",
+        "difficulty": "Medium",
+        "reason": "Practice extracting order information with a monotonic stack."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/132-pattern/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

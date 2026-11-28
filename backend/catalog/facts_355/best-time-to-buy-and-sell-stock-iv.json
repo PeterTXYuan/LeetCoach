@@ -1,0 +1,56 @@
+{
+  "slug": "best-time-to-buy-and-sell-stock-iv",
+  "spec": {
+    "title": "Best Time to Buy and Sell Stock IV",
+    "difficulty": "Hard",
+    "leetcodeNumber": 188,
+    "taskFacts": [
+      "Return the maximum stock-trading profit using at most k buy-then-sell transactions.",
+      "Only one share may be held at a time, so each sale must happen before a later purchase."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= k <= 100",
+      "1 <= prices.length <= 1000",
+      "0 <= prices[i] <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "k = 2, prices = [2,4,1]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "k = 2, prices = [3,2,6,5,0,3]",
+        "output": "7",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxProfit(self, k: int, prices: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxProfit(int k, int[] prices) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maxProfit = function(k, prices) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxProfit(int k, vector<int>& prices) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

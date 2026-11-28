@@ -1,0 +1,107 @@
+{
+  "slug": "number-of-provinces",
+  "spec": {
+    "title": "Number of Provinces",
+    "difficulty": "Medium",
+    "leetcodeNumber": 547,
+    "descriptionSourceUrl": "https://leetcode.com/problems/number-of-provinces/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 200",
+      "isConnected is n by n",
+      "matrix entries are 0 or 1",
+      "isConnected[i][i] == 1",
+      "isConnected[i][j] == isConnected[j][i]"
+    ],
+    "examples": [
+      {
+        "input": "isConnected = [[1,1,0],[1,1,0],[0,0,1]]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "isConnected = [[1,0,0],[0,1,0],[0,0,1]]",
+        "output": "3",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findCircleNum(self, isConnected: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int findCircleNum(int[][] isConnected) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findCircleNum = function(isConnected) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int findCircleNum(vector<vector<int>>& isConnected) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count how many groups of mutually reachable cities exist in the undirected graph.",
+    "description": "Given an n by n symmetric binary matrix isConnected, where 1 <= n <= 200, isConnected[i][j] indicates a direct connection between cities i and j. Every city is connected to itself, so isConnected[i][i] == 1, and connections are undirected, so isConnected[i][j] == isConnected[j][i]. A province consists of all cities reachable from one another through direct or indirect connections. Return the number of provinces."
+  },
+  "approaches": [
+    {
+      "id": "depth-first-search",
+      "name": "Depth-First Search",
+      "pattern": "Graph connected components",
+      "summary": "Scan every city and start a DFS from each unvisited city, marking its entire province before continuing. Time: Time complexity is O(n²) because the adjacency matrix may be inspected across all n cities. Space: Space complexity is O(n) for the visited array and the recursion stack.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Treat each city as a graph node and each matrix entry equal to 1 as an edge.",
+        "A traversal from one city reaches every city in the same province.",
+        "When an unvisited city is found, count one new province and traverse all cities reachable from it."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for groups connected by direct or indirect links.",
+          "The symmetric matrix represents an undirected graph.",
+          "Each connected component contributes exactly one province."
+        ]
+      }
+    },
+    {
+      "id": "disjoint-set-union",
+      "name": "Disjoint Set Union",
+      "pattern": "Union-Find",
+      "summary": "Initially place each city in its own set, merge every directly connected pair, and count the remaining set representatives. Time: Time complexity is O(n² α(n)) because up to n² matrix entries cause nearly constant-time union-find operations. Space: Space complexity is O(n) for the parent and rank or size arrays.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Begin with every city representing a separate province.",
+        "Merge the sets of any two cities that have a direct connection.",
+        "After all connections are processed, distinct set representatives correspond to distinct provinces."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Connections repeatedly merge separate groups.",
+          "Only the final number of connected groups is needed.",
+          "The graph is undirected, so connected cities belong to the same set."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "number-of-islands",
+        "title": "Number of Islands",
+        "difficulty": "Medium",
+        "reason": "Count connected components in a different graph representation."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/number-of-provinces/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

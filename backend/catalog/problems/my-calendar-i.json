@@ -1,0 +1,101 @@
+{
+  "slug": "my-calendar-i",
+  "spec": {
+    "title": "My Calendar I",
+    "difficulty": "Medium",
+    "leetcodeNumber": 729,
+    "descriptionSourceUrl": "https://leetcode.com/problems/my-calendar-i/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= startTime < endTime <= 10^9",
+      "book is called at most 1000 times"
+    ],
+    "examples": [
+      {
+        "input": "operations = [\"MyCalendar\",\"book\",\"book\",\"book\"], arguments = [[],[10,20],[15,25],[20,30]]",
+        "output": "[null,true,false,true]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "class MyCalendar:\n    def __init__(self):\n        pass\n\n    def book(self, startTime: int, endTime: int) -> bool:\n        pass",
+      "java": "class MyCalendar {\n    public MyCalendar() {\n    }\n    public boolean book(int startTime, int endTime) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var MyCalendar = function() {\n};\nMyCalendar.prototype.book = function(startTime, endTime) {\n};",
+      "cpp": "#include <stdexcept>\nusing namespace std;\n\nclass MyCalendar {\npublic:\n    MyCalendar() {\n    }\n    bool book(int startTime, int endTime) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Build a calendar that accepts each half-open interval only if it does not overlap an earlier accepted event.",
+    "description": "Implement `MyCalendar` with a `book(startTime, endTime)` method for half-open intervals `[startTime, endTime)`. Accept and store a booking only when it does not overlap any previously accepted event; otherwise return false without changing the calendar. Events may touch at their endpoints without overlapping. Each interval satisfies `0 <= startTime < endTime <= 10^9`, and `book` is called at most 1000 times."
+  },
+  "approaches": [
+    {
+      "id": "ordered-events",
+      "name": "Ordered Events with Neighbor Checks",
+      "pattern": "Ordered Set / Binary Search",
+      "summary": "Keep accepted events ordered by start time, locate the insertion position, and accept the new interval only if it is compatible with the immediately preceding and following events. Time: Each booking takes O(n) time in the worst case because inserting into an array may shift up to n accepted events. Space: The calendar uses O(n) space to store the n accepted events.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Accepted events can be maintained in increasing order of their start times.",
+        "At the insertion position, only the neighboring events can conflict with the new interval.",
+        "The previous event is compatible when its end is at most `startTime`, and the next is compatible when `endTime` is at most its start.",
+        "Insert only after both checks pass so a rejected request leaves the calendar unchanged."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Intervals arrive one at a time and accepted bookings persist.",
+          "Half-open intervals allow equal touching endpoints.",
+          "Ordered non-overlapping intervals reduce conflict checks to neighbors."
+        ]
+      }
+    },
+    {
+      "id": "linear-overlap-scan",
+      "name": "Linear Overlap Scan",
+      "pattern": "Interval Simulation",
+      "summary": "Store every accepted interval and scan them all for an overlap before appending a valid booking. Time: Each booking takes O(n) time because it may compare against all n accepted events. Space: The calendar uses O(n) space to retain the n accepted events.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "For each accepted event, compare it with the requested half-open interval.",
+        "Two intervals do not overlap when one ends at or before the other begins.",
+        "Reject immediately upon finding a conflict, without modifying the stored events.",
+        "If the full scan finds no conflict, store the new event and accept it."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "At most 1000 calls makes a direct scan practical.",
+          "The task requires transactional behavior for rejected bookings.",
+          "Endpoint equality must be treated as non-overlapping."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "merge-intervals",
+        "title": "Merge Intervals",
+        "difficulty": "Medium",
+        "reason": "Practice the overlap condition for half-open bookings."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/my-calendar-i/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

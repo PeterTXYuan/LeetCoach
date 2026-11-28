@@ -1,0 +1,50 @@
+{
+  "slug": "online-stock-span",
+  "spec": {
+    "title": "Online Stock Span",
+    "difficulty": "Medium",
+    "leetcodeNumber": 901,
+    "taskFacts": [
+      "Implement StockSpanner so each next(price) returns the number of consecutive days ending today whose prices are at most today's price.",
+      "Calls arrive in chronological order and state persists between calls."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/online-stock-span/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= price <= 10^5",
+      "next is called at most 10^4 times"
+    ],
+    "examples": [
+      {
+        "input": "operations = [\"StockSpanner\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\"], arguments = [[],[100],[80],[60],[70],[60],[75],[85]]",
+        "output": "[null,1,1,1,2,1,4,6]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "class StockSpanner:\n    def __init__(self):\n        pass\n\n    def next(self, price: int) -> int:\n        pass",
+      "java": "class StockSpanner {\n    public StockSpanner() {\n    }\n    public int next(int price) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var StockSpanner = function() {\n};\nStockSpanner.prototype.next = function(price) {\n};",
+      "cpp": "#include <stdexcept>\nusing namespace std;\n\nclass StockSpanner {\npublic:\n    StockSpanner() {\n    }\n    int next(int price) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/online-stock-span/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

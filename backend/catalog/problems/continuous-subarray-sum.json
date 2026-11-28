@@ -1,0 +1,91 @@
+{
+  "slug": "continuous-subarray-sum",
+  "spec": {
+    "title": "Continuous Subarray Sum",
+    "difficulty": "Medium",
+    "leetcodeNumber": 523,
+    "descriptionSourceUrl": "https://leetcode.com/problems/continuous-subarray-sum/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 10^5",
+      "0 <= nums[i] <= 10^9",
+      "0 <= sum(nums) <= 2^31 - 1",
+      "1 <= k <= 2^31 - 1"
+    ],
+    "examples": [
+      {
+        "input": "nums = [23,2,4,6,7], k = 6",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "nums = [23,2,6,4,7], k = 6",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "nums = [23,2,6,4,7], k = 13",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def checkSubarraySum(self, nums: List[int], k: int) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean checkSubarraySum(int[] nums, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var checkSubarraySum = function(nums, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool checkSubarraySum(vector<int>& nums, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Check whether any contiguous subarray of at least two elements has a sum that is a multiple of k.",
+    "description": "Given an integer array nums and an integer k, determine whether a contiguous subarray of length at least two has a sum divisible by k; zero is considered a multiple of k."
+  },
+  "approaches": [
+    {
+      "id": "prefix-remainder-earliest-index",
+      "name": "Prefix Remainders with Earliest Indices",
+      "pattern": "prefix-remainder-earliest-index",
+      "summary": "Track the earliest index of each prefix-sum remainder modulo k; when the same remainder reappears at least two positions later, the intervening subarray has a sum divisible by k. Time: The time complexity is O(n) because each element is processed once with constant-time map operations. Space: The space complexity is O(min(n, k)) because at most one earliest index is stored for each encountered remainder.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A subarray sum can be expressed as the difference between two prefix sums.",
+        "If two prefix sums have the same remainder modulo k, their difference is divisible by k, including when that difference is zero.",
+        "Store only the earliest index for each remainder so the distance between matching prefixes is as large as possible.",
+        "Accept a match only when the two prefix positions are at least two elements apart."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks about contiguous subarray sums.",
+          "Divisibility by a fixed k suggests comparing remainders.",
+          "The minimum subarray length requires tracking prefix positions."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "subarray-sum-equals-k",
+        "title": "Subarray Sum Equals K",
+        "difficulty": "Medium",
+        "reason": "Reuse prefix sums and earliest useful map state."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/continuous-subarray-sum/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

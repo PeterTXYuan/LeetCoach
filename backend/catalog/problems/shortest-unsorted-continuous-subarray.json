@@ -1,0 +1,111 @@
+{
+  "slug": "shortest-unsorted-continuous-subarray",
+  "spec": {
+    "title": "Shortest Unsorted Continuous Subarray",
+    "difficulty": "Medium",
+    "leetcodeNumber": 581,
+    "descriptionSourceUrl": "https://leetcode.com/problems/shortest-unsorted-continuous-subarray/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": "Follow-up: solve in O(n) time.",
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 10^4",
+      "-10^5 <= nums[i] <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "nums = [2,6,4,8,10,9,15]",
+        "output": "5",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,2,3,4]",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findUnsortedSubarray(self, nums: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int findUnsortedSubarray(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findUnsortedSubarray = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int findUnsortedSubarray(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the shortest contiguous segment that must be sorted to make the whole array nondecreasing.",
+    "description": "Given an integer array nums, return the minimum length of one contiguous segment whose elements can be sorted in nondecreasing order so that the entire array becomes nondecreasing. Return 0 if nums is already nondecreasing."
+  },
+  "approaches": [
+    {
+      "id": "boundary-scans",
+      "name": "Boundary Scans",
+      "pattern": "Greedy boundary detection",
+      "summary": "Scan from both directions, using the maximum seen from the left and minimum seen from the right to locate every element that violates the surrounding sorted order. Time: The time complexity is O(n) because each direction scans the array once. Space: The space complexity is O(1) because only boundary indices and running extrema are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A fully sorted array never has a value smaller than the maximum before it.",
+        "The last such violation determines the segment's right boundary.",
+        "Likewise, a value larger than the minimum after it determines the left boundary.",
+        "If no violations exist, the required length is zero."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Only one contiguous segment may be sorted.",
+          "The required boundaries depend on values outside local adjacent pairs.",
+          "The follow-up requires linear time."
+        ]
+      }
+    },
+    {
+      "id": "monotonic-stacks",
+      "name": "Monotonic Stacks",
+      "pattern": "Monotonic stack",
+      "summary": "Use an increasing stack from the left and a decreasing stack from the right, expanding the boundaries whenever the current value breaks the expected order. Time: The time complexity is O(n) because every index is pushed and popped at most once in each pass. Space: The space complexity is O(n) because the stacks may contain all array indices.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "An index remaining in an increasing stack is consistent with left-to-right order so far.",
+        "When a smaller value appears, popped indices reveal positions that must be included.",
+        "A mirrored pass from the right finds the opposite boundary.",
+        "The distance between the two boundaries is the minimum segment length."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Order violations can invalidate multiple earlier positions.",
+          "The answer is determined by the earliest and latest affected indices.",
+          "A monotonic structure processes these violations in linear time."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "sort-colors",
+        "title": "Sort Colors",
+        "difficulty": "Medium",
+        "reason": "Practice identifying the part of an array whose order must change."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/shortest-unsorted-continuous-subarray/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

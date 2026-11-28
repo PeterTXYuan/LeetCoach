@@ -1,0 +1,111 @@
+{
+  "slug": "best-time-to-buy-and-sell-stock-iii",
+  "spec": {
+    "title": "Best Time to Buy and Sell Stock III",
+    "difficulty": "Hard",
+    "leetcodeNumber": 123,
+    "descriptionSourceUrl": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= prices.length <= 10^5",
+      "0 <= prices[i] <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "prices = [3,3,5,0,0,3,1,4]",
+        "output": "6",
+        "explanation": null
+      },
+      {
+        "input": "prices = [1,2,3,4,5]",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "prices = [7,6,4,3,1]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxProfit(self, prices: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxProfit(int[] prices) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maxProfit = function(prices) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxProfit(vector<int>& prices) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the greatest profit obtainable from at most two non-overlapping stock trades.",
+    "description": "Given an array of daily stock prices, return the maximum profit from at most two transactions, where each transaction buys once and later sells once. Only one share may be held at a time, so the first sale must occur before a second purchase. The array length is between 1 and 100,000, and each price is between 0 and 100,000."
+  },
+  "approaches": [
+    {
+      "id": "four-profit-states",
+      "name": "Four Profit States",
+      "pattern": "Dynamic Programming",
+      "summary": "Scan the prices once while tracking the best balance after the first buy, first sale, second buy, and second sale. Time: The time complexity is O(n) because every price updates four constant-size states once. Space: The space complexity is O(1) because only four running values are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A completed trade consists of a buy followed by a sale.",
+        "Represent progress through the two allowed trades with four ordered states.",
+        "At each price, either keep each state or improve it by performing its next action.",
+        "The state after the second sale gives the best profit, including solutions that use fewer than two trades."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The number of transactions is capped by a small constant.",
+          "Trades must occur in a fixed buy-sell order.",
+          "Only the maximum profit is required."
+        ]
+      }
+    },
+    {
+      "id": "prefix-suffix-profits",
+      "name": "Prefix and Suffix Profits",
+      "pattern": "Prefix and Suffix",
+      "summary": "Precompute the best single-trade profit ending within every prefix and starting within every suffix, then combine the two values at each boundary. Time: The time complexity is O(n) because two preprocessing scans and one combination scan cover the array. Space: The space complexity is O(n) because prefix and suffix profit arrays are stored.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Split the timeline at a boundary between the two possible trades.",
+        "For every prefix, determine the best profit from one trade using prices seen so far.",
+        "For every suffix, determine the best profit from one trade using prices still ahead.",
+        "Combine both profits at every boundary and keep the largest total."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The solution may contain two non-overlapping intervals.",
+          "A boundary can separate the first trade from the second.",
+          "Best results over prefixes and suffixes can be combined."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "best-time-to-buy-and-sell-stock",
+        "title": "Best Time to Buy and Sell Stock",
+        "difficulty": "Easy",
+        "reason": "Start with the single-transaction profit state."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "slug": "binary-tree-level-order-traversal-ii",
+  "spec": {
+    "title": "Binary Tree Level Order Traversal II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 107,
+    "descriptionSourceUrl": "https://leetcode.com/problems/binary-tree-level-order-traversal-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= number of nodes <= 2000",
+      "-1000 <= Node.val <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "root = [3,9,20,null,null,15,7]",
+        "output": "[[15,7],[9,20],[3]]",
+        "explanation": null
+      },
+      {
+        "input": "root = [1]",
+        "output": "[[1]]",
+        "explanation": null
+      },
+      {
+        "input": "root = []",
+        "output": "[]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "# TreeNode is provided by LeetCode.\nfrom typing import List, Optional\n\nclass Solution:\n    def levelOrderBottom(self, root: Optional['TreeNode']) -> List[List[int]]:\n        pass",
+      "java": "/* TreeNode is provided by LeetCode. */\nimport java.util.*;\n\nclass Solution {\n    public List<List<Integer>> levelOrderBottom(TreeNode root) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/** TreeNode is provided by LeetCode. */\nvar levelOrderBottom = function(root) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// TreeNode is provided by LeetCode.\nclass Solution {\npublic:\n    vector<vector<int>> levelOrderBottom(TreeNode* root) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Group the tree’s values by depth, returning levels from deepest to root while preserving left-to-right order within each level.",
+    "description": "Given a binary tree with 0 to 2000 nodes and node values from -1000 to 1000, return one list of values for each depth. Order the level lists from the lowest level up to the root, and keep values within every level in left-to-right order; return an empty list for an empty tree."
+  },
+  "approaches": [
+    {
+      "id": "breadth-first-then-reverse",
+      "name": "Breadth-First Search and Reverse",
+      "pattern": "Breadth-First Search",
+      "summary": "Use a queue to collect levels from top to bottom, preserving left-to-right order, and reverse only the outer result at the end. Time: The time complexity is O(n) because every node is processed once and the collected levels are reversed once. Space: The space complexity is O(n) because the output and breadth-first queue can together hold a linear number of node values or nodes.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A level-order traversal naturally groups nodes that have the same depth.",
+        "Processing each level’s queue entries from left to right preserves the required order inside that level.",
+        "The traversal produces levels in the opposite outer order, so reverse the completed level list.",
+        "If the root is absent, return an empty list."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The result is grouped by tree depth.",
+          "Values within a depth must stay left to right.",
+          "Only the order of the level groups is reversed."
+        ]
+      }
+    },
+    {
+      "id": "depth-first-prepend-levels",
+      "name": "Depth-First Search with Front Insertion",
+      "pattern": "Depth-First Search",
+      "summary": "Use depth-first traversal with a depth index, prepend a new level when first reaching that depth, and place each value into the corresponding bottom-up level. Time: The time complexity is O(n + h²) because all n nodes are visited and inserting up to h level lists at the front may shift existing lists. Space: The space complexity is O(n + h) because the result stores all values and the recursion stack can contain h tree nodes.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Track the current depth while traversing the tree.",
+        "When a depth appears for the first time, add its level container to the front of the result.",
+        "Map depth d to the result position measured from the end so later values join the correct level.",
+        "Visit the left child before the right child to preserve left-to-right order."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Tree depth directly identifies each output group.",
+          "The desired level order is the reverse of root-first discovery.",
+          "Left-before-right visitation preserves order within a level."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "binary-tree-level-order-traversal",
+        "title": "Binary Tree Level Order Traversal",
+        "difficulty": "Medium",
+        "reason": "Build the same levels in the usual top-down order first."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/binary-tree-level-order-traversal-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "slug": "find-all-duplicates-in-an-array",
+  "spec": {
+    "title": "Find All Duplicates in an Array",
+    "difficulty": "Medium",
+    "leetcodeNumber": 442,
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-all-duplicates-in-an-array/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": "The submitted algorithm must run in O(n) time.",
+    "spaceComplexityInstruction": "The submitted algorithm must use constant auxiliary space, excluding output.",
+    "constraints": [
+      "n == nums.length",
+      "1 <= n <= 10^5",
+      "1 <= nums[i] <= n",
+      "each value appears once or twice"
+    ],
+    "examples": [
+      {
+        "input": "nums = [4,3,2,7,8,2,3,1]",
+        "output": "[2,3]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,1,2]",
+        "output": "[1]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1]",
+        "output": "[]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findDuplicates(self, nums: List[int]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<Integer> findDuplicates(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findDuplicates = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> findDuplicates(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find all values that appear twice in the given array.",
+    "description": "Given an array nums of length n, return every value that occurs twice. Each element is between 1 and n inclusive and appears either once or twice. The result may be returned in any order. The algorithm must run in O(n) time and use O(1) auxiliary space, excluding the output."
+  },
+  "approaches": [
+    {
+      "id": "in-place-sign-marking",
+      "name": "In-Place Sign Marking",
+      "pattern": "Index Mapping",
+      "summary": "Treat each value as a reference to its corresponding array index, negate the value at that index when first seen, and report the value if that position is already negative. Time: The time complexity is O(n) because the array is traversed once with constant work per element. Space: The auxiliary space complexity is O(1), excluding the output, because visitation state is stored within the input array.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Values from 1 through n map naturally to the n valid array positions.",
+        "Each mapped position can record whether its corresponding value has already appeared.",
+        "A second visit to the same position means that value occurs twice."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Values are restricted to the range 1 through n.",
+          "Every value appears no more than twice.",
+          "Linear time and constant auxiliary space are required."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "find-the-duplicate-number",
+        "title": "Find the Duplicate Number",
+        "difficulty": "Medium",
+        "reason": "Use value-range structure to detect repeated values."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-all-duplicates-in-an-array/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

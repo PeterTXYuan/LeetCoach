@@ -1,0 +1,58 @@
+{
+  "slug": "integer-to-english-words",
+  "spec": {
+    "title": "Integer to English Words",
+    "difficulty": "Hard",
+    "leetcodeNumber": 273,
+    "taskFacts": [
+      "Convert a nonnegative 32-bit integer to its conventional English words representation."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/integer-to-english-words/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= num <= 2^31 - 1"
+    ],
+    "examples": [
+      {
+        "input": "num = 123",
+        "output": "\"One Hundred Twenty Three\"",
+        "explanation": null
+      },
+      {
+        "input": "num = 12345",
+        "output": "\"Twelve Thousand Three Hundred Forty Five\"",
+        "explanation": null
+      },
+      {
+        "input": "num = 1234567",
+        "output": "\"One Million Two Hundred Thirty Four Thousand Five Hundred Sixty Seven\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def numberToWords(self, num: int) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String numberToWords(int num) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var numberToWords = function(num) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string numberToWords(int num) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/integer-to-english-words/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

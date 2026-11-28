@@ -1,0 +1,52 @@
+{
+  "slug": "range-sum-query-mutable",
+  "spec": {
+    "title": "Range Sum Query - Mutable",
+    "difficulty": "Medium",
+    "leetcodeNumber": 307,
+    "taskFacts": [
+      "Implement NumArray to store an integer array, replace one element with update, and return inclusive range sums with sumRange.",
+      "Operations must reflect all earlier updates."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/range-sum-query-mutable/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 3 * 10^4",
+      "-100 <= nums[i], val <= 100",
+      "indices and range endpoints are valid",
+      "at most 3 * 10^4 calls to update and sumRange"
+    ],
+    "examples": [
+      {
+        "input": "operations = [\"NumArray\",\"sumRange\",\"update\",\"sumRange\"], arguments = [[[1,3,5]],[0,2],[1,2],[0,2]]",
+        "output": "[null,9,null,8]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List\n\nclass NumArray:\n    def __init__(self, nums: List[int]):\n        pass\n\n    def update(self, index: int, val: int) -> None:\n        pass\n\n    def sumRange(self, left: int, right: int) -> int:\n        pass",
+      "java": "class NumArray {\n    public NumArray(int[] nums) {\n    }\n    public void update(int index, int val) {\n    }\n    public int sumRange(int left, int right) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var NumArray = function(nums) {\n};\nNumArray.prototype.update = function(index, val) {\n};\nNumArray.prototype.sumRange = function(left, right) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass NumArray {\npublic:\n    NumArray(vector<int>& nums) {\n    }\n    void update(int index, int val) {\n    }\n    int sumRange(int left, int right) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/range-sum-query-mutable/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

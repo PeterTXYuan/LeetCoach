@@ -1,0 +1,85 @@
+{
+  "slug": "summary-ranges",
+  "spec": {
+    "title": "Summary Ranges",
+    "difficulty": "Easy",
+    "leetcodeNumber": 228,
+    "descriptionSourceUrl": "https://leetcode.com/problems/summary-ranges/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= nums.length <= 20",
+      "-2^31 <= nums[i] <= 2^31 - 1",
+      "nums contains unique values sorted in ascending order"
+    ],
+    "examples": [
+      {
+        "input": "nums = [0,1,2,4,5,7]",
+        "output": "[\"0->2\",\"4->5\",\"7\"]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [0,2,3,4,6,8,9]",
+        "output": "[\"0\",\"2->4\",\"6\",\"8->9\"]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def summaryRanges(self, nums: List[int]) -> List[str]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<String> summaryRanges(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var summaryRanges = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<string> summaryRanges(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Convert the sorted unique integers into ordered strings describing each maximal consecutive run.",
+    "description": "Given a sorted array of unique integers, summarize every maximal run of consecutive values in ascending order. Format a run of one value as that number, and format a longer run as `start->end`. The array may be empty, has at most 20 elements, and each value is between `-2^31` and `2^31 - 1`."
+  },
+  "approaches": [
+    {
+      "id": "single-pass-run-tracking",
+      "name": "Single-Pass Run Tracking",
+      "pattern": "Array Traversal",
+      "summary": "Scan from left to right, remember the start of the current run, and emit that run when the next value is not consecutive or the array ends. Time: The time complexity is O(n) because each of the n values is examined once. Space: The auxiliary space complexity is O(1), excluding the required output, because only the current run boundary is stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A sorted array places every possible consecutive neighbor directly beside the current value.",
+        "Keep the first value of the current run while adjacent values continue increasing by one.",
+        "When the run ends, format it as either one number or two endpoints.",
+        "After the scan, record the final run if the array was not empty."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The values are already sorted and unique.",
+          "The output describes maximal consecutive runs.",
+          "Each value belongs to exactly one range."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": [
+      {
+        "slug": "merge-intervals",
+        "title": "Merge Intervals",
+        "difficulty": "Medium",
+        "reason": "Turn run boundaries into general interval merging."
+      }
+    ]
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/summary-ranges/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

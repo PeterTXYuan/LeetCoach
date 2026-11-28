@@ -1,0 +1,105 @@
+{
+  "slug": "random-pick-with-weight",
+  "spec": {
+    "title": "Random Pick with Weight",
+    "difficulty": "Medium",
+    "leetcodeNumber": 528,
+    "descriptionSourceUrl": "https://leetcode.com/problems/random-pick-with-weight/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= w.length <= 10^4",
+      "1 <= w[i] <= 10^5",
+      "pickIndex is called at most 10^4 times"
+    ],
+    "examples": [
+      {
+        "input": "operations = [\"Solution\",\"pickIndex\"], arguments = [[[1]],[]]",
+        "output": "[null,0]",
+        "explanation": null
+      },
+      {
+        "input": "operations = [\"Solution\",\"pickIndex\",\"pickIndex\",\"pickIndex\",\"pickIndex\",\"pickIndex\"], arguments = [[[1,3]],[],[],[],[],[]]",
+        "output": "[null,1,1,1,1,0]",
+        "explanation": "This is one of many valid randomized sequences; index 1 has probability 3/4 per call."
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List\n\nclass Solution:\n    def __init__(self, w: List[int]):\n        pass\n\n    def pickIndex(self) -> int:\n        pass",
+      "java": "class Solution {\n    public Solution(int[] w) {\n    }\n    public int pickIndex() {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var Solution = function(w) {\n};\nSolution.prototype.pickIndex = function() {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    Solution(vector<int>& w) {\n    }\n    int pickIndex() {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Preprocess positive weights so each independent call returns an index with probability proportional to its weight.",
+    "description": "Given an array w of positive weights, initialize a picker whose pickIndex method independently returns index i with probability w[i] divided by the sum of all weights. Random output sequences may differ across runs. The array length is between 1 and 10^4, each weight is between 1 and 10^5, and pickIndex is called at most 10^4 times."
+  },
+  "approaches": [
+    {
+      "id": "prefix-sums-binary-search",
+      "name": "Prefix Sums and Binary Search",
+      "pattern": "Weighted random selection",
+      "summary": "Build cumulative weight ranges, draw a uniformly random target within the total weight, and use binary search to find the range containing it. Time: Initialization takes O(n), and each pick takes O(log n) because it binary-searches the prefix sums. Space: The prefix-sum array uses O(n) additional space.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Treat each weight as the size of that index's interval on one combined number line.",
+        "A uniform random target on this line lands in each interval with probability equal to its relative length.",
+        "Store interval endpoints as prefix sums so the target's interval can be located quickly."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The required probabilities are proportional to positive weights.",
+          "Many independent random queries follow one initialization.",
+          "Cumulative ranges convert weighted choice into uniform choice."
+        ]
+      }
+    },
+    {
+      "id": "prefix-sums-linear-scan",
+      "name": "Prefix Sums and Linear Scan",
+      "pattern": "Weighted random selection",
+      "summary": "Build cumulative weight ranges, draw a uniform target within the total weight, and scan for the first prefix sum that reaches it. Time: Initialization takes O(n), and each pick takes O(n) in the worst case because it may scan every prefix sum. Space: The prefix-sum array uses O(n) additional space.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Represent every index by an interval whose length equals its weight.",
+        "Choose a uniform random position across the total interval length.",
+        "Scan cumulative endpoints until finding the interval containing that position."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The weights naturally define adjacent probability intervals.",
+          "The input size permits a simple scan-based baseline.",
+          "Each call must make a fresh independent random choice."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "insert-delete-getrandom-o1",
+        "title": "Insert Delete GetRandom O(1)",
+        "difficulty": "Medium",
+        "reason": "Practice turning a random draw into a uniform or weighted choice."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/random-pick-with-weight/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

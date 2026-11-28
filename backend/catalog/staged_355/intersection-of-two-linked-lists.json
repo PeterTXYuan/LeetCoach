@@ -1,0 +1,114 @@
+{
+  "slug": "intersection-of-two-linked-lists",
+  "spec": {
+    "title": "Intersection of Two Linked Lists",
+    "difficulty": "Easy",
+    "leetcodeNumber": 160,
+    "descriptionSourceUrl": "https://leetcode.com/problems/intersection-of-two-linked-lists/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": "Follow-up: run in O(m + n) time.",
+    "spaceComplexityInstruction": "Follow-up: use O(1) extra space.",
+    "constraints": [
+      "1 <= listA length, listB length <= 3 * 10^4",
+      "1 <= Node.val <= 10^5",
+      "0 <= skipA <= listA length",
+      "0 <= skipB <= listB length",
+      "the lists contain no cycles"
+    ],
+    "examples": [
+      {
+        "input": "intersectVal = 8, listA = [4,1,8,4,5], listB = [5,6,1,8,4,5], skipA = 2, skipB = 3",
+        "output": "Intersected at '8'",
+        "explanation": null
+      },
+      {
+        "input": "intersectVal = 2, listA = [1,9,1,2,4], listB = [3,2,4], skipA = 3, skipB = 1",
+        "output": "Intersected at '2'",
+        "explanation": null
+      },
+      {
+        "input": "intersectVal = 0, listA = [2,6,4], listB = [1,5], skipA = 3, skipB = 2",
+        "output": "No intersection",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "# ListNode is provided by LeetCode.\nfrom typing import Optional\n\nclass Solution:\n    def getIntersectionNode(self, headA: 'ListNode', headB: 'ListNode') -> Optional['ListNode']:\n        pass",
+      "java": "/* ListNode is provided by LeetCode. */\nclass Solution {\n    public ListNode getIntersectionNode(ListNode headA, ListNode headB) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/** ListNode is provided by LeetCode. */\nvar getIntersectionNode = function(headA, headB) {\n};",
+      "cpp": "#include <stdexcept>\nusing namespace std;\n\n// ListNode is provided by LeetCode.\nclass Solution {\npublic:\n    ListNode* getIntersectionNode(ListNode* headA, ListNode* headB) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the first node object shared by two acyclic singly linked lists without modifying either list.",
+    "description": "Given the heads of two nonempty singly linked lists, return the first node that belongs to both lists, or null if they never merge. Intersection is determined by node identity rather than equal values. Each list is acyclic, has at most 30,000 nodes, and must remain structurally unchanged."
+  },
+  "approaches": [
+    {
+      "id": "two-pointer-head-switching",
+      "name": "Two-Pointer Head Switching",
+      "pattern": "Linked-list pointer synchronization",
+      "summary": "Advance one pointer through each list, redirecting it to the other list's head after reaching the end; after both pointers traverse the same combined distance, they meet at the first shared node or both become null. Time: The time complexity is O(m + n) because each pointer visits at most both lists once. Space: The extra space complexity is O(1) because only two pointers are maintained.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The lists may have different-length prefixes before any shared suffix begins.",
+        "Let each pointer traverse one list and then the other so both cover the same total distance.",
+        "Compare the node objects after every synchronized advance.",
+        "Their first common position is the intersection; if none exists, both eventually become null."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The answer depends on node identity, not stored values.",
+          "Any intersection forms one shared suffix because the lists are singly linked and acyclic.",
+          "The required bounds are linear time and constant extra space."
+        ]
+      }
+    },
+    {
+      "id": "length-alignment",
+      "name": "Length Alignment",
+      "pattern": "Linked-list prefix alignment",
+      "summary": "Measure both list lengths, advance the pointer on the longer list by the length difference, then move both pointers together until they match or reach null. Time: The time complexity is O(m + n) because measuring the lengths and scanning the aligned lists are linear. Space: The extra space complexity is O(1) because the method stores only counters and pointers.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Count the nodes in each list to find how much longer one prefix is.",
+        "Skip the unmatched leading nodes of the longer list.",
+        "The remaining distances to each tail are now equal.",
+        "Advance both pointers together until they reference the same node or both reach null."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "A merge makes the remaining suffix length identical from the shared node onward.",
+          "Different list lengths can be handled by discarding only the excess prefix.",
+          "The list structure cannot be changed, favoring pointer-only traversal."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "linked-list-cycle",
+        "title": "Linked List Cycle",
+        "difficulty": "Easy",
+        "reason": "Practice reasoning about pointer paths by node identity."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/intersection-of-two-linked-lists/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

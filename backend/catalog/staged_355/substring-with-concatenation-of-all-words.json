@@ -1,0 +1,114 @@
+{
+  "slug": "substring-with-concatenation-of-all-words",
+  "spec": {
+    "title": "Substring with Concatenation of All Words",
+    "difficulty": "Hard",
+    "leetcodeNumber": 30,
+    "descriptionSourceUrl": "https://leetcode.com/problems/substring-with-concatenation-of-all-words/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 10^4",
+      "1 <= words.length <= 5000",
+      "1 <= words[i].length <= 30",
+      "s and every word contain lowercase English letters",
+      "all words have equal length"
+    ],
+    "examples": [
+      {
+        "input": "s = \"barfoothefoobarman\", words = [\"foo\",\"bar\"]",
+        "output": "[0,9]",
+        "explanation": null
+      },
+      {
+        "input": "s = \"wordgoodgoodgoodbestword\", words = [\"word\",\"good\",\"best\",\"word\"]",
+        "output": "[]",
+        "explanation": null
+      },
+      {
+        "input": "s = \"barfoofoobarthefoobarman\", words = [\"bar\",\"foo\",\"the\"]",
+        "output": "[6,9,12]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findSubstring(self, s: str, words: List[str]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<Integer> findSubstring(String s, String[] words) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findSubstring = function(s, words) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> findSubstring(string s, vector<string>& words) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find all positions where a gapless block is formed by every given word with the required multiplicity.",
+    "description": "Given a lowercase string s and a nonempty list of lowercase words of one shared positive length, return every start index at which a contiguous substring consists of all words exactly once in any order and with no gaps. Repeated words must appear according to their multiplicity, and the result may be returned in any order. Constraints: 1 <= s.length <= 10^4, 1 <= words.length <= 5000, and 1 <= words[i].length <= 30."
+  },
+  "approaches": [
+    {
+      "id": "aligned-sliding-window",
+      "name": "Aligned Sliding Window",
+      "pattern": "Sliding Window with Frequency Map",
+      "summary": "Process each possible word-boundary offset and maintain a window of consecutive word-sized chunks whose frequencies do not exceed the required counts. Time: The time complexity is O(nL), where n is the length of s and L is the word length, because O(n) chunks are processed and creating or hashing each chunk costs O(L). Space: The auxiliary space is O(kL), where k is the number of distinct words, because the frequency maps may store k word strings of length L.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A valid substring has fixed length equal to the number of words times their shared length.",
+        "Only word-sized chunks matter, so starts with the same offset modulo the word length can be examined together.",
+        "Track chunk counts in the current range and remove chunks from the left whenever one appears too often.",
+        "Whenever the range contains exactly the required number of chunks, record its start index."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "All pieces have the same length.",
+          "Words may be rearranged but must remain gapless.",
+          "Duplicate words make frequency matching necessary."
+        ]
+      }
+    },
+    {
+      "id": "check-each-start",
+      "name": "Check Every Start",
+      "pattern": "Enumeration with Frequency Map",
+      "summary": "Test each possible start by splitting the fixed-length candidate into word-sized chunks and comparing their multiplicities with the required frequencies. Time: The time complexity is O(nmL), where n is the length of s, m is the number of words, and L is their length, because each candidate may inspect m chunks and process L characters per chunk. Space: The auxiliary space is O(kL), where k is the number of distinct words, because the frequency maps may store k word strings of length L.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Compute the only possible length of a valid concatenation.",
+        "For each start where that full length fits, examine its word-sized chunks.",
+        "Count the chunks while rejecting unknown words or excessive duplicates.",
+        "Accept the start only when every required occurrence has been matched."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The total candidate length is fixed.",
+          "Each candidate can be divided into equal-sized pieces.",
+          "Validity depends on multiplicities rather than word order."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "find-all-anagrams-in-a-string",
+        "title": "Find All Anagrams in a String",
+        "difficulty": "Medium",
+        "reason": "Start with a frequency-matched sliding window over single characters."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/substring-with-concatenation-of-all-words/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

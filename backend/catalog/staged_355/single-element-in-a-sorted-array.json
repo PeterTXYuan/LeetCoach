@@ -1,0 +1,85 @@
+{
+  "slug": "single-element-in-a-sorted-array",
+  "spec": {
+    "title": "Single Element in a Sorted Array",
+    "difficulty": "Medium",
+    "leetcodeNumber": 540,
+    "descriptionSourceUrl": "https://leetcode.com/problems/single-element-in-a-sorted-array/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": "The submitted solution must run in O(log n) time.",
+    "spaceComplexityInstruction": "The submitted solution must use O(1) extra space.",
+    "constraints": [
+      "1 <= nums.length <= 10^5",
+      "0 <= nums[i] <= 10^5",
+      "exactly one value appears once and every other value appears twice"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,1,2,3,3,4,4,8,8]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "nums = [3,3,7,7,10,11,11]",
+        "output": "10",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def singleNonDuplicate(self, nums: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int singleNonDuplicate(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var singleNonDuplicate = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int singleNonDuplicate(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the unique value in a sorted array of pairs in logarithmic time and constant extra space.",
+    "description": "Given a sorted integer array of length between 1 and 100,000, return the only value that appears once. Every other value appears exactly twice, each value is between 0 and 100,000, and the solution must use O(log n) time and O(1) extra space."
+  },
+  "approaches": [
+    {
+      "id": "binary-search-pair-alignment",
+      "name": "Binary Search by Pair Alignment",
+      "pattern": "Binary Search",
+      "summary": "Binary-search for where the pairing pattern changes, comparing an even-indexed midpoint with the following element to decide which half contains the single value. Time: The time complexity is O(log n) because each comparison eliminates half of the remaining search range. Space: The extra space complexity is O(1) because the search uses only a constant number of variables.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Before the single value, pairs begin at even indices; after it, pairs begin at odd indices.",
+        "Keep the midpoint even so it can be compared with the next position as a complete candidate pair.",
+        "If those two values match, the single value lies to their right; otherwise, it lies at or to the left of the midpoint.",
+        "Continue until the search range contains one position, which holds the answer."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The array is sorted, enabling binary search.",
+          "All non-unique values occur in adjacent pairs.",
+          "The required O(log n) time rules out a full scan."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "binary-search",
+        "title": "Binary Search",
+        "difficulty": "Easy",
+        "reason": "Practice maintaining a logarithmic search invariant."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/single-element-in-a-sorted-array/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

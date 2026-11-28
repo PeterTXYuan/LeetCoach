@@ -1,0 +1,107 @@
+{
+  "slug": "search-in-a-binary-search-tree",
+  "spec": {
+    "title": "Search in a Binary Search Tree",
+    "difficulty": "Easy",
+    "leetcodeNumber": 700,
+    "descriptionSourceUrl": "https://leetcode.com/problems/search-in-a-binary-search-tree/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= number of nodes <= 5000",
+      "1 <= Node.val <= 10^7",
+      "root is a valid BST",
+      "1 <= val <= 10^7"
+    ],
+    "examples": [
+      {
+        "input": "root = [4,2,7,1,3], val = 2",
+        "output": "[2,1,3]",
+        "explanation": null
+      },
+      {
+        "input": "root = [4,2,7,1,3], val = 5",
+        "output": "[]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "# TreeNode is provided by LeetCode.\nfrom typing import List, Optional\n\nclass Solution:\n    def searchBST(self, root: Optional['TreeNode'], val: int) -> Optional['TreeNode']:\n        pass",
+      "java": "/* TreeNode is provided by LeetCode. */\nimport java.util.*;\n\nclass Solution {\n    public TreeNode searchBST(TreeNode root, int val) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/** TreeNode is provided by LeetCode. */\nvar searchBST = function(root, val) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// TreeNode is provided by LeetCode.\nclass Solution {\npublic:\n    TreeNode* searchBST(TreeNode* root, int val) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Locate the node with value val in a binary search tree and return its subtree, or null if it is absent.",
+    "description": "Given the root of a valid binary search tree and a target value val, find the node whose value equals val and return that node together with its entire subtree. Return null when no such node exists."
+  },
+  "approaches": [
+    {
+      "id": "iterative-bst-search",
+      "name": "Iterative BST Search",
+      "pattern": "Binary Search Tree Traversal",
+      "summary": "Walk down one branch, choosing the left or right child from the comparison between the current value and val, until finding the node or reaching null. Time: Time complexity is O(h), where h is the tree height, because at most one node per level is visited. Space: Space complexity is O(1) because the search uses only a current-node reference.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "At each node, compare its value with val.",
+        "An equal value means the required subtree has been found.",
+        "Otherwise, BST ordering identifies the only branch that can contain val.",
+        "Reaching null means val is absent."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The input is guaranteed to be a valid BST.",
+          "The task asks for a node lookup by value.",
+          "The matched node itself represents the requested subtree."
+        ]
+      }
+    },
+    {
+      "id": "recursive-bst-search",
+      "name": "Recursive BST Search",
+      "pattern": "Binary Search Tree Traversal",
+      "summary": "Recursively search only the subtree whose values can contain val, returning the matched node or null when the search leaves the tree. Time: Time complexity is O(h), where h is the tree height, because the recursion follows at most one path from the root. Space: Space complexity is O(h) due to the recursion stack, with one call for each visited level.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Treat null as an unsuccessful search.",
+        "Return the current node when its value equals val.",
+        "Use BST ordering to continue recursively into just one child subtree."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "BST ordering eliminates one subtree after each comparison.",
+          "Only a single root-to-node path needs examination.",
+          "The return value naturally propagates a node or null."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "binary-search",
+        "title": "Binary Search",
+        "difficulty": "Easy",
+        "reason": "Transfer ordered-search decisions from arrays to tree branches."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/search-in-a-binary-search-tree/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

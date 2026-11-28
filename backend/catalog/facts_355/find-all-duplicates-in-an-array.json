@@ -1,0 +1,62 @@
+{
+  "slug": "find-all-duplicates-in-an-array",
+  "spec": {
+    "title": "Find All Duplicates in an Array",
+    "difficulty": "Medium",
+    "leetcodeNumber": 442,
+    "taskFacts": [
+      "Return every value that occurs twice in a length-n array whose values lie from 1 through n.",
+      "Every value occurs once or twice, and output order is unrestricted."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-all-duplicates-in-an-array/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": "The submitted algorithm must run in O(n) time.",
+    "spaceComplexityInstruction": "The submitted algorithm must use constant auxiliary space, excluding output.",
+    "constraints": [
+      "n == nums.length",
+      "1 <= n <= 10^5",
+      "1 <= nums[i] <= n",
+      "each value appears once or twice"
+    ],
+    "examples": [
+      {
+        "input": "nums = [4,3,2,7,8,2,3,1]",
+        "output": "[2,3]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,1,2]",
+        "output": "[1]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1]",
+        "output": "[]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findDuplicates(self, nums: List[int]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<Integer> findDuplicates(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findDuplicates = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> findDuplicates(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-all-duplicates-in-an-array/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

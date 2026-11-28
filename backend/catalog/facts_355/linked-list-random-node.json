@@ -1,0 +1,51 @@
+{
+  "slug": "linked-list-random-node",
+  "spec": {
+    "title": "Linked List Random Node",
+    "difficulty": "Medium",
+    "leetcodeNumber": 382,
+    "taskFacts": [
+      "Initialize with a nonempty singly linked list and make each getRandom call return a node value chosen uniformly across all nodes.",
+      "The list may be extremely large or have an unknown length in the follow-up."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/linked-list-random-node/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": "Follow-up: support an extremely large list of unknown length efficiently without extra space.",
+    "constraints": [
+      "1 <= number of nodes <= 10^4",
+      "-10^4 <= Node.val <= 10^4",
+      "at most 10^4 calls to getRandom"
+    ],
+    "examples": [
+      {
+        "input": "operations = [\"Solution\",\"getRandom\",\"getRandom\",\"getRandom\",\"getRandom\",\"getRandom\"], arguments = [[[1,2,3]],[],[],[],[],[]]",
+        "output": "[null,1,3,2,2,3]",
+        "explanation": "Each getRandom result may be any listed node value; over time all nodes must be equally likely."
+      }
+    ],
+    "submissionTemplates": {
+      "python": "# ListNode is provided by LeetCode.\nclass Solution:\n    def __init__(self, head: 'ListNode'):\n        pass\n\n    def getRandom(self) -> int:\n        pass",
+      "java": "/* ListNode is provided by LeetCode. */\nclass Solution {\n    public Solution(ListNode head) {\n    }\n    public int getRandom() {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/** ListNode is provided by LeetCode. */\nvar Solution = function(head) {\n};\nSolution.prototype.getRandom = function() {\n};",
+      "cpp": "#include <stdexcept>\nusing namespace std;\n\n// ListNode is provided by LeetCode.\nclass Solution {\npublic:\n    Solution(ListNode* head) {\n    }\n    int getRandom() {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/linked-list-random-node/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

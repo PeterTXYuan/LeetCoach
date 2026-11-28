@@ -1,0 +1,64 @@
+{
+  "slug": "word-break-ii",
+  "spec": {
+    "title": "Word Break II",
+    "difficulty": "Hard",
+    "leetcodeNumber": 140,
+    "taskFacts": [
+      "Return every sentence formed by inserting spaces into s so each resulting token belongs to wordDict.",
+      "Dictionary words are unique and may be reused; answer order is unrestricted."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/word-break-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 20",
+      "1 <= wordDict.length <= 1000",
+      "1 <= wordDict[i].length <= 10",
+      "s and dictionary words contain lowercase English letters",
+      "dictionary words are unique",
+      "total answer length does not exceed 10^5"
+    ],
+    "examples": [
+      {
+        "input": "s = \"catsanddog\", wordDict = [\"cat\",\"cats\",\"and\",\"sand\",\"dog\"]",
+        "output": "[\"cats and dog\",\"cat sand dog\"]",
+        "explanation": null
+      },
+      {
+        "input": "s = \"pineapplepenapple\", wordDict = [\"apple\",\"pen\",\"applepen\",\"pine\",\"pineapple\"]",
+        "output": "[\"pine apple pen apple\",\"pineapple pen apple\",\"pine applepen apple\"]",
+        "explanation": null
+      },
+      {
+        "input": "s = \"catsandog\", wordDict = [\"cats\",\"dog\",\"sand\",\"and\",\"cat\"]",
+        "output": "[]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def wordBreak(self, s: str, wordDict: List[str]) -> List[str]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<String> wordBreak(String s, List<String> wordDict) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var wordBreak = function(s, wordDict) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<string> wordBreak(string s, vector<string>& wordDict) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/word-break-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

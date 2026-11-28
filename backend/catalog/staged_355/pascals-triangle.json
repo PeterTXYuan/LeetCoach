@@ -1,0 +1,83 @@
+{
+  "slug": "pascals-triangle",
+  "spec": {
+    "title": "Pascal's Triangle",
+    "difficulty": "Easy",
+    "leetcodeNumber": 118,
+    "descriptionSourceUrl": "https://leetcode.com/problems/pascals-triangle/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= numRows <= 30"
+    ],
+    "examples": [
+      {
+        "input": "numRows = 5",
+        "output": "[[1],[1,1],[1,2,1],[1,3,3,1],[1,4,6,4,1]]",
+        "explanation": null
+      },
+      {
+        "input": "numRows = 1",
+        "output": "[[1]]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def generate(self, numRows: int) -> List[List[int]]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<List<Integer>> generate(int numRows) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var generate = function(numRows) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> generate(int numRows) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Build and return the first numRows rows of Pascal's triangle using ones on the edges and sums of adjacent values above inside.",
+    "description": "Given numRows with 1 <= numRows <= 30, return the first numRows rows of Pascal's triangle. Every row begins and ends with one, and each interior value is the sum of the two values directly above it in the preceding row."
+  },
+  "approaches": [
+    {
+      "id": "iterative-row-construction",
+      "name": "Iterative Row Construction",
+      "pattern": "Simulation",
+      "summary": "Create the rows from top to bottom, filling each new row's edges with one and deriving every interior value from the previous row. Time: Time complexity is O(numRows²) because the triangle contains that many values to generate. Space: Space complexity is O(numRows²) for the returned triangle, with O(1) additional working space beyond the current row.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Start with the first row containing a single one.",
+        "For each following row, place one at both edges.",
+        "Fill each interior position by adding the two neighboring values above it.",
+        "Append each completed row until numRows rows have been built."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each row depends only on the preceding row.",
+          "The output contains every generated triangle value.",
+          "Fixed edge values surround a simple recurrence."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "triangle",
+        "title": "Triangle",
+        "difficulty": "Medium",
+        "reason": "Practice row-by-row relationships in a triangular array."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/pascals-triangle/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

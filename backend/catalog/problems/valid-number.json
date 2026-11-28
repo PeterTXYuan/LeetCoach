@@ -1,0 +1,111 @@
+{
+  "slug": "valid-number",
+  "spec": {
+    "title": "Valid Number",
+    "difficulty": "Hard",
+    "leetcodeNumber": 65,
+    "descriptionSourceUrl": "https://leetcode.com/problems/valid-number/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 20",
+      "s contains English letters, digits, '+', '-', or '.'"
+    ],
+    "examples": [
+      {
+        "input": "s = \"0\"",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "s = \"e\"",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "s = \".\"",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def isNumber(self, s: str) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean isNumber(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var isNumber = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool isNumber(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether the entire string conforms to the specified signed decimal-number grammar.",
+    "description": "The whole string s must be a valid number, not just begin with one. A valid number is an integer or decimal with an optional leading '+' or '-', optionally followed by 'e' or 'E' and an integer exponent that may have its own sign. A decimal must have one of these forms: digits followed by '.', digits followed by '.' and more digits, or '.' followed by digits. The exponent, when present, must contain at least one digit. The input satisfies 1 <= s.length <= 20 and contains only English letters, digits, '+', '-', and '.'."
+  },
+  "approaches": [
+    {
+      "id": "component-wise-linear-scan",
+      "name": "Component-Wise Linear Scan",
+      "pattern": "Parsing",
+      "summary": "Scan the optional sign, validate a mantissa containing digits and at most one decimal point, then validate an optional exponent as a signed integer while requiring the scan to consume the entire string. Time: Time complexity is O(n) because each of the n characters is examined a constant number of times. Space: Space complexity is O(1) because only indices and a few boolean flags are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Separate the number into a mantissa and an optional exponent.",
+        "Allow a sign only at the start of the mantissa or exponent.",
+        "Require at least one digit around the mantissa's optional decimal point in total.",
+        "If an exponent marker appears, require a signed or unsigned sequence containing at least one digit and reject any leftover character."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The whole string must match a strict grammar.",
+          "Signs and decimal points are legal only in specific positions.",
+          "An exponent has stricter rules than the mantissa."
+        ]
+      }
+    },
+    {
+      "id": "finite-state-machine",
+      "name": "Finite-State Machine",
+      "pattern": "Finite State Machine",
+      "summary": "Model each valid parsing stage as a state and process every character through allowed transitions, accepting only states that represent a complete integer, decimal, or exponent. Time: Time complexity is O(n) because the machine performs one constant-time transition per character. Space: Space complexity is O(1) because the finite set of states does not grow with the input.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Identify stages such as an initial sign, integer digits, a decimal point, fractional digits, an exponent marker, an exponent sign, and exponent digits.",
+        "Define which character categories may move from each stage to another valid stage.",
+        "Process every character and reject immediately when no transition exists.",
+        "Accept only terminal states that already contain the digits required by the grammar."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The input language has a small fixed grammar.",
+          "Validity depends on the current parsing stage.",
+          "A finite number of character categories determines every transition."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "string-to-integer-atoi",
+        "title": "String to Integer (atoi)",
+        "difficulty": "Medium",
+        "reason": "Practice a smaller numeric grammar before adding decimals and exponents."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/valid-number/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

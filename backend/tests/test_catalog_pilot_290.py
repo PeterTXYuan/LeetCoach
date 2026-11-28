@@ -19,6 +19,7 @@ BACKEND_DIR = Path(__file__).resolve().parents[1]
 APPROVED_CATALOG = BACKEND_DIR / "catalog" / "problems"
 FACTS_290 = BACKEND_DIR / "catalog" / "facts_290"
 STAGED_290 = BACKEND_DIR / "catalog" / "staged_290"
+STAGED_355 = BACKEND_DIR / "catalog" / "staged_355"
 
 
 class CatalogPilot290Tests(DatabaseTestCase):
@@ -26,10 +27,12 @@ class CatalogPilot290Tests(DatabaseTestCase):
         staged_paths = sorted(STAGED_290.glob("*.json"))
         self.assertEqual(len(staged_paths), 65)
         approved = load_catalog(APPROVED_CATALOG)
-        self.assertEqual(len(approved["problems"]), 250)
+        self.assertEqual(len(approved["problems"]), 315)
         new_slugs = {path.stem for path in staged_paths}
+        later_slugs = {path.stem for path in STAGED_355.glob("*.json")}
         original_185 = {
-            section: {slug: value for slug, value in records.items() if slug not in new_slugs}
+            section: {slug: value for slug, value in records.items()
+                      if slug not in new_slugs and slug not in later_slugs}
             for section, records in approved.items()
         }
         self.assertEqual(len(original_185["problems"]), 185)

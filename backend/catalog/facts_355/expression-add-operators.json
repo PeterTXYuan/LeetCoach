@@ -1,0 +1,61 @@
+{
+  "slug": "expression-add-operators",
+  "spec": {
+    "title": "Expression Add Operators",
+    "difficulty": "Hard",
+    "leetcodeNumber": 282,
+    "taskFacts": [
+      "Insert binary +, -, or * operators between some adjacent digits so the resulting expression evaluates to target, and return every valid expression.",
+      "Digits may be grouped into multi-digit operands, but an operand may not have a leading zero."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/expression-add-operators/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T02:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= num.length <= 10",
+      "num contains only digits",
+      "-2^31 <= target <= 2^31 - 1"
+    ],
+    "examples": [
+      {
+        "input": "num = \"123\", target = 6",
+        "output": "[\"1*2*3\",\"1+2+3\"]",
+        "explanation": null
+      },
+      {
+        "input": "num = \"232\", target = 8",
+        "output": "[\"2*3+2\",\"2+3*2\"]",
+        "explanation": null
+      },
+      {
+        "input": "num = \"3456237490\", target = 9191",
+        "output": "[]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def addOperators(self, num: str, target: int) -> List[str]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<String> addOperators(String num, int target) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var addOperators = function(num, target) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<string> addOperators(string num, int target) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T02:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/expression-add-operators/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}
