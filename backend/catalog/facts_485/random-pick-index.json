@@ -1,0 +1,59 @@
+{
+  "slug": "random-pick-index",
+  "spec": {
+    "title": "Random Pick Index",
+    "difficulty": "Medium",
+    "leetcodeNumber": 398,
+    "taskFacts": [
+      "Store an array that may contain duplicates and support pick(target).",
+      "Each index containing target must be returned with equal probability; target is guaranteed present."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/random-pick-index/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 2 * 10^4",
+      "-2^31 <= nums[i] <= 2^31 - 1",
+      "Each target is present in nums.",
+      "At most 10^4 calls are made to pick."
+    ],
+    "examples": [
+      {
+        "input": "[\"Solution\",\"pick\",\"pick\",\"pick\"], [[[1,2,3,3,3]],[3],[1],[3]]",
+        "output": "[null,4,0,2]",
+        "explanation": "For target 3, any of indices 2, 3, or 4 may be returned uniformly."
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List\n\nclass Solution:\n    def __init__(self, nums: List[int]):\n        pass\n\n    def pick(self, target: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public Solution(int[] nums) {\n    }\n\n    public int pick(int target) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var Solution = function(nums) {\n};\n\nSolution.prototype.pick = function(target) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    Solution(vector<int>& nums) {\n    }\n\n    int pick(int target) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "lru-cache",
+        "title": "LRU Cache",
+        "difficulty": "Medium",
+        "reason": "Practices a related design reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/random-pick-index/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

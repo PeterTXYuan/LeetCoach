@@ -1,0 +1,63 @@
+{
+  "slug": "minimum-moves-to-equal-array-elements-ii",
+  "spec": {
+    "title": "Minimum Moves to Equal Array Elements II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 462,
+    "taskFacts": [
+      "One move increments or decrements one array element by one.",
+      "Return the minimum total moves needed to make every element equal; the answer fits signed 32-bit."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-moves-to-equal-array-elements-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == nums.length",
+      "1 <= nums.length <= 10^5",
+      "-10^9 <= nums[i] <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,2,3]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,10,2,9]",
+        "output": "16",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def minMoves2(self, nums: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minMoves2(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var minMoves2 = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minMoves2(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-moves-to-equal-array-elements-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

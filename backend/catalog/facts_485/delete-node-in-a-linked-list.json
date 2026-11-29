@@ -1,0 +1,64 @@
+{
+  "slug": "delete-node-in-a-linked-list",
+  "spec": {
+    "title": "Delete Node in a Linked List",
+    "difficulty": "Medium",
+    "leetcodeNumber": 237,
+    "taskFacts": [
+      "Delete a supplied non-tail node from a singly linked list without access to the head.",
+      "After the call, that value is absent, the list is one node shorter, and all other values retain their order."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/delete-node-in-a-linked-list/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "The list contains between 2 and 1000 nodes.",
+      "-1000 <= Node.val <= 1000",
+      "All node values are unique.",
+      "The supplied node belongs to the list and is not the tail."
+    ],
+    "examples": [
+      {
+        "input": "head = [4,5,1,9], node = 5",
+        "output": "[4,1,9]",
+        "explanation": null
+      },
+      {
+        "input": "head = [4,5,1,9], node = 1",
+        "output": "[4,5,9]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def deleteNode(self, node: ListNode) -> None:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public void deleteNode(ListNode node) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var deleteNode = function(node) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    void deleteNode(ListNode* node) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "reverse-linked-list",
+        "title": "Reverse Linked List",
+        "difficulty": "Easy",
+        "reason": "Practices a related linked reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/delete-node-in-a-linked-list/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

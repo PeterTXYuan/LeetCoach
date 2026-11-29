@@ -1,0 +1,85 @@
+{
+  "slug": "minimum-moves-to-equal-array-elements-ii",
+  "spec": {
+    "title": "Minimum Moves to Equal Array Elements II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 462,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-moves-to-equal-array-elements-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == nums.length",
+      "1 <= nums.length <= 10^5",
+      "-10^9 <= nums[i] <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,2,3]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,10,2,9]",
+        "output": "16",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def minMoves2(self, nums: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minMoves2(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var minMoves2 = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minMoves2(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the fewest unit moves required to make all array values identical.",
+    "description": "Given an integer array nums of length n, one move increments or decrements one element by exactly 1. Return the minimum total number of moves needed to make every element equal. Here, n == nums.length, 1 <= n <= 10^5, each value is between -10^9 and 10^9 inclusive, and the answer fits in a signed 32-bit integer."
+  },
+  "approaches": [
+    {
+      "id": "sort-and-use-median",
+      "name": "Sort and Use the Median",
+      "pattern": "Median Minimizes Absolute Deviations",
+      "summary": "Sort the array, choose a middle value as the common target, and sum each element's absolute distance from it; a median minimizes this total distance. Time: Sorting costs O(n log n), while summing the distances costs O(n). Space: The extra space is O(log n) for the sorting recursion stack when the array is sorted in place.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Each unit change contributes 1 to the distance between an element and the chosen target.",
+        "Therefore, a target produces a total cost equal to the sum of absolute differences from all elements.",
+        "A median balances the values on both sides and minimizes that sum.",
+        "After sorting, take a middle element and add all distances to it."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The cost is based on absolute distance.",
+          "All elements must share one final value.",
+          "A median is optimal for minimizing total absolute deviation."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "sort-an-array",
+        "title": "Sort an Array",
+        "difficulty": "Medium",
+        "reason": "Strengthens ordering, partitioning, and value-distribution techniques."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-moves-to-equal-array-elements-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

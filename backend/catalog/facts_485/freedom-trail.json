@@ -1,0 +1,63 @@
+{
+  "slug": "freedom-trail",
+  "spec": {
+    "title": "Freedom Trail",
+    "difficulty": "Hard",
+    "leetcodeNumber": 514,
+    "taskFacts": [
+      "A circular ring begins with index 0 at the selection point and may rotate one position clockwise or counterclockwise per step.",
+      "For each key character, align any matching ring character and spend one additional button press; return the minimum total steps."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/freedom-trail/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= ring.length, key.length <= 100",
+      "ring and key contain lowercase English letters.",
+      "Every key character occurs in ring."
+    ],
+    "examples": [
+      {
+        "input": "ring = \"godding\", key = \"gd\"",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "ring = \"godding\", key = \"godding\"",
+        "output": "13",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findRotateSteps(self, ring: str, key: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int findRotateSteps(String ring, String key) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findRotateSteps = function(ring, key) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int findRotateSteps(string ring, string key) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "burst-balloons",
+        "title": "Burst Balloons",
+        "difficulty": "Hard",
+        "reason": "Practices a related hard dp reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/freedom-trail/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

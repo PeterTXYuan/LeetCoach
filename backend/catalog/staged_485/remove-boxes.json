@@ -1,0 +1,89 @@
+{
+  "slug": "remove-boxes",
+  "spec": {
+    "title": "Remove Boxes",
+    "difficulty": "Hard",
+    "leetcodeNumber": 546,
+    "descriptionSourceUrl": "https://leetcode.com/problems/remove-boxes/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= boxes.length <= 100",
+      "1 <= boxes[i] <= 100"
+    ],
+    "examples": [
+      {
+        "input": "boxes = [1,3,2,2,2,3,4,3,1]",
+        "output": "23",
+        "explanation": null
+      },
+      {
+        "input": "boxes = [1,1,1]",
+        "output": "9",
+        "explanation": null
+      },
+      {
+        "input": "boxes = [1]",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def removeBoxes(self, boxes: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int removeBoxes(int[] boxes) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var removeBoxes = function(boxes) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int removeBoxes(vector<int>& boxes) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the greatest total score from removing all boxes in equal-colored contiguous groups.",
+    "description": "Given an array of 1 to 100 boxes, where each color value is between 1 and 100, repeatedly remove any contiguous group of k boxes of one color and gain k² points; return the maximum score possible after every box has been removed."
+  },
+  "approaches": [
+    {
+      "id": "interval-dp-with-carried-boxes",
+      "name": "Interval DP with Carried Boxes",
+      "pattern": "Dynamic Programming",
+      "summary": "Use memoized interval states that track how many boxes matching one boundary are already attached, then either remove that combined boundary group or merge it with a matching box inside the interval. Time: The time complexity is O(n⁴) because there are O(n³) interval-and-count states and each may scan O(n) merge positions. Space: The space complexity is O(n³) for memoized states, plus an O(n) recursion stack.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Removing a group immediately may be worse than waiting for equal-colored boxes to become adjacent.",
+        "An interval alone does not contain enough information, so also remember how many matching boxes are carried into one boundary.",
+        "For each state, compare removing the boundary group now with preserving it to join a matching box later.",
+        "Memoize each state and take the better score across all valid choices."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The score grows quadratically with group size.",
+          "Removing middle boxes can connect equal colors.",
+          "The array length permits multi-dimensional interval dynamic programming."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "burst-balloons",
+        "title": "Burst Balloons",
+        "difficulty": "Hard",
+        "reason": "Uses interval or state-compressed dynamic programming with delayed choices."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/remove-boxes/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

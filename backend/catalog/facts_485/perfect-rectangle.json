@@ -1,0 +1,69 @@
+{
+  "slug": "perfect-rectangle",
+  "spec": {
+    "title": "Perfect Rectangle",
+    "difficulty": "Hard",
+    "leetcodeNumber": 391,
+    "taskFacts": [
+      "Each item gives the bottom-left and top-right coordinates of an axis-aligned rectangle.",
+      "Return whether all rectangles form one exact rectangular cover with neither gaps nor overlaps."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/perfect-rectangle/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= rectangles.length <= 2 * 10^4",
+      "rectangles[i].length == 4",
+      "-10^5 <= x_i < a_i <= 10^5",
+      "-10^5 <= y_i < b_i <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "rectangles = [[1,1,3,3],[3,1,4,2],[3,2,4,4],[1,3,2,4],[2,3,3,4]]",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "rectangles = [[1,1,2,3],[1,3,2,4],[3,1,4,2],[3,2,4,4]]",
+        "output": "false",
+        "explanation": "The union has a gap."
+      },
+      {
+        "input": "rectangles = [[1,1,3,3],[3,1,4,2],[1,3,2,4],[2,2,4,4]]",
+        "output": "false",
+        "explanation": "Two rectangles overlap."
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def isRectangleCover(self, rectangles: List[List[int]]) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean isRectangleCover(int[][] rectangles) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var isRectangleCover = function(rectangles) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool isRectangleCover(vector<vector<int>>& rectangles) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "merge-intervals",
+        "title": "Merge Intervals",
+        "difficulty": "Medium",
+        "reason": "Practices a related interval reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/perfect-rectangle/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

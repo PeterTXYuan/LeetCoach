@@ -1,0 +1,108 @@
+{
+  "slug": "contains-duplicate-iii",
+  "spec": {
+    "title": "Contains Duplicate III",
+    "difficulty": "Hard",
+    "leetcodeNumber": 220,
+    "descriptionSourceUrl": "https://leetcode.com/problems/contains-duplicate-iii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= nums.length <= 10^5",
+      "-10^9 <= nums[i] <= 10^9",
+      "1 <= indexDiff <= nums.length",
+      "0 <= valueDiff <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,2,3,1], indexDiff = 3, valueDiff = 0",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,5,9,1,5,9], indexDiff = 2, valueDiff = 3",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def containsNearbyAlmostDuplicate(self, nums: List[int], indexDiff: int, valueDiff: int) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean containsNearbyAlmostDuplicate(int[] nums, int indexDiff, int valueDiff) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var containsNearbyAlmostDuplicate = function(nums, indexDiff, valueDiff) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool containsNearbyAlmostDuplicate(vector<int>& nums, int indexDiff, int valueDiff) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether a nearby pair of distinct elements is also close in value.",
+    "description": "Given an integer array nums, return whether there are distinct indices i and j such that |i - j| <= indexDiff and |nums[i] - nums[j]| <= valueDiff."
+  },
+  "approaches": [
+    {
+      "id": "sliding-window-buckets",
+      "name": "Sliding Window with Buckets",
+      "pattern": "Bucketization",
+      "summary": "Maintain buckets for the latest indexDiff elements, using width valueDiff + 1 so a valid pair must occupy the same or neighboring buckets. Time: The time complexity is O(n) because each element requires a constant number of bucket operations. Space: The space complexity is O(min(n, indexDiff)) because the sliding window stores at most indexDiff elements.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Only elements among the previous indexDiff positions can pair with the current element.",
+        "Group values into buckets of width valueDiff + 1, using floor-based bucket identifiers for negative values.",
+        "Check the current bucket and its two neighbors for a value within valueDiff.",
+        "Insert the current value, then remove the value that falls outside the allowed index distance."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Both index distance and value distance are bounded.",
+          "The index condition naturally forms a sliding window.",
+          "The value threshold supports grouping nearby numbers into ranges."
+        ]
+      }
+    },
+    {
+      "id": "sliding-window-ordered-set",
+      "name": "Sliding Window with Ordered Set",
+      "pattern": "Ordered Set",
+      "summary": "Keep the latest indexDiff values in an ordered set and search for the smallest stored value at least nums[i] - valueDiff, then test whether it is at most nums[i] + valueDiff. Time: The time complexity is O(n log(min(n, indexDiff))) because each ordered-set search, insertion, and removal is logarithmic in the window size. Space: The space complexity is O(min(n, indexDiff)) because the ordered set contains only values from the active window.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Restrict possible partners to the previous indexDiff elements.",
+        "For each value, identify the allowed interval from nums[i] - valueDiff through nums[i] + valueDiff.",
+        "Use sorted order to find the first active value inside or beyond the interval's lower bound.",
+        "After processing the current value, discard any element that is too far away by index."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The value condition is an interval-membership query.",
+          "Only a moving window of indices remains eligible.",
+          "The large input size rules out checking every nearby pair directly."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "merge-intervals",
+        "title": "Merge Intervals",
+        "difficulty": "Medium",
+        "reason": "Maintains or verifies a set of non-overlapping ranges."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/contains-duplicate-iii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

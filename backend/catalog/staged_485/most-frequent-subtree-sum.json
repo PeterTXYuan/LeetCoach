@@ -1,0 +1,84 @@
+{
+  "slug": "most-frequent-subtree-sum",
+  "spec": {
+    "title": "Most Frequent Subtree Sum",
+    "difficulty": "Medium",
+    "leetcodeNumber": 508,
+    "descriptionSourceUrl": "https://leetcode.com/problems/most-frequent-subtree-sum/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "The tree contains between 1 and 10^4 nodes.",
+      "-10^5 <= Node.val <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "root = [5,2,-3]",
+        "output": "[2,-3,4]",
+        "explanation": null
+      },
+      {
+        "input": "root = [5,2,-5]",
+        "output": "[2]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findFrequentTreeSum(self, root: Optional[TreeNode]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] findFrequentTreeSum(TreeNode root) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findFrequentTreeSum = function(root) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> findFrequentTreeSum(TreeNode* root) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find every subtree sum that occurs as often as possible in a nonempty binary tree.",
+    "description": "For each node, compute the sum of all values in the subtree rooted at that node, then return every sum tied for the highest frequency in any order. The tree contains 1 to 10^4 nodes, and each node value is between -10^5 and 10^5 inclusive."
+  },
+  "approaches": [
+    {
+      "id": "iterative-postorder-frequency-map",
+      "name": "Iterative Postorder with Frequency Map",
+      "pattern": "Iterative Tree Postorder",
+      "summary": "Use an explicit postorder stack so each node's sum is computed after its children, and count every completed sum in a hash map. Time: Time complexity is O(n) because each node is pushed and processed a constant number of times. Space: Space complexity is O(n) for the explicit stack, stored subtree sums, and frequency map.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A node's subtree sum depends on the completed sums of both children.",
+        "Use a visited marker or reversed traversal order so a node is evaluated only after its children.",
+        "Store each completed node sum and increment that sum's frequency.",
+        "Track the greatest frequency and return every sum that reaches it."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each node's value depends on both child subtrees.",
+          "The tree may be deeply skewed, so an explicit stack avoids call-stack limits.",
+          "The task asks for every computed value tied at the highest frequency."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "maximum-depth-of-binary-tree",
+        "title": "Maximum Depth of Binary Tree",
+        "difficulty": "Easy",
+        "reason": "Builds values bottom-up from complete child subtrees."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/most-frequent-subtree-sum/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

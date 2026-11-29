@@ -1,0 +1,85 @@
+{
+  "slug": "total-hamming-distance",
+  "spec": {
+    "title": "Total Hamming Distance",
+    "difficulty": "Medium",
+    "leetcodeNumber": 477,
+    "descriptionSourceUrl": "https://leetcode.com/problems/total-hamming-distance/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 10^4",
+      "0 <= nums[i] <= 10^9",
+      "The answer fits a signed 32-bit integer."
+    ],
+    "examples": [
+      {
+        "input": "nums = [4,14,2]",
+        "output": "6",
+        "explanation": null
+      },
+      {
+        "input": "nums = [4,14,4]",
+        "output": "4",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def totalHammingDistance(self, nums: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int totalHammingDistance(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var totalHammingDistance = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int totalHammingDistance(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Sum the number of differing binary positions across every unordered pair of integers.",
+    "description": "Given an array nums with 1 to 10^4 integers, where 0 <= nums[i] <= 10^9, return the sum of the Hamming distances for every unordered pair of elements. The answer fits in a signed 32-bit integer."
+  },
+  "approaches": [
+    {
+      "id": "count-opposite-bits",
+      "name": "Count Opposite Bits by Position",
+      "pattern": "Bit Contribution Counting",
+      "summary": "For each relevant bit position, count the numbers containing a 1 and multiply that count by the number containing a 0, since each such pairing contributes one difference. Time: Time complexity is O(n log M), where M is the maximum value, because each relevant bit of every number is examined. Space: Space complexity is O(1) because only a few counters are maintained.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A pair's Hamming distance is the sum of its differences at individual bit positions.",
+        "At one bit position, only a number with a 1 paired with a number with a 0 creates a difference.",
+        "If ones numbers have a 1 and n - ones have a 0, that position contributes ones * (n - ones) unordered pairs.",
+        "Add this contribution across all bit positions needed for values up to 10^9."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The result sums a bitwise property over every pair.",
+          "Each bit position contributes independently.",
+          "Directly checking all pairs would be too slow for 10^4 elements."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "counting-bits",
+        "title": "Counting Bits",
+        "difficulty": "Easy",
+        "reason": "Practices byte prefixes, bit contributions, and compact bit state."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/total-hamming-distance/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

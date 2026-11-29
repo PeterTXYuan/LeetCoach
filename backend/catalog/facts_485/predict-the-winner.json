@@ -1,0 +1,62 @@
+{
+  "slug": "predict-the-winner",
+  "spec": {
+    "title": "Predict the Winner",
+    "difficulty": "Medium",
+    "leetcodeNumber": 486,
+    "taskFacts": [
+      "Two optimal players alternately take one value from either end of nums and add it to their score.",
+      "Return whether the first player can finish with at least the second player's score; a tie counts as a first-player win."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/predict-the-winner/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 20",
+      "0 <= nums[i] <= 10^7"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,5,2]",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,5,233,7]",
+        "output": "true",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def predictTheWinner(self, nums: List[int]) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean PredictTheWinner(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var predictTheWinner = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool PredictTheWinner(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "coin-change",
+        "title": "Coin Change",
+        "difficulty": "Medium",
+        "reason": "Practices a related dp reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/predict-the-winner/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

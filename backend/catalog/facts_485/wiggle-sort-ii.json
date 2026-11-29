@@ -1,0 +1,63 @@
+{
+  "slug": "wiggle-sort-ii",
+  "spec": {
+    "title": "Wiggle Sort II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 324,
+    "taskFacts": [
+      "Reorder nums in place so values alternate strictly low, high, low, high.",
+      "A valid answer is guaranteed, and any valid ordering is accepted."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/wiggle-sort-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": "Optional follow-up: O(n) time.",
+    "spaceComplexityInstruction": "Optional follow-up: O(1) extra space.",
+    "constraints": [
+      "1 <= nums.length <= 5 * 10^4",
+      "0 <= nums[i] <= 5000",
+      "At least one valid strict wiggle ordering exists."
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,5,1,1,6,4]",
+        "output": "[1,6,1,5,1,4]",
+        "explanation": "Other valid wiggle orders are accepted."
+      },
+      {
+        "input": "nums = [1,3,2,2,3,1]",
+        "output": "[2,3,1,3,1,2]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def wiggleSort(self, nums: List[int]) -> None:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public void wiggleSort(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var wiggleSort = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    void wiggleSort(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/wiggle-sort-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

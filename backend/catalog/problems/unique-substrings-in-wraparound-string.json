@@ -1,0 +1,89 @@
+{
+  "slug": "unique-substrings-in-wraparound-string",
+  "spec": {
+    "title": "Unique Substrings in Wraparound String",
+    "difficulty": "Medium",
+    "leetcodeNumber": 467,
+    "descriptionSourceUrl": "https://leetcode.com/problems/unique-substrings-in-wraparound-string/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 10^5",
+      "s contains only lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "s = \"a\"",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "s = \"cac\"",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "s = \"zab\"",
+        "output": "6",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findSubstringInWraproundString(self, s: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int findSubstringInWraproundString(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findSubstringInWraproundString = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int findSubstringInWraproundString(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count the distinct nonempty substrings of a lowercase string that appear in the infinitely repeated cyclic alphabet.",
+    "description": "The infinite base string repeats the lowercase English alphabet forever, with `z` followed by `a`. Given a string `s` of lowercase English letters, return the number of distinct nonempty substrings of `s` that occur in this cyclic base. The input satisfies `1 <= s.length <= 10^5`."
+  },
+  "approaches": [
+    {
+      "id": "longest-valid-suffix-per-character",
+      "name": "Longest Valid Suffix per Character",
+      "pattern": "Dynamic Programming",
+      "summary": "Scan `s` while tracking the current cyclic run length, and for each ending letter retain the greatest valid length seen; the sum of these 26 maxima counts every distinct valid substring once. Time: Time complexity is O(n) because each character of `s` is processed once. Space: Space complexity is O(1) because only 26 per-letter maxima and a few variables are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A substring occurs in the cyclic base exactly when every adjacent pair advances by one letter, wrapping from `z` to `a`.",
+        "At each position, track the length of the longest valid substring ending there.",
+        "For a fixed ending letter, a valid substring of length L includes all shorter valid suffixes ending with that letter, so only the maximum L matters.",
+        "Add the maximum valid length recorded for each of the 26 ending letters."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Validity depends only on adjacent characters.",
+          "All shorter suffixes of a valid cyclic run are also valid.",
+          "Distinct substrings can be grouped by their final letter."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "longest-substring-without-repeating-characters",
+        "title": "Longest Substring Without Repeating Characters",
+        "difficulty": "Medium",
+        "reason": "Builds related string-scanning and substring reasoning."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/unique-substrings-in-wraparound-string/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

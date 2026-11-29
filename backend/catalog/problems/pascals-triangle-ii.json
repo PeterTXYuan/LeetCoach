@@ -1,0 +1,109 @@
+{
+  "slug": "pascals-triangle-ii",
+  "spec": {
+    "title": "Pascal's Triangle II",
+    "difficulty": "Easy",
+    "leetcodeNumber": 119,
+    "descriptionSourceUrl": "https://leetcode.com/problems/pascals-triangle-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": "Optional follow-up: use only O(rowIndex) extra space.",
+    "constraints": [
+      "0 <= rowIndex <= 33"
+    ],
+    "examples": [
+      {
+        "input": "rowIndex = 3",
+        "output": "[1,3,3,1]",
+        "explanation": null
+      },
+      {
+        "input": "rowIndex = 0",
+        "output": "[1]",
+        "explanation": null
+      },
+      {
+        "input": "rowIndex = 1",
+        "output": "[1,1]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def getRow(self, rowIndex: int) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<Integer> getRow(int rowIndex) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var getRow = function(rowIndex) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> getRow(int rowIndex) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Compute and return the requested zero-indexed row of Pascal's triangle.",
+    "description": "Given rowIndex, return that row of Pascal's triangle, where every interior value is the sum of the two values directly above it and 0 <= rowIndex <= 33."
+  },
+  "approaches": [
+    {
+      "id": "multiplicative-binomial-coefficients",
+      "name": "Multiplicative Binomial Coefficients",
+      "pattern": "Combinatorics",
+      "summary": "Build the row from left to right by deriving each coefficient from the previous coefficient using the binomial-coefficient recurrence. Time: Time is O(rowIndex) because each row entry is computed once. Space: Space is O(rowIndex) for the returned row, with O(1) auxiliary space beyond it.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Only one row is needed, so avoid constructing every preceding row.",
+        "Start with the first coefficient, which is 1.",
+        "Derive each next coefficient from the previous one and append it to the result."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for one specific row.",
+          "Pascal rows consist of binomial coefficients.",
+          "The row index is small and zero-indexed."
+        ]
+      }
+    },
+    {
+      "id": "right-to-left-in-place-dp",
+      "name": "Right-to-Left In-Place Dynamic Programming",
+      "pattern": "Dynamic Programming",
+      "summary": "Reuse one row array and update it from right to left so each new interior value uses two values from the preceding row state. Time: Time is O(rowIndex²) because row k requires O(k) updates. Space: Space is O(rowIndex) for the single row array, satisfying the optional follow-up.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "The addition rule depends only on the preceding row.",
+        "Keep one array instead of storing the entire triangle.",
+        "Update from right to left so values needed for later calculations are not overwritten.",
+        "After processing the requested number of rows, return the array."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each value depends on two nearby values from the previous row.",
+          "Only the final row must be returned.",
+          "The follow-up limits extra space to one row."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "pascals-triangle",
+        "title": "Pascal's Triangle",
+        "difficulty": "Easy",
+        "reason": "Constructs the same binomial rows from adjacent values."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/pascals-triangle-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

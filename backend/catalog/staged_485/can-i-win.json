@@ -1,0 +1,89 @@
+{
+  "slug": "can-i-win",
+  "spec": {
+    "title": "Can I Win",
+    "difficulty": "Medium",
+    "leetcodeNumber": 464,
+    "descriptionSourceUrl": "https://leetcode.com/problems/can-i-win/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= maxChoosableInteger <= 20",
+      "0 <= desiredTotal <= 300"
+    ],
+    "examples": [
+      {
+        "input": "maxChoosableInteger = 10, desiredTotal = 11",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "maxChoosableInteger = 10, desiredTotal = 0",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "maxChoosableInteger = 10, desiredTotal = 1",
+        "output": "true",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def canIWin(self, maxChoosableInteger: int, desiredTotal: int) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean canIWin(int maxChoosableInteger, int desiredTotal) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var canIWin = function(maxChoosableInteger, desiredTotal) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool canIWin(int maxChoosableInteger, int desiredTotal) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether the first of two optimal players can force the shared total to reach the target first.",
+    "description": "Two optimal players take turns choosing an unused integer from 1 through maxChoosableInteger and adding it to a shared total. The player whose choice first makes the total reach or exceed desiredTotal wins. Return whether the first player can force a win."
+  },
+  "approaches": [
+    {
+      "id": "memoized-bitmask-minimax",
+      "name": "Memoized Bitmask Minimax",
+      "pattern": "State-Compression Game DP",
+      "summary": "Represent the chosen integers with a bitmask and recursively test whether the current player has an immediate winning choice or can move to a state where the opponent cannot win, memoizing each state; first handle an already reached target and a target larger than the sum of all choices. Time: Time complexity is O(n · 2^n), because up to 2^n choice masks are evaluated and each may try n integers. Space: Space complexity is O(2^n + n) for the memoized states and a recursion stack of depth at most n.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Check whether the target is already satisfied or cannot be reached even after using every integer.",
+        "Treat each set of previously chosen integers as a game state.",
+        "For every unused integer, see whether it wins immediately or leaves the opponent in a losing state.",
+        "Cache each state's result so identical remaining games are solved only once."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The same set of unused choices can arise in different orders.",
+          "The maximum of 20 integers makes subset states practical.",
+          "Both players act optimally, suggesting winning and losing states."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "burst-balloons",
+        "title": "Burst Balloons",
+        "difficulty": "Hard",
+        "reason": "Uses interval or state-compressed dynamic programming with delayed choices."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/can-i-win/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

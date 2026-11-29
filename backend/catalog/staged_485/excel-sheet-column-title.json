@@ -1,0 +1,87 @@
+{
+  "slug": "excel-sheet-column-title",
+  "spec": {
+    "title": "Excel Sheet Column Title",
+    "difficulty": "Easy",
+    "leetcodeNumber": 168,
+    "descriptionSourceUrl": "https://leetcode.com/problems/excel-sheet-column-title/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= columnNumber <= 2^31 - 1"
+    ],
+    "examples": [
+      {
+        "input": "columnNumber = 1",
+        "output": "\"A\"",
+        "explanation": null
+      },
+      {
+        "input": "columnNumber = 28",
+        "output": "\"AB\"",
+        "explanation": null
+      },
+      {
+        "input": "columnNumber = 701",
+        "output": "\"ZY\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def convertToTitle(self, columnNumber: int) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String convertToTitle(int columnNumber) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var convertToTitle = function(columnNumber) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string convertToTitle(int columnNumber) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Convert a valid one-based spreadsheet column number into its uppercase alphabetic title.",
+    "description": "Given an integer columnNumber with 1 <= columnNumber <= 2^31 - 1, return its spreadsheet column title using uppercase letters A through Z, where the numbering is one-based."
+  },
+  "approaches": [
+    {
+      "id": "adjusted-base-26",
+      "name": "Adjusted Base-26 Conversion",
+      "pattern": "Bijective base conversion",
+      "summary": "Repeatedly shift the number into zero-based form, extract its base-26 letter, and reverse the collected letters. Time: Time complexity is O(log_26 columnNumber) because one letter is produced per division by 26. Space: Space complexity is O(log_26 columnNumber) for the output and the temporary reversed characters.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Spreadsheet titles resemble base 26, but they have no digit representing zero.",
+        "Subtracting one before each conversion step aligns remainders 0 through 25 with letters A through Z.",
+        "Collect the least significant letters first, then reverse them to form the title."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The output uses exactly 26 uppercase symbols.",
+          "Column numbering starts at one rather than zero.",
+          "Titles grow by one letter after each power-scale boundary."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "powx-n",
+        "title": "Pow(x, n)",
+        "difficulty": "Medium",
+        "reason": "Uses positional-number or repeated-power arithmetic."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/excel-sheet-column-title/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

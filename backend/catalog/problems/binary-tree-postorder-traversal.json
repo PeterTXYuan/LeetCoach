@@ -1,0 +1,114 @@
+{
+  "slug": "binary-tree-postorder-traversal",
+  "spec": {
+    "title": "Binary Tree Postorder Traversal",
+    "difficulty": "Easy",
+    "leetcodeNumber": 145,
+    "descriptionSourceUrl": "https://leetcode.com/problems/binary-tree-postorder-traversal/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "The tree contains between 0 and 100 nodes.",
+      "-100 <= Node.val <= 100"
+    ],
+    "examples": [
+      {
+        "input": "root = [1,null,2,3]",
+        "output": "[3,2,1]",
+        "explanation": null
+      },
+      {
+        "input": "root = [1,2,3,4,5,null,8,null,null,6,7,9]",
+        "output": "[4,6,7,5,2,9,8,3,1]",
+        "explanation": null
+      },
+      {
+        "input": "root = []",
+        "output": "[]",
+        "explanation": null
+      },
+      {
+        "input": "root = [1]",
+        "output": "[1]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def postorderTraversal(self, root: Optional[TreeNode]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<Integer> postorderTraversal(TreeNode root) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var postorderTraversal = function(root) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> postorderTraversal(TreeNode* root) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Return every binary-tree value in left-subtree, right-subtree, then root order, with an empty tree producing an empty list.",
+    "description": "Given a binary tree containing 0 to 100 nodes whose values range from -100 to 100, return its node values in postorder: traverse the left subtree, traverse the right subtree, and then visit the root."
+  },
+  "approaches": [
+    {
+      "id": "recursive-postorder",
+      "name": "Recursive Postorder Traversal",
+      "pattern": "Depth-First Search",
+      "summary": "Recursively collect values from the left and right subtrees before adding the current node's value. Time: The time complexity is O(n) because each of the n nodes is visited once. Space: The space complexity is O(h) for the recursion stack, where h is the tree height, excluding the output list.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "An empty subtree contributes no values.",
+        "For each node, first process everything in its left subtree.",
+        "Next process its right subtree, then append the node itself."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The required order is left, right, root.",
+          "The input is a binary tree.",
+          "Each node must appear exactly once."
+        ]
+      }
+    },
+    {
+      "id": "iterative-reversed-preorder",
+      "name": "Iterative Reversed Preorder",
+      "pattern": "Stack Traversal",
+      "summary": "Use a stack to visit nodes in root, right, left order, then reverse the collected values to obtain left, right, root order. Time: The time complexity is O(n) because every node is processed once and the n collected values are reversed once. Space: The space complexity is O(n) for the explicit stack and temporary collected values, excluding the returned list.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Reversing root, right, left produces left, right, root.",
+        "Use a stack to control which node is visited next.",
+        "Collect values during traversal and reverse them at the end."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The desired traversal is the reverse of root, right, left.",
+          "An iterative solution can use an explicit stack.",
+          "The final order can be obtained by reversing a temporary sequence."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "binary-tree-inorder-traversal",
+        "title": "Binary Tree Inorder Traversal",
+        "difficulty": "Easy",
+        "reason": "Practices another fundamental tree traversal order."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/binary-tree-postorder-traversal/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

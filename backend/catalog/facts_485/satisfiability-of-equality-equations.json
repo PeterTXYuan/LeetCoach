@@ -1,0 +1,64 @@
+{
+  "slug": "satisfiability-of-equality-equations",
+  "spec": {
+    "title": "Satisfiability of Equality Equations",
+    "difficulty": "Medium",
+    "leetcodeNumber": 990,
+    "taskFacts": [
+      "Each four-character equation relates two lowercase one-letter variables with equality or inequality.",
+      "Return whether integers can be assigned to all variables so every equation holds simultaneously."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/satisfiability-of-equality-equations/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= equations.length <= 500",
+      "equations[i].length == 4",
+      "The first and fourth characters are lowercase letters.",
+      "The middle operator is == or !=."
+    ],
+    "examples": [
+      {
+        "input": "equations = [\"a==b\",\"b!=a\"]",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "equations = [\"b==a\",\"a==b\"]",
+        "output": "true",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def equationsPossible(self, equations: List[str]) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean equationsPossible(String[] equations) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var equationsPossible = function(equations) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool equationsPossible(vector<string>& equations) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "number-of-islands",
+        "title": "Number of Islands",
+        "difficulty": "Medium",
+        "reason": "Practices a related graph reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/satisfiability-of-equality-equations/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

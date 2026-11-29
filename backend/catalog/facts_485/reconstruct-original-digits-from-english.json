@@ -1,0 +1,63 @@
+{
+  "slug": "reconstruct-original-digits-from-english",
+  "spec": {
+    "title": "Reconstruct Original Digits from English",
+    "difficulty": "Medium",
+    "leetcodeNumber": 423,
+    "taskFacts": [
+      "The letters in s are a shuffled concatenation of English digit names zero through nine.",
+      "Recover the represented digits and return them in ascending order."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/reconstruct-original-digits-from-english/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 10^5",
+      "s uses only letters occurring in English digit names.",
+      "s is guaranteed to encode a valid multiset of digits."
+    ],
+    "examples": [
+      {
+        "input": "s = \"owoztneoer\"",
+        "output": "\"012\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"fviefuro\"",
+        "output": "\"45\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def originalDigits(self, s: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String originalDigits(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var originalDigits = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string originalDigits(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Practices a related string reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/reconstruct-original-digits-from-english/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

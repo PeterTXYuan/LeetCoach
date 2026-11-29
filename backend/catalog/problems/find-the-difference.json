@@ -1,0 +1,107 @@
+{
+  "slug": "find-the-difference",
+  "spec": {
+    "title": "Find the Difference",
+    "difficulty": "Easy",
+    "leetcodeNumber": 389,
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-the-difference/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= s.length <= 1000",
+      "t.length == s.length + 1",
+      "s and t contain only lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "s = \"abcd\", t = \"abcde\"",
+        "output": "\"e\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"\", t = \"y\"",
+        "output": "\"y\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findTheDifference(self, s: str, t: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public char findTheDifference(String s, String t) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findTheDifference = function(s, t) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    char findTheDifference(string s, string t) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Identify the single lowercase letter added when forming a shuffled string.",
+    "description": "Given lowercase English strings s and t, where t is a shuffled copy of s with exactly one additional letter, return that added letter. The length of s is between 0 and 1000 inclusive, and t.length equals s.length + 1."
+  },
+  "approaches": [
+    {
+      "id": "xor-cancellation",
+      "name": "XOR Cancellation",
+      "pattern": "Bitwise cancellation",
+      "summary": "XOR the character codes from both strings so matching letters cancel, leaving the added letter. Time: Time complexity is O(n) because every character in both strings is processed once. Space: Space complexity is O(1) because only one running XOR value is stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Shuffling changes the order but not which original letters appear.",
+        "Each letter from s has a matching copy in t.",
+        "Use an operation where equal values cancel each other.",
+        "After all cancellations, convert the remaining value back to the added letter."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Two collections differ by exactly one item.",
+          "Ordering is irrelevant.",
+          "Duplicate letters may appear."
+        ]
+      }
+    },
+    {
+      "id": "frequency-counting",
+      "name": "Frequency Counting",
+      "pattern": "Fixed-size frequency table",
+      "summary": "Count each letter in s, subtract the letters found in t, and return the letter whose balance becomes negative. Time: Time complexity is O(n) because the characters of both strings are scanned once. Space: Space complexity is O(1) because the frequency table always has 26 entries.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Only lowercase English letters can occur, so there are 26 possible values.",
+        "Record how many times each letter appears in s.",
+        "Remove one count for every letter in t.",
+        "The extra letter is the one that has no remaining match."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The alphabet has a fixed small size.",
+          "Character multiplicities matter.",
+          "One string contains exactly one extra character."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Uses character cancellation or frequency accounting."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-the-difference/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

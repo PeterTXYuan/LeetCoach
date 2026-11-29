@@ -1,0 +1,91 @@
+{
+  "slug": "super-pow",
+  "spec": {
+    "title": "Super Pow",
+    "difficulty": "Medium",
+    "leetcodeNumber": 372,
+    "descriptionSourceUrl": "https://leetcode.com/problems/super-pow/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= a <= 2^31 - 1",
+      "1 <= b.length <= 2000",
+      "0 <= b[i] <= 9",
+      "b has no leading zeros."
+    ],
+    "examples": [
+      {
+        "input": "a = 2, b = [3]",
+        "output": "8",
+        "explanation": null
+      },
+      {
+        "input": "a = 2, b = [1,0]",
+        "output": "1024",
+        "explanation": null
+      },
+      {
+        "input": "a = 1, b = [4,3,3,8,5,2]",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def superPow(self, a: int, b: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int superPow(int a, int[] b) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var superPow = function(a, b) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int superPow(int a, vector<int>& b) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Compute a power modulo 1337 when its positive exponent is supplied as up to 2000 decimal digits.",
+    "description": "Given an integer a with 1 <= a <= 2^31 - 1 and a decimal digit array b of length 1 to 2000, compute a raised to the positive integer represented by b, modulo 1337. Each b[i] is between 0 and 9, and b has no leading zeros."
+  },
+  "approaches": [
+    {
+      "id": "digit-by-digit-modular-power",
+      "name": "Digit-by-Digit Modular Power",
+      "pattern": "modular arithmetic",
+      "summary": "Process the exponent from left to right, replacing the current power for each digit d with its tenth power multiplied by a^d, taking every result modulo 1337. Time: The time complexity is O(n), where n is b.length, because each digit requires only fixed-size modular exponentiation with exponents at most 10. Space: The space complexity is O(1) because only a constant number of modular values are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Appending a decimal digit d changes an exponent x into 10x + d.",
+        "Therefore, a^(10x+d) can be rewritten as (a^x)^10 multiplied by a^d.",
+        "Modulo 1337 can be applied after every multiplication without changing the final remainder.",
+        "Fold the digits from left to right while maintaining the power for the processed prefix."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The exponent is a decimal digit array rather than a built-in integer.",
+          "The requested result is modulo a fixed number.",
+          "Each new digit creates a 10x + d exponent structure."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "powx-n",
+        "title": "Pow(x, n)",
+        "difficulty": "Medium",
+        "reason": "Uses positional-number or repeated-power arithmetic."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/super-pow/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "bulb-switcher",
+  "spec": {
+    "title": "Bulb Switcher",
+    "difficulty": "Medium",
+    "leetcodeNumber": 319,
+    "descriptionSourceUrl": "https://leetcode.com/problems/bulb-switcher/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= n <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "n = 3",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "n = 0",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "n = 1",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def bulbSwitch(self, n: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int bulbSwitch(int n) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var bulbSwitch = function(n) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int bulbSwitch(int n) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count the bulbs that remain on after all scheduled toggle rounds.",
+    "description": "There are n bulbs, numbered 1 through n, and all begin off. For each round i from 1 through n, toggle every bulb whose position is a multiple of i. Return the number of bulbs that are on after every round. The input satisfies 0 <= n <= 10^9."
+  },
+  "approaches": [
+    {
+      "id": "count-perfect-squares",
+      "name": "Count Perfect Squares",
+      "pattern": "Math",
+      "summary": "A bulb is toggled once for each divisor of its position, so only positions with an odd number of divisors—perfect squares—remain on; return floor(sqrt(n)). Time: The time complexity is O(1) because the answer is computed with one square-root operation. Space: The space complexity is O(1) because only the result is stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Bulb k is toggled during exactly the rounds that divide k.",
+        "Divisors normally form pairs, producing an even number of toggles.",
+        "A perfect square has one unpaired square-root divisor, so it receives an odd number of toggles.",
+        "There are floor(sqrt(n)) perfect squares from 1 through n."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each position is affected by its divisors.",
+          "Only the parity of the toggle count matters.",
+          "Odd divisor counts characterize perfect squares."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "happy-number",
+        "title": "Happy Number",
+        "difficulty": "Easy",
+        "reason": "Practices repeated digit transformations and number properties."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/bulb-switcher/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

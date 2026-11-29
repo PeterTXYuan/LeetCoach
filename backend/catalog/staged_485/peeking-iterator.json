@@ -1,0 +1,81 @@
+{
+  "slug": "peeking-iterator",
+  "spec": {
+    "title": "Peeking Iterator",
+    "difficulty": "Medium",
+    "leetcodeNumber": 284,
+    "descriptionSourceUrl": "https://leetcode.com/problems/peeking-iterator/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 1000",
+      "1 <= nums[i] <= 1000",
+      "All next and peek calls are valid.",
+      "At most 1000 calls are made across next, hasNext, and peek."
+    ],
+    "examples": [
+      {
+        "input": "[\"PeekingIterator\",\"next\",\"peek\",\"next\",\"next\",\"hasNext\"], [[[1,2,3]],[],[],[],[],[]]",
+        "output": "[null,1,2,2,3,false]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "class PeekingIterator:\n    def __init__(self, iterator):\n        pass\n\n    def peek(self):\n        pass\n\n    def next(self):\n        pass\n\n    def hasNext(self):\n        pass",
+      "java": "import java.util.*;\n\nclass PeekingIterator implements Iterator<Integer> {\n    public PeekingIterator(Iterator<Integer> iterator) {\n    }\n\n    public Integer peek() {\n        throw new UnsupportedOperationException();\n    }\n\n    @Override\n    public Integer next() {\n        throw new UnsupportedOperationException();\n    }\n\n    @Override\n    public boolean hasNext() {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var PeekingIterator = function(iterator) {\n};\n\nPeekingIterator.prototype.peek = function() {\n};\n\nPeekingIterator.prototype.next = function() {\n};\n\nPeekingIterator.prototype.hasNext = function() {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass PeekingIterator : public Iterator {\npublic:\n    PeekingIterator(const vector<int>& nums) : Iterator(nums) {\n    }\n\n    int peek() {\n        throw runtime_error(\"not implemented\");\n    }\n\n    int next() {\n        throw runtime_error(\"not implemented\");\n    }\n\n    bool hasNext() const {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Extend an integer iterator so its next value can be inspected without being consumed.",
+    "description": "Wrap an existing integer iterator and support peek, next, and hasNext. peek returns the upcoming integer without consuming it, next returns and consumes the upcoming integer, and hasNext reports whether an integer remains. Every call to peek or next is valid. The iterator contains 1 to 1000 integers, each between 1 and 1000, and at most 1000 total calls are made across the three operations."
+  },
+  "approaches": [
+    {
+      "id": "one-value-buffer",
+      "name": "One-Value Buffer",
+      "pattern": "Iterator lookahead with cached state",
+      "summary": "Keep the upcoming value in a one-element buffer, return it unchanged for peek, and refill the buffer from the wrapped iterator after next consumes it. Time: Each operation takes O(1) time because it performs only a constant amount of state access and at most one wrapped-iterator call. Space: The wrapper uses O(1) extra space because it stores only one buffered value and its availability state.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "To inspect a value without consuming it, preserve the upcoming value separately from the wrapped iterator.",
+        "Let peek read the preserved value while leaving the buffer unchanged.",
+        "Let next return the preserved value and then advance the wrapped iterator to refill the buffer.",
+        "The buffer's availability directly determines the result of hasNext."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The upcoming item must be readable more than once.",
+          "Only one item of lookahead is required.",
+          "The wrapped iterator already provides sequential access."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "design-circular-deque",
+        "title": "Design Circular Deque",
+        "difficulty": "Medium",
+        "reason": "Practices maintaining state across a required class interface."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/peeking-iterator/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

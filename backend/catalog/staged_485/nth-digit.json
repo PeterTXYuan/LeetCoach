@@ -1,0 +1,83 @@
+{
+  "slug": "nth-digit",
+  "spec": {
+    "title": "Nth Digit",
+    "difficulty": "Medium",
+    "leetcodeNumber": 400,
+    "descriptionSourceUrl": "https://leetcode.com/problems/nth-digit/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 2^31 - 1"
+    ],
+    "examples": [
+      {
+        "input": "n = 3",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "n = 11",
+        "output": "0",
+        "explanation": "The eleventh digit is the second digit of 10."
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findNthDigit(self, n: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int findNthDigit(int n) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findNthDigit = function(n) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int findNthDigit(int n) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the one-indexed nth digit in the infinite sequence formed by concatenating all positive integers.",
+    "description": "The sequence is formed as 1234567891011... by writing the positive integers consecutively. Given n with 1 <= n <= 2^31 - 1, return the digit at position n using one-based indexing."
+  },
+  "approaches": [
+    {
+      "id": "digit-length-blocks",
+      "name": "Digit-Length Blocks",
+      "pattern": "Math / Block Counting",
+      "summary": "Group integers by digit length, skip complete groups until reaching the target block, then locate the exact integer and digit. Use wide integers for block sizes and products near the 32-bit input limit. Time: Time complexity is O(log n) because only one block is processed per digit length. Space: Space complexity is O(1).",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "One-digit, two-digit, and longer integers contribute digits in predictable-sized groups.",
+        "Subtract whole groups while the target position lies beyond them.",
+        "Within the remaining group, convert the position into an integer offset and a digit offset.",
+        "Read the selected digit from the identified integer."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The sequence is infinite but divided into regular digit-length groups.",
+          "The requested index can be extremely large.",
+          "Only one digit is needed, so constructing the sequence is unnecessary."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "powx-n",
+        "title": "Pow(x, n)",
+        "difficulty": "Medium",
+        "reason": "Uses positional-number or repeated-power arithmetic."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/nth-digit/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

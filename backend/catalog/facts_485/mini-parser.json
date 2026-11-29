@@ -1,0 +1,64 @@
+{
+  "slug": "mini-parser",
+  "spec": {
+    "title": "Mini Parser",
+    "difficulty": "Medium",
+    "leetcodeNumber": 385,
+    "taskFacts": [
+      "Parse a valid serialization containing integers and arbitrarily nested lists into the judge-provided NestedInteger type.",
+      "A top-level input may be a single integer rather than a list."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/mini-parser/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 5 * 10^4",
+      "s contains digits, square brackets, minus signs, and commas only.",
+      "s is a valid NestedInteger serialization.",
+      "Every integer is in [-10^6, 10^6]."
+    ],
+    "examples": [
+      {
+        "input": "s = \"324\"",
+        "output": "324",
+        "explanation": null
+      },
+      {
+        "input": "s = \"[123,[456,[789]]]\"",
+        "output": "[123,[456,[789]]]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def deserialize(self, s: str) -> NestedInteger:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public NestedInteger deserialize(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var deserialize = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    NestedInteger deserialize(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "lru-cache",
+        "title": "LRU Cache",
+        "difficulty": "Medium",
+        "reason": "Practices a related design reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/mini-parser/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

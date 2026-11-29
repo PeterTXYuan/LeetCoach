@@ -1,0 +1,62 @@
+{
+  "slug": "utf-8-validation",
+  "spec": {
+    "title": "UTF-8 Validation",
+    "difficulty": "Medium",
+    "leetcodeNumber": 393,
+    "taskFacts": [
+      "Treat each integer's low eight bits as one byte and determine whether data is a sequence of valid one- through four-byte UTF-8 forms.",
+      "Leading bytes use 0, 110, 1110, or 11110 prefixes and each required continuation byte starts with 10."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/utf-8-validation/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= data.length <= 2 * 10^4",
+      "0 <= data[i] <= 255"
+    ],
+    "examples": [
+      {
+        "input": "data = [197,130,1]",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "data = [235,140,4]",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def validUtf8(self, data: List[int]) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean validUtf8(int[] data) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var validUtf8 = function(data) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool validUtf8(vector<int>& data) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "counting-bits",
+        "title": "Counting Bits",
+        "difficulty": "Easy",
+        "reason": "Practices a related bit reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/utf-8-validation/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

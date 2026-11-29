@@ -1,0 +1,66 @@
+{
+  "slug": "validate-ip-address",
+  "spec": {
+    "title": "Validate IP Address",
+    "difficulty": "Medium",
+    "leetcodeNumber": 468,
+    "taskFacts": [
+      "Classify queryIP as IPv4, IPv6, or Neither.",
+      "IPv4 has exactly four decimal groups from 0 through 255 without leading zeros; IPv6 has exactly eight groups of one to four hexadecimal digits."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/validate-ip-address/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "queryIP contains only English letters, digits, dots, and colons."
+    ],
+    "examples": [
+      {
+        "input": "queryIP = \"172.16.254.1\"",
+        "output": "\"IPv4\"",
+        "explanation": null
+      },
+      {
+        "input": "queryIP = \"2001:0db8:85a3:0:0:8A2E:0370:7334\"",
+        "output": "\"IPv6\"",
+        "explanation": null
+      },
+      {
+        "input": "queryIP = \"256.256.256.256\"",
+        "output": "\"Neither\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def validIPAddress(self, queryIP: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String validIPAddress(String queryIP) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var validIPAddress = function(queryIP) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string validIPAddress(string queryIP) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Practices a related string reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/validate-ip-address/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "slug": "delete-node-in-a-linked-list",
+  "spec": {
+    "title": "Delete Node in a Linked List",
+    "difficulty": "Medium",
+    "leetcodeNumber": 237,
+    "descriptionSourceUrl": "https://leetcode.com/problems/delete-node-in-a-linked-list/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "The list contains between 2 and 1000 nodes.",
+      "-1000 <= Node.val <= 1000",
+      "All node values are unique.",
+      "The supplied node belongs to the list and is not the tail."
+    ],
+    "examples": [
+      {
+        "input": "head = [4,5,1,9], node = 5",
+        "output": "[4,1,9]",
+        "explanation": null
+      },
+      {
+        "input": "head = [4,5,1,9], node = 1",
+        "output": "[4,5,9]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def deleteNode(self, node: ListNode) -> None:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public void deleteNode(ListNode node) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var deleteNode = function(node) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    void deleteNode(ListNode* node) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Remove a given non-tail node from a singly linked list without using the list’s head.",
+    "description": "A singly linked list contains 2 to 1000 nodes with unique values in the range -1000 to 1000. Given a node that belongs to the list and is guaranteed not to be the tail, modify the list without access to its head so that the supplied value is absent, the list has one fewer node, and every other value remains in its original order."
+  },
+  "approaches": [
+    {
+      "id": "copy-successor-and-bypass",
+      "name": "Copy Successor and Bypass",
+      "pattern": "Linked List In-Place Update",
+      "summary": "Copy the next node’s value into the supplied node, then redirect its next pointer past that successor so the supplied value disappears while the remaining order is preserved. Time: The time complexity is O(1) because only the supplied node and its immediate successor are accessed. Space: The space complexity is O(1) because the list is modified in place using no additional data structure.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Without the head, the node before the supplied node cannot be found directly.",
+        "Because the supplied node is not the tail, it always has a successor.",
+        "Make the supplied node represent its successor by copying the successor’s value.",
+        "Skip the successor node to shorten the list by one while preserving the other values’ order."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The head of the singly linked list is unavailable.",
+          "The supplied node is guaranteed not to be the tail.",
+          "Node values are unique, so removing the supplied value has an unambiguous result."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "reverse-linked-list",
+        "title": "Reverse Linked List",
+        "difficulty": "Easy",
+        "reason": "Practices in-place pointer changes in linked structures."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/delete-node-in-a-linked-list/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

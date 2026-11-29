@@ -1,0 +1,67 @@
+{
+  "slug": "can-i-win",
+  "spec": {
+    "title": "Can I Win",
+    "difficulty": "Medium",
+    "leetcodeNumber": 464,
+    "taskFacts": [
+      "Two optimal players alternately choose unused integers from 1 through maxChoosableInteger and add them to a shared total.",
+      "The player whose choice first reaches or exceeds desiredTotal wins; return whether the first player can force a win."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/can-i-win/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= maxChoosableInteger <= 20",
+      "0 <= desiredTotal <= 300"
+    ],
+    "examples": [
+      {
+        "input": "maxChoosableInteger = 10, desiredTotal = 11",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "maxChoosableInteger = 10, desiredTotal = 0",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "maxChoosableInteger = 10, desiredTotal = 1",
+        "output": "true",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def canIWin(self, maxChoosableInteger: int, desiredTotal: int) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean canIWin(int maxChoosableInteger, int desiredTotal) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var canIWin = function(maxChoosableInteger, desiredTotal) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool canIWin(int maxChoosableInteger, int desiredTotal) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "coin-change",
+        "title": "Coin Change",
+        "difficulty": "Medium",
+        "reason": "Practices a related dp reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/can-i-win/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

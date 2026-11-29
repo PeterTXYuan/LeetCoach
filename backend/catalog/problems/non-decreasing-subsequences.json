@@ -1,0 +1,106 @@
+{
+  "slug": "non-decreasing-subsequences",
+  "spec": {
+    "title": "Non-decreasing Subsequences",
+    "difficulty": "Medium",
+    "leetcodeNumber": 491,
+    "descriptionSourceUrl": "https://leetcode.com/problems/non-decreasing-subsequences/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 15",
+      "-100 <= nums[i] <= 100"
+    ],
+    "examples": [
+      {
+        "input": "nums = [4,6,7,7]",
+        "output": "[[4,6],[4,6,7],[4,6,7,7],[4,7],[4,7,7],[6,7],[6,7,7],[7,7]]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [4,4,3,2,1]",
+        "output": "[[4,4]]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findSubsequences(self, nums: List[int]) -> List[List[int]]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<List<Integer>> findSubsequences(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findSubsequences = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> findSubsequences(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find all unique length-two-or-longer subsequences whose values never decrease.",
+    "description": "Given an integer array nums with 1 to 15 elements, where each value is between -100 and 100, return every distinct non-decreasing subsequence containing at least two elements. A subsequence must preserve the original index order, and the results may be returned in any order."
+  },
+  "approaches": [
+    {
+      "id": "backtracking-with-level-deduplication",
+      "name": "Backtracking with Level Deduplication",
+      "pattern": "Backtracking",
+      "summary": "Build subsequences from left to right, extend only with values at least as large as the last chosen value, and avoid choosing the same value more than once at each search depth. Time: The time complexity is O(n · 2^n) because there can be exponentially many subsequences and each recorded result may contain up to n elements. Space: The auxiliary space is O(n^2) because the recursion stack and current path use O(n) space while the active per-depth deduplication sets can collectively hold O(n^2) values, excluding the output.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A valid choice must come from a later index and cannot be smaller than the most recently chosen value.",
+        "Every partial sequence with at least two values is already a valid result, even if it can be extended further.",
+        "Equal values at different indices can create the same value sequence, so duplicate branches must be suppressed.",
+        "Explore each allowed next choice, then undo it to consider other continuations."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for subsequences rather than contiguous subarrays.",
+          "The array is small enough for exponential enumeration.",
+          "Repeated values require distinct-result handling."
+        ]
+      }
+    },
+    {
+      "id": "bitmask-enumeration-with-set",
+      "name": "Bitmask Enumeration with a Set",
+      "pattern": "Bitmask Enumeration",
+      "summary": "Represent every index subset with a bitmask, read its selected values in index order, keep it if it is non-decreasing and long enough, and use a set to retain only distinct sequences. Time: The time complexity is O(n · 2^n) because all 2^n index subsets may be checked and each check scans up to n positions. Space: The space complexity is O(n · 2^n) because the deduplication set and returned results may store exponentially many sequences of length up to n.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Each subset of indices identifies exactly one subsequence because indices are read in their original order.",
+        "A candidate is valid only when it has at least two elements and no selected value decreases.",
+        "Different index subsets may produce identical value sequences when nums contains duplicates.",
+        "Store sequences by value so identical candidates appear only once in the answer."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The length limit permits checking all index subsets.",
+          "Index order is automatically preserved when selected positions are scanned from left to right.",
+          "Duplicate values can make different subsets represent the same result."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "subsets-ii",
+        "title": "Subsets II",
+        "difficulty": "Medium",
+        "reason": "Practices duplicate-aware enumeration of ordered choices."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/non-decreasing-subsequences/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

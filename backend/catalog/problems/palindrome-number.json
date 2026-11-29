@@ -1,0 +1,110 @@
+{
+  "slug": "palindrome-number",
+  "spec": {
+    "title": "Palindrome Number",
+    "difficulty": "Easy",
+    "leetcodeNumber": 9,
+    "descriptionSourceUrl": "https://leetcode.com/problems/palindrome-number/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "-2^31 <= x <= 2^31 - 1"
+    ],
+    "examples": [
+      {
+        "input": "x = 121",
+        "output": "true",
+        "explanation": "The digits are identical from left to right and right to left."
+      },
+      {
+        "input": "x = -121",
+        "output": "false",
+        "explanation": "The sign prevents the reversed representation from matching."
+      },
+      {
+        "input": "x = 10",
+        "output": "false",
+        "explanation": "Reversing the digits would begin with zero."
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def isPalindrome(self, x: int) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean isPalindrome(int x) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var isPalindrome = function(x) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool isPalindrome(int x) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether an integer’s decimal digits read identically from left to right and right to left.",
+    "description": "Given a 32-bit signed integer, decide whether its decimal digits form a palindrome; every negative integer is not a palindrome because its minus sign is not mirrored."
+  },
+  "approaches": [
+    {
+      "id": "reverse-half",
+      "name": "Reverse Half of the Digits",
+      "pattern": "Digit manipulation",
+      "summary": "Reject negatives and positive numbers ending in zero, then reverse digits from the end until the reversed half is at least as large as the remaining half and compare the two halves, ignoring the middle digit when the digit count is odd. Time: Time complexity is O(log |x|) because at most half of the decimal digits are processed. Space: Space complexity is O(1) because only a fixed number of integer variables are used.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A negative value cannot qualify because its sign would appear on only one side.",
+        "A positive value ending in zero cannot match unless the value itself is zero.",
+        "Move trailing digits into a reversed value until about half the digits have been processed.",
+        "For an even digit count, compare the halves directly; for an odd count, discard the reversed half’s middle digit before comparing."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The property depends only on mirrored decimal digits.",
+          "The input is a single bounded integer.",
+          "Only half of the digits need to be reversed for comparison."
+        ]
+      }
+    },
+    {
+      "id": "string-two-pointers",
+      "name": "String with Two Pointers",
+      "pattern": "Two pointers",
+      "summary": "Reject negative values, convert the remaining integer to its decimal digit string, and compare characters from both ends while moving inward. Time: Time complexity is O(log |x|) because the decimal representation has that many digits and each is examined at most once. Space: Space complexity is O(log |x|) because the decimal string stores every digit.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "A negative value fails immediately due to its sign.",
+        "Represent the nonnegative value as a sequence of decimal digits.",
+        "Compare the first digit with the last, then continue inward.",
+        "Any unequal mirrored pair means the digits are not palindromic."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks whether a sequence reads the same in both directions.",
+          "Mirrored positions can be checked independently.",
+          "The decimal representation is short because the input is a 32-bit integer."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-palindrome",
+        "title": "Valid Palindrome",
+        "difficulty": "Easy",
+        "reason": "Uses the same symmetry or inward-comparison idea."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/palindrome-number/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

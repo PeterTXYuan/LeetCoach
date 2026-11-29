@@ -1,0 +1,105 @@
+{
+  "slug": "number-of-digit-one",
+  "spec": {
+    "title": "Number of Digit One",
+    "difficulty": "Hard",
+    "leetcodeNumber": 233,
+    "descriptionSourceUrl": "https://leetcode.com/problems/number-of-digit-one/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= n <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "n = 13",
+        "output": "6",
+        "explanation": null
+      },
+      {
+        "input": "n = 0",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def countDigitOne(self, n: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int countDigitOne(int n) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var countDigitOne = function(n) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int countDigitOne(int n) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count how many times digit 1 appears in every integer from 0 through n.",
+    "description": "Given an integer n with 0 <= n <= 10^9, return the total number of occurrences of decimal digit 1 among all non-negative integers in the inclusive range [0, n]."
+  },
+  "approaches": [
+    {
+      "id": "positional-counting",
+      "name": "Positional Counting",
+      "pattern": "Digit Contribution",
+      "summary": "Evaluate each decimal position by splitting n into higher, current, and lower parts, using wide arithmetic for the place factor and its next power of ten. Time: Time complexity is O(log n) because each decimal position is processed once. Space: Space complexity is O(1) because only fixed numeric state is stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Instead of examining every number, count how many 1s appear in each digit position.",
+        "For a chosen place value, separate n into the digits above it, the digit at it, and the digits below it.",
+        "Complete cycles contribute a predictable amount, while the current digit determines the remaining partial-cycle contribution.",
+        "Add the contributions from all decimal positions."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The answer asks for occurrences of one digit across an entire numeric range.",
+          "The upper bound is large enough to discourage checking every integer.",
+          "Decimal positions repeat in regular cycles."
+        ]
+      }
+    },
+    {
+      "id": "digit-dp",
+      "name": "Digit Dynamic Programming",
+      "pattern": "Digit DP",
+      "summary": "Process n's decimal digits from left to right while tracking whether the chosen prefix is still bounded by n and how many 1s have appeared, then combine counts across all valid suffixes. Time: Time complexity is O(log^2 n) because there are O(log n) digit positions and O(log n) possible counts of ones per position. Space: Space complexity is O(log^2 n), including memoized states and the O(log n) recursion stack.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "View every number up to n as a digit sequence padded with leading zeros.",
+        "Build each sequence from left to right without allowing it to exceed n.",
+        "Track how many digit 1 choices have been made in each state.",
+        "Combine the totals from all valid digit choices to obtain the final occurrence count."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task aggregates a digit-related quantity over every number up to a bound.",
+          "The upper limit can be enforced one digit at a time.",
+          "A prefix state can summarize many numbers at once."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "powx-n",
+        "title": "Pow(x, n)",
+        "difficulty": "Medium",
+        "reason": "Uses positional-number or repeated-power arithmetic."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/number-of-digit-one/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

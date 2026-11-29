@@ -1,0 +1,66 @@
+{
+  "slug": "palindrome-number",
+  "spec": {
+    "title": "Palindrome Number",
+    "difficulty": "Easy",
+    "leetcodeNumber": 9,
+    "taskFacts": [
+      "Decide whether the decimal digits of an integer read the same in both directions.",
+      "Negative integers are not palindromes because the minus sign is not mirrored."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/palindrome-number/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "-2^31 <= x <= 2^31 - 1"
+    ],
+    "examples": [
+      {
+        "input": "x = 121",
+        "output": "true",
+        "explanation": "The digits are identical from left to right and right to left."
+      },
+      {
+        "input": "x = -121",
+        "output": "false",
+        "explanation": "The sign prevents the reversed representation from matching."
+      },
+      {
+        "input": "x = 10",
+        "output": "false",
+        "explanation": "Reversing the digits would begin with zero."
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def isPalindrome(self, x: int) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean isPalindrome(int x) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var isPalindrome = function(x) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool isPalindrome(int x) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "powx-n",
+        "title": "Pow(x, n)",
+        "difficulty": "Medium",
+        "reason": "Practices a related math reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/palindrome-number/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

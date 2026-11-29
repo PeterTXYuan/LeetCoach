@@ -1,0 +1,63 @@
+{
+  "slug": "contains-duplicate-iii",
+  "spec": {
+    "title": "Contains Duplicate III",
+    "difficulty": "Hard",
+    "leetcodeNumber": 220,
+    "taskFacts": [
+      "Return whether two distinct indices are at most indexDiff apart and their values differ by at most valueDiff."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/contains-duplicate-iii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= nums.length <= 10^5",
+      "-10^9 <= nums[i] <= 10^9",
+      "1 <= indexDiff <= nums.length",
+      "0 <= valueDiff <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,2,3,1], indexDiff = 3, valueDiff = 0",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,5,9,1,5,9], indexDiff = 2, valueDiff = 3",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def containsNearbyAlmostDuplicate(self, nums: List[int], indexDiff: int, valueDiff: int) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean containsNearbyAlmostDuplicate(int[] nums, int indexDiff, int valueDiff) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var containsNearbyAlmostDuplicate = function(nums, indexDiff, valueDiff) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool containsNearbyAlmostDuplicate(vector<int>& nums, int indexDiff, int valueDiff) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/contains-duplicate-iii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

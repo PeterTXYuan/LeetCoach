@@ -1,0 +1,107 @@
+{
+  "slug": "bulls-and-cows",
+  "spec": {
+    "title": "Bulls and Cows",
+    "difficulty": "Medium",
+    "leetcodeNumber": 299,
+    "descriptionSourceUrl": "https://leetcode.com/problems/bulls-and-cows/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= secret.length, guess.length <= 1000",
+      "secret.length == guess.length",
+      "secret and guess contain digits only."
+    ],
+    "examples": [
+      {
+        "input": "secret = \"1807\", guess = \"7810\"",
+        "output": "\"1A3B\"",
+        "explanation": null
+      },
+      {
+        "input": "secret = \"1123\", guess = \"0111\"",
+        "output": "\"1A1B\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def getHint(self, secret: str, guess: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String getHint(String secret, String guess) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var getHint = function(secret, guess) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string getHint(string secret, string guess) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count exact-position and remaining digit matches between two equal-length digit strings, then return the result as xAyB.",
+    "description": "Given equal-length digit-only strings `secret` and `guess`, count a bull for each position containing the same digit. Among the unmatched positions, count cows by pairing a guess digit with an equal secret digit from a different position. Each occurrence may be used at most once, including when digits repeat. Return the two counts formatted as `xAyB`."
+  },
+  "approaches": [
+    {
+      "id": "two-pass-frequency-counting",
+      "name": "Two-Pass Frequency Counting",
+      "pattern": "Frequency counting",
+      "summary": "First count bulls and record the unmatched digits from both strings, then sum the smaller frequency for each digit to obtain the cows. Time: The time complexity is O(n) because both strings and the fixed set of ten digit frequencies are processed once. Space: The space complexity is O(1) because two fixed-size arrays store counts for only ten possible digits.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Separate exact-position matches before considering any other matches.",
+        "For every unmatched position, count its secret digit and guess digit independently.",
+        "For each digit, the number of usable pairs is the smaller of its two remaining counts.",
+        "Format the bull and cow totals with `A` and `B`."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The inputs contain only ten possible digit values.",
+          "Duplicate occurrences cannot be matched more than once.",
+          "Exact-position matches must be excluded from later matching."
+        ]
+      }
+    },
+    {
+      "id": "single-pass-balance-counting",
+      "name": "Single-Pass Balance Counting",
+      "pattern": "Running frequency balance",
+      "summary": "Scan once, counting bulls immediately and using a signed balance per digit so each unmatched digit completes a cow when it offsets a previously seen digit from the other string. Time: The time complexity is O(n) because each aligned pair of digits is examined once. Space: The space complexity is O(1) because the running balance has one entry for each of the ten digits.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Count equal digits at the same position as bulls and skip further processing for that position.",
+        "Treat each unmatched secret digit as available supply and each unmatched guess digit as demand.",
+        "A cow is formed whenever a new unmatched digit meets an existing opposite-side balance for that digit.",
+        "Update the balances and format the final totals."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The answer depends on paired frequencies after exact matches are removed.",
+          "A small fixed alphabet makes running balances practical.",
+          "Matches can be accumulated while scanning without storing positions."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Uses character cancellation or frequency accounting."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/bulls-and-cows/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

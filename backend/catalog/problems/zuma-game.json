@@ -1,0 +1,113 @@
+{
+  "slug": "zuma-game",
+  "spec": {
+    "title": "Zuma Game",
+    "difficulty": "Hard",
+    "leetcodeNumber": 488,
+    "descriptionSourceUrl": "https://leetcode.com/problems/zuma-game/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= board.length <= 16",
+      "1 <= hand.length <= 5",
+      "board and hand use R, Y, B, G, and W.",
+      "The initial board has no run of three or more equal adjacent balls."
+    ],
+    "examples": [
+      {
+        "input": "board = \"WRRBBW\", hand = \"RB\"",
+        "output": "-1",
+        "explanation": null
+      },
+      {
+        "input": "board = \"WWRRBBWW\", hand = \"WRBRW\"",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "board = \"G\", hand = \"GGGGG\"",
+        "output": "2",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findMinStep(self, board: str, hand: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int findMinStep(String board, String hand) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findMinStep = function(board, hand) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int findMinStep(string board, string hand) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the minimum number of hand balls needed to trigger chain removals that empty the board.",
+    "description": "The board and hand contain only R, Y, B, G, and W. On each turn, insert one ball from the hand at any board position, then repeatedly remove every newly formed adjacent run of at least three equal-colored balls until the board is stable. Return the fewest insertions needed to clear the board, or -1 if it is impossible. The initial board contains no run of three or more equal adjacent balls. The board length is between 1 and 16, and the hand length is between 1 and 5."
+  },
+  "approaches": [
+    {
+      "id": "memoized-group-elimination",
+      "name": "Memoized Group Elimination",
+      "pattern": "State-Space Search",
+      "summary": "Represent the hand by color counts, recursively choose a board group that can be completed to three, remove it, collapse all resulting runs, and memoize each stabilized board and remaining-hand state. Time: With n board balls and h hand balls, the worst-case time is O((n + h)^h · (n + h)) because each search level may consider every group and stabilization scans the board. Space: The worst-case space is O((n + h)^h · (n + h) + h) for memoized states and the recursion stack of depth at most h.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A useful insertion must eventually help some existing color group reach the removal threshold.",
+        "Removing one group can join matching groups on its sides and start further removals.",
+        "The remaining board and the counts of each hand color fully determine future choices.",
+        "Cache repeated states so different elimination orders do not redo the same search."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The hand is very small, so bounded-depth state search is feasible.",
+          "Automatic chain removals suggest normalizing the board after every move.",
+          "Different move orders can reach the same board and remaining hand."
+        ]
+      }
+    },
+    {
+      "id": "breadth-first-insertion-search",
+      "name": "Breadth-First Insertion Search",
+      "pattern": "Breadth-First Search",
+      "summary": "Explore every distinct legal insertion level by level, stabilize the board after each insertion, and return the first depth that produces an empty board. Time: With branching bound B = 5(n + h + 1), the worst-case time is O(B^h · (n + h)) because each generated state requires board stabilization. Space: The worst-case space is O(B^h · (n + h)) for the visited states and breadth-first frontier.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Treat each stabilized board together with the remaining hand as one search state.",
+        "Every edge uses exactly one ball, so search depth equals the number of insertions.",
+        "Breadth-first exploration guarantees that the first cleared board uses the fewest insertions.",
+        "Deduplicate equal states to avoid exploring identical futures repeatedly."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Every move has equal cost, which naturally supports breadth-first search.",
+          "The maximum search depth is only the hand length.",
+          "Repeated chain reactions require a stable state after each move."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "word-search",
+        "title": "Word Search",
+        "difficulty": "Medium",
+        "reason": "Uses bounded backtracking with aggressive state pruning."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/zuma-game/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

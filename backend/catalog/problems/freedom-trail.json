@@ -1,0 +1,107 @@
+{
+  "slug": "freedom-trail",
+  "spec": {
+    "title": "Freedom Trail",
+    "difficulty": "Hard",
+    "leetcodeNumber": 514,
+    "descriptionSourceUrl": "https://leetcode.com/problems/freedom-trail/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= ring.length, key.length <= 100",
+      "ring and key contain lowercase English letters.",
+      "Every key character occurs in ring."
+    ],
+    "examples": [
+      {
+        "input": "ring = \"godding\", key = \"gd\"",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "ring = \"godding\", key = \"godding\"",
+        "output": "13",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findRotateSteps(self, ring: str, key: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int findRotateSteps(String ring, String key) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findRotateSteps = function(ring, key) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int findRotateSteps(string ring, string key) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the fewest rotations and button presses needed to spell the key on a circular ring.",
+    "description": "The ring starts with index 0 at the selection point. In one step, it may rotate one position clockwise or counterclockwise. For each character of the key, any matching ring character must be aligned with the selection point, followed by one button press. Return the minimum total number of steps. Both strings contain only lowercase English letters, their lengths are between 1 and 100 inclusive, and every key character appears in the ring."
+  },
+  "approaches": [
+    {
+      "id": "iterative-dynamic-programming",
+      "name": "Iterative Dynamic Programming",
+      "pattern": "Dynamic Programming",
+      "summary": "Track the minimum cost after each key character for every matching ring position, using the shorter circular distance between consecutive positions. Time: The worst-case time complexity is O(k · n²), because each of k key characters may compare every current ring position with every previous position. Space: The space complexity is O(n), because only the previous and current dynamic-programming layers are retained.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "After selecting a character, only the aligned ring position matters for future choices.",
+        "The cost to move between two indices is the smaller of their clockwise and counterclockwise distances.",
+        "For each key character, consider every matching destination and keep its cheapest cost from the previous layer.",
+        "Add one button press for each processed key character."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The ring is circular, so movement uses wraparound distance.",
+          "Repeated letters create multiple possible states.",
+          "Only the current position and key progress affect later decisions."
+        ]
+      }
+    },
+    {
+      "id": "memoized-depth-first-search",
+      "name": "Memoized Depth-First Search",
+      "pattern": "Dynamic Programming",
+      "summary": "Recursively try every ring position matching the next key character and memoize the minimum remaining cost for each key index and current ring position. Time: The worst-case time complexity is O(k · n²), because up to k · n states may each examine as many as n matching positions. Space: The space complexity is O(k · n), including the memoization table and an O(k) recursion stack.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Represent a subproblem by the next key index and the ring position currently selected.",
+        "Try every occurrence of the required character as the next destination.",
+        "Combine circular rotation distance, one button press, and the best remaining cost.",
+        "Memoize each state so repeated subproblems are solved once."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each choice changes the starting position for the next character.",
+          "The same position-and-progress state can be reached through different choices.",
+          "The task asks for a minimum over branching possibilities."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "burst-balloons",
+        "title": "Burst Balloons",
+        "difficulty": "Hard",
+        "reason": "Uses interval or state-compressed dynamic programming with delayed choices."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/freedom-trail/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

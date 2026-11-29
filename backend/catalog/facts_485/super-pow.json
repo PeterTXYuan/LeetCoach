@@ -1,0 +1,69 @@
+{
+  "slug": "super-pow",
+  "spec": {
+    "title": "Super Pow",
+    "difficulty": "Medium",
+    "leetcodeNumber": 372,
+    "taskFacts": [
+      "Compute a raised to the positive integer exponent represented by decimal digit array b, modulo 1337.",
+      "The exponent may be too large for built-in integer types and has no leading zeros."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/super-pow/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= a <= 2^31 - 1",
+      "1 <= b.length <= 2000",
+      "0 <= b[i] <= 9",
+      "b has no leading zeros."
+    ],
+    "examples": [
+      {
+        "input": "a = 2, b = [3]",
+        "output": "8",
+        "explanation": null
+      },
+      {
+        "input": "a = 2, b = [1,0]",
+        "output": "1024",
+        "explanation": null
+      },
+      {
+        "input": "a = 1, b = [4,3,3,8,5,2]",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def superPow(self, a: int, b: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int superPow(int a, int[] b) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var superPow = function(a, b) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int superPow(int a, vector<int>& b) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "powx-n",
+        "title": "Pow(x, n)",
+        "difficulty": "Medium",
+        "reason": "Practices a related math reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/super-pow/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

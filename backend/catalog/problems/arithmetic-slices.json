@@ -1,0 +1,104 @@
+{
+  "slug": "arithmetic-slices",
+  "spec": {
+    "title": "Arithmetic Slices",
+    "difficulty": "Medium",
+    "leetcodeNumber": 413,
+    "descriptionSourceUrl": "https://leetcode.com/problems/arithmetic-slices/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 5000",
+      "-1000 <= nums[i] <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,2,3,4]",
+        "output": "3",
+        "explanation": "The valid slices are [1,2,3], [2,3,4], and [1,2,3,4]."
+      },
+      {
+        "input": "nums = [1]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def numberOfArithmeticSlices(self, nums: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int numberOfArithmeticSlices(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var numberOfArithmeticSlices = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int numberOfArithmeticSlices(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count all contiguous subarrays of at least three elements that form arithmetic sequences.",
+    "description": "Given an integer array `nums`, return the number of contiguous subarrays with length at least three in which every pair of adjacent elements has the same difference."
+  },
+  "approaches": [
+    {
+      "id": "linear-dynamic-count",
+      "name": "Linear Dynamic Counting",
+      "pattern": "Dynamic Programming",
+      "summary": "Scan from left to right, tracking how many arithmetic slices end at the previous index; when the newest adjacent difference matches the preceding one, extend those slices and add the newly formed length-three slice. Time: The time complexity is O(n) because each array element is examined once. Space: The space complexity is O(1) because only a running count and the answer are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A valid slice ending at an index needs its last two adjacent differences to match.",
+        "If they match, every valid slice ending one position earlier can be extended.",
+        "The matching triple also creates one new slice, so add the updated ending count to the total."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The required subarrays are contiguous.",
+          "Validity depends on equal adjacent differences.",
+          "Many valid slices overlap and extend shorter ones."
+        ]
+      }
+    },
+    {
+      "id": "maximal-arithmetic-runs",
+      "name": "Count Maximal Arithmetic Runs",
+      "pattern": "Run Counting",
+      "summary": "Partition the array into maximal stretches with one repeated adjacent difference, then count all qualifying subarrays inside each stretch using the triangular-number formula. Time: The time complexity is O(n) because one scan identifies and counts all maximal arithmetic runs. Space: The space complexity is O(1) because each run is counted using a few variables.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Equal consecutive differences form a run in which every sufficiently long subarray is valid.",
+        "A run of `k` equal differences contains `k(k-1)/2` slices of length at least three.",
+        "Finish and count a run whenever the adjacent difference changes, then start a new run."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Validity is uniform within stretches of equal differences.",
+          "All qualifying lengths inside one maximal stretch must be counted.",
+          "A triangular count captures nested contiguous slices."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "coin-change",
+        "title": "Coin Change",
+        "difficulty": "Medium",
+        "reason": "Uses dynamic programming over a compact numeric state."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/arithmetic-slices/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

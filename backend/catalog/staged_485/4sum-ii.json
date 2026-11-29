@@ -1,0 +1,85 @@
+{
+  "slug": "4sum-ii",
+  "spec": {
+    "title": "4Sum II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 454,
+    "descriptionSourceUrl": "https://leetcode.com/problems/4sum-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == nums1.length == nums2.length == nums3.length == nums4.length",
+      "1 <= n <= 200",
+      "-2^28 <= nums1[i], nums2[i], nums3[i], nums4[i] <= 2^28"
+    ],
+    "examples": [
+      {
+        "input": "nums1 = [1,2], nums2 = [-2,-1], nums3 = [-1,2], nums4 = [0,2]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "nums1 = [0], nums2 = [0], nums3 = [0], nums4 = [0]",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def fourSumCount(self, nums1: List[int], nums2: List[int], nums3: List[int], nums4: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int fourSumCount(int[] nums1, int[] nums2, int[] nums3, int[] nums4) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var fourSumCount = function(nums1, nums2, nums3, nums4) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int fourSumCount(vector<int>& nums1, vector<int>& nums2, vector<int>& nums3, vector<int>& nums4) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count independently chosen index quadruples from four equal-length arrays whose values sum to zero.",
+    "description": "Given four arrays of length n, count the quadruples of indices—one index chosen independently from each array—for which the four selected values sum to zero."
+  },
+  "approaches": [
+    {
+      "id": "pair-sum-frequency-map",
+      "name": "Pair-Sum Frequency Map",
+      "pattern": "Meet in the middle",
+      "summary": "Store the frequency of every sum from the first two arrays, then add the frequency of the negated sum for each pair from the remaining arrays. Time: Time complexity is O(n²) because each pair of arrays contributes n² pair combinations. Space: Space complexity is O(n²) because the frequency map may contain up to n² distinct pair sums.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Split the four-value equation into two pair sums.",
+        "Count how often each sum occurs across the first pair of arrays.",
+        "For every sum from the other pair, look up how many stored sums are its additive inverse.",
+        "Add those frequencies because repeated values can represent different index choices."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The target equation contains four independently selected values.",
+          "Each side of a two-pair split has only n² combinations.",
+          "The answer depends on frequencies because different indices may produce equal sums."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "two-sum",
+        "title": "Two Sum",
+        "difficulty": "Easy",
+        "reason": "Uses complementary sums and frequency maps to combine independent choices."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/4sum-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

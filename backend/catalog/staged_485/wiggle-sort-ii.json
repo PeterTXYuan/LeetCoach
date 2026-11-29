@@ -1,0 +1,107 @@
+{
+  "slug": "wiggle-sort-ii",
+  "spec": {
+    "title": "Wiggle Sort II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 324,
+    "descriptionSourceUrl": "https://leetcode.com/problems/wiggle-sort-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": "Optional follow-up: O(n) time.",
+    "spaceComplexityInstruction": "Optional follow-up: O(1) extra space.",
+    "constraints": [
+      "1 <= nums.length <= 5 * 10^4",
+      "0 <= nums[i] <= 5000",
+      "At least one valid strict wiggle ordering exists."
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,5,1,1,6,4]",
+        "output": "[1,6,1,5,1,4]",
+        "explanation": "Other valid wiggle orders are accepted."
+      },
+      {
+        "input": "nums = [1,3,2,2,3,1]",
+        "output": "[2,3,1,3,1,2]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def wiggleSort(self, nums: List[int]) -> None:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public void wiggleSort(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var wiggleSort = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    void wiggleSort(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Rearrange the array in place so every adjacent pair follows a strict low-high alternation.",
+    "description": "Given nums, reorder its existing values in place so nums[0] < nums[1] > nums[2] < nums[3] and so on. A valid strict wiggle ordering is guaranteed to exist, and any valid ordering is accepted."
+  },
+  "approaches": [
+    {
+      "id": "median-virtual-index-partition",
+      "name": "Median Partition with Virtual Indices",
+      "pattern": "Selection and three-way partition",
+      "summary": "Select the median in place, then three-way partition through a virtual index order that places larger values at odd positions and smaller values at even positions. Time: Time is O(n) when the median is found with linear-time selection, because selection and partitioning each scan the array linearly. Space: Extra space is O(1) because selection, index mapping, and swaps operate in place without recursion.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Strict alternation means the larger half should occupy the high positions and the smaller half the low positions.",
+        "Equal values make a simple two-way split unsafe, so use the median as a third category.",
+        "Visit positions in an order that fills odd indices before even indices while partitioning around the median.",
+        "After partitioning, values above the median are on peaks and values below it are on valleys."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The required inequalities alternate strictly.",
+          "A valid arrangement is guaranteed despite duplicate values.",
+          "The follow-up asks for linear time and constant extra space."
+        ]
+      }
+    },
+    {
+      "id": "sorted-reverse-interleaving",
+      "name": "Sorted Reverse Interleaving",
+      "pattern": "Sorting and indexed reconstruction",
+      "summary": "Sort the values, then place the lower half and upper half in reverse order into even and odd positions respectively to separate duplicates across the wiggle. Time: Time is O(n log n) because sorting dominates the linear reconstruction. Space: Extra space is O(n) for a sorted copy used while rewriting nums in place.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "The valleys can come from the lower half of the sorted values, while the peaks come from the upper half.",
+        "Taking each half in reverse order keeps equal values from clustering across neighboring positions.",
+        "Write lower-half values to even indices and upper-half values to odd indices.",
+        "The guaranteed existence of a strict ordering ensures the constructed neighboring comparisons can be strict."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Any valid reordered arrangement is accepted.",
+          "The result must alternate valleys and peaks.",
+          "Duplicates require more care than ordinary sorted interleaving."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "sort-an-array",
+        "title": "Sort an Array",
+        "difficulty": "Medium",
+        "reason": "Strengthens ordering, partitioning, and value-distribution techniques."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/wiggle-sort-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

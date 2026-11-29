@@ -1,0 +1,86 @@
+{
+  "slug": "mini-parser",
+  "spec": {
+    "title": "Mini Parser",
+    "difficulty": "Medium",
+    "leetcodeNumber": 385,
+    "descriptionSourceUrl": "https://leetcode.com/problems/mini-parser/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 5 * 10^4",
+      "s contains digits, square brackets, minus signs, and commas only.",
+      "s is a valid NestedInteger serialization.",
+      "Every integer is in [-10^6, 10^6]."
+    ],
+    "examples": [
+      {
+        "input": "s = \"324\"",
+        "output": "324",
+        "explanation": null
+      },
+      {
+        "input": "s = \"[123,[456,[789]]]\"",
+        "output": "[123,[456,[789]]]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def deserialize(self, s: str) -> NestedInteger:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public NestedInteger deserialize(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var deserialize = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    NestedInteger deserialize(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Parse a valid integer-or-list serialization into the provided NestedInteger representation.",
+    "description": "Given a valid string s, construct the judge-provided NestedInteger type represented by it. The top level may be either one integer or a list, and lists may be nested to arbitrary depth. The string length is between 1 and 5 × 10^4, contains only digits, square brackets, minus signs, and commas, and every encoded integer lies in [-10^6, 10^6]."
+  },
+  "approaches": [
+    {
+      "id": "iterative-stack-parser",
+      "name": "Iterative Stack Parser",
+      "pattern": "Stack-Based Parsing",
+      "summary": "Scan the string once, using a stack to track open lists and adding each completed integer or nested list to its parent. Time: Time complexity is O(n) because each of the n characters is processed once. Space: Space complexity is O(d) auxiliary space for the stack, where d is the maximum nesting depth, excluding the required output.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Handle a top-level integer directly because it has no surrounding list.",
+        "Treat each opening bracket as the start of a new NestedInteger list.",
+        "Accumulate digits and an optional minus sign until a delimiter completes the integer.",
+        "When a closing bracket appears, finish that list and attach it to its parent."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Nested brackets indicate unfinished parent lists.",
+          "Delimiters mark value boundaries.",
+          "The input can be processed from left to right."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "decode-string",
+        "title": "Decode String",
+        "difficulty": "Medium",
+        "reason": "Practices parsing nested delimiters with explicit state."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/mini-parser/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

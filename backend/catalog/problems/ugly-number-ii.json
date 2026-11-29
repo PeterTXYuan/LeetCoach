@@ -1,0 +1,104 @@
+{
+  "slug": "ugly-number-ii",
+  "spec": {
+    "title": "Ugly Number II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 264,
+    "descriptionSourceUrl": "https://leetcode.com/problems/ugly-number-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 1690"
+    ],
+    "examples": [
+      {
+        "input": "n = 10",
+        "output": "12",
+        "explanation": "The first ten values end with 12."
+      },
+      {
+        "input": "n = 1",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def nthUglyNumber(self, n: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int nthUglyNumber(int n) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var nthUglyNumber = function(n) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int nthUglyNumber(int n) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the nth positive number composed only of prime factors 2, 3, and 5.",
+    "description": "Return the nth positive number whose prime factors are limited to 2, 3, and 5, with 1 as the first number in the sequence. The input satisfies 1 <= n <= 1690."
+  },
+  "approaches": [
+    {
+      "id": "three-pointer-dynamic-programming",
+      "name": "Three-Pointer Dynamic Programming",
+      "pattern": "Dynamic Programming",
+      "summary": "Build the sequence in increasing order while three pointers track the next unused multiples of 2, 3, and 5, advancing every pointer whose candidate matches the chosen value. Time: The time complexity is O(n) because each of the three pointers advances at most n times. Space: The space complexity is O(n) because the generated sequence is stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Every valid number after 1 comes from multiplying an earlier valid number by 2, 3, or 5.",
+        "Track the smallest available product for each multiplier.",
+        "Append the smallest candidate and advance all matching pointers to avoid duplicates."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The values form a sorted sequence generated from earlier values.",
+          "Only three fixed prime factors are allowed.",
+          "Different multiplications can produce the same value."
+        ]
+      }
+    },
+    {
+      "id": "min-heap-generation",
+      "name": "Min-Heap Generation",
+      "pattern": "Heap",
+      "summary": "Start with 1 in a min-heap, repeatedly remove the smallest value, and insert its products with 2, 3, and 5 while using a set to prevent duplicates. Time: The time complexity is O(n log n) because heap insertion and removal are performed for O(n) generated values. Space: The space complexity is O(n) because the heap and deduplication set hold generated values.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Treat each known valid number as a source of three larger valid numbers.",
+        "Use a min-heap so the next smallest value is always selected.",
+        "Use a set because multiple sources may generate the same number.",
+        "After removing n values, the last removed value is the answer."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for an ordered value from an implicitly generated sequence.",
+          "Each valid value creates a small fixed number of successors.",
+          "Generated candidates may contain duplicates."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "coin-change",
+        "title": "Coin Change",
+        "difficulty": "Medium",
+        "reason": "Uses dynamic programming over a compact numeric state."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/ugly-number-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

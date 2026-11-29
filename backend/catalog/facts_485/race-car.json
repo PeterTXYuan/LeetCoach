@@ -1,0 +1,62 @@
+{
+  "slug": "race-car",
+  "spec": {
+    "title": "Race Car",
+    "difficulty": "Hard",
+    "leetcodeNumber": 818,
+    "taskFacts": [
+      "A car starts at position 0 with speed 1 on an unbounded number line.",
+      "Accelerate adds speed to position then doubles speed; reverse leaves position fixed and changes speed to -1 or 1 opposite its current direction.",
+      "Return the shortest instruction sequence length that reaches target."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/race-car/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= target <= 10^4"
+    ],
+    "examples": [
+      {
+        "input": "target = 3",
+        "output": "2",
+        "explanation": "AA reaches positions 1 then 3."
+      },
+      {
+        "input": "target = 6",
+        "output": "5",
+        "explanation": "AAARA reaches target in five instructions."
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def racecar(self, target: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int racecar(int target) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var racecar = function(target) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int racecar(int target) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "burst-balloons",
+        "title": "Burst Balloons",
+        "difficulty": "Hard",
+        "reason": "Practices a related hard dp reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/race-car/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

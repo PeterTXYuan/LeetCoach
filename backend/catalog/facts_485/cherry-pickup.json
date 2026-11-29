@@ -1,0 +1,65 @@
+{
+  "slug": "cherry-pickup",
+  "spec": {
+    "title": "Cherry Pickup",
+    "difficulty": "Hard",
+    "leetcodeNumber": 741,
+    "taskFacts": [
+      "An n by n grid has empty cells, cherries, and blocking thorns.",
+      "Travel from the top-left to bottom-right using down/right moves and back using up/left moves, collecting each cherry at most once; maximize the total.",
+      "Return 0 if no valid outward path exists."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/cherry-pickup/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == grid.length == grid[i].length",
+      "1 <= n <= 50",
+      "Each cell is -1, 0, or 1.",
+      "The start and destination are not thorns."
+    ],
+    "examples": [
+      {
+        "input": "grid = [[0,1,-1],[1,0,-1],[1,1,1]]",
+        "output": "5",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[1,1,-1],[1,-1,1],[-1,1,1]]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def cherryPickup(self, grid: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int cherryPickup(int[][] grid) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var cherryPickup = function(grid) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int cherryPickup(vector<vector<int>>& grid) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "burst-balloons",
+        "title": "Burst Balloons",
+        "difficulty": "Hard",
+        "reason": "Practices a related hard dp reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/cherry-pickup/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

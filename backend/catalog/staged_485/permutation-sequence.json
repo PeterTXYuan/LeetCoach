@@ -1,0 +1,89 @@
+{
+  "slug": "permutation-sequence",
+  "spec": {
+    "title": "Permutation Sequence",
+    "difficulty": "Hard",
+    "leetcodeNumber": 60,
+    "descriptionSourceUrl": "https://leetcode.com/problems/permutation-sequence/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 9",
+      "1 <= k <= n!"
+    ],
+    "examples": [
+      {
+        "input": "n = 3, k = 3",
+        "output": "\"213\"",
+        "explanation": null
+      },
+      {
+        "input": "n = 4, k = 9",
+        "output": "\"2314\"",
+        "explanation": null
+      },
+      {
+        "input": "n = 3, k = 1",
+        "output": "\"123\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def getPermutation(self, n: int, k: int) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String getPermutation(int n, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var getPermutation = function(n, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string getPermutation(int n, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Return the one-indexed kth lexicographic permutation of the digits from 1 through n as a string.",
+    "description": "Consider every permutation of the digits 1 through n in lexicographic order, and return the kth permutation using one-based indexing. The inputs satisfy 1 <= n <= 9 and 1 <= k <= n!."
+  },
+  "approaches": [
+    {
+      "id": "factorial-number-system",
+      "name": "Factorial Number System",
+      "pattern": "Combinatorics / Direct Construction",
+      "summary": "Build the answer from left to right by using factorial-sized permutation blocks to select and remove each next digit. Time: The time complexity is O(n^2) because removing a selected digit from an array can shift up to O(n) elements at each of n positions. Space: The space complexity is O(n) for the remaining digits and the constructed result.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Permutations sharing the same first digit form consecutive blocks in lexicographic order.",
+        "With m digits remaining, each possible next digit begins a block of (m - 1)! permutations.",
+        "Convert k to a zero-based rank so integer division identifies the correct block at each position.",
+        "Append that block's digit, remove it from consideration, and continue with the rank inside the chosen block."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for one ranked permutation rather than all permutations.",
+          "Lexicographic permutations split into equal factorial-sized blocks.",
+          "The small digit range makes factorial values easy to precompute."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "sort-an-array",
+        "title": "Sort an Array",
+        "difficulty": "Medium",
+        "reason": "Practices ordered greedy selection and sequence construction."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/permutation-sequence/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "slug": "n-ary-tree-level-order-traversal",
+  "spec": {
+    "title": "N-ary Tree Level Order Traversal",
+    "difficulty": "Medium",
+    "leetcodeNumber": 429,
+    "descriptionSourceUrl": "https://leetcode.com/problems/n-ary-tree-level-order-traversal/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "The tree height is at most 1000.",
+      "The tree contains between 0 and 10^4 nodes."
+    ],
+    "examples": [
+      {
+        "input": "root = [1,null,3,2,4,null,5,6]",
+        "output": "[[1],[3,2,4],[5,6]]",
+        "explanation": null
+      },
+      {
+        "input": "root = [1,null,2,3,4,5,null,null,6,7,null,8,null,9,10,null,null,11,null,12,null,13,null,null,14]",
+        "output": "[[1],[2,3,4,5],[6,7,8,9,10],[11,12,13],[14]]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def levelOrder(self, root: Optional[Node]) -> List[List[int]]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<List<Integer>> levelOrder(Node root) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var levelOrder = function(root) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> levelOrder(Node* root) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Group every node value by its depth in an n-ary tree.",
+    "description": "Given the root of an n-ary tree containing 0 to 10^4 nodes and having height at most 1000, return the node values grouped by depth from the root downward. Return an empty list when the tree is empty. In the platform's input serialization, child groups appear in level order and are separated by null markers."
+  },
+  "approaches": [
+    {
+      "id": "breadth-first-search",
+      "name": "Breadth-First Search",
+      "pattern": "Level-order traversal with a queue",
+      "summary": "Process the tree one depth at a time with a queue, collecting all values currently in the queue before adding their children for the next depth. Time: Time complexity is O(n) because each of the n nodes is processed once. Space: Auxiliary space is O(w), where w is the maximum number of nodes at any depth, because the queue stores one level's frontier.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "An empty root produces no depth groups.",
+        "Nodes waiting together in the queue belong to the same depth.",
+        "Record the current queue size so exactly one level is collected at a time.",
+        "Add every child of that level to prepare the next group."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The result is grouped by depth.",
+          "Traversal proceeds from the root downward.",
+          "Each node may have any number of children."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "binary-tree-level-order-traversal",
+        "title": "Binary Tree Level Order Traversal",
+        "difficulty": "Medium",
+        "reason": "Uses the same queue-by-depth organization."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/n-ary-tree-level-order-traversal/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

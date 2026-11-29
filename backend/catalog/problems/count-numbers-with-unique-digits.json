@@ -1,0 +1,83 @@
+{
+  "slug": "count-numbers-with-unique-digits",
+  "spec": {
+    "title": "Count Numbers with Unique Digits",
+    "difficulty": "Medium",
+    "leetcodeNumber": 357,
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-numbers-with-unique-digits/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= n <= 8"
+    ],
+    "examples": [
+      {
+        "input": "n = 2",
+        "output": "91",
+        "explanation": "Exclude the nine repeated-digit values from 0 through 99."
+      },
+      {
+        "input": "n = 0",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def countNumbersWithUniqueDigits(self, n: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int countNumbersWithUniqueDigits(int n) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var countNumbersWithUniqueDigits = function(n) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int countNumbersWithUniqueDigits(int n) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count all integers below 10^n whose decimal digits do not repeat.",
+    "description": "Given an integer n with 0 <= n <= 8, return the number of integers x in the half-open range [0, 10^n) whose decimal digits are all distinct."
+  },
+  "approaches": [
+    {
+      "id": "combinatorial-counting",
+      "name": "Combinatorial Counting",
+      "pattern": "Permutations",
+      "summary": "Count zero separately, then sum the valid positive numbers of every length up to n by choosing a nonzero first digit and distinct remaining digits. Time: The time complexity is O(n) because one count is computed for each possible digit length. Space: The space complexity is O(1) because only a few running counts are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Treat zero as a valid one-digit value, which also handles n = 0.",
+        "For a positive number of length k, the first digit has 9 choices because it cannot be zero.",
+        "Each later position must use a previously unused digit, so its number of choices decreases by one.",
+        "Add the counts for all lengths from 1 through n."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The upper bound is a power of ten, so numbers can be grouped by digit length.",
+          "All digits must be distinct, which points to counting choices without replacement.",
+          "The small maximum digit length makes a direct combinatorial sum sufficient."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "happy-number",
+        "title": "Happy Number",
+        "difficulty": "Easy",
+        "reason": "Practices repeated digit transformations and number properties."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-numbers-with-unique-digits/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

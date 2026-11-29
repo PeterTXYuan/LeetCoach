@@ -1,0 +1,114 @@
+{
+  "slug": "word-pattern",
+  "spec": {
+    "title": "Word Pattern",
+    "difficulty": "Easy",
+    "leetcodeNumber": 290,
+    "descriptionSourceUrl": "https://leetcode.com/problems/word-pattern/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= pattern.length <= 300",
+      "pattern contains only lowercase English letters.",
+      "1 <= s.length <= 3000",
+      "s contains lowercase English letters and single separating spaces.",
+      "s has no leading or trailing spaces."
+    ],
+    "examples": [
+      {
+        "input": "pattern = \"abba\", s = \"dog cat cat dog\"",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "pattern = \"abba\", s = \"dog cat cat fish\"",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "pattern = \"aaaa\", s = \"dog cat cat dog\"",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def wordPattern(self, pattern: str, s: str) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean wordPattern(String pattern, String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var wordPattern = function(pattern, s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool wordPattern(string pattern, string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Check whether a lowercase character pattern and a space-separated word sequence correspond through a complete one-to-one mapping.",
+    "description": "Given a pattern of 1 to 300 lowercase English letters and a string s of 1 to 3000 lowercase English letters separated by single spaces, determine whether every pattern character maps to exactly one word and every word maps to exactly one character. The string s has no leading or trailing spaces."
+  },
+  "approaches": [
+    {
+      "id": "two-way-mapping",
+      "name": "Two-Way Mapping",
+      "pattern": "Hash Map",
+      "summary": "Split s into words, reject unequal sequence lengths, and scan both sequences while maintaining character-to-word and word-to-character mappings that must remain consistent. Time: Time complexity is O(|pattern| + |s|) because the pattern and word string are processed once. Space: Space complexity is O(|pattern| + |s|) for the split words and the two mappings.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A valid correspondence requires the pattern and word sequence to have the same number of positions.",
+        "Remember the word assigned to each character and the character assigned to each word.",
+        "At every position, verify that both remembered assignments agree with the current pair.",
+        "Accept only if every position is consistent in both directions."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task explicitly requires a bijection.",
+          "Two different keys must not share one value.",
+          "Pairs must stay consistent across repeated positions."
+        ]
+      }
+    },
+    {
+      "id": "first-occurrence-signatures",
+      "name": "First-Occurrence Signatures",
+      "pattern": "Canonicalization",
+      "summary": "Convert the pattern and word sequence into signatures recording where each value first appeared, then compare the signatures position by position. Time: Time complexity is O(|pattern| + |s|) because splitting and canonicalizing each sequence require one pass. Space: Space complexity is O(|pattern| + |s|) for the words, first-occurrence tables, and signatures.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Two sequences have the same bijective structure when repetitions occur in the same positions.",
+        "Assign each new character and each new word the index where it first appears.",
+        "Record those first-appearance indices for both sequences.",
+        "The mapping is valid exactly when the two signatures match and the lengths are equal."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Only the repetition structure matters.",
+          "The required relationship is symmetric and one-to-one.",
+          "First appearances provide a canonical form for equivalent patterns."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "isomorphic-strings",
+        "title": "Isomorphic Strings",
+        "difficulty": "Easy",
+        "reason": "Requires a consistent two-way mapping between sequences."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/word-pattern/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

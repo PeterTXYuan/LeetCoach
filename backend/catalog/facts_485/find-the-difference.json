@@ -1,0 +1,62 @@
+{
+  "slug": "find-the-difference",
+  "spec": {
+    "title": "Find the Difference",
+    "difficulty": "Easy",
+    "leetcodeNumber": 389,
+    "taskFacts": [
+      "String t is a shuffled copy of s with exactly one extra lowercase letter; return that added letter."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-the-difference/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= s.length <= 1000",
+      "t.length == s.length + 1",
+      "s and t contain only lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "s = \"abcd\", t = \"abcde\"",
+        "output": "\"e\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"\", t = \"y\"",
+        "output": "\"y\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findTheDifference(self, s: str, t: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public char findTheDifference(String s, String t) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findTheDifference = function(s, t) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    char findTheDifference(string s, string t) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Practices a related string reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-the-difference/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

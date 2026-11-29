@@ -1,0 +1,112 @@
+{
+  "slug": "circular-array-loop",
+  "spec": {
+    "title": "Circular Array Loop",
+    "difficulty": "Medium",
+    "leetcodeNumber": 457,
+    "descriptionSourceUrl": "https://leetcode.com/problems/circular-array-loop/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": "Optional follow-up: O(n) time.",
+    "spaceComplexityInstruction": "Optional follow-up: O(1) extra space.",
+    "constraints": [
+      "1 <= nums.length <= 5000",
+      "-1000 <= nums[i] <= 1000",
+      "nums[i] != 0"
+    ],
+    "examples": [
+      {
+        "input": "nums = [2,-1,1,2,2]",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "nums = [-1,-2,-3,-4,-5,6]",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,-1,5,1,4]",
+        "output": "true",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def circularArrayLoop(self, nums: List[int]) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean circularArrayLoop(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var circularArrayLoop = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool circularArrayLoop(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether a circular array contains a multi-index cycle whose moves all have the same sign.",
+    "description": "Given a circular array, each nonzero value moves from its index by that signed number of positions, wrapping around either end. Return whether any cycle contains more than one index and every move in that cycle goes in the same direction. The array length is between 1 and 5000, every value is between -1000 and 1000, and no value is initially zero."
+  },
+  "approaches": [
+    {
+      "id": "in-place-directional-cycle-detection",
+      "name": "In-Place Directional Cycle Detection",
+      "pattern": "Fast and Slow Pointers",
+      "summary": "Run fast and slow pointers from each unprocessed index while enforcing one direction, reject self-loops, and mark every examined path as processed in the array. Time: The time complexity is O(n) because each index is traversed only a constant number of times before being marked processed. Space: The extra space complexity is O(1) because the array itself stores processing marks and only a few variables are used.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Treat each index as a node with exactly one outgoing edge determined by its value.",
+        "A valid cycle can only follow values whose signs match the starting direction.",
+        "Use two moving pointers to detect a repeated position, but exclude a move that returns directly to the same index.",
+        "After a failed search, mark its same-direction path so later searches do not repeat that work."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each position has exactly one next position.",
+          "Circular movement suggests cycle detection.",
+          "The required shared direction makes sign consistency essential."
+        ]
+      }
+    },
+    {
+      "id": "per-start-path-tracking",
+      "name": "Per-Start Path Tracking",
+      "pattern": "Hash Set Cycle Detection",
+      "summary": "Start from every index, follow only moves with the chosen sign, and keep a set of indices visited during that start to detect a nontrivial repeat. Time: The time complexity is O(n²) because up to n positions may be followed independently from each of n starting indices. Space: The extra space complexity is O(n) because one traversal may store up to n visited indices.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Choose an index and remember whether its path must move forward or backward.",
+        "Follow wrapped moves only while their signs remain consistent.",
+        "If the path reaches an index already seen during this start, it forms a cycle.",
+        "Accept the cycle only when its next move does not stay on the same index."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "A repeated index within one path reveals a cycle.",
+          "Paths with mixed signs are invalid.",
+          "A one-index loop must not count."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "find-the-duplicate-number",
+        "title": "Find the Duplicate Number",
+        "difficulty": "Medium",
+        "reason": "Practices cycle detection over an index-defined functional graph."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/circular-array-loop/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

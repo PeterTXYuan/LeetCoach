@@ -1,0 +1,86 @@
+{
+  "slug": "battleships-in-a-board",
+  "spec": {
+    "title": "Battleships in a Board",
+    "difficulty": "Medium",
+    "leetcodeNumber": 419,
+    "descriptionSourceUrl": "https://leetcode.com/problems/battleships-in-a-board/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": "Optional follow-up: one pass.",
+    "spaceComplexityInstruction": "Optional follow-up: O(1) extra memory without modifying board.",
+    "constraints": [
+      "m == board.length",
+      "n == board[i].length",
+      "1 <= m, n <= 200",
+      "Each cell is '.' or 'X'."
+    ],
+    "examples": [
+      {
+        "input": "board = [[\"X\",\".\",\".\",\"X\"],[\".\",\".\",\".\",\"X\"],[\".\",\".\",\".\",\"X\"]]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "board = [[\".\"]] ",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def countBattleships(self, board: List[List[str]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int countBattleships(char[][] board) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var countBattleships = function(board) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int countBattleships(vector<vector<char>>& board) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count the distinct horizontal or vertical battleships on the board.",
+    "description": "Given an m × n board with 1 ≤ m, n ≤ 200, count the battleships formed by contiguous 'X' cells in a single horizontal or vertical line; every other cell is '.', and distinct ships have at least one horizontally or vertically separating cell."
+  },
+  "approaches": [
+    {
+      "id": "count-ship-starts",
+      "name": "Count Ship Starts",
+      "pattern": "Grid Component Start Detection",
+      "summary": "Scan the board once and count each 'X' cell that has no 'X' directly above or to its left, since exactly one such cell begins every ship. Time: Time complexity is O(mn) because every board cell is examined once. Space: Extra space is O(1) because the board is not modified and only a counter is stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Each battleship should contribute exactly once to the answer.",
+        "Choose the leftmost cell of a horizontal ship or the topmost cell of a vertical ship as its unique start.",
+        "An 'X' is a start precisely when neither its upper neighbor nor its left neighbor is 'X'.",
+        "Count all such starts during one scan of the board."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Ships are straight horizontal or vertical segments.",
+          "Distinct ships are separated along neighboring rows or columns.",
+          "The follow-up asks for one pass and constant extra space."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "number-of-islands",
+        "title": "Number of Islands",
+        "difficulty": "Medium",
+        "reason": "Uses degree, component, or grid-connectivity reasoning."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/battleships-in-a-board/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

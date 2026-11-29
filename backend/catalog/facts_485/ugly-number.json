@@ -1,0 +1,66 @@
+{
+  "slug": "ugly-number",
+  "spec": {
+    "title": "Ugly Number",
+    "difficulty": "Easy",
+    "leetcodeNumber": 263,
+    "taskFacts": [
+      "An ugly number is positive and has no prime factors other than 2, 3, and 5.",
+      "Return whether n satisfies that definition; 1 is considered ugly."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/ugly-number/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "-2^31 <= n <= 2^31 - 1"
+    ],
+    "examples": [
+      {
+        "input": "n = 6",
+        "output": "true",
+        "explanation": "Its prime factors are 2 and 3."
+      },
+      {
+        "input": "n = 1",
+        "output": "true",
+        "explanation": "One has no prime factors."
+      },
+      {
+        "input": "n = 14",
+        "output": "false",
+        "explanation": "Seven is an additional prime factor."
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def isUgly(self, n: int) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean isUgly(int n) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var isUgly = function(n) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool isUgly(int n) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "powx-n",
+        "title": "Pow(x, n)",
+        "difficulty": "Medium",
+        "reason": "Practices a related math reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/ugly-number/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

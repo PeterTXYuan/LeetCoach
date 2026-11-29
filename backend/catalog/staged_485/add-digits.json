@@ -1,0 +1,103 @@
+{
+  "slug": "add-digits",
+  "spec": {
+    "title": "Add Digits",
+    "difficulty": "Easy",
+    "leetcodeNumber": 258,
+    "descriptionSourceUrl": "https://leetcode.com/problems/add-digits/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": "Optional follow-up: solve in O(1) time without loops or recursion.",
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= num <= 2^31 - 1"
+    ],
+    "examples": [
+      {
+        "input": "num = 38",
+        "output": "2",
+        "explanation": "38 becomes 11, then 2."
+      },
+      {
+        "input": "num = 0",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def addDigits(self, num: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int addDigits(int num) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var addDigits = function(num) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int addDigits(int num) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Reduce a non-negative integer to one digit by repeatedly summing its decimal digits.",
+    "description": "Given an integer num with 0 <= num <= 2^31 - 1, repeatedly replace it with the sum of its decimal digits until it has only one digit, then return that digit. An optional follow-up asks for an O(1)-time solution without loops or recursion."
+  },
+  "approaches": [
+    {
+      "id": "digital-root-formula",
+      "name": "Digital Root Formula",
+      "pattern": "Number Theory",
+      "summary": "Return 0 when num is 0; otherwise compute the final digit directly as 1 + (num - 1) % 9. Time: Time complexity is O(1) because the result uses a fixed number of arithmetic operations. Space: Space complexity is O(1) because only constant extra storage is needed.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Summing decimal digits preserves the number's remainder modulo 9.",
+        "A positive result must be one of the digits 1 through 9.",
+        "Shift by one before taking modulo 9 so positive multiples of 9 map to 9, while handling 0 separately."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The operation repeats until one digit remains.",
+          "Decimal digit sums preserve divisibility by 9.",
+          "The follow-up explicitly requests constant time."
+        ]
+      }
+    },
+    {
+      "id": "iterative-digit-sum",
+      "name": "Repeated Digit Summation",
+      "pattern": "Digit Simulation",
+      "summary": "While the value has multiple digits, build its digit sum with division and remainder operations, then continue from that sum. Time: Time complexity is O(log num) because processing the original decimal digits dominates the later, much shorter reductions. Space: Space complexity is O(1) because the simulation uses only a few numeric variables.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "A value needs another reduction exactly when it is at least 10.",
+        "Extract each decimal digit and add it to a running total.",
+        "Replace the value with that total and repeat until one digit remains."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The rule describes a direct repeated transformation.",
+          "Each pass makes the value dramatically smaller.",
+          "The input fits in a standard integer range."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "happy-number",
+        "title": "Happy Number",
+        "difficulty": "Easy",
+        "reason": "Practices repeated digit transformations and number properties."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/add-digits/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

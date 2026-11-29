@@ -1,0 +1,110 @@
+{
+  "slug": "validate-ip-address",
+  "spec": {
+    "title": "Validate IP Address",
+    "difficulty": "Medium",
+    "leetcodeNumber": 468,
+    "descriptionSourceUrl": "https://leetcode.com/problems/validate-ip-address/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "queryIP contains only English letters, digits, dots, and colons."
+    ],
+    "examples": [
+      {
+        "input": "queryIP = \"172.16.254.1\"",
+        "output": "\"IPv4\"",
+        "explanation": null
+      },
+      {
+        "input": "queryIP = \"2001:0db8:85a3:0:0:8A2E:0370:7334\"",
+        "output": "\"IPv6\"",
+        "explanation": null
+      },
+      {
+        "input": "queryIP = \"256.256.256.256\"",
+        "output": "\"Neither\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def validIPAddress(self, queryIP: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String validIPAddress(String queryIP) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var validIPAddress = function(queryIP) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string validIPAddress(string queryIP) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether a string is a valid IPv4 address, a valid IPv6 address, or neither.",
+    "description": "Classify `queryIP` as `IPv4`, `IPv6`, or `Neither`. A valid IPv4 address has exactly four dot-separated decimal groups, each representing a value from 0 through 255 and containing no leading zero unless the group is exactly `0`. A valid IPv6 address has exactly eight colon-separated groups, each containing one to four hexadecimal digits. The input contains only English letters, digits, dots, and colons."
+  },
+  "approaches": [
+    {
+      "id": "single-pass-group-validation",
+      "name": "Single-Pass Group Validation",
+      "pattern": "Finite-state parsing",
+      "summary": "Choose the candidate format from its separator, then scan the string while validating every group’s length, allowed characters, numeric bounds for IPv4, and the exact final group count. Time: The time complexity is O(n) because every character is examined once. Space: The space complexity is O(1) because validation uses only counters and a current numeric value.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The separator determines whether the string can be considered as IPv4 or IPv6.",
+        "Count completed groups and reject empty groups, including those caused by leading, trailing, or repeated separators.",
+        "For IPv4, enforce decimal characters, the value limit, and the leading-zero rule.",
+        "For IPv6, enforce a length of one to four and accept only hexadecimal characters."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each address format has an exact number of groups.",
+          "The validation rules are local to each separator-delimited group.",
+          "Malformed separators can create missing or extra groups."
+        ]
+      }
+    },
+    {
+      "id": "split-and-validate-groups",
+      "name": "Split and Validate Groups",
+      "pattern": "Tokenization and validation",
+      "summary": "Split on the relevant separator while preserving empty groups, require the exact number of parts, and validate every part against the IPv4 or IPv6 rules. Time: The time complexity is O(n) because splitting and validating process the input characters linearly. Space: The space complexity is O(n) because the split operation stores the extracted groups.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "A dot suggests checking the four-group IPv4 structure, while a colon suggests checking the eight-group IPv6 structure.",
+        "Preserve empty parts so leading, trailing, and consecutive separators are rejected.",
+        "Validate each IPv4 part as a canonical decimal value from 0 through 255.",
+        "Validate each IPv6 part by its length and hexadecimal character set."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The formats are naturally defined as separated groups.",
+          "Each group can be checked independently after structural validation.",
+          "Exact group counts rule out many invalid strings immediately."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "restore-ip-addresses",
+        "title": "Restore IP Addresses",
+        "difficulty": "Medium",
+        "reason": "Uses constrained parsing or validated numeric segments."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/validate-ip-address/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

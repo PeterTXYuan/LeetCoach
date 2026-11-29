@@ -1,0 +1,71 @@
+{
+  "slug": "find-the-town-judge",
+  "spec": {
+    "title": "Find the Town Judge",
+    "difficulty": "Easy",
+    "leetcodeNumber": 997,
+    "taskFacts": [
+      "People are labeled 1 through n and trust contains every directed trust relationship.",
+      "The unique judge, if present, trusts nobody and is trusted by every other person; return that label or -1."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-the-town-judge/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 1000",
+      "0 <= trust.length <= 10^4",
+      "trust[i].length == 2",
+      "Every trust pair is unique.",
+      "a_i != b_i",
+      "1 <= a_i, b_i <= n"
+    ],
+    "examples": [
+      {
+        "input": "n = 2, trust = [[1,2]]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "n = 3, trust = [[1,3],[2,3]]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "n = 3, trust = [[1,3],[2,3],[3,1]]",
+        "output": "-1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findJudge(self, n: int, trust: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int findJudge(int n, int[][] trust) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findJudge = function(n, trust) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int findJudge(int n, vector<vector<int>>& trust) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "number-of-islands",
+        "title": "Number of Islands",
+        "difficulty": "Medium",
+        "reason": "Practices a related graph reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-the-town-judge/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

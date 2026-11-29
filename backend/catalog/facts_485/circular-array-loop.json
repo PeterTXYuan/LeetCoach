@@ -1,0 +1,68 @@
+{
+  "slug": "circular-array-loop",
+  "spec": {
+    "title": "Circular Array Loop",
+    "difficulty": "Medium",
+    "leetcodeNumber": 457,
+    "taskFacts": [
+      "Each nonzero array value moves from its index forward or backward on a circular array.",
+      "Return whether some cycle has length greater than one and all of its moves share one direction."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/circular-array-loop/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": "Optional follow-up: O(n) time.",
+    "spaceComplexityInstruction": "Optional follow-up: O(1) extra space.",
+    "constraints": [
+      "1 <= nums.length <= 5000",
+      "-1000 <= nums[i] <= 1000",
+      "nums[i] != 0"
+    ],
+    "examples": [
+      {
+        "input": "nums = [2,-1,1,2,2]",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "nums = [-1,-2,-3,-4,-5,6]",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,-1,5,1,4]",
+        "output": "true",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def circularArrayLoop(self, nums: List[int]) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean circularArrayLoop(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var circularArrayLoop = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool circularArrayLoop(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/circular-array-loop/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

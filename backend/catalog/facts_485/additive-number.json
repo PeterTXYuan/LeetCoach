@@ -1,0 +1,62 @@
+{
+  "slug": "additive-number",
+  "spec": {
+    "title": "Additive Number",
+    "difficulty": "Medium",
+    "leetcodeNumber": 306,
+    "taskFacts": [
+      "Determine whether the digit string can be split into at least three numbers where every value after the first two is their sum.",
+      "Multi-digit values cannot start with zero."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/additive-number/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= num.length <= 35",
+      "num contains digits only."
+    ],
+    "examples": [
+      {
+        "input": "num = \"112358\"",
+        "output": "true",
+        "explanation": "It splits into 1, 1, 2, 3, 5, 8."
+      },
+      {
+        "input": "num = \"199100199\"",
+        "output": "true",
+        "explanation": "It splits into 1, 99, 100, 199."
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def isAdditiveNumber(self, num: str) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean isAdditiveNumber(String num) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var isAdditiveNumber = function(num) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool isAdditiveNumber(string num) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "subsets",
+        "title": "Subsets",
+        "difficulty": "Medium",
+        "reason": "Practices a related backtracking reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/additive-number/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

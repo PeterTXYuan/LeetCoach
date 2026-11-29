@@ -1,0 +1,106 @@
+{
+  "slug": "utf-8-validation",
+  "spec": {
+    "title": "UTF-8 Validation",
+    "difficulty": "Medium",
+    "leetcodeNumber": 393,
+    "descriptionSourceUrl": "https://leetcode.com/problems/utf-8-validation/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= data.length <= 2 * 10^4",
+      "0 <= data[i] <= 255"
+    ],
+    "examples": [
+      {
+        "input": "data = [197,130,1]",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "data = [235,140,4]",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def validUtf8(self, data: List[int]) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean validUtf8(int[] data) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var validUtf8 = function(data) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool validUtf8(vector<int>& data) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether the given bytes follow valid one- through four-byte UTF-8 prefix patterns.",
+    "description": "Each integer represents a byte using its low eight bits. Determine whether the entire data sequence consists of valid UTF-8 forms of one to four bytes: a leading byte must begin with 0, 110, 1110, or 11110, and every continuation byte required by a multibyte form must begin with 10. The input satisfies 1 <= data.length <= 2 * 10^4 and 0 <= data[i] <= 255."
+  },
+  "approaches": [
+    {
+      "id": "greedy-byte-scan",
+      "name": "Greedy Byte Scan",
+      "pattern": "Simulation",
+      "summary": "Scan from left to right, classify each leading byte by its prefix, verify the required continuation bytes, and advance past the complete form. Time: The time complexity is O(n) because each of the n bytes is examined a constant number of times. Space: The space complexity is O(1) because only counters and indices are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A byte beginning with 0 forms a complete one-byte character.",
+        "A multibyte leading prefix determines whether one, two, or three continuation bytes must follow.",
+        "Reject the sequence if the leading prefix is unsupported, too few bytes remain, or any required byte does not begin with 10.",
+        "Accept only after the scan consumes the entire sequence without a violation."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The leading bits determine a variable-length form.",
+          "Continuation bytes share one required prefix.",
+          "Validity can be checked locally from left to right."
+        ]
+      }
+    },
+    {
+      "id": "continuation-count-state-machine",
+      "name": "Continuation Count State Machine",
+      "pattern": "Finite State Machine",
+      "summary": "Maintain the number of continuation bytes still expected, setting it from each leading prefix and decreasing it whenever a valid continuation byte arrives. Time: The time complexity is O(n) because the state machine processes every byte once. Space: The space complexity is O(1) because the state is a single continuation counter.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "When no continuation is pending, interpret the current byte as a new leading byte.",
+        "Set the pending count according to a valid multibyte prefix, while a 0 prefix leaves it at zero.",
+        "When continuation bytes are pending, require each current byte to begin with 10 and decrease the count.",
+        "The sequence is valid only if the pending count is zero after the final byte."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Only the number of expected continuation bytes matters between positions.",
+          "Each byte causes a small state transition.",
+          "An unfinished final form must be rejected."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "counting-bits",
+        "title": "Counting Bits",
+        "difficulty": "Easy",
+        "reason": "Practices byte prefixes, bit contributions, and compact bit state."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/utf-8-validation/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "slug": "regions-cut-by-slashes",
+  "spec": {
+    "title": "Regions Cut By Slashes",
+    "difficulty": "Medium",
+    "leetcodeNumber": 959,
+    "taskFacts": [
+      "Each cell of an n by n character grid is blank or contains a slash or backslash that divides the square.",
+      "Return the number of connected planar regions created by all cell boundaries and dividers."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/regions-cut-by-slashes/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == grid.length == grid[i].length",
+      "1 <= n <= 30",
+      "Each cell is '/', '\\', or a space."
+    ],
+    "examples": [
+      {
+        "input": "grid = [\" /\",\"/ \"]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "grid = [\" /\",\"  \"]",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "grid = [\"/\\\\\",\"\\\\/\"]",
+        "output": "5",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def regionsBySlashes(self, grid: List[str]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int regionsBySlashes(String[] grid) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var regionsBySlashes = function(grid) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int regionsBySlashes(vector<string>& grid) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "number-of-islands",
+        "title": "Number of Islands",
+        "difficulty": "Medium",
+        "reason": "Practices a related graph reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/regions-cut-by-slashes/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

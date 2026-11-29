@@ -1,0 +1,89 @@
+{
+  "slug": "flatten-a-multilevel-doubly-linked-list",
+  "spec": {
+    "title": "Flatten a Multilevel Doubly Linked List",
+    "difficulty": "Medium",
+    "leetcodeNumber": 430,
+    "descriptionSourceUrl": "https://leetcode.com/problems/flatten-a-multilevel-doubly-linked-list/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "The structure contains at most 1000 nodes.",
+      "1 <= Node.val <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "head = [1,2,3,4,5,6,null,null,null,7,8,9,10,null,null,11,12]",
+        "output": "[1,2,3,7,8,11,12,9,10,4,5,6]",
+        "explanation": null
+      },
+      {
+        "input": "head = [1,2,null,3]",
+        "output": "[1,3,2]",
+        "explanation": null
+      },
+      {
+        "input": "head = []",
+        "output": "[]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def flatten(self, head: Optional[Node]) -> Optional[Node]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public Node flatten(Node head) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var flatten = function(head) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    Node* flatten(Node* head) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Reorder every node into one depth-first doubly linked list while removing all child links.",
+    "description": "Given the head of a multilevel doubly linked list containing at most 1000 nodes, flatten it in depth-first order. For each node, place its child list immediately after the node and before the node’s original successor. Preserve valid previous and next links throughout the resulting list, and set every child pointer to null. Node values range from 1 to 100,000, and an empty input produces an empty list."
+  },
+  "approaches": [
+    {
+      "id": "iterative-depth-first-stack",
+      "name": "Iterative Depth-First Traversal",
+      "pattern": "Depth-first traversal with a stack",
+      "summary": "Use a stack to visit nodes in depth-first order, pushing the next node before the child so the child is processed first, while reconnecting each visited node to the flattened tail. Time: The time complexity is O(n) because each of the n nodes is pushed, popped, and linked a constant number of times. Space: The space complexity is O(n) because the stack can hold up to n pending nodes.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The required order matches a depth-first traversal: visit a node, then its child list, then its former next list.",
+        "When both continuations exist, save the next node before choosing the child.",
+        "Connect each visited node after the previous flattened node and repair both directions of the link.",
+        "Clear each child pointer once that node is incorporated into the result."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "A child segment must precede the current next segment.",
+          "Nested lists imply depth-first traversal.",
+          "Every resulting link must remain doubly connected."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "reverse-linked-list",
+        "title": "Reverse Linked List",
+        "difficulty": "Easy",
+        "reason": "Practices in-place pointer changes in linked structures."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/flatten-a-multilevel-doubly-linked-list/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

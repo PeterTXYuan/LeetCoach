@@ -1,0 +1,83 @@
+{
+  "slug": "count-and-say",
+  "spec": {
+    "title": "Count and Say",
+    "difficulty": "Medium",
+    "leetcodeNumber": 38,
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-and-say/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 30"
+    ],
+    "examples": [
+      {
+        "input": "n = 4",
+        "output": "\"1211\"",
+        "explanation": "The first four terms are 1, 11, 21, and 1211."
+      },
+      {
+        "input": "n = 1",
+        "output": "\"1\"",
+        "explanation": "This is the base term."
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def countAndSay(self, n: int) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String countAndSay(int n) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var countAndSay = function(n) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string countAndSay(int n) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Generate the nth sequence term by repeatedly describing consecutive equal digits in the preceding term.",
+    "description": "The sequence starts with \"1\". For each later term, run-length encode the previous term by replacing every maximal run of identical digits with its length followed by that digit. Given 1 <= n <= 30, return the nth term."
+  },
+  "approaches": [
+    {
+      "id": "iterative-run-length-encoding",
+      "name": "Iterative Run-Length Encoding",
+      "pattern": "Simulation",
+      "summary": "Start from the base term and repeatedly scan the current string, appending the size and digit of each maximal run to build the next term. Time: The time complexity is O(S), where S is the total number of characters scanned across the first n - 1 transformations. Space: The space complexity is O(L), where L is the maximum term length held while storing the current and next strings.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Use \"1\" as the initial term.",
+        "To form the next term, divide the current string into maximal runs of equal digits.",
+        "For each run, append its length and its digit in that order.",
+        "Repeat until reaching the nth term."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each term is derived only from the preceding term.",
+          "The transformation depends on maximal consecutive groups.",
+          "The small bound on n supports direct sequence simulation."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "string-compression",
+        "title": "String Compression",
+        "difficulty": "Medium",
+        "reason": "Practices run-length scanning and grouped character output."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-and-say/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

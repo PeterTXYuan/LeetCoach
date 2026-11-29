@@ -1,0 +1,106 @@
+{
+  "slug": "find-the-index-of-the-first-occurrence-in-a-string",
+  "spec": {
+    "title": "Find the Index of the First Occurrence in a String",
+    "difficulty": "Easy",
+    "leetcodeNumber": 28,
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= haystack.length, needle.length <= 10^4",
+      "haystack and needle contain only lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "haystack = \"sadbutsad\", needle = \"sad\"",
+        "output": "0",
+        "explanation": "The earliest match begins at index 0."
+      },
+      {
+        "input": "haystack = \"leetcode\", needle = \"leeto\"",
+        "output": "-1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def strStr(self, haystack: str, needle: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int strStr(String haystack, String needle) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var strStr = function(haystack, needle) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int strStr(string haystack, string needle) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the earliest position where one lowercase string occurs within another, returning -1 if it never occurs.",
+    "description": "Given nonempty strings haystack and needle, return the starting index of needle's first occurrence in haystack, or -1 if there is no occurrence. Both strings have lengths from 1 to 10^4 and contain only lowercase English letters."
+  },
+  "approaches": [
+    {
+      "id": "kmp-prefix-matching",
+      "name": "Knuth–Morris–Pratt Matching",
+      "pattern": "String matching with prefix-function fallback",
+      "summary": "Precompute how needle overlaps with itself, then scan haystack once while reusing matched prefixes after mismatches; return as soon as the full needle is matched. Time: Time complexity is O(n + m) because preprocessing needle and scanning haystack are both linear. Space: Space complexity is O(m) for needle's prefix table.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A mismatch does not always require discarding every character already matched.",
+        "Record the longest reusable prefix for each position in needle.",
+        "Scan haystack while falling back through those recorded prefix lengths.",
+        "Return the start of the first complete match, or -1 after the scan."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for a substring's first occurrence.",
+          "Overlapping prefixes can make repeated comparisons expensive.",
+          "Both string lengths can reach 10^4."
+        ]
+      }
+    },
+    {
+      "id": "direct-window-comparison",
+      "name": "Direct Window Comparison",
+      "pattern": "Brute-force substring matching",
+      "summary": "Try every feasible starting index in haystack and compare the following characters with needle, returning the first complete match. Time: Time complexity is O((n - m + 1)m), or O(nm), because each candidate window may compare all m characters. Space: Space complexity is O(1) because comparisons use only a few indices.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "A match can begin only where enough characters remain for all of needle.",
+        "Check candidate starting positions from left to right so the first match is earliest.",
+        "Compare corresponding characters and abandon a candidate at its first mismatch.",
+        "Return -1 if every candidate fails."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The required answer is the earliest valid index.",
+          "A straightforward comparison is practical for modest input sizes.",
+          "No transformed output or match count is required."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "longest-substring-without-repeating-characters",
+        "title": "Longest Substring Without Repeating Characters",
+        "difficulty": "Medium",
+        "reason": "Builds related string-scanning and substring reasoning."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

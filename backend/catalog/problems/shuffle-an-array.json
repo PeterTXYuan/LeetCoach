@@ -1,0 +1,81 @@
+{
+  "slug": "shuffle-an-array",
+  "spec": {
+    "title": "Shuffle an Array",
+    "difficulty": "Medium",
+    "leetcodeNumber": 384,
+    "descriptionSourceUrl": "https://leetcode.com/problems/shuffle-an-array/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 50",
+      "-10^6 <= nums[i] <= 10^6",
+      "All nums values are unique.",
+      "At most 10^4 total reset and shuffle calls are made."
+    ],
+    "examples": [
+      {
+        "input": "[\"Solution\",\"shuffle\",\"reset\",\"shuffle\"], [[[1,2,3]],[],[],[]]",
+        "output": "[null,[3,1,2],[1,2,3],[1,3,2]]",
+        "explanation": "Shuffle outputs are examples; any uniformly selected permutation is valid."
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List\n\nclass Solution:\n    def __init__(self, nums: List[int]):\n        pass\n\n    def reset(self) -> List[int]:\n        pass\n\n    def shuffle(self) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public Solution(int[] nums) {\n    }\n\n    public int[] reset() {\n        throw new UnsupportedOperationException();\n    }\n\n    public int[] shuffle() {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var Solution = function(nums) {\n};\n\nSolution.prototype.reset = function() {\n};\n\nSolution.prototype.shuffle = function() {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    Solution(vector<int>& nums) {\n    }\n\n    vector<int> reset() {\n        throw runtime_error(\"not implemented\");\n    }\n\n    vector<int> shuffle() {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Maintain an array that can be restored to its initial order or returned as a uniformly random permutation.",
+    "description": "Given an initial array `nums`, store its original order and support two operations: `reset` returns the array in that original order, while `shuffle` returns a random permutation in which every possible permutation has equal probability. The array length is between 1 and 50, each value is unique and lies between `-10^6` and `10^6`, and at most `10^4` total `reset` and `shuffle` calls are made."
+  },
+  "approaches": [
+    {
+      "id": "fisher-yates-shuffle",
+      "name": "Fisher–Yates Shuffle",
+      "pattern": "Randomized in-place permutation",
+      "summary": "Keep an unchanged copy of the initial array, copy it for each operation, and shuffle by choosing a uniformly random remaining position for every index. Time: Each `reset` and `shuffle` takes O(n) time because it copies the array, and `shuffle` also processes every position once. Space: The solution uses O(n) space for the stored original array and the working copy returned by an operation.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Preserve the initial order separately so shuffling cannot destroy the state needed by `reset`.",
+        "To make all permutations equally likely, choose each position from exactly the elements that have not been fixed yet.",
+        "For each index, select a random index from the current position through the end and swap the two values.",
+        "Return a fresh copy for `reset` so later changes cannot alter the saved original."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Every permutation must have identical probability.",
+          "The object must retain immutable initial state across many calls.",
+          "The small array size allows a full copy per operation."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "random-pick-with-weight",
+        "title": "Random Pick with Weight",
+        "difficulty": "Medium",
+        "reason": "Practices correct probability across repeated random queries."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/shuffle-an-array/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "slug": "most-frequent-subtree-sum",
+  "spec": {
+    "title": "Most Frequent Subtree Sum",
+    "difficulty": "Medium",
+    "leetcodeNumber": 508,
+    "taskFacts": [
+      "For each binary-tree node, sum every value in the subtree rooted there.",
+      "Return all sums tied for highest frequency in any order."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/most-frequent-subtree-sum/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "The tree contains between 1 and 10^4 nodes.",
+      "-10^5 <= Node.val <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "root = [5,2,-3]",
+        "output": "[2,-3,4]",
+        "explanation": null
+      },
+      {
+        "input": "root = [5,2,-5]",
+        "output": "[2]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findFrequentTreeSum(self, root: Optional[TreeNode]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] findFrequentTreeSum(TreeNode root) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findFrequentTreeSum = function(root) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> findFrequentTreeSum(TreeNode* root) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "maximum-depth-of-binary-tree",
+        "title": "Maximum Depth of Binary Tree",
+        "difficulty": "Easy",
+        "reason": "Practices a related tree reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/most-frequent-subtree-sum/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "slug": "reverse-vowels-of-a-string",
+  "spec": {
+    "title": "Reverse Vowels of a String",
+    "difficulty": "Easy",
+    "leetcodeNumber": 345,
+    "descriptionSourceUrl": "https://leetcode.com/problems/reverse-vowels-of-a-string/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 3 * 10^5",
+      "s consists of printable ASCII characters."
+    ],
+    "examples": [
+      {
+        "input": "s = \"IceCreAm\"",
+        "output": "\"AceCreIm\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"leetcode\"",
+        "output": "\"leotcede\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def reverseVowels(self, s: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String reverseVowels(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var reverseVowels = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string reverseVowels(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Reverse the order of all vowels in a printable ASCII string while keeping every non-vowel at its original position.",
+    "description": "Given a string `s`, reverse only its vowel characters. A vowel is `a`, `e`, `i`, `o`, or `u` in either uppercase or lowercase; every non-vowel character must remain in place. The string has length from 1 to 300,000 and contains printable ASCII characters."
+  },
+  "approaches": [
+    {
+      "id": "two-pointers",
+      "name": "Two Pointers",
+      "pattern": "Two Pointers",
+      "summary": "Convert the string to mutable characters, move pointers inward to find vowels at both ends, swap them, and continue until the pointers meet. Time: The time complexity is O(n) because each pointer moves across the string at most once. Space: The space complexity is O(n) for the mutable character representation of the immutable input string.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Only vowels can change positions, so skip all other characters.",
+        "The first vowel must trade places with the last vowel, the second with the second-to-last, and so on.",
+        "Use one pointer from each end to locate and swap each matching pair of vowel positions."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Only selected characters are reordered.",
+          "All unselected positions stay fixed.",
+          "The required order is reversed from both ends."
+        ]
+      }
+    },
+    {
+      "id": "collect-and-replace",
+      "name": "Collect and Replace",
+      "pattern": "Auxiliary Array",
+      "summary": "Collect the vowels in encounter order, then scan the string again and replace each vowel position using the collected vowels from the end. Time: The time complexity is O(n) because the string is scanned a constant number of times. Space: The space complexity is O(n) because up to all characters may be vowels and the output is stored separately.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "First identify every character that counts as a vowel, including both letter cases.",
+        "Store the vowels without changing any positions yet.",
+        "During a second pass, fill vowel positions from the stored sequence in reverse while copying non-vowels unchanged."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "A subset of characters must appear in reverse order.",
+          "Original positions of all other characters are preserved.",
+          "The string can be rebuilt from recorded values."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-palindrome",
+        "title": "Valid Palindrome",
+        "difficulty": "Easy",
+        "reason": "Uses the same symmetry or inward-comparison idea."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/reverse-vowels-of-a-string/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

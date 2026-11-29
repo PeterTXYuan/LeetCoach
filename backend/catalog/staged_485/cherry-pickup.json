@@ -1,0 +1,86 @@
+{
+  "slug": "cherry-pickup",
+  "spec": {
+    "title": "Cherry Pickup",
+    "difficulty": "Hard",
+    "leetcodeNumber": 741,
+    "descriptionSourceUrl": "https://leetcode.com/problems/cherry-pickup/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == grid.length == grid[i].length",
+      "1 <= n <= 50",
+      "Each cell is -1, 0, or 1.",
+      "The start and destination are not thorns."
+    ],
+    "examples": [
+      {
+        "input": "grid = [[0,1,-1],[1,0,-1],[1,1,1]]",
+        "output": "5",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[1,1,-1],[1,-1,1],[-1,1,1]]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def cherryPickup(self, grid: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int cherryPickup(int[][] grid) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var cherryPickup = function(grid) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int cherryPickup(vector<vector<int>>& grid) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the maximum number of distinct cherries collectible on a valid round trip across the grid.",
+    "description": "Given an n by n grid whose cells are empty (0), contain a cherry (1), or are blocking thorns (-1), travel from the top-left cell to the bottom-right cell using only down or right moves, then return using only up or left moves. Each cherry can be collected at most once, and the goal is to maximize the total collected. Return 0 when no valid outward path exists. The grid is square with 1 <= n <= 50, every cell is -1, 0, or 1, and neither the start nor the destination is a thorn."
+  },
+  "approaches": [
+    {
+      "id": "synchronized-two-path-dp",
+      "name": "Synchronized Two-Path Dynamic Programming",
+      "pattern": "Dynamic Programming",
+      "summary": "View the round trip as two travelers moving from the start to the destination simultaneously, and use dynamic programming to maximize their combined cherries while counting a shared cell only once. Time: The time complexity is O(n^3) because there are O(n) step layers and O(n^2) pairs of row positions per layer. Space: The space complexity is O(n^2) because only the previous and current dynamic-programming layers are needed.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Reverse the return journey so both routes can be treated as paths moving down or right from the start.",
+        "After the same number of moves, each traveler’s column is determined by that move count and their row.",
+        "For each valid pair of positions, combine the best preceding state with the cherries at the current cells.",
+        "Count one cherry when both travelers occupy the same cell, and return 0 if the destination cannot be reached."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The outward and return routes collect from the same grid.",
+          "A cherry shared by both routes must be counted once.",
+          "Both monotone routes always take the same number of moves."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "burst-balloons",
+        "title": "Burst Balloons",
+        "difficulty": "Hard",
+        "reason": "Uses interval or state-compressed dynamic programming with delayed choices."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/cherry-pickup/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

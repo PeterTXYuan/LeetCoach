@@ -1,0 +1,62 @@
+{
+  "slug": "maximum-gap",
+  "spec": {
+    "title": "Maximum Gap",
+    "difficulty": "Medium",
+    "leetcodeNumber": 164,
+    "taskFacts": [
+      "Return the largest difference between adjacent values after nums is sorted, or 0 when fewer than two values exist.",
+      "The required solution must run in linear time using linear extra space."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-gap/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": "Mandatory: O(n) time.",
+    "spaceComplexityInstruction": "Mandatory: O(n) extra space or better.",
+    "constraints": [
+      "1 <= nums.length <= 10^5",
+      "0 <= nums[i] <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "nums = [3,6,9,1]",
+        "output": "3",
+        "explanation": "The sorted adjacent gaps are 2, 3, and 3."
+      },
+      {
+        "input": "nums = [10]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maximumGap(self, nums: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maximumGap(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maximumGap = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maximumGap(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-gap/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

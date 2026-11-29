@@ -1,0 +1,67 @@
+{
+  "slug": "unique-substrings-in-wraparound-string",
+  "spec": {
+    "title": "Unique Substrings in Wraparound String",
+    "difficulty": "Medium",
+    "leetcodeNumber": 467,
+    "taskFacts": [
+      "The infinite base string repeats the lowercase alphabet cyclically, including z followed by a.",
+      "Count distinct nonempty substrings of s that occur in that cyclic base."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/unique-substrings-in-wraparound-string/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 10^5",
+      "s contains only lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "s = \"a\"",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "s = \"cac\"",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "s = \"zab\"",
+        "output": "6",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findSubstringInWraproundString(self, s: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int findSubstringInWraproundString(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findSubstringInWraproundString = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int findSubstringInWraproundString(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "coin-change",
+        "title": "Coin Change",
+        "difficulty": "Medium",
+        "reason": "Practices a related dp reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/unique-substrings-in-wraparound-string/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

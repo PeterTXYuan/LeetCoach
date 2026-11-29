@@ -1,0 +1,66 @@
+{
+  "slug": "permutation-sequence",
+  "spec": {
+    "title": "Permutation Sequence",
+    "difficulty": "Hard",
+    "leetcodeNumber": 60,
+    "taskFacts": [
+      "List permutations of digits 1 through n in lexicographic order and return the one-indexed kth permutation as a string."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/permutation-sequence/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 9",
+      "1 <= k <= n!"
+    ],
+    "examples": [
+      {
+        "input": "n = 3, k = 3",
+        "output": "\"213\"",
+        "explanation": null
+      },
+      {
+        "input": "n = 4, k = 9",
+        "output": "\"2314\"",
+        "explanation": null
+      },
+      {
+        "input": "n = 3, k = 1",
+        "output": "\"123\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def getPermutation(self, n: int, k: int) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String getPermutation(int n, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var getPermutation = function(n, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string getPermutation(int n, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "powx-n",
+        "title": "Pow(x, n)",
+        "difficulty": "Medium",
+        "reason": "Practices a related math reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/permutation-sequence/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

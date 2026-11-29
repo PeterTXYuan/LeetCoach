@@ -1,0 +1,84 @@
+{
+  "slug": "additive-number",
+  "spec": {
+    "title": "Additive Number",
+    "difficulty": "Medium",
+    "leetcodeNumber": 306,
+    "descriptionSourceUrl": "https://leetcode.com/problems/additive-number/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= num.length <= 35",
+      "num contains digits only."
+    ],
+    "examples": [
+      {
+        "input": "num = \"112358\"",
+        "output": "true",
+        "explanation": "It splits into 1, 1, 2, 3, 5, 8."
+      },
+      {
+        "input": "num = \"199100199\"",
+        "output": "true",
+        "explanation": "It splits into 1, 99, 100, 199."
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def isAdditiveNumber(self, num: str) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean isAdditiveNumber(String num) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var isAdditiveNumber = function(num) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool isAdditiveNumber(string num) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Check whether a digit string forms an additive sequence of at least three numbers without leading zeros.",
+    "description": "Given a string num containing only digits, determine whether it can be divided into at least three numbers such that every number after the first two equals the sum of the preceding two. A multi-digit number cannot begin with zero. The input length is between 1 and 35 inclusive."
+  },
+  "approaches": [
+    {
+      "id": "enumerate-first-two",
+      "name": "Enumerate the First Two Numbers",
+      "pattern": "Backtracking / Enumeration",
+      "summary": "Try every valid split for the first two numbers, then repeatedly add the latest pair as decimal strings and require each sum to match the next digits exactly. Time: The time complexity is O(n³) because O(n²) initial splits may each require O(n) total digit processing to verify the sequence. Space: The space complexity is O(n) for decimal-string addition and the generated sum strings.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The first two numbers uniquely determine every later number.",
+        "Enumerate their possible endpoints while rejecting multi-digit values that begin with zero.",
+        "Add the current pair as strings so values longer than standard integer types remain safe.",
+        "Accept when the generated sums consume the entire string and at least three numbers were formed."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each pair of starting values determines one sequence.",
+          "The short maximum length permits enumerating two split points.",
+          "Decimal strings may exceed fixed-width integer limits."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "restore-ip-addresses",
+        "title": "Restore IP Addresses",
+        "difficulty": "Medium",
+        "reason": "Uses constrained parsing or validated numeric segments."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/additive-number/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

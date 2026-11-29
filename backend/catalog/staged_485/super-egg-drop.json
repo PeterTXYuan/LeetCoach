@@ -1,0 +1,111 @@
+{
+  "slug": "super-egg-drop",
+  "spec": {
+    "title": "Super Egg Drop",
+    "difficulty": "Hard",
+    "leetcodeNumber": 887,
+    "descriptionSourceUrl": "https://leetcode.com/problems/super-egg-drop/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= k <= 100",
+      "1 <= n <= 10^4"
+    ],
+    "examples": [
+      {
+        "input": "k = 1, n = 2",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "k = 2, n = 6",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "k = 3, n = 14",
+        "output": "4",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def superEggDrop(self, k: int, n: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int superEggDrop(int k, int n) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var superEggDrop = function(k, n) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int superEggDrop(int k, int n) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the fewest moves that always identify the exact breaking threshold among n floors using k eggs.",
+    "description": "There are k eggs and n floors, with an unknown threshold f between 0 and n. An egg survives a drop from any floor at or below f and can be reused, while a drop from any floor above f breaks it. Return the minimum number of moves required in the worst case to determine f exactly."
+  },
+  "approaches": [
+    {
+      "id": "moves-based-dynamic-programming",
+      "name": "Moves-Based Dynamic Programming",
+      "pattern": "Dynamic Programming",
+      "summary": "Track how many floors can be resolved with each egg count, increasing the move count until at least n floors are covered. Time: Time is O(km), where m is the returned move count, and therefore O(kn) in the worst case when only one egg is available. Space: Space is O(k) for the one-dimensional coverage array.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Instead of choosing a floor directly, ask how many floors can be handled with a fixed number of moves.",
+        "After one drop, a broken egg leaves one fewer egg and one fewer move, while a surviving egg leaves the same number of eggs and one fewer move.",
+        "Combine both outcomes plus the tested floor to get the maximum resolvable range.",
+        "Increase the allowed moves until that range reaches n."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The answer minimizes a worst-case number of decisions.",
+          "Each drop has two outcomes with different remaining resources.",
+          "The constraints favor counting reachable floors rather than processing every floor repeatedly."
+        ]
+      }
+    },
+    {
+      "id": "floor-state-dynamic-programming",
+      "name": "Floor-State Dynamic Programming",
+      "pattern": "Dynamic Programming, Binary Search",
+      "summary": "Compute the minimum worst-case moves for every egg and floor count, using binary search to find the drop floor where the break and survive costs are balanced. Time: Time is O(kn log n) because each of the k·n states performs a binary search over candidate drop floors. Space: Space is O(kn) for the table of egg-count and floor-count states.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Define a state by the number of available eggs and floors still under consideration.",
+        "Dropping from a candidate floor creates a broken case below it and a surviving case above it.",
+        "The worst-case cost is one move plus the larger of those two subproblems.",
+        "As the drop floor rises, the two costs move in opposite directions, so their balance point can be found with binary search."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for an optimal strategy under the worse of two outcomes.",
+          "Both egg count and remaining floor count describe a subproblem.",
+          "The opposing branch costs provide a monotonic search structure."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "burst-balloons",
+        "title": "Burst Balloons",
+        "difficulty": "Hard",
+        "reason": "Uses interval or state-compressed dynamic programming with delayed choices."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/super-egg-drop/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

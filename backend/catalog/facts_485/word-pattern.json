@@ -1,0 +1,70 @@
+{
+  "slug": "word-pattern",
+  "spec": {
+    "title": "Word Pattern",
+    "difficulty": "Easy",
+    "leetcodeNumber": 290,
+    "taskFacts": [
+      "Determine whether pattern characters and the space-separated words in s form a complete bijection.",
+      "Each character must map to one word and each word to one character."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/word-pattern/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= pattern.length <= 300",
+      "pattern contains only lowercase English letters.",
+      "1 <= s.length <= 3000",
+      "s contains lowercase English letters and single separating spaces.",
+      "s has no leading or trailing spaces."
+    ],
+    "examples": [
+      {
+        "input": "pattern = \"abba\", s = \"dog cat cat dog\"",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "pattern = \"abba\", s = \"dog cat cat fish\"",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "pattern = \"aaaa\", s = \"dog cat cat dog\"",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def wordPattern(self, pattern: str, s: str) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean wordPattern(String pattern, String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var wordPattern = function(pattern, s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool wordPattern(string pattern, string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Practices a related string reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/word-pattern/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "slug": "maximum-gap",
+  "spec": {
+    "title": "Maximum Gap",
+    "difficulty": "Medium",
+    "leetcodeNumber": 164,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-gap/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": "Mandatory: O(n) time.",
+    "spaceComplexityInstruction": "Mandatory: O(n) extra space or better.",
+    "constraints": [
+      "1 <= nums.length <= 10^5",
+      "0 <= nums[i] <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "nums = [3,6,9,1]",
+        "output": "3",
+        "explanation": "The sorted adjacent gaps are 2, 3, and 3."
+      },
+      {
+        "input": "nums = [10]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maximumGap(self, nums: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maximumGap(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maximumGap = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maximumGap(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the greatest gap between consecutive values in sorted order, returning 0 for an array with fewer than two values.",
+    "description": "Given an integer array nums, return the largest difference between adjacent values after sorting nums. Return 0 when nums contains fewer than two values. The solution must use O(n) time and O(n) extra space or better."
+  },
+  "approaches": [
+    {
+      "id": "pigeonhole-buckets",
+      "name": "Pigeonhole Buckets",
+      "pattern": "Bucketization",
+      "summary": "Partition the value range into buckets sized so the maximum gap must occur between nonempty buckets, then scan their minima and maxima. Time: O(n) time because placing the values and scanning the buckets each require linear work. Space: O(n) extra space is used for the bucket minima, maxima, and occupancy markers.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "If fewer than two values exist, the answer is 0.",
+        "Use the global minimum and maximum to determine the average spacing across the array.",
+        "Create buckets whose width is at least that average, recording only each bucket's minimum and maximum.",
+        "The largest valid gap is found between the maximum of one nonempty bucket and the minimum of the next."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The required running time rules out comparison sorting.",
+          "Only adjacent gaps in sorted order matter.",
+          "The bounded numeric range supports grouping values into intervals."
+        ]
+      }
+    },
+    {
+      "id": "fixed-pass-radix-sort",
+      "name": "Fixed-Pass Radix Sort",
+      "pattern": "Radix Sort",
+      "summary": "Sort the nonnegative values by decimal digits with stable counting passes, then scan neighboring values for the largest difference. Time: O(n) time because values have at most ten decimal digits, so radix sorting uses a constant number of linear passes before one final scan. Space: O(n) extra space is used by the auxiliary array and digit counts during radix sorting.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "If the array has fewer than two values, return 0.",
+        "Sort by one decimal position at a time while preserving the order established by earlier positions.",
+        "The value limit guarantees that only a constant number of digit passes is needed.",
+        "Scan the sorted array once and keep the largest difference between consecutive values."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "All values are nonnegative integers.",
+          "The maximum value has a fixed number of decimal digits.",
+          "Linear time excludes ordinary comparison sorting."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "sort-an-array",
+        "title": "Sort an Array",
+        "difficulty": "Medium",
+        "reason": "Strengthens ordering, partitioning, and value-distribution techniques."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-gap/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

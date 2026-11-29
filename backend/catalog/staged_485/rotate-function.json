@@ -1,0 +1,85 @@
+{
+  "slug": "rotate-function",
+  "spec": {
+    "title": "Rotate Function",
+    "difficulty": "Medium",
+    "leetcodeNumber": 396,
+    "descriptionSourceUrl": "https://leetcode.com/problems/rotate-function/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == nums.length",
+      "1 <= n <= 10^5",
+      "-100 <= nums[i] <= 100"
+    ],
+    "examples": [
+      {
+        "input": "nums = [4,3,2,6]",
+        "output": "26",
+        "explanation": "The maximum weighted sum occurs at rotation 3."
+      },
+      {
+        "input": "nums = [100]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxRotateFunction(self, nums: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxRotateFunction(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maxRotateFunction = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxRotateFunction(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the maximum index-weighted sum among all clockwise rotations of an integer array.",
+    "description": "Given an integer array nums of length n, consider every clockwise rotation k and define F(k) as the sum of each rotated value multiplied by its index. Return the largest F(k). The answer fits a signed 32-bit integer. Here, n equals nums.length, 1 <= n <= 10^5, and -100 <= nums[i] <= 100."
+  },
+  "approaches": [
+    {
+      "id": "rotation-recurrence",
+      "name": "Rotation Recurrence",
+      "pattern": "rolling recurrence",
+      "summary": "Compute the total and F(0), then derive each clockwise rotation by adding the total and subtracting n times the value moved to the front. Use wide intermediates for weighted products before returning the guaranteed 32-bit answer. Time: The time complexity is O(n). Space: The space complexity is O(1).",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Directly rebuilding every rotation would repeat most of the same work.",
+        "When the array rotates clockwise, every existing index increases by one except the value that wraps from the end to index zero.",
+        "Use this index change to update the weighted sum with F(k) = F(k - 1) + totalSum - n * nums[n - k].",
+        "Track the largest value while generating all n rotation scores."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "All rotations differ by one wraparound movement.",
+          "The score depends linearly on element indices.",
+          "The large array size rules out evaluating each rotation from scratch."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "sort-an-array",
+        "title": "Sort an Array",
+        "difficulty": "Medium",
+        "reason": "Practices ordered greedy selection and sequence construction."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/rotate-function/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

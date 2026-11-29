@@ -1,0 +1,93 @@
+{
+  "slug": "find-the-town-judge",
+  "spec": {
+    "title": "Find the Town Judge",
+    "difficulty": "Easy",
+    "leetcodeNumber": 997,
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-the-town-judge/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 1000",
+      "0 <= trust.length <= 10^4",
+      "trust[i].length == 2",
+      "Every trust pair is unique.",
+      "a_i != b_i",
+      "1 <= a_i, b_i <= n"
+    ],
+    "examples": [
+      {
+        "input": "n = 2, trust = [[1,2]]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "n = 3, trust = [[1,3],[2,3]]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "n = 3, trust = [[1,3],[2,3],[3,1]]",
+        "output": "-1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findJudge(self, n: int, trust: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int findJudge(int n, int[][] trust) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findJudge = function(n, trust) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int findJudge(int n, vector<vector<int>>& trust) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Identify the person who trusts nobody and is trusted by everyone else, or report that no such person exists.",
+    "description": "There are n people labeled from 1 through n, and trust lists every directed trust relationship as a unique pair [a, b], meaning a trusts b. Each pair contains two distinct valid labels. A town judge, if one exists, is unique, trusts nobody, and is trusted by all other n - 1 people. Return the judge's label, or -1 if no person satisfies both conditions."
+  },
+  "approaches": [
+    {
+      "id": "trust-score",
+      "name": "Net Trust Score",
+      "pattern": "Degree counting",
+      "summary": "Give each person one point when someone trusts them and subtract one point when they trust someone; the judge is the person whose final score is n - 1. Time: The time complexity is O(n + trust.length) because every relationship and every person are examined once. Space: The space complexity is O(n) for the score array.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A judge must receive trust from exactly n - 1 other people.",
+        "Because the judge trusts nobody, no outgoing relationship can reduce their score.",
+        "For each pair [a, b], subtract one from a and add one to b.",
+        "Return the label with score n - 1, or -1 if none has it."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The conditions describe incoming and outgoing directed relationships.",
+          "Only relationship counts matter, not traversal paths.",
+          "The desired person has an extreme net degree of n - 1."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "number-of-islands",
+        "title": "Number of Islands",
+        "difficulty": "Medium",
+        "reason": "Uses degree, component, or grid-connectivity reasoning."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-the-town-judge/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

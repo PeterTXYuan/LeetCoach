@@ -1,0 +1,110 @@
+{
+  "slug": "guess-number-higher-or-lower-ii",
+  "spec": {
+    "title": "Guess Number Higher or Lower II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 375,
+    "descriptionSourceUrl": "https://leetcode.com/problems/guess-number-higher-or-lower-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 200"
+    ],
+    "examples": [
+      {
+        "input": "n = 10",
+        "output": "16",
+        "explanation": null
+      },
+      {
+        "input": "n = 1",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "n = 2",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def getMoneyAmount(self, n: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int getMoneyAmount(int n) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var getMoneyAmount = function(n) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int getMoneyAmount(int n) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the smallest payment that guarantees identifying an adversarially chosen number between 1 and n.",
+    "description": "An adversary chooses a target number from 1 through n. Each incorrect guess x costs x and reveals whether the target is higher or lower than x. Return the minimum total cost that guarantees finding the target under optimal play in the worst case. The constraint is 1 <= n <= 200."
+  },
+  "approaches": [
+    {
+      "id": "bottom-up-interval-dp",
+      "name": "Bottom-Up Interval Dynamic Programming",
+      "pattern": "Interval Dynamic Programming",
+      "summary": "Compute the guaranteed cost for every interval, trying each possible first guess and minimizing its price plus the worse of the two remaining intervals. Time: The time complexity is O(n^3) because O(n^2) intervals each try up to O(n) guesses. Space: The space complexity is O(n^2) for the table of interval results.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "After a guess, the remaining candidates form either the interval below it or the interval above it.",
+        "Because the adversary can force the more expensive outcome, evaluate a guess using the larger cost of those two intervals.",
+        "Add the current guess's price to that worst remaining cost, then choose the guess with the smallest result.",
+        "Build shorter intervals before longer ones so every needed subproblem is already known."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each decision splits a contiguous range into two smaller ranges.",
+          "The goal minimizes a guaranteed worst-case cost.",
+          "The same intervals arise from many different guesses."
+        ]
+      }
+    },
+    {
+      "id": "top-down-minimax-dp",
+      "name": "Top-Down Minimax with Memoization",
+      "pattern": "Memoized Minimax",
+      "summary": "Recursively solve each candidate interval by testing every first guess, charging for it, taking the worse recursive branch, and caching the minimum result. Time: The time complexity is O(n^3) because memoization limits the work to O(n^2) intervals, each testing up to O(n) guesses. Space: The space complexity is O(n^2) for memoized intervals plus O(n) for the recursion stack.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Represent a state by the lowest and highest numbers still possible.",
+        "For each first guess, consider the guaranteed cost of the harder remaining side.",
+        "Choose the first guess that minimizes this worst-case total.",
+        "Cache every interval result so repeated states are solved only once."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The problem describes optimal choices against an adversarial outcome.",
+          "Every response leaves a smaller contiguous interval.",
+          "Overlapping subproblems make memoization effective."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "coin-change",
+        "title": "Coin Change",
+        "difficulty": "Medium",
+        "reason": "Uses dynamic programming over a compact numeric state."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/guess-number-higher-or-lower-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

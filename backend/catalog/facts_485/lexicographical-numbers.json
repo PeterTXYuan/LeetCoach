@@ -1,0 +1,61 @@
+{
+  "slug": "lexicographical-numbers",
+  "spec": {
+    "title": "Lexicographical Numbers",
+    "difficulty": "Medium",
+    "leetcodeNumber": 386,
+    "taskFacts": [
+      "Return every integer from 1 through n ordered by its decimal string lexicographically.",
+      "The required traversal runs in linear time and uses constant auxiliary space apart from the output."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/lexicographical-numbers/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": "Mandatory: O(n) time.",
+    "spaceComplexityInstruction": "Mandatory: O(1) auxiliary space excluding output.",
+    "constraints": [
+      "1 <= n <= 5 * 10^4"
+    ],
+    "examples": [
+      {
+        "input": "n = 13",
+        "output": "[1,10,11,12,13,2,3,4,5,6,7,8,9]",
+        "explanation": null
+      },
+      {
+        "input": "n = 2",
+        "output": "[1,2]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def lexicalOrder(self, n: int) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<Integer> lexicalOrder(int n) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var lexicalOrder = function(n) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> lexicalOrder(int n) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "maximum-depth-of-binary-tree",
+        "title": "Maximum Depth of Binary Tree",
+        "difficulty": "Easy",
+        "reason": "Practices a related tree reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/lexicographical-numbers/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "slug": "race-car",
+  "spec": {
+    "title": "Race Car",
+    "difficulty": "Hard",
+    "leetcodeNumber": 818,
+    "descriptionSourceUrl": "https://leetcode.com/problems/race-car/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= target <= 10^4"
+    ],
+    "examples": [
+      {
+        "input": "target = 3",
+        "output": "2",
+        "explanation": "AA reaches positions 1 then 3."
+      },
+      {
+        "input": "target = 6",
+        "output": "5",
+        "explanation": "AAARA reaches target in five instructions."
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def racecar(self, target: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int racecar(int target) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var racecar = function(target) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int racecar(int target) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the fewest accelerate and reverse instructions needed to reach a positive target position.",
+    "description": "A car begins at position 0 with speed 1 on an unbounded number line. An accelerate instruction adds the current speed to the position and then doubles the speed. A reverse instruction keeps the position unchanged and changes the speed to -1 when it was positive or to 1 when it was negative. Return the minimum instruction-sequence length that reaches target, where 1 <= target <= 10^4."
+  },
+  "approaches": [
+    {
+      "id": "dynamic-programming-by-distance",
+      "name": "Dynamic Programming by Distance",
+      "pattern": "Dynamic Programming",
+      "summary": "Compute the minimum instructions for every distance by considering either an exact run of accelerations, an overshoot followed by reversal, or an undershoot with two reversals and a shorter remaining distance. Time: The time complexity is O(target log target) because each distance considers logarithmically many acceleration lengths. Space: The space complexity is O(target) for the dynamic-programming table.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "After k accelerations, the car has traveled 2^k - 1 positions, so these landmark distances organize the choices.",
+        "If a landmark equals the desired distance, k accelerations are optimal for that distance.",
+        "Otherwise, compare overshooting and returning with stopping short, reversing briefly, and continuing forward.",
+        "Store the best result for each smaller distance so every candidate can reuse an already solved subproblem."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Repeated acceleration produces distances one less than powers of two.",
+          "The task asks for a shortest instruction count.",
+          "Overshooting and reversing can be better than approaching only from below."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "burst-balloons",
+        "title": "Burst Balloons",
+        "difficulty": "Hard",
+        "reason": "Uses interval or state-compressed dynamic programming with delayed choices."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/race-car/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

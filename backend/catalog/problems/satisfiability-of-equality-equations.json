@@ -1,0 +1,106 @@
+{
+  "slug": "satisfiability-of-equality-equations",
+  "spec": {
+    "title": "Satisfiability of Equality Equations",
+    "difficulty": "Medium",
+    "leetcodeNumber": 990,
+    "descriptionSourceUrl": "https://leetcode.com/problems/satisfiability-of-equality-equations/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= equations.length <= 500",
+      "equations[i].length == 4",
+      "The first and fourth characters are lowercase letters.",
+      "The middle operator is == or !=."
+    ],
+    "examples": [
+      {
+        "input": "equations = [\"a==b\",\"b!=a\"]",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "equations = [\"b==a\",\"a==b\"]",
+        "output": "true",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def equationsPossible(self, equations: List[str]) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean equationsPossible(String[] equations) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var equationsPossible = function(equations) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool equationsPossible(vector<string>& equations) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether all equality and inequality relationships among lowercase variables can hold at the same time.",
+    "description": "Given 1 to 500 four-character equations, each equation relates the lowercase one-letter variables in its first and fourth positions using either == or !=; return whether integers can be assigned to every variable so that all equations are simultaneously satisfied."
+  },
+  "approaches": [
+    {
+      "id": "union-find-components",
+      "name": "Union-Find Components",
+      "pattern": "Disjoint Set Union",
+      "summary": "Merge every pair required to be equal, then reject if any inequality connects variables in the same component. Time: The time complexity is O(m α(26)) for m equations because each union or lookup has near-constant amortized cost. Space: The space complexity is O(26) for the parent and rank data of the lowercase variables.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Equality is transitive, so equal variables belong to the same group.",
+        "Process all equalities first to build the required groups.",
+        "An inequality is impossible exactly when both variables are already in one group."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The relationships are only equality and inequality constraints.",
+          "Equalities create transitive groups of variables.",
+          "A contradiction occurs within one equality group."
+        ]
+      }
+    },
+    {
+      "id": "equality-graph-components",
+      "name": "Equality Graph Components",
+      "pattern": "Graph Connected Components",
+      "summary": "Build an undirected graph from equalities, label its connected components, and verify that every inequality crosses between different components. Time: The time complexity is O(m + 26) because each equation and each variable is processed a constant number of times. Space: The space complexity is O(m + 26) for the equality graph, component labels, and traversal stack.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "View each equality as a connection between two variables.",
+        "Connected variables must receive the same integer because equality is transitive.",
+        "After labeling connected groups, check whether any inequality stays inside one group."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Equalities naturally form an undirected graph.",
+          "Connected components represent forced-equality groups.",
+          "Inequalities only need component membership checks."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "redundant-connection",
+        "title": "Redundant Connection",
+        "difficulty": "Medium",
+        "reason": "Uses disjoint-set connectivity to detect a contradiction."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/satisfiability-of-equality-equations/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "slug": "fraction-addition-and-subtraction",
+  "spec": {
+    "title": "Fraction Addition and Subtraction",
+    "difficulty": "Medium",
+    "leetcodeNumber": 592,
+    "taskFacts": [
+      "Evaluate a valid sequence of signed fraction additions and subtractions.",
+      "Return the result in lowest terms as numerator/denominator, using denominator 1 for an integer."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/fraction-addition-and-subtraction/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "The expression and result use digits, '/', '+', and '-' only.",
+      "Each input fraction is valid and irreducible with numerator and denominator magnitudes in [1, 10].",
+      "The expression contains between 1 and 10 fractions.",
+      "The final numerator and denominator fit signed 32-bit integers."
+    ],
+    "examples": [
+      {
+        "input": "expression = \"-1/2+1/2\"",
+        "output": "\"0/1\"",
+        "explanation": null
+      },
+      {
+        "input": "expression = \"-1/2+1/2+1/3\"",
+        "output": "\"1/3\"",
+        "explanation": null
+      },
+      {
+        "input": "expression = \"1/3-1/2\"",
+        "output": "\"-1/6\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def fractionAddition(self, expression: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String fractionAddition(String expression) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var fractionAddition = function(expression) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string fractionAddition(string expression) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "powx-n",
+        "title": "Pow(x, n)",
+        "difficulty": "Medium",
+        "reason": "Practices a related math reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/fraction-addition-and-subtraction/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}

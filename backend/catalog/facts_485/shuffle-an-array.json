@@ -1,0 +1,59 @@
+{
+  "slug": "shuffle-an-array",
+  "spec": {
+    "title": "Shuffle an Array",
+    "difficulty": "Medium",
+    "leetcodeNumber": 384,
+    "taskFacts": [
+      "Store an initial array and support reset to that original order and shuffle to a uniformly random permutation.",
+      "Every permutation must have equal probability."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/shuffle-an-array/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-28T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 50",
+      "-10^6 <= nums[i] <= 10^6",
+      "All nums values are unique.",
+      "At most 10^4 total reset and shuffle calls are made."
+    ],
+    "examples": [
+      {
+        "input": "[\"Solution\",\"shuffle\",\"reset\",\"shuffle\"], [[[1,2,3]],[],[],[]]",
+        "output": "[null,[3,1,2],[1,2,3],[1,3,2]]",
+        "explanation": "Shuffle outputs are examples; any uniformly selected permutation is valid."
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List\n\nclass Solution:\n    def __init__(self, nums: List[int]):\n        pass\n\n    def reset(self) -> List[int]:\n        pass\n\n    def shuffle(self) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public Solution(int[] nums) {\n    }\n\n    public int[] reset() {\n        throw new UnsupportedOperationException();\n    }\n\n    public int[] shuffle() {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var Solution = function(nums) {\n};\n\nSolution.prototype.reset = function() {\n};\n\nSolution.prototype.shuffle = function() {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    Solution(vector<int>& nums) {\n    }\n\n    vector<int> reset() {\n        throw runtime_error(\"not implemented\");\n    }\n\n    vector<int> shuffle() {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "lru-cache",
+        "title": "LRU Cache",
+        "difficulty": "Medium",
+        "reason": "Practices a related design reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-28T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/shuffle-an-array/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Individual public problem page manually reviewed for factual requirements. Descriptions and teaching prose must be original restatements; no source statement or solution code was copied, and no redistribution license is claimed. Submission entry points were reconstructed from the documented interfaces and require final editorial review."
+  }
+}
