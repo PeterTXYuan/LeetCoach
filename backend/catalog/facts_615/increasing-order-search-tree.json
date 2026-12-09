@@ -1,0 +1,61 @@
+{
+  "slug": "increasing-order-search-tree",
+  "spec": {
+    "title": "Increasing Order Search Tree",
+    "difficulty": "Easy",
+    "leetcodeNumber": 897,
+    "taskFacts": [
+      "Rearrange a binary search tree so its inorder values form a right-only chain; return the new root."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/increasing-order-search-tree/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "The tree has between 1 and 100 nodes.",
+      "0 <= Node.val <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "root = [5,3,6,2,4,null,8,1,null,null,null,7,9]",
+        "output": "[1,null,2,null,3,null,4,null,5,null,6,null,7,null,8,null,9]",
+        "explanation": null
+      },
+      {
+        "input": "root = [5,1,7]",
+        "output": "[1,null,5,null,7]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def increasingBST(self, root: Optional[TreeNode]) -> Optional[TreeNode]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public TreeNode increasingBST(TreeNode root) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var increasingBST = function(root) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    TreeNode* increasingBST(TreeNode* root) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "maximum-depth-of-binary-tree",
+        "title": "Maximum Depth of Binary Tree",
+        "difficulty": "Easy",
+        "reason": "Practices a related tree reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/increasing-order-search-tree/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

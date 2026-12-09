@@ -1,0 +1,89 @@
+{
+  "slug": "make-array-strictly-increasing",
+  "spec": {
+    "title": "Make Array Strictly Increasing",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1187,
+    "descriptionSourceUrl": "https://leetcode.com/problems/make-array-strictly-increasing/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= arr1.length, arr2.length <= 2000",
+      "0 <= arr1[i], arr2[i] <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "arr1 = [1,5,3,6,7], arr2 = [1,3,2,4]",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "arr1 = [1,5,3,6,7], arr2 = [4,3,1]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "arr1 = [1,5,3,6,7], arr2 = [1,6,3,3]",
+        "output": "-1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def makeArrayIncreasing(self, arr1: List[int], arr2: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int makeArrayIncreasing(int[] arr1, int[] arr2) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var makeArrayIncreasing = function(arr1, arr2) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int makeArrayIncreasing(vector<int>& arr1, vector<int>& arr2) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the fewest replacements needed to make arr1 strictly increasing.",
+    "description": "In one operation, replace any element of arr1 with any value from arr2. Return the minimum number of operations required to make every element of arr1 strictly smaller than the next element, or -1 if this is impossible. Both arrays have lengths from 1 to 2000, and every value is between 0 and 10^9."
+  },
+  "approaches": [
+    {
+      "id": "dynamic-programming-frontier",
+      "name": "Dynamic Programming Frontier",
+      "pattern": "Dynamic Programming",
+      "summary": "Sort and deduplicate arr2, then scan arr1 while tracking the minimum replacement count for each possible last value; from every state, either keep the current arr1 value when valid or replace it with the smallest arr2 value greater than the previous value. Time: Time complexity is O(nm log m) because up to O(m) states are processed at each of n positions and each replacement candidate uses binary search. Space: Space complexity is O(m) for the current and next dynamic-programming frontiers.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Strict increase means each choice only needs to exceed the value chosen immediately before it.",
+        "For each position, preserve the cheapest way to reach every relevant final value.",
+        "From a previous value, consider keeping the current element or using the smallest valid replacement.",
+        "If no state remains after a position, forming a strictly increasing array is impossible."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each position offers an original value or a value from a shared replacement set.",
+          "Future choices depend on the last selected value.",
+          "The goal asks for a minimum number of changes under an ordering constraint."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "coin-change",
+        "title": "Coin Change",
+        "difficulty": "Medium",
+        "reason": "Practices a related dp reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/make-array-strictly-increasing/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

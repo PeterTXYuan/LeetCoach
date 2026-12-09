@@ -1,0 +1,107 @@
+{
+  "slug": "binary-subarrays-with-sum",
+  "spec": {
+    "title": "Binary Subarrays With Sum",
+    "difficulty": "Medium",
+    "leetcodeNumber": 930,
+    "descriptionSourceUrl": "https://leetcode.com/problems/binary-subarrays-with-sum/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 3 * 10^4",
+      "nums[i] is 0 or 1.",
+      "0 <= goal <= nums.length"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,0,1,0,1], goal = 2",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "nums = [0,0,0,0,0], goal = 0",
+        "output": "15",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def numSubarraysWithSum(self, nums: List[int], goal: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int numSubarraysWithSum(int[] nums, int goal) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var numSubarraysWithSum = function(nums, goal) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int numSubarraysWithSum(vector<int>& nums, int goal) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count the nonempty contiguous subarrays whose elements add up to the given goal.",
+    "description": "Given a binary array nums and an integer goal, return the number of nonempty contiguous subarrays with sum exactly goal. The array length is between 1 and 30,000, every element is either 0 or 1, and goal is between 0 and nums.length."
+  },
+  "approaches": [
+    {
+      "id": "at-most-difference",
+      "name": "Difference of Sliding Windows",
+      "pattern": "Sliding Window",
+      "summary": "Count subarrays with sum at most goal and subtract those with sum at most goal - 1, using a sliding window for each count. Time: Time complexity is O(n) because each window pointer advances at most n times in each of two passes. Space: Space complexity is O(1) because only window indices, sums, and counters are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "An exact sum can be expressed as the difference between two cumulative conditions: at most goal and at most goal - 1.",
+        "Because every value is nonnegative, moving the left boundary forward can only decrease the window sum.",
+        "For each right boundary, once the window is valid, every suffix starting inside the window also has an allowed sum.",
+        "When the limit is negative, no subarray qualifies, which also handles goal equal to zero."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The array contains only nonnegative values.",
+          "The task asks for a count of contiguous subarrays.",
+          "An exact target can be derived from two at-most counts."
+        ]
+      }
+    },
+    {
+      "id": "prefix-sum-frequency",
+      "name": "Prefix Sum Frequencies",
+      "pattern": "Prefix Sum",
+      "summary": "Scan the array while recording how often each prefix sum has appeared, then add the frequency of the prefix sum needed to form goal. Time: Time complexity is O(n) because each element is processed once with constant-time frequency-array operations. Space: Space complexity is O(n) because frequencies may be stored for every prefix sum from 0 through n.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "A subarray sum is the difference between two prefix sums.",
+        "If the current prefix sum is s, an earlier prefix sum of s - goal forms a valid subarray.",
+        "Store how many times each earlier prefix sum has occurred so all matching starts are counted.",
+        "Begin with one occurrence of prefix sum zero so subarrays starting at index zero are included."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task concerns sums over contiguous ranges.",
+          "Many subarrays may share the same ending position.",
+          "Binary values keep prefix sums within a small known range."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/binary-subarrays-with-sum/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

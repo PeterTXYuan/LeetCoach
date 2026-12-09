@@ -1,0 +1,106 @@
+{
+  "slug": "maximum-difference-between-node-and-ancestor",
+  "spec": {
+    "title": "Maximum Difference Between Node and Ancestor",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1026,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-difference-between-node-and-ancestor/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "The tree has between 2 and 5000 nodes.",
+      "0 <= Node.val <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "root = [8,3,10,1,6,null,14,null,null,4,7,13]",
+        "output": "7",
+        "explanation": null
+      },
+      {
+        "input": "root = [1,null,2,null,0,3]",
+        "output": "3",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxAncestorDiff(self, root: Optional[TreeNode]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxAncestorDiff(TreeNode root) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maxAncestorDiff = function(root) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxAncestorDiff(TreeNode* root) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the largest absolute difference between a tree node and any ancestor on its root-to-node path.",
+    "description": "Given a binary tree containing 2 to 5000 nodes with values from 0 to 100000, return the maximum absolute difference between any node and one of its ancestors."
+  },
+  "approaches": [
+    {
+      "id": "dfs-path-extremes",
+      "name": "DFS with Path Minimum and Maximum",
+      "pattern": "Tree DFS with path state",
+      "summary": "Traverse each root-to-node path while carrying its minimum and maximum values; at each node, their difference is the largest ancestor-related difference available on that path. Time: O(n) time because each of the n nodes is visited once. Space: O(h) space for the recursion stack, where h is the tree height.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A node can only be paired with values already seen on its path from the root.",
+        "For the current value, only the smallest and largest earlier path values can produce the greatest absolute difference.",
+        "Update the path minimum and maximum at each node, then continue into both children.",
+        "Take the largest difference found across all root-to-node paths."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The comparison is restricted to ancestor-descendant pairs.",
+          "Each root-to-node path can be summarized by its extreme values.",
+          "The tree contains enough nodes that checking every ancestor pair is unnecessary."
+        ]
+      }
+    },
+    {
+      "id": "dfs-ancestor-list",
+      "name": "DFS with Explicit Ancestor Values",
+      "pattern": "Tree DFS with path enumeration",
+      "summary": "Maintain the values on the current root-to-node path and compare each visited node with every stored ancestor before exploring its children. Time: O(nh) time because each node may be compared with up to h ancestors, becoming O(n²) for a skewed tree. Space: O(h) space for the current ancestor list and recursion stack, where h is the tree height.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "During a depth-first traversal, the current path contains exactly the ancestors of the visited node.",
+        "Compare the current value with every value already on that path.",
+        "Add the current value before visiting its children and remove it when returning.",
+        "Keep the greatest absolute difference seen during all comparisons."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks about pairs formed along root-to-node paths.",
+          "An explicit path directly represents the current node's ancestors.",
+          "The node limit permits this simpler method, though it is slower on deep trees."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "maximum-depth-of-binary-tree",
+        "title": "Maximum Depth of Binary Tree",
+        "difficulty": "Easy",
+        "reason": "Practices a related tree reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-difference-between-node-and-ancestor/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

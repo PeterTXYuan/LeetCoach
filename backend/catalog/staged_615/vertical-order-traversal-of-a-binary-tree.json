@@ -1,0 +1,111 @@
+{
+  "slug": "vertical-order-traversal-of-a-binary-tree",
+  "spec": {
+    "title": "Vertical Order Traversal of a Binary Tree",
+    "difficulty": "Hard",
+    "leetcodeNumber": 987,
+    "descriptionSourceUrl": "https://leetcode.com/problems/vertical-order-traversal-of-a-binary-tree/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "The tree has between 1 and 1000 nodes.",
+      "0 <= Node.val <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "root = [3,9,20,null,null,15,7]",
+        "output": "[[9],[3,15],[20],[7]]",
+        "explanation": null
+      },
+      {
+        "input": "root = [1,2,3,4,5,6,7]",
+        "output": "[[4],[2],[1,5,6],[3],[7]]",
+        "explanation": null
+      },
+      {
+        "input": "root = [1,2,3,4,6,5,7]",
+        "output": "[[4],[2],[1,5,6],[3],[7]]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def verticalTraversal(self, root: Optional[TreeNode]) -> List[List[int]]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<List<Integer>> verticalTraversal(TreeNode root) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var verticalTraversal = function(root) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> verticalTraversal(TreeNode* root) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Assign coordinates to every node and return vertical columns from left to right, sorting nodes within each column by row and then value.",
+    "description": "The root is at row 0 and column 0. A left child is placed at row + 1 and column - 1, while a right child is placed at row + 1 and column + 1. Return one list per column from the smallest column to the largest; within each column, order nodes by increasing row and, when rows match, by increasing node value. The tree contains 1 to 1000 nodes, and each node value is between 0 and 1000."
+  },
+  "approaches": [
+    {
+      "id": "collect-and-sort-coordinates",
+      "name": "Collect and Sort Coordinates",
+      "pattern": "Tree Traversal and Sorting",
+      "summary": "Traverse the tree to record each node as a column, row, and value tuple, sort all tuples lexicographically, then group consecutive tuples by column. Time: The time complexity is O(n log n) because sorting the n recorded nodes dominates the traversal. Space: The space complexity is O(n) for the recorded tuples, output grouping, and a recursion stack that can contain up to n nodes in a skewed tree.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Translate each left or right edge into its coordinate change.",
+        "Record every node together with its column, row, and value.",
+        "Notice that sorting by column, row, and value exactly matches the required priorities.",
+        "Scan the sorted records and start a new result list whenever the column changes."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each node has a coordinate determined by its path from the root.",
+          "The output uses three ordered keys: column, row, then value.",
+          "Up to 1000 nodes makes sorting all node records practical."
+        ]
+      }
+    },
+    {
+      "id": "group-by-column-then-sort",
+      "name": "Group by Column Then Sort",
+      "pattern": "Hash Grouping and Sorting",
+      "summary": "Traverse the tree while grouping each node's row and value under its column, then process columns from minimum to maximum and sort each group by row and value. Time: The time complexity is O(n log n) in the worst case because sorting the column groups can collectively require that much work. Space: The space complexity is O(n) for the column groups and a recursion stack of up to n nodes in a skewed tree.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Track the row and column while visiting each node.",
+        "Place each row-value pair into the group for its column.",
+        "Remember the smallest and largest columns encountered.",
+        "For each column from left to right, sort its pairs by row and value before extracting the values."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The result is naturally partitioned by column.",
+          "Columns must be emitted in a continuous left-to-right order.",
+          "Nodes sharing a column still need row and value tie-breaking."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "maximum-depth-of-binary-tree",
+        "title": "Maximum Depth of Binary Tree",
+        "difficulty": "Easy",
+        "reason": "Practices a related tree reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/vertical-order-traversal-of-a-binary-tree/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

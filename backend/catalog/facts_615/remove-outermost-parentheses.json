@@ -1,0 +1,67 @@
+{
+  "slug": "remove-outermost-parentheses",
+  "spec": {
+    "title": "Remove Outermost Parentheses",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1021,
+    "taskFacts": [
+      "A valid parentheses string is split into its nonempty primitive parts; remove the first and last parenthesis from every part and concatenate the rest."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/remove-outermost-parentheses/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 10^5",
+      "s contains only '(' and ')'.",
+      "s is a valid parentheses string."
+    ],
+    "examples": [
+      {
+        "input": "s = \"(()())(())\"",
+        "output": "\"()()()\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"(()())(())(()(()))\"",
+        "output": "\"()()()()(())\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"()()\"",
+        "output": "\"\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def removeOuterParentheses(self, s: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String removeOuterParentheses(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var removeOuterParentheses = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string removeOuterParentheses(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Practices a related string reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/remove-outermost-parentheses/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

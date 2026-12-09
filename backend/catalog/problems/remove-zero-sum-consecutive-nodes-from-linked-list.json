@@ -1,0 +1,89 @@
+{
+  "slug": "remove-zero-sum-consecutive-nodes-from-linked-list",
+  "spec": {
+    "title": "Remove Zero Sum Consecutive Nodes from Linked List",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1171,
+    "descriptionSourceUrl": "https://leetcode.com/problems/remove-zero-sum-consecutive-nodes-from-linked-list/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= list length <= 1000",
+      "-1000 <= Node.val <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "head = [1,2,-3,3,1]",
+        "output": "[3,1]",
+        "explanation": null
+      },
+      {
+        "input": "head = [1,2,3,-3,4]",
+        "output": "[1,2,4]",
+        "explanation": null
+      },
+      {
+        "input": "head = [1,2,3,-3,-2]",
+        "output": "[1]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def removeZeroSumSublists(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public ListNode removeZeroSumSublists(ListNode head) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var removeZeroSumSublists = function(head) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    ListNode* removeZeroSumSublists(ListNode* head) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Remove every zero-sum consecutive segment from a linked list until the unique final list remains.",
+    "description": "Given a linked list of 1 to 1000 nodes, where each node value is between -1000 and 1000, repeatedly delete consecutive groups of nodes whose values sum to zero and return the head of the unique final list."
+  },
+  "approaches": [
+    {
+      "id": "last-prefix-occurrence",
+      "name": "Last Prefix Occurrence",
+      "pattern": "Prefix Sum",
+      "summary": "Add a dummy node, record the last node reached for every prefix sum, then reconnect each node to the successor of the last node with the same prefix sum, bypassing the zero-sum segment between them. Time: The time complexity is O(n) because two linear passes process each of the n nodes once. Space: The space complexity is O(n) because the prefix-sum map can store one entry per node.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A consecutive segment sums to zero when the prefix sum before it equals the prefix sum after it.",
+        "A dummy node gives the list an initial prefix sum of zero and handles removals involving the original head.",
+        "For each prefix sum, its last occurrence identifies the farthest zero-sum segment that can be skipped.",
+        "A second traversal rewires pointers to bypass all such segments."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task repeatedly removes consecutive zero-sum ranges.",
+          "Equal prefix sums mark a zero-sum segment.",
+          "Removing nodes near the head suggests using a dummy node."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "reverse-linked-list",
+        "title": "Reverse Linked List",
+        "difficulty": "Easy",
+        "reason": "Practices a related linked reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/remove-zero-sum-consecutive-nodes-from-linked-list/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

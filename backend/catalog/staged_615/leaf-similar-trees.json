@@ -1,0 +1,106 @@
+{
+  "slug": "leaf-similar-trees",
+  "spec": {
+    "title": "Leaf-Similar Trees",
+    "difficulty": "Easy",
+    "leetcodeNumber": 872,
+    "descriptionSourceUrl": "https://leetcode.com/problems/leaf-similar-trees/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "Each tree has between 1 and 200 nodes.",
+      "0 <= Node.val <= 200"
+    ],
+    "examples": [
+      {
+        "input": "root1 = [3,5,1,6,2,9,8,null,null,7,4], root2 = [3,5,1,6,7,4,2,null,null,null,null,null,null,9,8]",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "root1 = [1,2,3], root2 = [1,3,2]",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def leafSimilar(self, root1: Optional[TreeNode], root2: Optional[TreeNode]) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean leafSimilar(TreeNode root1, TreeNode root2) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var leafSimilar = function(root1, root2) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool leafSimilar(TreeNode* root1, TreeNode* root2) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether two binary trees have the same leaf-value sequence in left-to-right order.",
+    "description": "For each binary tree, consider only nodes with no left or right child. Read those leaf values from left to right, preserving duplicates and order, and return whether the two resulting sequences are identical. Each tree contains 1 to 200 nodes, and every node value is between 0 and 200 inclusive."
+  },
+  "approaches": [
+    {
+      "id": "dfs-collect-and-compare",
+      "name": "DFS Collection and Comparison",
+      "pattern": "Tree Traversal",
+      "summary": "Traverse each tree from left to right with depth-first search, collect every leaf value, and compare the completed sequences. Time: Time complexity is O(n + m) because every node in both trees is visited once and the leaf sequences are compared once. Space: Space complexity is O(n + m) for the stored leaf values and recursion stacks in the worst case.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A leaf is a node that has neither a left child nor a right child.",
+        "A left-first traversal encounters leaves in the required left-to-right order.",
+        "Build one leaf sequence for each tree.",
+        "The trees are leaf-similar exactly when the two sequences are equal."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Only leaf nodes affect the result.",
+          "The order of leaf values matters.",
+          "Both trees can be handled with the same traversal."
+        ]
+      }
+    },
+    {
+      "id": "lazy-leaf-iterator",
+      "name": "Lazy Leaf Iterators",
+      "pattern": "Iterator",
+      "summary": "Generate the next leaf from each tree on demand with left-before-right traversal and compare corresponding values until both traversals finish or a mismatch appears. Time: Time complexity is O(n + m) because each node is processed at most once across the two traversals. Space: Space complexity is O(h1 + h2) for the two traversal stacks, where h1 and h2 are the tree heights.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "View each tree as a stream of leaf values rather than a full stored sequence.",
+        "Advance both streams one leaf at a time in left-to-right order.",
+        "Stop immediately if one stream ends first or the current values differ.",
+        "Return true only when both streams finish together without a mismatch."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The result compares two ordered sequences.",
+          "Values can be produced incrementally.",
+          "An early mismatch determines the answer."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "maximum-depth-of-binary-tree",
+        "title": "Maximum Depth of Binary Tree",
+        "difficulty": "Easy",
+        "reason": "Practices a related tree reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/leaf-similar-trees/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

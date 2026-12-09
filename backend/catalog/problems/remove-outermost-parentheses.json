@@ -1,0 +1,112 @@
+{
+  "slug": "remove-outermost-parentheses",
+  "spec": {
+    "title": "Remove Outermost Parentheses",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1021,
+    "descriptionSourceUrl": "https://leetcode.com/problems/remove-outermost-parentheses/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 10^5",
+      "s contains only '(' and ')'.",
+      "s is a valid parentheses string."
+    ],
+    "examples": [
+      {
+        "input": "s = \"(()())(())\"",
+        "output": "\"()()()\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"(()())(())(()(()))\"",
+        "output": "\"()()()()(())\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"()()\"",
+        "output": "\"\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def removeOuterParentheses(self, s: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String removeOuterParentheses(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var removeOuterParentheses = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string removeOuterParentheses(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Remove the enclosing pair from each primitive component of a valid parentheses string and join the remaining characters.",
+    "description": "Given a string s containing only '(' and ')' that is a valid parentheses string, split it into its nonempty primitive components, remove the first and last parenthesis from every component, and concatenate what remains. The input length is between 1 and 10^5 inclusive."
+  },
+  "approaches": [
+    {
+      "id": "depth-counter",
+      "name": "Depth Counter",
+      "pattern": "Depth Counter",
+      "summary": "Track nesting depth while scanning the string, keeping an opening parenthesis only when already inside a primitive and a closing parenthesis only when it does not finish one. Time: Time complexity is O(n) because every character is processed once. Space: Space complexity is O(n) for the result, with O(1) auxiliary space for the depth counter.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A primitive begins when the nesting depth changes from zero to one.",
+        "Its outer opening parenthesis is the only opening parenthesis seen at depth zero.",
+        "Its outer closing parenthesis is the only closing parenthesis that returns the depth to zero.",
+        "Keep every other parenthesis in their original order."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The input is guaranteed to be balanced and valid.",
+          "Primitive boundaries occur whenever nesting depth returns to zero.",
+          "Only the outermost pair of each primitive must disappear."
+        ]
+      }
+    },
+    {
+      "id": "primitive-boundaries",
+      "name": "Primitive Boundary Slicing",
+      "pattern": "Find each maximal balanced primitive using a balance counter, then append the substring between that primitive's two endpoints.",
+      "summary": "Find each maximal balanced primitive using a balance counter, then append the substring between that primitive's two endpoints. Time: Time complexity is O(n) because the scan and the total copied substring length are linear. Space: Space complexity is O(n) for the concatenated result, with O(1) auxiliary state aside from temporary substring storage.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "A balance counter becomes zero exactly at the end of a primitive.",
+        "Remember where the current primitive begins.",
+        "When its endpoint is found, exclude both endpoints and retain the interior.",
+        "Repeat for all primitives and concatenate their interiors."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The string naturally separates at zero-balance positions.",
+          "Each component contributes everything except its two endpoints.",
+          "The required output preserves the order of all retained characters."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Practices a related string reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/remove-outermost-parentheses/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

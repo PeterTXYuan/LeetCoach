@@ -1,0 +1,106 @@
+{
+  "slug": "shortest-common-supersequence",
+  "spec": {
+    "title": "Shortest Common Supersequence",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1092,
+    "descriptionSourceUrl": "https://leetcode.com/problems/shortest-common-supersequence/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= str1.length, str2.length <= 1000",
+      "Both strings contain lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "str1 = \"abac\", str2 = \"cab\"",
+        "output": "\"cabac\"",
+        "explanation": null
+      },
+      {
+        "input": "str1 = \"aaaaaaaa\", str2 = \"aaaaaaaa\"",
+        "output": "\"aaaaaaaa\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def shortestCommonSupersequence(self, str1: str, str2: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String shortestCommonSupersequence(String str1, String str2) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var shortestCommonSupersequence = function(str1, str2) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string shortestCommonSupersequence(string str1, string str2) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Construct any minimum-length string that contains both given strings as subsequences.",
+    "description": "Given two strings of lowercase English letters, each with length from 1 to 1000, return any shortest string for which both inputs are subsequences; if several shortest strings exist, any one is valid."
+  },
+  "approaches": [
+    {
+      "id": "lcs-guided-merge",
+      "name": "LCS-Guided Merge",
+      "pattern": "Longest Common Subsequence",
+      "summary": "Find a longest common subsequence, then merge the unmatched characters from both strings around its shared characters so common portions appear only once. Time: The time complexity is O(mn) because computing the longest common subsequence examines every pair of input positions. Space: The space complexity is O(mn) for the dynamic programming table, plus O(m + n) for the returned string.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A supersequence must preserve the character order of each input.",
+        "Characters shared in the same relative order can serve both strings at once.",
+        "Sharing as many characters as possible minimizes the final length.",
+        "Merge the remaining characters while following the shared sequence."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The result must contain two strings as subsequences.",
+          "The requested result has minimum length.",
+          "Shared ordered characters suggest longest common subsequence."
+        ]
+      }
+    },
+    {
+      "id": "shortest-supersequence-dp",
+      "name": "Direct Shortest Supersequence DP",
+      "pattern": "Dynamic Programming with Reconstruction",
+      "summary": "Compute the minimum supersequence length for every pair of prefixes, then backtrack through the table to build one optimal string. Time: The time complexity is O(mn) because each pair of prefixes is processed once and reconstruction takes at most O(m + n). Space: The space complexity is O(mn) for the table needed during reconstruction, plus O(m + n) for the returned string.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Describe each subproblem using one prefix from each input.",
+        "Matching final characters can be appended once for both prefixes.",
+        "Different final characters require choosing one input character and keeping the better remaining subproblem.",
+        "Trace choices from the full strings back to the empty prefixes to recover an answer."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The objective asks for a shortest constructed sequence.",
+          "The subsequence condition preserves order but allows inserted characters.",
+          "An actual optimal string must be reconstructed, not only its length."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "coin-change",
+        "title": "Coin Change",
+        "difficulty": "Medium",
+        "reason": "Practices a related dp reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/shortest-common-supersequence/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

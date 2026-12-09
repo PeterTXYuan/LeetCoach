@@ -1,0 +1,66 @@
+{
+  "slug": "longest-chunked-palindrome-decomposition",
+  "spec": {
+    "title": "Longest Chunked Palindrome Decomposition",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1147,
+    "taskFacts": [
+      "Split text into the greatest number k of nonempty chunks so chunk i equals chunk k+1-i for every mirrored pair."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/longest-chunked-palindrome-decomposition/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= text.length <= 1000",
+      "text contains lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "text = \"ghiabcdefhelloadamhelloabcdefghi\"",
+        "output": "7",
+        "explanation": null
+      },
+      {
+        "input": "text = \"merchant\"",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "text = \"antaprezatepzapreanta\"",
+        "output": "11",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def longestDecomposition(self, text: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int longestDecomposition(String text) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var longestDecomposition = function(text) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int longestDecomposition(string text) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "jump-game",
+        "title": "Jump Game",
+        "difficulty": "Medium",
+        "reason": "Practices a related greedy reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/longest-chunked-palindrome-decomposition/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

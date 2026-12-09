@@ -1,0 +1,67 @@
+{
+  "slug": "least-operators-to-express-number",
+  "spec": {
+    "title": "Least Operators to Express Number",
+    "difficulty": "Hard",
+    "leetcodeNumber": 964,
+    "taskFacts": [
+      "Using only the number x and the binary operators +, -, *, and /, build an expression equal to target with normal precedence, no parentheses, no unary negation, and no division by zero.",
+      "Return the fewest operators; concatenating x values is not allowed."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/least-operators-to-express-number/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= x <= 100",
+      "1 <= target <= 2 * 10^8"
+    ],
+    "examples": [
+      {
+        "input": "x = 3, target = 19",
+        "output": "5",
+        "explanation": null
+      },
+      {
+        "input": "x = 5, target = 501",
+        "output": "8",
+        "explanation": null
+      },
+      {
+        "input": "x = 100, target = 100000000",
+        "output": "3",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def leastOpsExpressTarget(self, x: int, target: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int leastOpsExpressTarget(int x, int target) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var leastOpsExpressTarget = function(x, target) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int leastOpsExpressTarget(int x, int target) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "coin-change",
+        "title": "Coin Change",
+        "difficulty": "Medium",
+        "reason": "Practices a related dp reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/least-operators-to-express-number/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "slug": "maximum-length-of-a-concatenated-string-with-unique-characters",
+  "spec": {
+    "title": "Maximum Length of a Concatenated String with Unique Characters",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1239,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-length-of-a-concatenated-string-with-unique-characters/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= arr.length <= 16",
+      "1 <= arr[i].length <= 26",
+      "arr[i] contains lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "arr = [\"un\",\"iq\",\"ue\"]",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "arr = [\"cha\",\"r\",\"act\",\"ers\"]",
+        "output": "6",
+        "explanation": null
+      },
+      {
+        "input": "arr = [\"abcdefghijklmnopqrstuvwxyz\"]",
+        "output": "26",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxLength(self, arr: List[str]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxLength(List<String> arr) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maxLength = function(arr) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxLength(vector<string>& arr) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the greatest length obtainable by concatenating a subsequence whose lowercase characters are all distinct.",
+    "description": "Given 1 to 16 strings, choose any subsequence and concatenate its strings in their original order so that each character occurs at most once, then return the maximum possible length. Each string has length from 1 to 26 and contains only lowercase English letters."
+  },
+  "approaches": [
+    {
+      "id": "bitmask-backtracking",
+      "name": "Bitmask Backtracking",
+      "pattern": "Backtracking with bitmasks",
+      "summary": "Encode each usable string as a character bitmask, discard strings containing an internal duplicate, and recursively choose or skip each remaining string while rejecting overlapping masks. Time: The time complexity is O(L + 2^n), where L is the total input length and the recursion explores at most two choices for each of n strings. Space: The space complexity is O(n) because the recursion stack can contain one frame per string.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A string containing the same character twice can never belong to a valid concatenation.",
+        "A 26-bit mask can record exactly which lowercase letters have already appeared.",
+        "At each string, compare the best result from skipping it with the result from taking it when its mask does not overlap.",
+        "Track the largest accumulated length among all valid choices."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "There are only 16 strings, suggesting exploration of subsets.",
+          "The alphabet has 26 letters, making a character bitmask natural.",
+          "The objective asks for the best valid selection rather than one fixed concatenation."
+        ]
+      }
+    },
+    {
+      "id": "iterative-mask-dp",
+      "name": "Iterative Bitmask Dynamic Programming",
+      "pattern": "Subset-state dynamic programming",
+      "summary": "Maintain all reachable unique-character masks, and for each internally valid string add a combined state whenever its mask is disjoint from an existing state. Time: The time complexity is O(L + 2^n) because preprocessing scans all characters and at most exponentially many valid selection states are generated. Space: The space complexity is O(2^n) for the collection of reachable masks.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Represent every valid concatenation only by the set of letters it contains.",
+        "Begin with the empty concatenation as the sole reachable state.",
+        "For each string without internal duplicates, combine it with every compatible earlier state.",
+        "The number of set bits in the largest reachable mask is the answer."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each choice extends a previously valid selection.",
+          "Only the used character set matters for future compatibility.",
+          "The small number of strings permits exponentially many selection states."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "number-of-islands",
+        "title": "Number of Islands",
+        "difficulty": "Medium",
+        "reason": "Practices a related graph reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-length-of-a-concatenated-string-with-unique-characters/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

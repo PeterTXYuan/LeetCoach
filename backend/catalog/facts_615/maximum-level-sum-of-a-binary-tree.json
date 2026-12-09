@@ -1,0 +1,61 @@
+{
+  "slug": "maximum-level-sum-of-a-binary-tree",
+  "spec": {
+    "title": "Maximum Level Sum of a Binary Tree",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1161,
+    "taskFacts": [
+      "Levels are numbered from one at the root; return the smallest level number having the greatest node-value sum."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-level-sum-of-a-binary-tree/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "The tree has between 1 and 10^4 nodes.",
+      "-10^5 <= Node.val <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "root = [1,7,0,7,-8,null,null]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "root = [989,null,10250,98693,-89388,null,null,null,-32127]",
+        "output": "2",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxLevelSum(self, root: Optional[TreeNode]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxLevelSum(TreeNode root) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maxLevelSum = function(root) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxLevelSum(TreeNode* root) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "maximum-depth-of-binary-tree",
+        "title": "Maximum Depth of Binary Tree",
+        "difficulty": "Easy",
+        "reason": "Practices a related tree reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-level-sum-of-a-binary-tree/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

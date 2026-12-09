@@ -1,0 +1,86 @@
+{
+  "slug": "transpose-matrix",
+  "spec": {
+    "title": "Transpose Matrix",
+    "difficulty": "Easy",
+    "leetcodeNumber": 867,
+    "descriptionSourceUrl": "https://leetcode.com/problems/transpose-matrix/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "m == matrix.length",
+      "n == matrix[i].length",
+      "1 <= m, n <= 1000",
+      "1 <= m * n <= 10^5",
+      "-10^9 <= matrix[i][j] <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "matrix = [[1,2,3],[4,5,6],[7,8,9]]",
+        "output": "[[1,4,7],[2,5,8],[3,6,9]]",
+        "explanation": null
+      },
+      {
+        "input": "matrix = [[1,2,3],[4,5,6]]",
+        "output": "[[1,4],[2,5],[3,6]]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def transpose(self, matrix: List[List[int]]) -> List[List[int]]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[][] transpose(int[][] matrix) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var transpose = function(matrix) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> transpose(vector<vector<int>>& matrix) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Create and return a matrix with every input element’s row and column positions swapped.",
+    "description": "Given an m × n matrix, return a new n × m matrix such that the value at input position (i, j) appears at output position (j, i). Here, m equals the number of rows, every row has n elements, 1 ≤ m, n ≤ 1000, 1 ≤ m × n ≤ 10^5, and each value is between −10^9 and 10^9."
+  },
+  "approaches": [
+    {
+      "id": "direct-index-swap",
+      "name": "Direct Index Swap",
+      "pattern": "Matrix Traversal",
+      "summary": "Allocate an n × m result matrix, visit every input position (i, j), and assign its value to result[j][i]. Time: Time complexity is O(mn) because every matrix element is visited once. Space: Space complexity is O(mn) for the required transposed result matrix.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Swapping row and column indices changes the result dimensions from m × n to n × m.",
+        "An input value at row i and column j belongs at row j and column i in the result.",
+        "Traverse all input positions and apply this mapping exactly once."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task explicitly exchanges row and column indices.",
+          "The output dimensions reverse the input dimensions.",
+          "Each element has one fixed destination in the new matrix."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/transpose-matrix/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

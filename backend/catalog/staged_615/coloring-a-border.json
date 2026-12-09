@@ -1,0 +1,115 @@
+{
+  "slug": "coloring-a-border",
+  "spec": {
+    "title": "Coloring A Border",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1034,
+    "descriptionSourceUrl": "https://leetcode.com/problems/coloring-a-border/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "m == grid.length",
+      "n == grid[i].length",
+      "1 <= m, n <= 50",
+      "1 <= grid[i][j], color <= 1000",
+      "0 <= row < m",
+      "0 <= col < n"
+    ],
+    "examples": [
+      {
+        "input": "grid = [[1,1],[1,2]], row = 0, col = 0, color = 3",
+        "output": "[[3,3],[3,2]]",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[1,2,2],[2,3,2]], row = 0, col = 1, color = 3",
+        "output": "[[1,3,3],[2,3,3]]",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[1,1,1],[1,1,1],[1,1,1]], row = 1, col = 1, color = 2",
+        "output": "[[2,2,2],[2,1,2],[2,2,2]]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def colorBorder(self, grid: List[List[int]], row: int, col: int, color: int) -> List[List[int]]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[][] colorBorder(int[][] grid, int row, int col, int color) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var colorBorder = function(grid, row, col, color) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> colorBorder(vector<vector<int>>& grid, int row, int col, int color) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Recolor the border cells of the equal-valued component containing the specified starting cell.",
+    "description": "Given a rectangular integer grid, valid indices row and col, and a new color, find the four-directionally connected component containing grid[row][col] whose cells all share that starting value. Recolor only cells in that component that lie on the grid boundary or have a four-directional neighbor with a different value. The grid dimensions are each between 1 and 50, and every grid value and color is between 1 and 1000."
+  },
+  "approaches": [
+    {
+      "id": "dfs-collect-border",
+      "name": "Depth-First Search with Border Collection",
+      "pattern": "Graph traversal",
+      "summary": "Traverse the starting component with DFS, record each visited cell that touches the grid boundary or a different-valued neighbor, then recolor the recorded cells after the traversal. Time: Time is O(mn) because each grid cell can be visited and its four neighbors checked once. Space: Space is O(mn) for visited cells, recorded border cells, and the recursive DFS stack in the worst case.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Treat cells of the starting value as vertices connected through their four sides.",
+        "Explore only the component reachable from the given starting cell.",
+        "A component cell belongs to the border if it touches an outer edge or a cell with another value.",
+        "Delay recoloring until exploration finishes so the original component remains easy to identify."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The target is one connected component, not every cell with the same value.",
+          "Connectivity uses only four directions.",
+          "Only boundary-like cells within the component change color."
+        ]
+      }
+    },
+    {
+      "id": "bfs-collect-border",
+      "name": "Breadth-First Search with Border Collection",
+      "pattern": "Graph traversal",
+      "summary": "Use a queue to visit the starting component level by level, collect cells satisfying the border condition, and recolor those cells after the search. Time: Time is O(mn) because every reachable component cell is processed once with four constant-time neighbor checks. Space: Space is O(mn) for the visited structure, BFS queue, and stored border cells in the worst case.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Begin a BFS from the valid starting position using its original value.",
+        "Add only equal-valued four-directional neighbors that have not been visited.",
+        "Mark a visited cell as border when it touches the grid edge or a different value.",
+        "After BFS completes, assign the new color to all marked border cells."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The grid naturally forms an unweighted graph.",
+          "Reachability from one source defines the relevant region.",
+          "Border membership can be decided while checking neighbors."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "number-of-islands",
+        "title": "Number of Islands",
+        "difficulty": "Medium",
+        "reason": "Practices a related graph reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/coloring-a-border/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "slug": "minimum-falling-path-sum-ii",
+  "spec": {
+    "title": "Minimum Falling Path Sum II",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1289,
+    "taskFacts": [
+      "Choose one value from each row of a square grid so consecutive rows use different columns; return the minimum possible sum."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-falling-path-sum-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == grid.length == grid[i].length",
+      "1 <= n <= 200",
+      "-99 <= grid[i][j] <= 99"
+    ],
+    "examples": [
+      {
+        "input": "grid = [[1,2,3],[4,5,6],[7,8,9]]",
+        "output": "13",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[7]]",
+        "output": "7",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def minFallingPathSum(self, grid: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minFallingPathSum(int[][] grid) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var minFallingPathSum = function(grid) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minFallingPathSum(vector<vector<int>>& grid) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "coin-change",
+        "title": "Coin Change",
+        "difficulty": "Medium",
+        "reason": "Practices a related dp reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-falling-path-sum-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

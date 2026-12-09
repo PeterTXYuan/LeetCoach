@@ -1,0 +1,87 @@
+{
+  "slug": "grumpy-bookstore-owner",
+  "spec": {
+    "title": "Grumpy Bookstore Owner",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1052,
+    "descriptionSourceUrl": "https://leetcode.com/problems/grumpy-bookstore-owner/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "customers.length == grumpy.length",
+      "1 <= customers.length <= 2 * 10^4",
+      "0 <= customers[i] <= 1000",
+      "grumpy[i] is 0 or 1.",
+      "1 <= minutes <= customers.length"
+    ],
+    "examples": [
+      {
+        "input": "customers = [1,0,1,2,1,1,7,5], grumpy = [0,1,0,1,0,1,0,1], minutes = 3",
+        "output": "16",
+        "explanation": null
+      },
+      {
+        "input": "customers = [1], grumpy = [0], minutes = 1",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxSatisfied(self, customers: List[int], grumpy: List[int], minutes: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxSatisfied(int[] customers, int[] grumpy, int minutes) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maxSatisfied = function(customers, grumpy, minutes) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxSatisfied(vector<int>& customers, vector<int>& grumpy, int minutes) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Maximize satisfied customers by suppressing the bookstore owner’s grumpiness during one fixed-length consecutive interval.",
+    "description": "For each minute i, customers[i] is the number of arriving customers, while grumpy[i] is 1 if those customers are dissatisfied and 0 if they are satisfied. The owner must suppress grumpiness exactly once for one consecutive block of minutes minutes long. Return the maximum possible number of satisfied customers. The arrays have equal lengths between 1 and 2 × 10^4; each customer count is between 0 and 1000, each grumpy value is 0 or 1, and minutes is between 1 and the array length."
+  },
+  "approaches": [
+    {
+      "id": "baseline-plus-sliding-window",
+      "name": "Baseline Plus Sliding Window",
+      "pattern": "Sliding Window",
+      "summary": "Count customers already satisfied outside grumpy minutes, then slide a fixed-length window to find the largest additional number that suppression can satisfy. Time: The time complexity is O(n) because each minute is processed a constant number of times. Space: The space complexity is O(1) because only running totals and the best window gain are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Customers from non-grumpy minutes are always satisfied, regardless of the chosen block.",
+        "A chosen block adds only the customers who would otherwise be dissatisfied.",
+        "Treat those recoverable customer counts as window values and find the maximum sum across all windows of length minutes.",
+        "Add the best recoverable sum to the always-satisfied total."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The action affects one consecutive block of fixed length.",
+          "Part of the answer is unchanged by every possible choice.",
+          "The remaining contribution is a maximum fixed-size subarray sum."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/grumpy-bookstore-owner/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

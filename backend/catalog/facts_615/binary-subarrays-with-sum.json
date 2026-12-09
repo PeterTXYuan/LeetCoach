@@ -1,0 +1,62 @@
+{
+  "slug": "binary-subarrays-with-sum",
+  "spec": {
+    "title": "Binary Subarrays With Sum",
+    "difficulty": "Medium",
+    "leetcodeNumber": 930,
+    "taskFacts": [
+      "Count nonempty contiguous subarrays of a binary array whose sum equals goal."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/binary-subarrays-with-sum/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 3 * 10^4",
+      "nums[i] is 0 or 1.",
+      "0 <= goal <= nums.length"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,0,1,0,1], goal = 2",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "nums = [0,0,0,0,0], goal = 0",
+        "output": "15",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def numSubarraysWithSum(self, nums: List[int], goal: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int numSubarraysWithSum(int[] nums, int goal) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var numSubarraysWithSum = function(nums, goal) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int numSubarraysWithSum(vector<int>& nums, int goal) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/binary-subarrays-with-sum/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "slug": "dice-roll-simulation",
+  "spec": {
+    "title": "Dice Roll Simulation",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1223,
+    "descriptionSourceUrl": "https://leetcode.com/problems/dice-roll-simulation/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 5000",
+      "rollMax.length == 6",
+      "1 <= rollMax[i] <= 15"
+    ],
+    "examples": [
+      {
+        "input": "n = 2, rollMax = [1,1,2,2,2,3]",
+        "output": "34",
+        "explanation": null
+      },
+      {
+        "input": "n = 2, rollMax = [1,1,1,1,1,1]",
+        "output": "30",
+        "explanation": null
+      },
+      {
+        "input": "n = 3, rollMax = [1,1,1,2,2,3]",
+        "output": "181",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def dieSimulator(self, n: int, rollMax: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int dieSimulator(int n, int[] rollMax) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var dieSimulator = function(n, rollMax) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int dieSimulator(int n, vector<int>& rollMax) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count valid length-n die-roll sequences while respecting a separate consecutive-run limit for each face.",
+    "description": "Given n and an array rollMax of length 6, count the sequences of n rolls using faces 1 through 6 such that face i never occurs more than rollMax[i] times consecutively. Return the count modulo 1,000,000,007. The constraints are 1 <= n <= 5000, rollMax.length == 6, and 1 <= rollMax[i] <= 15."
+  },
+  "approaches": [
+    {
+      "id": "rolling-run-length-dp",
+      "name": "Rolling Run-Length Dynamic Programming",
+      "pattern": "Dynamic Programming",
+      "summary": "Track counts by the final face and its current consecutive run length, then append either the same face within its limit or a different face with run length one. Time: The time complexity is O(n * 6 * R), where R = max(rollMax), because every valid face-and-run-length state is processed for each sequence length. Space: The space complexity is O(6 * R) because only the current and next sequence-length layers are retained.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The validity of the next roll depends only on the final face and how long its current run is.",
+        "Represent each partial sequence by its last face and current consecutive count.",
+        "Appending a different face resets the consecutive count to one, while repeating the face increases it only within that face's limit.",
+        "After n rolls, sum every remaining state and apply the required modulus."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The restriction concerns only consecutive equal values.",
+          "Each face has its own small run limit.",
+          "The large sequence length suggests counting states instead of generating sequences."
+        ]
+      }
+    },
+    {
+      "id": "ending-face-subtraction-dp",
+      "name": "Ending-Face Subtraction Dynamic Programming",
+      "pattern": "Dynamic Programming",
+      "summary": "Count sequences ending with each face and subtract extensions whose final block of that face would exceed its allowed length. Time: The time complexity is O(n * 6 * R), where R = max(rollMax), because each length and ending face examines at most that face's run limit. Space: The space complexity is O(n * 6) because counts for earlier lengths and ending faces are stored for the recurrence.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Begin with all valid sequences of the previous length as candidates for appending a chosen face.",
+        "The invalid candidates are exactly those that would create a terminal block longer than that face's limit.",
+        "A forbidden terminal block can be identified by the shorter valid prefix immediately before the block.",
+        "Store counts by length and ending face so those invalid candidates can be removed without enumerating sequences."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Violations are determined by the final consecutive block after an append.",
+          "The maximum allowed block length is at most 15.",
+          "Counts grouped by ending face provide enough information to exclude overlong runs."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "coin-change",
+        "title": "Coin Change",
+        "difficulty": "Medium",
+        "reason": "Practices a related dp reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/dice-roll-simulation/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

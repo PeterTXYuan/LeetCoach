@@ -1,0 +1,90 @@
+{
+  "slug": "moving-stones-until-consecutive-ii",
+  "spec": {
+    "title": "Moving Stones Until Consecutive II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1040,
+    "descriptionSourceUrl": "https://leetcode.com/problems/moving-stones-until-consecutive-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "3 <= stones.length <= 10^4",
+      "1 <= stones[i] <= 10^9",
+      "All positions are distinct."
+    ],
+    "examples": [
+      {
+        "input": "stones = [7,4,9]",
+        "output": "[1,2]",
+        "explanation": null
+      },
+      {
+        "input": "stones = [6,5,4,3,10]",
+        "output": "[2,3]",
+        "explanation": null
+      },
+      {
+        "input": "stones = [100,101,104,102,103]",
+        "output": "[0,0]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def numMovesStonesII(self, stones: List[int]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] numMovesStonesII(int[] stones) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var numMovesStonesII = function(stones) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> numMovesStonesII(vector<int>& stones) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the fewest and most legal endpoint moves needed to make all stone positions consecutive.",
+    "description": "Given 3 to 10^4 stones at distinct integer positions from 1 to 10^9, one move takes a stone currently at either endpoint and places it in an unoccupied position where it is no longer an endpoint. Return the minimum and maximum numbers of moves required for all stones to occupy consecutive positions."
+  },
+  "approaches": [
+    {
+      "id": "sort-and-sliding-window",
+      "name": "Sort, Sliding Window, and Gap Counting",
+      "pattern": "Sorting + Sliding Window",
+      "summary": "Sort the positions, compute the maximum from the unavoidable internal empty positions after choosing which original endpoint finishes last, and compute the minimum by finding the largest group that already fits inside an interval of the final length, with a two-move adjustment for the trapped-endpoint case. Time: Time complexity is O(n log n) because sorting dominates the linear sliding-window scan. Space: Space complexity is O(log n) for the sorting stack when the input array is sorted in place.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Once the positions are sorted, endpoint stones are the first and last stones.",
+        "For the maximum, compare the empty positions remaining after excluding either outer gap, since one original endpoint must effectively be preserved until the end.",
+        "For the minimum, keep the largest set of stones whose span is at most n - 1; every stone outside that interval represents a required move.",
+        "If exactly n - 1 tightly consecutive stones form the chosen set, moving the isolated endpoint directly into the only hole may leave it as an endpoint, so that configuration can require two moves instead of one."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Moves are restricted to the two endpoint stones.",
+          "The target is any block of n consecutive positions.",
+          "Minimum and maximum moves depend on different views of the empty gaps."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/moving-stones-until-consecutive-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

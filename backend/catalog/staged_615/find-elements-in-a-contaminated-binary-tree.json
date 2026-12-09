@@ -1,0 +1,112 @@
+{
+  "slug": "find-elements-in-a-contaminated-binary-tree",
+  "spec": {
+    "title": "Find Elements in a Contaminated Binary Tree",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1261,
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-elements-in-a-contaminated-binary-tree/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "TreeNode.val == -1",
+      "The tree height is at most 20.",
+      "The tree has between 1 and 10^4 nodes.",
+      "Between 1 and 10^4 find calls are made.",
+      "0 <= target <= 10^6"
+    ],
+    "examples": [
+      {
+        "input": "[\"FindElements\",\"find\",\"find\"], [[[-1,null,-1]],[1],[2]]",
+        "output": "[null,false,true]",
+        "explanation": null
+      },
+      {
+        "input": "[\"FindElements\",\"find\",\"find\",\"find\"], [[[-1,-1,-1,-1,-1]],[1],[3],[5]]",
+        "output": "[null,true,true,false]",
+        "explanation": null
+      },
+      {
+        "input": "[\"FindElements\",\"find\",\"find\",\"find\",\"find\"], [[[-1,null,-1,-1,null,-1]],[2],[3],[4],[5]]",
+        "output": "[null,true,false,false,true]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "class FindElements:\n    def __init__(self, root: Optional[TreeNode]):\n        pass\n\n    def find(self, target: int) -> bool:\n        pass",
+      "java": "class FindElements {\n    public FindElements(TreeNode root) {\n    }\n\n    public boolean find(int target) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var FindElements = function(root) {\n};\n\nFindElements.prototype.find = function(target) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass FindElements {\npublic:\n    FindElements(TreeNode* root) {\n    }\n\n    bool find(int target) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Recover the intended numbering of a contaminated binary tree and determine whether queried values exist.",
+    "description": "Construct FindElements from a contaminated binary tree whose logical root value is 0, whose left child of x has value 2x+1, and whose right child has value 2x+2; answer each find(target) query with whether target exists. The tree contains 1 to 10^4 nodes, 0 <= target <= 10^6, and at most 10^4 find calls are made."
+  },
+  "approaches": [
+    {
+      "id": "recover-with-hash-set",
+      "name": "Recover with a Hash Set",
+      "pattern": "Tree Traversal + Hash Set",
+      "summary": "Traverse the tree once, derive every node's logical value from its parent, and store the recovered values for constant-time queries. Time: Construction takes O(n) time to visit n nodes, and each find call takes O(1) expected time for a hash lookup. Space: The hash set uses O(n) space, and a recursive traversal additionally uses O(h) stack space for tree height h.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The root's logical value is known, so every reachable value can be derived from its parent.",
+        "Traverse both child links while applying the corresponding left or right formula.",
+        "Store each derived value so later queries only need membership checks."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Many queries are asked on one fixed tree.",
+          "Each node's value is uniquely determined by its path.",
+          "The node limit allows storing all recovered values."
+        ]
+      }
+    },
+    {
+      "id": "decode-target-path",
+      "name": "Decode the Target Path",
+      "pattern": "Binary Tree Path Decoding",
+      "summary": "Interpret target+1 in binary to recover the root-to-target directions, then follow that path through the existing tree. Time: Construction takes O(1) time, and each find call takes O(log(target+1)) time because it follows one direction per relevant binary digit. Space: Each query uses O(log(target+1)) auxiliary space if its path bits are stored, while an in-place bit scan can reduce this to O(1).",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "The numbering matches zero-based positions in a complete binary tree.",
+        "Adding one makes the leading binary digit represent the root.",
+        "Each remaining digit selects a left or right child, and the target exists exactly when the full path exists."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The child formulas match array-style binary-tree indices.",
+          "Only existence matters, not restoring stored node values.",
+          "A target's index uniquely encodes its root-to-node path."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "lru-cache",
+        "title": "LRU Cache",
+        "difficulty": "Medium",
+        "reason": "Practices a related design reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-elements-in-a-contaminated-binary-tree/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

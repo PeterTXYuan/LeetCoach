@@ -1,0 +1,68 @@
+{
+  "slug": "recover-a-tree-from-preorder-traversal",
+  "spec": {
+    "title": "Recover a Tree From Preorder Traversal",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1028,
+    "taskFacts": [
+      "A preorder string writes D dashes before a node at depth D followed by its positive value.",
+      "If a node has one child, that child is left; reconstruct and return the tree."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/recover-a-tree-from-preorder-traversal/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "The number of nodes is between 1 and 1000.",
+      "1 <= Node.val <= 10^9",
+      "The traversal is valid."
+    ],
+    "examples": [
+      {
+        "input": "traversal = \"1-2--3--4-5--6--7\"",
+        "output": "[1,2,5,3,4,6,7]",
+        "explanation": null
+      },
+      {
+        "input": "traversal = \"1-2--3---4-5--6---7\"",
+        "output": "[1,2,5,3,null,6,null,4,null,7]",
+        "explanation": null
+      },
+      {
+        "input": "traversal = \"1-401--349---90--88\"",
+        "output": "[1,401,null,349,88,90]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def recoverFromPreorder(self, traversal: str) -> Optional[TreeNode]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public TreeNode recoverFromPreorder(String traversal) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var recoverFromPreorder = function(traversal) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    TreeNode* recoverFromPreorder(string traversal) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "maximum-depth-of-binary-tree",
+        "title": "Maximum Depth of Binary Tree",
+        "difficulty": "Easy",
+        "reason": "Practices a related tree reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/recover-a-tree-from-preorder-traversal/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

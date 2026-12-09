@@ -1,0 +1,66 @@
+{
+  "slug": "count-servers-that-communicate",
+  "spec": {
+    "title": "Count Servers that Communicate",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1267,
+    "taskFacts": [
+      "A server is a 1 cell in a binary grid; count servers sharing a row or column with at least one other server."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-servers-that-communicate/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= grid.length, grid[0].length <= 250",
+      "grid[i][j] is 0 or 1."
+    ],
+    "examples": [
+      {
+        "input": "grid = [[1,0],[0,1]]",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[1,0],[1,1]]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[1,1,0,0],[0,0,1,0],[0,0,1,0],[0,0,0,1]]",
+        "output": "4",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def countServers(self, grid: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int countServers(int[][] grid) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var countServers = function(grid) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int countServers(vector<vector<int>>& grid) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-servers-that-communicate/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

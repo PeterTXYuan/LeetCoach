@@ -1,0 +1,104 @@
+{
+  "slug": "number-of-enclaves",
+  "spec": {
+    "title": "Number of Enclaves",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1020,
+    "descriptionSourceUrl": "https://leetcode.com/problems/number-of-enclaves/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= grid.length, grid[0].length <= 500",
+      "grid[i][j] is 0 or 1."
+    ],
+    "examples": [
+      {
+        "input": "grid = [[0,0,0,0],[1,0,1,0],[0,1,1,0],[0,0,0,0]]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[0,1,1,0],[0,0,1,0],[0,0,1,0],[0,0,0,0]]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def numEnclaves(self, grid: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int numEnclaves(int[][] grid) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var numEnclaves = function(grid) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int numEnclaves(vector<vector<int>>& grid) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count land cells that cannot reach the grid boundary through four-directional land paths.",
+    "description": "Given an m × n binary grid, where 1 represents land and 0 represents water, movement between land cells is allowed only up, down, left, or right. Return the number of land cells for which no sequence of such moves reaches any boundary cell. The grid dimensions are each between 1 and 500, inclusive."
+  },
+  "approaches": [
+    {
+      "id": "boundary-flood-fill",
+      "name": "Boundary Flood Fill",
+      "pattern": "multi-source graph traversal",
+      "summary": "Start a traversal from every boundary land cell, mark all land connected to the boundary, and count the unmarked land cells. Time: The time complexity is O(mn) because every grid cell is examined a constant number of times. Space: The space complexity is O(mn) for the visited state and traversal queue in the worst case.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Any land connected to boundary land can eventually escape.",
+        "Treat all boundary land cells as simultaneous traversal sources.",
+        "After marking every reachable land cell, count the remaining land cells."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Escape is defined by connectivity to the boundary.",
+          "Movement is limited to four neighboring cells.",
+          "Many boundary sources share the same reachability search."
+        ]
+      }
+    },
+    {
+      "id": "component-classification",
+      "name": "Connected Component Classification",
+      "pattern": "connected components",
+      "summary": "Traverse each unvisited land component, count its cells, and add that count only when the component never touches the boundary. Time: The time complexity is O(mn) because each cell belongs to at most one component traversal. Space: The space complexity is O(mn) in the worst case for visited state and the recursive DFS stack.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Four-directionally connected land cells form independent components.",
+        "A component is excluded if any of its cells lies on the boundary.",
+        "Count each component during traversal and keep its size only when it is enclosed."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The answer depends on whole connected regions, not isolated cells.",
+          "Touching one boundary cell determines the status of an entire component.",
+          "The grid naturally forms four-directional connected components."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "number-of-islands",
+        "title": "Number of Islands",
+        "difficulty": "Medium",
+        "reason": "Practices a related graph reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/number-of-enclaves/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

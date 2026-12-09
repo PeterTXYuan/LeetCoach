@@ -1,0 +1,84 @@
+{
+  "slug": "minimum-domino-rotations-for-equal-row",
+  "spec": {
+    "title": "Minimum Domino Rotations For Equal Row",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1007,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-domino-rotations-for-equal-row/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= tops.length == bottoms.length <= 2 * 10^4",
+      "1 <= tops[i], bottoms[i] <= 6"
+    ],
+    "examples": [
+      {
+        "input": "tops = [2,1,2,4,2,2], bottoms = [5,2,6,2,3,2]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "tops = [3,5,1,2,3], bottoms = [3,6,3,3,4]",
+        "output": "-1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def minDominoRotations(self, tops: List[int], bottoms: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minDominoRotations(int[] tops, int[] bottoms) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var minDominoRotations = function(tops, bottoms) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minDominoRotations(vector<int>& tops, vector<int>& bottoms) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the fewest domino rotations that make all values in either row identical, returning -1 when this cannot be done.",
+    "description": "Each domino has a top and bottom value, and rotating a domino swaps those two values. Return the minimum number of rotations needed to make every value in the top row equal or every value in the bottom row equal; return -1 if neither is possible. The two rows have the same length between 2 and 20,000, and every value is between 1 and 6."
+  },
+  "approaches": [
+    {
+      "id": "first-domino-candidates",
+      "name": "Check First Domino Candidates",
+      "pattern": "Candidate Reduction",
+      "summary": "Only the two values on the first domino can become the common value, so scan the rows for each candidate while counting the rotations needed for a uniform top row and a uniform bottom row. Time: Time complexity is O(n) because at most two candidates are checked across all n dominoes. Space: Space complexity is O(1) because only a fixed number of candidates and counters are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Any final common value must appear on both sides of every domino.",
+        "In particular, that value must be one of the two values on the first domino.",
+        "For each possible value, count separately how many rotations would make the top row uniform and how many would make the bottom row uniform.",
+        "Take the smallest valid count, or return -1 if no candidate works."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Every position offers exactly two interchangeable values.",
+          "A shared target must appear on the first domino.",
+          "The goal asks for a minimum across two possible uniform rows."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "jump-game",
+        "title": "Jump Game",
+        "difficulty": "Medium",
+        "reason": "Practices a related greedy reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-domino-rotations-for-equal-row/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

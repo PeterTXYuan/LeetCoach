@@ -1,0 +1,84 @@
+{
+  "slug": "stone-game-ii",
+  "spec": {
+    "title": "Stone Game II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1140,
+    "descriptionSourceUrl": "https://leetcode.com/problems/stone-game-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= piles.length <= 100",
+      "1 <= piles[i] <= 10^4"
+    ],
+    "examples": [
+      {
+        "input": "piles = [2,7,9,4,4]",
+        "output": "10",
+        "explanation": null
+      },
+      {
+        "input": "piles = [1,2,3,4,5,100]",
+        "output": "104",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def stoneGameII(self, piles: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int stoneGameII(int[] piles) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var stoneGameII = function(piles) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int stoneGameII(vector<int>& piles) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Maximize Alice’s stones in an optimal-play game where each move’s choice expands or preserves the next move limit.",
+    "description": "Alice and Bob alternately remove the first X piles from the remaining sequence, where 1 <= X <= 2M. Initially M = 1, and after a move M becomes max(M, X). Both players choose moves optimally. Return the maximum total number of stones Alice can collect. The input contains 1 to 100 piles, and each pile contains between 1 and 10^4 stones."
+  },
+  "approaches": [
+    {
+      "id": "suffix-sum-minimax-dp",
+      "name": "Suffix-Sum Minimax DP",
+      "pattern": "Dynamic Programming",
+      "summary": "Use a state defined by the next pile and current M, then choose the move that maximizes the current player’s stones by subtracting the opponent’s best result from the remaining suffix total. Time: Time complexity is O(n^3) because there are O(n^2) states and each state may examine O(n) legal choices. Space: Space complexity is O(n^2) for memoized states, plus O(n) recursion stack depth.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A player’s future options depend only on the next unclaimed pile and the current value of M.",
+        "For each state, the current player receives all stones still available except the maximum amount the opponent can secure afterward.",
+        "Try every legal X, update M to max(M, X), and keep the outcome that gives the current player the most stones.",
+        "Suffix sums provide the total stones remaining at any starting pile."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Two optimal players suggest minimax reasoning.",
+          "The changing move limit must be part of the state.",
+          "Only a prefix of the remaining piles can be taken."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "coin-change",
+        "title": "Coin Change",
+        "difficulty": "Medium",
+        "reason": "Practices a related dp reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/stone-game-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "slug": "height-checker",
+  "spec": {
+    "title": "Height Checker",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1051,
+    "taskFacts": [
+      "Count positions where the given student heights differ from the nondecreasing order."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/height-checker/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= heights.length <= 100",
+      "1 <= heights[i] <= 100"
+    ],
+    "examples": [
+      {
+        "input": "heights = [1,1,4,2,1,3]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "heights = [5,1,2,3,4]",
+        "output": "5",
+        "explanation": null
+      },
+      {
+        "input": "heights = [1,2,3,4,5]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def heightChecker(self, heights: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int heightChecker(int[] heights) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var heightChecker = function(heights) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int heightChecker(vector<int>& heights) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/height-checker/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

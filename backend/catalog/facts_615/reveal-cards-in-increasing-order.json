@@ -1,0 +1,62 @@
+{
+  "slug": "reveal-cards-in-increasing-order",
+  "spec": {
+    "title": "Reveal Cards In Increasing Order",
+    "difficulty": "Medium",
+    "leetcodeNumber": 950,
+    "taskFacts": [
+      "Reorder distinct deck values so repeatedly revealing the top card and moving the next top card to the bottom reveals values increasingly; return the initial order."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/reveal-cards-in-increasing-order/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= deck.length <= 1000",
+      "1 <= deck[i] <= 10^6",
+      "All values are distinct."
+    ],
+    "examples": [
+      {
+        "input": "deck = [17,13,11,2,3,5,7]",
+        "output": "[2,13,3,11,5,17,7]",
+        "explanation": null
+      },
+      {
+        "input": "deck = [1,1000]",
+        "output": "[1,1000]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def deckRevealedIncreasing(self, deck: List[int]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] deckRevealedIncreasing(int[] deck) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var deckRevealedIncreasing = function(deck) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> deckRevealedIncreasing(vector<int>& deck) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/reveal-cards-in-increasing-order/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "slug": "minimum-falling-path-sum-ii",
+  "spec": {
+    "title": "Minimum Falling Path Sum II",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1289,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-falling-path-sum-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == grid.length == grid[i].length",
+      "1 <= n <= 200",
+      "-99 <= grid[i][j] <= 99"
+    ],
+    "examples": [
+      {
+        "input": "grid = [[1,2,3],[4,5,6],[7,8,9]]",
+        "output": "13",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[7]]",
+        "output": "7",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def minFallingPathSum(self, grid: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minFallingPathSum(int[][] grid) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var minFallingPathSum = function(grid) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minFallingPathSum(vector<vector<int>>& grid) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the minimum sum formed by choosing one value per row while changing columns between consecutive rows.",
+    "description": "Given an n × n integer grid, choose exactly one value from each row. The chosen column in each row must differ from the chosen column in the previous row. Return the minimum possible sum. Here, n equals grid.length and every grid[i].length, 1 ≤ n ≤ 200, and -99 ≤ grid[i][j] ≤ 99."
+  },
+  "approaches": [
+    {
+      "id": "two-smallest-row-totals",
+      "name": "Dynamic Programming with Two Minimums",
+      "pattern": "dynamic-programming",
+      "summary": "Track the smallest and second-smallest cumulative totals for each row, allowing every cell to use the best prior total whose column is different. Time: Time complexity is O(n²) because each of the n² cells is processed once. Space: Space complexity is O(n) because only one row of cumulative totals is stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The best sum ending at a cell depends on the previous row and must exclude the same column.",
+        "Only the smallest prior total and its column are normally needed.",
+        "When that column is forbidden, the second-smallest prior total is the best valid alternative.",
+        "Update these two minimums after processing each row."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each row contributes exactly one value.",
+          "Adjacent choices have a single forbidden match.",
+          "Only the two best prior totals can matter."
+        ]
+      }
+    },
+    {
+      "id": "all-previous-columns-dp",
+      "name": "Direct Dynamic Programming",
+      "pattern": "dynamic-programming",
+      "summary": "For every cell, examine all differently positioned cells in the previous row and extend the cheapest valid cumulative total. Time: Time complexity is O(n³) because each of the n² cells checks up to n previous columns. Space: Space complexity is O(n) because only the previous and current rows of totals are needed.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Represent each state as the minimum sum ending at one column of a row.",
+        "A transition may come from any previous column except the matching one.",
+        "Take the cheapest valid predecessor and add the current value.",
+        "The answer is the smallest state in the final row."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The restriction applies only to consecutive rows.",
+          "Each state depends on choices from one earlier row.",
+          "The grid size permits a straightforward recurrence, though optimization is preferable."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "coin-change",
+        "title": "Coin Change",
+        "difficulty": "Medium",
+        "reason": "Practices a related dp reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-falling-path-sum-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

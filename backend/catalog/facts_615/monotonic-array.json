@@ -1,0 +1,66 @@
+{
+  "slug": "monotonic-array",
+  "spec": {
+    "title": "Monotonic Array",
+    "difficulty": "Easy",
+    "leetcodeNumber": 896,
+    "taskFacts": [
+      "Return whether the array is entirely nondecreasing or entirely nonincreasing; equal adjacent values are allowed."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/monotonic-array/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 10^5",
+      "-10^5 <= nums[i] <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,2,2,3]",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "nums = [6,5,4,4]",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,3,2]",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def isMonotonic(self, nums: List[int]) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean isMonotonic(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var isMonotonic = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool isMonotonic(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/monotonic-array/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

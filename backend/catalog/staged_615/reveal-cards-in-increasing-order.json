@@ -1,0 +1,107 @@
+{
+  "slug": "reveal-cards-in-increasing-order",
+  "spec": {
+    "title": "Reveal Cards In Increasing Order",
+    "difficulty": "Medium",
+    "leetcodeNumber": 950,
+    "descriptionSourceUrl": "https://leetcode.com/problems/reveal-cards-in-increasing-order/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= deck.length <= 1000",
+      "1 <= deck[i] <= 10^6",
+      "All values are distinct."
+    ],
+    "examples": [
+      {
+        "input": "deck = [17,13,11,2,3,5,7]",
+        "output": "[2,13,3,11,5,17,7]",
+        "explanation": null
+      },
+      {
+        "input": "deck = [1,1000]",
+        "output": "[1,1000]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def deckRevealedIncreasing(self, deck: List[int]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] deckRevealedIncreasing(int[] deck) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var deckRevealedIncreasing = function(deck) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> deckRevealedIncreasing(vector<int>& deck) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Arrange distinct card values so the prescribed reveal-and-rotate process exposes them in strictly increasing order.",
+    "description": "Given a deck of 1 to 1000 distinct integers, each between 1 and 10^6, return an initial ordering such that repeatedly revealing and removing the top card, then moving the next top card to the bottom when one remains, reveals every value in increasing order."
+  },
+  "approaches": [
+    {
+      "id": "sorted-values-with-index-queue",
+      "name": "Sorted Values with Index Queue",
+      "pattern": "Sorting + Simulation",
+      "summary": "Sort the values, simulate the reveal process on a queue of positions, and place each value into the position revealed next. Time: Time complexity is O(n log n) because sorting dominates the linear queue simulation. Space: Space complexity is O(n) for the position queue and result array.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The desired reveal sequence is the deck values in sorted order.",
+        "The reveal-and-rotate operations determine which original position is exposed at each step.",
+        "Simulate those operations using positions instead of cards.",
+        "Assign the sorted values to positions in their simulated reveal order."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The required output is an initial arrangement, while the process describes its future order.",
+          "The card values are distinct, so their increasing reveal order is fixed.",
+          "The same queue operation repeats until no cards remain."
+        ]
+      }
+    },
+    {
+      "id": "reverse-process-with-deque",
+      "name": "Reverse Process with Deque",
+      "pattern": "Reverse Simulation",
+      "summary": "Process values from largest to smallest, undoing each forward rotation before placing the preceding revealed card at the front of a deque. Time: Time complexity is O(n log n) because sorting costs O(n log n) and deque operations take O(n) total. Space: Space complexity is O(n) for the deque and sorted values.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "The increasing reveal order is known after sorting the values.",
+        "Starting from the final revealed card makes the process reversible.",
+        "Before restoring an earlier card, undo the forward move by shifting the deque's last card to its front.",
+        "Place the next smaller value at the front to reconstruct the initial deck."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The target sequence is known, but the starting state must be recovered.",
+          "Each forward operation has a simple inverse when processed backward.",
+          "Efficient access to both ends suggests a deque."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/reveal-cards-in-increasing-order/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "slug": "alphabet-board-path",
+  "spec": {
+    "title": "Alphabet Board Path",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1138,
+    "descriptionSourceUrl": "https://leetcode.com/problems/alphabet-board-path/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= target.length <= 100",
+      "target contains lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "target = \"leet\"",
+        "output": "\"DDR!UURRR!!DDD!\"",
+        "explanation": null
+      },
+      {
+        "input": "target = \"code\"",
+        "output": "\"RR!DDRR!UUL!R!\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def alphabetBoardPath(self, target: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String alphabetBoardPath(String target) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var alphabetBoardPath = function(target) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string alphabetBoardPath(string target) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Construct any valid board-move sequence from 'a' that selects each character of the target in order.",
+    "description": "Start at 'a' on the five-column alphabet board. For every lowercase English letter in target, append U, D, L, and R moves that reach it without leaving the board, then append ! to select it. Return any valid sequence that spells the entire target, where 1 <= target.length <= 100."
+  },
+  "approaches": [
+    {
+      "id": "coordinate-navigation",
+      "name": "Coordinate Navigation",
+      "pattern": "Coordinate Simulation",
+      "summary": "For each target letter, derive its row and column, move upward first, then left or right, and finally downward before appending !; this ordering safely handles the board's final partial row. Time: Time complexity is O(n) because each of the n target characters requires only a bounded number of board moves. Space: Auxiliary space is O(1), while the returned path uses O(n) space.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Represent each letter by its row and column on the five-column board.",
+        "Compare the current coordinates with the next letter's coordinates.",
+        "Move upward before moving sideways, then move downward and append !.",
+        "Update the current position and repeat for every target character."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The board has a fixed coordinate layout.",
+          "The answer may be any valid path.",
+          "The final alphabet row is shorter than the others."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Practices a related string reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/alphabet-board-path/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

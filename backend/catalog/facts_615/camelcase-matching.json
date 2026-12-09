@@ -1,0 +1,67 @@
+{
+  "slug": "camelcase-matching",
+  "spec": {
+    "title": "Camelcase Matching",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1023,
+    "taskFacts": [
+      "For each query, report whether inserting only lowercase letters into pattern can form that query; uppercase letters must match in order and cannot be inserted."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/camelcase-matching/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= pattern.length, queries.length <= 100",
+      "1 <= queries[i].length <= 100",
+      "Queries and pattern contain English letters."
+    ],
+    "examples": [
+      {
+        "input": "queries = [\"FooBar\",\"FooBarTest\",\"FootBall\",\"FrameBuffer\",\"ForceFeedBack\"], pattern = \"FB\"",
+        "output": "[true,false,true,true,false]",
+        "explanation": null
+      },
+      {
+        "input": "queries = [\"FooBar\",\"FooBarTest\",\"FootBall\",\"FrameBuffer\",\"ForceFeedBack\"], pattern = \"FoBa\"",
+        "output": "[true,false,true,false,false]",
+        "explanation": null
+      },
+      {
+        "input": "queries = [\"FooBar\",\"FooBarTest\",\"FootBall\",\"FrameBuffer\",\"ForceFeedBack\"], pattern = \"FoBaT\"",
+        "output": "[false,true,false,false,false]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def camelMatch(self, queries: List[str], pattern: str) -> List[bool]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<Boolean> camelMatch(String[] queries, String pattern) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var camelMatch = function(queries, pattern) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<bool> camelMatch(vector<string>& queries, string pattern) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Practices a related string reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/camelcase-matching/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

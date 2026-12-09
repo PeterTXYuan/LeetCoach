@@ -1,0 +1,66 @@
+{
+  "slug": "previous-permutation-with-one-swap",
+  "spec": {
+    "title": "Previous Permutation With One Swap",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1053,
+    "taskFacts": [
+      "Return the lexicographically greatest permutation strictly smaller than arr obtainable with exactly one swap; if impossible, return arr."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/previous-permutation-with-one-swap/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= arr.length <= 10^4",
+      "1 <= arr[i] <= 10^4"
+    ],
+    "examples": [
+      {
+        "input": "arr = [3,2,1]",
+        "output": "[3,1,2]",
+        "explanation": null
+      },
+      {
+        "input": "arr = [1,1,5]",
+        "output": "[1,1,5]",
+        "explanation": null
+      },
+      {
+        "input": "arr = [1,9,4,6,7]",
+        "output": "[1,7,4,6,9]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def prevPermOpt1(self, arr: List[int]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] prevPermOpt1(int[] arr) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var prevPermOpt1 = function(arr) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> prevPermOpt1(vector<int>& arr) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "jump-game",
+        "title": "Jump Game",
+        "difficulty": "Medium",
+        "reason": "Practices a related greedy reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/previous-permutation-with-one-swap/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

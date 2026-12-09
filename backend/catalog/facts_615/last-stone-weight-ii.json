@@ -1,0 +1,61 @@
+{
+  "slug": "last-stone-weight-ii",
+  "spec": {
+    "title": "Last Stone Weight II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1049,
+    "taskFacts": [
+      "Repeatedly smash any two stones, deleting equal weights or replacing them by their absolute difference; return the smallest possible final weight, with zero meaning no stones remain."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/last-stone-weight-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= stones.length <= 30",
+      "1 <= stones[i] <= 100"
+    ],
+    "examples": [
+      {
+        "input": "stones = [2,7,4,1,8,1]",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "stones = [31,26,33,21,40]",
+        "output": "5",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def lastStoneWeightII(self, stones: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int lastStoneWeightII(int[] stones) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var lastStoneWeightII = function(stones) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int lastStoneWeightII(vector<int>& stones) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "coin-change",
+        "title": "Coin Change",
+        "difficulty": "Medium",
+        "reason": "Practices a related dp reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/last-stone-weight-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

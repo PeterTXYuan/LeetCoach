@@ -1,0 +1,87 @@
+{
+  "slug": "smallest-sufficient-team",
+  "spec": {
+    "title": "Smallest Sufficient Team",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1125,
+    "descriptionSourceUrl": "https://leetcode.com/problems/smallest-sufficient-team/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= req_skills.length <= 16",
+      "1 <= req_skills[i].length <= 16",
+      "1 <= people.length <= 60",
+      "0 <= people[i].length <= 16",
+      "Skill names are lowercase English letters and unique in req_skills; every listed person skill is required."
+    ],
+    "examples": [
+      {
+        "input": "req_skills = [\"java\",\"nodejs\",\"reactjs\"], people = [[\"java\"],[\"nodejs\"],[\"nodejs\",\"reactjs\"]]",
+        "output": "[0,2]",
+        "explanation": null
+      },
+      {
+        "input": "req_skills = [\"algorithms\",\"math\",\"java\",\"reactjs\",\"csharp\",\"aws\"], people = [[\"algorithms\",\"math\",\"java\"],[\"algorithms\",\"math\",\"reactjs\"],[\"java\",\"csharp\",\"aws\"],[\"reactjs\",\"csharp\"],[\"csharp\",\"math\"],[\"aws\",\"java\"]]",
+        "output": "[1,2]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def smallestSufficientTeam(self, req_skills: List[str], people: List[List[str]]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] smallestSufficientTeam(String[] req_skills, List<List<String>> people) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var smallestSufficientTeam = function(req_skills, people) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> smallestSufficientTeam(vector<string>& req_skills, vector<vector<string>>& people) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find any minimum-size set of people whose combined skills cover every required skill.",
+    "description": "There are 1 to 16 unique required skills, each a lowercase English string of length 1 to 16. There are 1 to 60 people, and each person lists 0 to 16 required skills. Return the indices of a smallest team whose combined skills cover all required skills; any minimum-size team is accepted, and a valid answer is guaranteed."
+  },
+  "approaches": [
+    {
+      "id": "skill-mask-dynamic-programming",
+      "name": "Skill-Mask Dynamic Programming",
+      "pattern": "Subset DP",
+      "summary": "Encode each person’s skills as a bitmask, then process people while storing the smallest team found for every covered-skill mask; the state for the full mask gives the answer. Time: The time complexity is O(n · 2^m), because each of n people can update every subset of the m required skills. Space: The space complexity is O(2^m), because one best team representation is stored for each skill mask.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Represent the required skills as bit positions so combined coverage becomes a bitwise OR.",
+        "Let each state describe a set of required skills already covered and remember its smallest known team.",
+        "For each person, combine their skill mask with previously reachable states and keep only smaller teams.",
+        "Read the team stored for the mask containing all required skills and return its indices."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The number of required skills is at most 16, making all skill subsets manageable.",
+          "The objective is minimum cardinality while covering an entire small universe.",
+          "Each person contributes a subset that can be merged with existing coverage."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "coin-change",
+        "title": "Coin Change",
+        "difficulty": "Medium",
+        "reason": "Practices a related dp reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/smallest-sufficient-team/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

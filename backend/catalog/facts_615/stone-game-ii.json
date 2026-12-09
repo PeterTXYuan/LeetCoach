@@ -1,0 +1,62 @@
+{
+  "slug": "stone-game-ii",
+  "spec": {
+    "title": "Stone Game II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1140,
+    "taskFacts": [
+      "Players alternately take the first X remaining piles, where 1 <= X <= 2M, starting with M = 1 and updating M to max(M,X).",
+      "Both play optimally; return the maximum stones Alice can collect."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/stone-game-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= piles.length <= 100",
+      "1 <= piles[i] <= 10^4"
+    ],
+    "examples": [
+      {
+        "input": "piles = [2,7,9,4,4]",
+        "output": "10",
+        "explanation": null
+      },
+      {
+        "input": "piles = [1,2,3,4,5,100]",
+        "output": "104",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def stoneGameII(self, piles: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int stoneGameII(int[] piles) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var stoneGameII = function(piles) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int stoneGameII(vector<int>& piles) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "coin-change",
+        "title": "Coin Change",
+        "difficulty": "Medium",
+        "reason": "Practices a related dp reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/stone-game-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

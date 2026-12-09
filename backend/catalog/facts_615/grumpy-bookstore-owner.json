@@ -1,0 +1,65 @@
+{
+  "slug": "grumpy-bookstore-owner",
+  "spec": {
+    "title": "Grumpy Bookstore Owner",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1052,
+    "taskFacts": [
+      "customers[i] is the number arriving in minute i and grumpy[i] tells whether they are dissatisfied.",
+      "The owner may suppress grumpiness for one consecutive block of minutes exactly once; maximize satisfied customers."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/grumpy-bookstore-owner/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "customers.length == grumpy.length",
+      "1 <= customers.length <= 2 * 10^4",
+      "0 <= customers[i] <= 1000",
+      "grumpy[i] is 0 or 1.",
+      "1 <= minutes <= customers.length"
+    ],
+    "examples": [
+      {
+        "input": "customers = [1,0,1,2,1,1,7,5], grumpy = [0,1,0,1,0,1,0,1], minutes = 3",
+        "output": "16",
+        "explanation": null
+      },
+      {
+        "input": "customers = [1], grumpy = [0], minutes = 1",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxSatisfied(self, customers: List[int], grumpy: List[int], minutes: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxSatisfied(int[] customers, int[] grumpy, int minutes) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maxSatisfied = function(customers, grumpy, minutes) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxSatisfied(vector<int>& customers, vector<int>& grumpy, int minutes) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/grumpy-bookstore-owner/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

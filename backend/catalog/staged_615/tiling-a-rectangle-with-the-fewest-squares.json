@@ -1,0 +1,88 @@
+{
+  "slug": "tiling-a-rectangle-with-the-fewest-squares",
+  "spec": {
+    "title": "Tiling a Rectangle with the Fewest Squares",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1240,
+    "descriptionSourceUrl": "https://leetcode.com/problems/tiling-a-rectangle-with-the-fewest-squares/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n, m <= 13"
+    ],
+    "examples": [
+      {
+        "input": "n = 2, m = 3",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "n = 5, m = 8",
+        "output": "5",
+        "explanation": null
+      },
+      {
+        "input": "n = 11, m = 13",
+        "output": "6",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def tilingRectangle(self, n: int, m: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int tilingRectangle(int n, int m) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var tilingRectangle = function(n, m) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int tilingRectangle(int n, int m) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the fewest integer-sided squares needed to cover the rectangle exactly.",
+    "description": "Given integers n and m, tile the entire n by m rectangle with axis-aligned squares whose side lengths are integers, without gaps or overlaps, and return the minimum number of squares; 1 <= n, m <= 13."
+  },
+  "approaches": [
+    {
+      "id": "memoized-skyline-search",
+      "name": "Memoized Skyline Search",
+      "pattern": "Backtracking with State Compression",
+      "summary": "Represent the partially tiled rectangle by column heights, repeatedly place a square at the leftmost lowest position, and use memoization plus pruning to minimize the number of placements. Time: The worst-case time is O(h * w * (h + 1)^w), where h = min(n, m) and w = max(n, m), because there are at most (h + 1)^w height profiles and each may try up to h square sizes while inspecting the skyline. Space: The space is O(w * (h + 1)^w + nm), caused by storing width-w skyline states and an O(nm) recursion stack in the worst case.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Rotate the rectangle conceptually so its smaller dimension is the maximum column height.",
+        "A partially filled rectangle can be described by how high the tiling reaches in every column.",
+        "The leftmost lowest column identifies the next uncovered region that must be filled.",
+        "Try every square that fits there, and reuse results for skyline profiles already explored."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Both dimensions are at most 13, suggesting exponential state compression.",
+          "The goal asks for a minimum over many geometric choices.",
+          "Axis alignment and integer side lengths allow discrete column-height states."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "number-of-islands",
+        "title": "Number of Islands",
+        "difficulty": "Medium",
+        "reason": "Practices a related graph reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/tiling-a-rectangle-with-the-fewest-squares/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

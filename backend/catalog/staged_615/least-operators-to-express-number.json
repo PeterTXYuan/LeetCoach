@@ -1,0 +1,88 @@
+{
+  "slug": "least-operators-to-express-number",
+  "spec": {
+    "title": "Least Operators to Express Number",
+    "difficulty": "Hard",
+    "leetcodeNumber": 964,
+    "descriptionSourceUrl": "https://leetcode.com/problems/least-operators-to-express-number/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= x <= 100",
+      "1 <= target <= 2 * 10^8"
+    ],
+    "examples": [
+      {
+        "input": "x = 3, target = 19",
+        "output": "5",
+        "explanation": null
+      },
+      {
+        "input": "x = 5, target = 501",
+        "output": "8",
+        "explanation": null
+      },
+      {
+        "input": "x = 100, target = 100000000",
+        "output": "3",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def leastOpsExpressTarget(self, x: int, target: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int leastOpsExpressTarget(int x, int target) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var leastOpsExpressTarget = function(x, target) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int leastOpsExpressTarget(int x, int target) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the minimum number of allowed binary operators needed to express the target using only copies of x.",
+    "description": "Build an expression equal to target using only x and the binary operators +, -, *, and / under normal operator precedence. Parentheses, unary negation, concatenation of x values, and division by zero are forbidden. Return the minimum number of operators."
+  },
+  "approaches": [
+    {
+      "id": "base-x-carry-dp",
+      "name": "Base-x Carry Dynamic Programming",
+      "pattern": "Digit DP",
+      "summary": "Process target's base-x digits while tracking the minimum cost when the current place is formed directly or rounded up with a carry, accounting for the operator cost of each power of x. Time: Time complexity is O(log_x target) because each base-x digit is processed once. Space: Space complexity is O(1) because only the two costs for the current digit position are retained.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A power x^k can be formed from copies of x, and its operator cost depends only on k.",
+        "At each base-x digit, either use that many positive copies of the current power or subtract copies after carrying into the next digit.",
+        "Keep the cheaper costs for both carry states and combine them after the highest digit."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Only one repeated numeric value may appear in the expression.",
+          "Multiplication naturally creates powers of x.",
+          "Subtraction makes rounding a base-x digit upward potentially cheaper."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "coin-change",
+        "title": "Coin Change",
+        "difficulty": "Medium",
+        "reason": "Practices a related dp reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/least-operators-to-express-number/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

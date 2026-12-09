@@ -1,0 +1,106 @@
+{
+  "slug": "increasing-order-search-tree",
+  "spec": {
+    "title": "Increasing Order Search Tree",
+    "difficulty": "Easy",
+    "leetcodeNumber": 897,
+    "descriptionSourceUrl": "https://leetcode.com/problems/increasing-order-search-tree/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "The tree has between 1 and 100 nodes.",
+      "0 <= Node.val <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "root = [5,3,6,2,4,null,8,1,null,null,null,7,9]",
+        "output": "[1,null,2,null,3,null,4,null,5,null,6,null,7,null,8,null,9]",
+        "explanation": null
+      },
+      {
+        "input": "root = [5,1,7]",
+        "output": "[1,null,5,null,7]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def increasingBST(self, root: Optional[TreeNode]) -> Optional[TreeNode]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public TreeNode increasingBST(TreeNode root) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var increasingBST = function(root) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    TreeNode* increasingBST(TreeNode* root) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Rearrange the binary search tree into an increasing right-only chain and return its smallest node as the new root.",
+    "description": "Given a binary search tree with 1 to 100 nodes and node values from 0 to 1000, rearrange its existing nodes so their inorder values appear in increasing order. Every node in the resulting tree must have no left child, and each next value must be connected through the right child. Return the root of the rearranged tree."
+  },
+  "approaches": [
+    {
+      "id": "inorder-relink",
+      "name": "Inorder Relinking",
+      "pattern": "Inorder Traversal",
+      "summary": "Traverse the tree inorder and append each visited node to the right of the previously visited node while clearing its left child. Time: The time complexity is O(n) because every node is visited once. Space: The space complexity is O(h) for the recursive traversal stack, where h is the tree height.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "An inorder traversal of a binary search tree visits values in increasing order.",
+        "Keep a pointer to the last node added to the new chain.",
+        "For each visited node, remove its left link and connect it as the previous node's right child.",
+        "Return the first visited node as the new root."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The input is a binary search tree.",
+          "The required order matches inorder traversal.",
+          "The output must contain only right-child links."
+        ]
+      }
+    },
+    {
+      "id": "inorder-collect-and-rebuild",
+      "name": "Collect and Rebuild",
+      "pattern": "Traversal and Reconstruction",
+      "summary": "Collect the nodes in inorder sequence, then relink consecutive nodes into a right-only chain and clear all left links. Time: The time complexity is O(n) because collecting and relinking each node takes constant work per node. Space: The space complexity is O(n) for the collected node list, plus O(h) for the recursive traversal stack.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Collecting nodes with inorder traversal produces increasing values.",
+        "Store the visited nodes so their links can be rebuilt afterward.",
+        "Clear every left child and point each node's right child to the following node.",
+        "Use the first collected node as the returned root."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The desired sequence is the BST's sorted traversal order.",
+          "The same nodes can be rearranged after their order is known.",
+          "A linear auxiliary collection makes relinking straightforward."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "maximum-depth-of-binary-tree",
+        "title": "Maximum Depth of Binary Tree",
+        "difficulty": "Easy",
+        "reason": "Practices a related tree reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/increasing-order-search-tree/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "slug": "univalued-binary-tree",
+  "spec": {
+    "title": "Univalued Binary Tree",
+    "difficulty": "Easy",
+    "leetcodeNumber": 965,
+    "descriptionSourceUrl": "https://leetcode.com/problems/univalued-binary-tree/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "The tree has between 1 and 100 nodes.",
+      "0 <= Node.val < 100"
+    ],
+    "examples": [
+      {
+        "input": "root = [1,1,1,1,1,null,1]",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "root = [2,2,2,5,2]",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def isUnivalTree(self, root: Optional[TreeNode]) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean isUnivalTree(TreeNode root) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var isUnivalTree = function(root) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool isUnivalTree(TreeNode* root) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether all nodes in a nonempty binary tree share one value.",
+    "description": "Given a nonempty binary tree containing between 1 and 100 nodes, return whether every node has the same value. Each node value satisfies 0 <= Node.val < 100."
+  },
+  "approaches": [
+    {
+      "id": "depth-first-comparison",
+      "name": "Depth-First Comparison",
+      "pattern": "Tree Traversal",
+      "summary": "Use the root value as the target, traverse the tree, and return false upon finding any different value. Time: The time complexity is O(n) because each of the n nodes is examined at most once. Space: The space complexity is O(h) for the recursion stack, where h is the tree height.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Because the tree is nonempty, the root provides the value every node must match.",
+        "Visit each node and compare its value with the root value.",
+        "A single mismatch proves the tree is not univalued; otherwise, all visited nodes agree."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The condition applies to every node in a tree.",
+          "Any one mismatching value determines the answer.",
+          "The root gives a natural reference value."
+        ]
+      }
+    },
+    {
+      "id": "breadth-first-comparison",
+      "name": "Breadth-First Comparison",
+      "pattern": "Tree Traversal",
+      "summary": "Scan the tree level by level with a queue, comparing each encountered node with the root value. Time: The time complexity is O(n) because every node is removed from the queue and checked once. Space: The space complexity is O(w) because the queue can hold up to w nodes from the tree's widest level.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Take the root value as the required value for the whole tree.",
+        "Process nodes level by level while checking their values.",
+        "Stop on a mismatch, or return true after the queue becomes empty."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Every tree node must satisfy the same equality condition.",
+          "The answer can be rejected as soon as one mismatch appears.",
+          "A level-order scan naturally covers the entire tree."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "maximum-depth-of-binary-tree",
+        "title": "Maximum Depth of Binary Tree",
+        "difficulty": "Easy",
+        "reason": "Practices a related tree reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/univalued-binary-tree/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

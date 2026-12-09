@@ -1,0 +1,107 @@
+{
+  "slug": "as-far-from-land-as-possible",
+  "spec": {
+    "title": "As Far from Land as Possible",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1162,
+    "descriptionSourceUrl": "https://leetcode.com/problems/as-far-from-land-as-possible/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == grid.length == grid[i].length",
+      "1 <= n <= 100",
+      "grid[i][j] is 0 or 1."
+    ],
+    "examples": [
+      {
+        "input": "grid = [[1,0,1],[0,0,0],[1,0,1]]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[1,0,0],[0,0,0],[0,0,0]]",
+        "output": "4",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxDistance(self, grid: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxDistance(int[][] grid) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maxDistance = function(grid) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxDistance(vector<vector<int>>& grid) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the water cell whose nearest land cell is as far away as possible, returning -1 if either cell type is absent.",
+    "description": "Given an n by n binary grid where 1 represents land and 0 represents water, choose a water cell that maximizes its Manhattan distance to the nearest land cell and return that distance. Return -1 when every cell is land or every cell is water. The grid is square, 1 <= n <= 100, and every entry is either 0 or 1."
+  },
+  "approaches": [
+    {
+      "id": "multi-source-bfs",
+      "name": "Multi-Source Breadth-First Search",
+      "pattern": "Multi-source BFS",
+      "summary": "Start a breadth-first search from every land cell simultaneously, expand through the grid in distance layers, and use the final water layer's distance as the answer. Time: Time complexity is O(n^2) because each grid cell is processed at most once. Space: Space complexity is O(n^2) for the queue and visited or distance state.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The distance needed for each water cell is its minimum distance from any land cell.",
+        "Treating all land cells as simultaneous starting points finds those minimum distances together.",
+        "Each breadth-first layer increases the Manhattan distance by one.",
+        "If land or water is missing, no valid land-water distance exists."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The answer depends on the nearest of many possible sources.",
+          "Movement on a grid has equal cost in four directions.",
+          "The task asks for the largest among all nearest-source distances."
+        ]
+      }
+    },
+    {
+      "id": "two-pass-dynamic-programming",
+      "name": "Two-Pass Dynamic Programming",
+      "pattern": "Grid distance transform",
+      "summary": "Initialize land cells with distance zero and water cells with a large value, then sweep forward and backward so each cell incorporates the best distance propagated from all four directions. Time: Time complexity is O(n^2) because two constant-work passes cover the entire grid. Space: Space complexity is O(n^2) for the distance table, or O(1) auxiliary space if the grid may store distances.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Represent each land cell as a zero-distance source and each water cell as initially unreachable.",
+        "A forward sweep accounts for paths arriving from above or the left.",
+        "A backward sweep adds paths arriving from below or the right.",
+        "The greatest finite water distance is the result, unless one cell type is absent."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Distances use Manhattan geometry on a rectangular grid.",
+          "Each cell's distance can be derived from neighboring distances.",
+          "Opposite-direction sweeps cover all four neighbor directions."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "number-of-islands",
+        "title": "Number of Islands",
+        "difficulty": "Medium",
+        "reason": "Practices a related graph reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/as-far-from-land-as-possible/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

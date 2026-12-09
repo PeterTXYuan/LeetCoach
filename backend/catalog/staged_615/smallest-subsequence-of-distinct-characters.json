@@ -1,0 +1,84 @@
+{
+  "slug": "smallest-subsequence-of-distinct-characters",
+  "spec": {
+    "title": "Smallest Subsequence of Distinct Characters",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1081,
+    "descriptionSourceUrl": "https://leetcode.com/problems/smallest-subsequence-of-distinct-characters/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 1000",
+      "s contains lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "s = \"bcabc\"",
+        "output": "\"abc\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"cbacdcbc\"",
+        "output": "\"acdb\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def smallestSubsequence(self, s: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String smallestSubsequence(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var smallestSubsequence = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string smallestSubsequence(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the smallest lexicographic ordering that uses every distinct character of the string exactly once while preserving subsequence order.",
+    "description": "Given a lowercase English string s with 1 <= s.length <= 1000, return the lexicographically smallest subsequence that contains each distinct character appearing in s exactly once."
+  },
+  "approaches": [
+    {
+      "id": "greedy-monotonic-stack",
+      "name": "Greedy Monotonic Stack",
+      "pattern": "Monotonic Stack",
+      "summary": "Build the answer greedily with a monotonic stack, replacing larger chosen characters only when they can still be recovered later. Time: The time complexity is O(n) because each character is pushed and removed at most once. Space: The space complexity is O(k), where k is the number of distinct characters, for the stack and character-tracking data.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Each distinct character must appear once, so repeated occurrences provide choices about which position to keep.",
+        "A smaller character should move earlier when doing so does not permanently lose a required character.",
+        "A previously chosen character can be discarded only if another occurrence remains later.",
+        "Tracking chosen characters prevents duplicates in the final subsequence."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The answer must be a subsequence with unique characters.",
+          "Lexicographic minimization suggests greedy decisions.",
+          "Later duplicate occurrences make earlier choices reversible."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "jump-game",
+        "title": "Jump Game",
+        "difficulty": "Medium",
+        "reason": "Practices a related greedy reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/smallest-subsequence-of-distinct-characters/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

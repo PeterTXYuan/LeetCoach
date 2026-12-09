@@ -1,0 +1,111 @@
+{
+  "slug": "uncrossed-lines",
+  "spec": {
+    "title": "Uncrossed Lines",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1035,
+    "descriptionSourceUrl": "https://leetcode.com/problems/uncrossed-lines/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums1.length, nums2.length <= 500",
+      "1 <= nums1[i], nums2[i] <= 2000"
+    ],
+    "examples": [
+      {
+        "input": "nums1 = [1,4,2], nums2 = [1,2,4]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "nums1 = [2,5,1,2,5], nums2 = [10,5,2,1,5,2]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "nums1 = [1,3,7,1,7,5], nums2 = [1,9,2,5,1]",
+        "output": "2",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxUncrossedLines(self, nums1: List[int], nums2: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxUncrossedLines(int[] nums1, int[] nums2) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maxUncrossedLines = function(nums1, nums2) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxUncrossedLines(vector<int>& nums1, vector<int>& nums2) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the largest set of equal-value index pairs between two arrays such that no pairs cross and no index is reused.",
+    "description": "Given two arrays, connect indices containing equal values. Choose the maximum number of connections while using each index at most once and ensuring that the chosen lines do not cross."
+  },
+  "approaches": [
+    {
+      "id": "longest-common-subsequence",
+      "name": "Longest Common Subsequence",
+      "pattern": "Dynamic Programming",
+      "summary": "Treat each valid line as a matched element in a common subsequence, then use a two-dimensional table to maximize the number of order-preserving matches. Time: Time complexity is O(mn) because every pair of positions in the two arrays is considered once. Space: Space complexity is O(mn) because the table stores one result for every pair of prefix lengths.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Noncrossing lines must preserve the relative order of their endpoints in both arrays.",
+        "Therefore, any valid set of lines corresponds to a common subsequence of equal values.",
+        "For each pair of prefixes, either match equal final values or exclude one final value.",
+        "The result for both complete arrays is the maximum number of valid lines."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Matches must preserve order because lines cannot cross.",
+          "Each index can participate in at most one match.",
+          "The goal is a maximum set of ordered equal-value matches."
+        ]
+      }
+    },
+    {
+      "id": "space-optimized-lcs",
+      "name": "Space-Optimized Longest Common Subsequence",
+      "pattern": "Dynamic Programming",
+      "summary": "Compute the same prefix recurrence one row at a time, retaining only the previous row and the current row. Time: Time complexity is O(mn) because all pairs of array positions are still evaluated. Space: Space complexity is O(min(m,n)) because only two rows for the shorter array dimension are retained.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Use the order-preserving matching interpretation of noncrossing lines.",
+        "Notice that each table state depends only on the preceding row and the current row's previous entry.",
+        "Place the shorter array along the stored dimension to reduce memory.",
+        "After processing every position, the final row contains the maximum line count."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The standard recurrence uses only nearby states from the current and previous rows.",
+          "Only the final optimal count is required, not the chosen lines.",
+          "Both array lengths can reach 500, making reduced auxiliary storage useful."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "coin-change",
+        "title": "Coin Change",
+        "difficulty": "Medium",
+        "reason": "Practices a related dp reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/uncrossed-lines/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "slug": "subarray-sums-divisible-by-k",
+  "spec": {
+    "title": "Subarray Sums Divisible by K",
+    "difficulty": "Medium",
+    "leetcodeNumber": 974,
+    "descriptionSourceUrl": "https://leetcode.com/problems/subarray-sums-divisible-by-k/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 3 * 10^4",
+      "-10^4 <= nums[i] <= 10^4",
+      "2 <= k <= 10^4"
+    ],
+    "examples": [
+      {
+        "input": "nums = [4,5,0,-2,-3,1], k = 5",
+        "output": "7",
+        "explanation": null
+      },
+      {
+        "input": "nums = [5], k = 9",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def subarraysDivByK(self, nums: List[int], k: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int subarraysDivByK(int[] nums, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var subarraysDivByK = function(nums, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int subarraysDivByK(vector<int>& nums, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count the nonempty contiguous subarrays whose sums are multiples of k.",
+    "description": "Given an integer array nums and an integer k, return the number of nonempty contiguous subarrays with a sum divisible by k. The input satisfies 1 <= nums.length <= 3 * 10^4, -10^4 <= nums[i] <= 10^4, and 2 <= k <= 10^4."
+  },
+  "approaches": [
+    {
+      "id": "prefix-remainder-frequency",
+      "name": "Prefix Remainder Frequency",
+      "pattern": "prefix-sum",
+      "summary": "Track each prefix sum modulo k and count earlier prefixes with the same remainder, because their difference forms a divisible subarray; normalize remainders to handle negative values. Time: Time complexity is O(n) because each array element requires one expected-constant-time frequency lookup and update. Space: Space complexity is O(k) because there are at most k distinct normalized remainders to store.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A contiguous subarray sum can be written as the difference between two prefix sums.",
+        "That difference is divisible by k when both prefix sums have the same remainder modulo k.",
+        "Count how many times each normalized remainder has appeared, starting with remainder 0 for the empty prefix.",
+        "For each new prefix, add its previous remainder frequency to the answer before recording it."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks about sums of many contiguous subarrays.",
+          "Only divisibility matters, so full prefix sums can be reduced modulo k.",
+          "Negative elements make normalized modulo values important."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/subarray-sums-divisible-by-k/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

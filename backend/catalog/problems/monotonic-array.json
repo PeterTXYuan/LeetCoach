@@ -1,0 +1,111 @@
+{
+  "slug": "monotonic-array",
+  "spec": {
+    "title": "Monotonic Array",
+    "difficulty": "Easy",
+    "leetcodeNumber": 896,
+    "descriptionSourceUrl": "https://leetcode.com/problems/monotonic-array/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 10^5",
+      "-10^5 <= nums[i] <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,2,2,3]",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "nums = [6,5,4,4]",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,3,2]",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def isMonotonic(self, nums: List[int]) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean isMonotonic(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var isMonotonic = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool isMonotonic(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether all adjacent changes in the array consistently go in one direction, allowing equal values.",
+    "description": "Given an integer array `nums`, return `true` if it is entirely nondecreasing or entirely nonincreasing, and return `false` otherwise. Equal adjacent values are allowed."
+  },
+  "approaches": [
+    {
+      "id": "track-directions",
+      "name": "Track Observed Directions",
+      "pattern": "Linear Scan",
+      "summary": "Scan adjacent pairs once, recording whether any increase and any decrease have appeared; the array is monotonic unless both occur. Time: The time complexity is O(n) because each adjacent pair is examined once. Space: The space complexity is O(1) because only two direction flags are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Compare each value with the one before it.",
+        "Record whether an increasing pair or a decreasing pair has appeared.",
+        "Equal pairs do not affect either direction.",
+        "If both directions appear, the array is not monotonic."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The condition depends only on neighboring values.",
+          "Equal adjacent values are explicitly permitted.",
+          "A violation occurs when both increase and decrease are present."
+        ]
+      }
+    },
+    {
+      "id": "choose-first-direction",
+      "name": "Choose the First Direction",
+      "pattern": "Linear Scan",
+      "summary": "Skip initial equal pairs, use the first unequal pair to choose the required direction, and reject any later pair that contradicts it. Time: The time complexity is O(n) because the array is scanned at most once. Space: The space complexity is O(1) because only an index and the chosen direction are maintained.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Ignore leading equal values because they reveal no direction.",
+        "If every value is equal, the array is monotonic.",
+        "Use the first unequal pair to determine the expected ordering.",
+        "Check that every remaining adjacent pair respects that ordering."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "One consistent ordering must hold across the whole array.",
+          "Repeated values may delay when the direction becomes known.",
+          "The first strict change can define the expected direction."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/monotonic-array/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "slug": "maximum-subarray-sum-with-one-deletion",
+  "spec": {
+    "title": "Maximum Subarray Sum with One Deletion",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1186,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-subarray-sum-with-one-deletion/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= arr.length <= 10^5",
+      "-10^4 <= arr[i] <= 10^4"
+    ],
+    "examples": [
+      {
+        "input": "arr = [1,-2,0,3]",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "arr = [1,-2,-2,3]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "arr = [-1,-1,-1,-1]",
+        "output": "-1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maximumSum(self, arr: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maximumSum(int[] arr) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maximumSum = function(arr) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maximumSum(vector<int>& arr) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the largest sum of a nonempty contiguous subarray when at most one selected element may be removed.",
+    "description": "Choose a contiguous subarray and optionally delete no more than one element from it. Return the maximum possible sum, ensuring that at least one element remains after any deletion."
+  },
+  "approaches": [
+    {
+      "id": "two-state-dynamic-programming",
+      "name": "Two-State Dynamic Programming",
+      "pattern": "Dynamic Programming",
+      "summary": "Scan left to right while maintaining the maximum sum ending at the current index with no deletion and with exactly one deletion, then take the best value across both states. Time: The time complexity is O(n) because each array element is processed once with constant work. Space: The space complexity is O(1) because only two rolling states and the answer are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "First consider the best nonempty subarray ending at the current element without deleting anything.",
+        "For the one-deletion state, either delete the current element or keep it after an earlier deletion.",
+        "Compare both states at every position so using no deletion remains allowed.",
+        "Initialize from an actual element to handle arrays containing only negative values."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The answer concerns contiguous subarrays.",
+          "Only one optional deletion creates a small number of states.",
+          "The remaining subarray must be nonempty."
+        ]
+      }
+    },
+    {
+      "id": "prefix-suffix-kadane",
+      "name": "Prefix and Suffix Kadane",
+      "pattern": "Combine best ending and starting sums around each possible deletion.",
+      "summary": "Compute maximum subarray sums ending at and starting from every index, then compare the best undeleted subarray with sums joined across each possible deleted interior element. Time: The time complexity is O(n) because the prefix, suffix, and combination passes are linear. Space: The space complexity is O(n) because ending and starting sums are stored for every index.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Compute the best contiguous sum ending at each position.",
+        "Compute the best contiguous sum starting at each position.",
+        "Deleting an interior element can join the best sum on its left with the best sum on its right.",
+        "Also keep the best result without deletion because deletion is optional."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Deleting one element splits a chosen range into adjacent left and right parts.",
+          "Kadane-style values summarize the best sums touching each index.",
+          "A separate undeleted answer covers boundary deletions and no deletion."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "coin-change",
+        "title": "Coin Change",
+        "difficulty": "Medium",
+        "reason": "Practices a related dp reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-subarray-sum-with-one-deletion/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "slug": "last-stone-weight-ii",
+  "spec": {
+    "title": "Last Stone Weight II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1049,
+    "descriptionSourceUrl": "https://leetcode.com/problems/last-stone-weight-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= stones.length <= 30",
+      "1 <= stones[i] <= 100"
+    ],
+    "examples": [
+      {
+        "input": "stones = [2,7,4,1,8,1]",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "stones = [31,26,33,21,40]",
+        "output": "5",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def lastStoneWeightII(self, stones: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int lastStoneWeightII(int[] stones) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var lastStoneWeightII = function(stones) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int lastStoneWeightII(vector<int>& stones) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the minimum possible weight remaining after repeatedly smashing pairs of stones.",
+    "description": "Given 1 to 30 stones with integer weights from 1 to 100, repeatedly choose any two stones: if their weights are equal, delete both; otherwise, replace them with one stone whose weight is their absolute difference. Return the smallest final weight achievable, where 0 means no stones remain."
+  },
+  "approaches": [
+    {
+      "id": "subset-sum-half",
+      "name": "Subset Sum Near Half",
+      "pattern": "0/1 Knapsack",
+      "summary": "View the stones as two groups and maximize one group’s total weight without exceeding half of the overall sum; the difference between the groups is the minimum final weight. Time: Time complexity is O(nS), where n is the number of stones and S is their total weight, because each stone updates up to S/2 subset sums. Space: Space complexity is O(S) for the one-dimensional subset-sum table.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Each smash effectively assigns the two involved weights opposite signs.",
+        "After all smashes, the remaining weight is the absolute difference between two groups of stones.",
+        "A smaller difference occurs when one group’s sum is as close as possible to half of the total.",
+        "Find the largest achievable group sum at most half, then subtract twice that sum from the total."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The goal is the smallest possible absolute difference.",
+          "Each item can belong to one of two groups.",
+          "The total weight is small enough for subset-sum dynamic programming."
+        ]
+      }
+    },
+    {
+      "id": "reachable-group-sums",
+      "name": "Reachable Group Sums",
+      "pattern": "Set-Based Dynamic Programming",
+      "summary": "Build the set of all sums obtainable from selected stones, then choose the reachable sum that produces the smallest difference from the complementary group. Time: Time complexity is O(nS), where n is the number of stones and S is their total weight, because at most S + 1 sums are processed for each stone. Space: Space complexity is O(S) because there are at most S + 1 distinct reachable sums.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Treat one selected subset as one side and all remaining stones as the other.",
+        "Start with only sum 0 reachable.",
+        "For each stone, add its weight to every previously reachable sum to discover new possibilities.",
+        "Evaluate reachable sums by the difference between that sum and its complement."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Only whether a total is reachable matters.",
+          "Each stone is used at most once in a group.",
+          "The final result depends on a partition difference."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "coin-change",
+        "title": "Coin Change",
+        "difficulty": "Medium",
+        "reason": "Practices a related dp reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/last-stone-weight-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

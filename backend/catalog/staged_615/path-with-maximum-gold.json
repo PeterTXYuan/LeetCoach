@@ -1,0 +1,85 @@
+{
+  "slug": "path-with-maximum-gold",
+  "spec": {
+    "title": "Path with Maximum Gold",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1219,
+    "descriptionSourceUrl": "https://leetcode.com/problems/path-with-maximum-gold/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= grid.length, grid[0].length <= 15",
+      "0 <= grid[i][j] <= 100",
+      "At most 25 cells contain gold."
+    ],
+    "examples": [
+      {
+        "input": "grid = [[0,6,0],[5,8,7],[0,9,0]]",
+        "output": "24",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[1,0,7],[2,0,6],[3,4,5],[0,3,0],[9,0,20]]",
+        "output": "28",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def getMaximumGold(self, grid: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int getMaximumGold(int[][] grid) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var getMaximumGold = function(grid) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int getMaximumGold(vector<vector<int>>& grid) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the greatest gold total obtainable along a nonrepeating four-directional path through positive grid cells.",
+    "description": "Given a grid with 1 to 15 rows and columns and cell values from 0 to 100, start from any cell containing positive gold. Move up, down, left, or right only to other positive cells, collect each visited cell’s gold, and never visit the same cell twice. Return the maximum collected sum; at most 25 cells contain gold."
+  },
+  "approaches": [
+    {
+      "id": "dfs-backtracking",
+      "name": "Depth-First Search with Backtracking",
+      "pattern": "Backtracking",
+      "summary": "Start a depth-first search from every positive cell, extend the current path to each unvisited positive neighbor, and backtrack after recording the best obtainable sum. Time: The time complexity is O(mn + G·3^G), where G is the number of positive cells, because the grid is scanned once and each starting cell can generate exponentially many nonrepeating paths. Space: The space complexity is O(G) because the recursion stack can contain at most one entry per positive cell.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Any positive cell may begin the path, so every such cell must be considered as a starting point.",
+        "From a current cell, try every four-directional positive neighbor that is not already on the path.",
+        "After exploring a choice, make that cell available again so other paths can use it.",
+        "Compare the collected totals across all explored paths and starting cells."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The path may start anywhere.",
+          "Cells cannot repeat within one path.",
+          "Only up to 25 cells contain gold."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "number-of-islands",
+        "title": "Number of Islands",
+        "difficulty": "Medium",
+        "reason": "Practices a related graph reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/path-with-maximum-gold/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

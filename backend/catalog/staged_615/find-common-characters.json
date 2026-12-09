@@ -1,0 +1,84 @@
+{
+  "slug": "find-common-characters",
+  "spec": {
+    "title": "Find Common Characters",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1002,
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-common-characters/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= words.length <= 100",
+      "1 <= words[i].length <= 100",
+      "words[i] contains lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "words = [\"bella\",\"label\",\"roller\"]",
+        "output": "[\"e\",\"l\",\"l\"]",
+        "explanation": null
+      },
+      {
+        "input": "words = [\"cool\",\"lock\",\"cook\"]",
+        "output": "[\"c\",\"o\"]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def commonChars(self, words: List[str]) -> List[str]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<String> commonChars(String[] words) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var commonChars = function(words) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<string> commonChars(vector<string>& words) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find all letters shared by every word, preserving the smallest occurrence count across the words.",
+    "description": "Given 1 to 100 nonempty words of 1 to 100 lowercase English letters each, return every character present in all words. Include each character as many times as its minimum frequency in any word; the result may be in any order."
+  },
+  "approaches": [
+    {
+      "id": "frequency-intersection",
+      "name": "Frequency Intersection",
+      "pattern": "Counting",
+      "summary": "Count letters in each word and repeatedly reduce a shared frequency table to the minimum count seen for every letter, then emit each letter that many times. Time: Time is O(C), where C is the total number of characters, because every character is counted and the fixed 26-letter alphabet is scanned per word. Space: Auxiliary space is O(1), excluding the result, because the frequency tables always contain exactly 26 entries.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A common letter must occur at least once in every word.",
+        "Repeated letters require comparing frequencies rather than only checking presence.",
+        "For each letter, the smallest frequency among all words determines how many copies belong in the result."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The input alphabet has only 26 possible characters.",
+          "The answer depends on minimum frequencies across several collections.",
+          "Duplicate characters must be preserved."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Practices a related string reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-common-characters/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

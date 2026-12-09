@@ -1,0 +1,67 @@
+{
+  "slug": "bag-of-tokens",
+  "spec": {
+    "title": "Bag of Tokens",
+    "difficulty": "Medium",
+    "leetcodeNumber": 948,
+    "taskFacts": [
+      "Each unused token may be played face up when enough power is available to gain one score, or face down when score is positive to regain power; maximize final score."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/bag-of-tokens/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= tokens.length <= 1000",
+      "0 <= tokens[i], power < 10^4",
+      "Each token is used at most once."
+    ],
+    "examples": [
+      {
+        "input": "tokens = [100], power = 50",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "tokens = [200,100], power = 150",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "tokens = [100,200,300,400], power = 200",
+        "output": "2",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def bagOfTokensScore(self, tokens: List[int], power: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int bagOfTokensScore(int[] tokens, int power) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var bagOfTokensScore = function(tokens, power) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int bagOfTokensScore(vector<int>& tokens, int power) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "jump-game",
+        "title": "Jump Game",
+        "difficulty": "Medium",
+        "reason": "Practices a related greedy reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/bag-of-tokens/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

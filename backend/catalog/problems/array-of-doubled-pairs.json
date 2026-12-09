@@ -1,0 +1,112 @@
+{
+  "slug": "array-of-doubled-pairs",
+  "spec": {
+    "title": "Array of Doubled Pairs",
+    "difficulty": "Medium",
+    "leetcodeNumber": 954,
+    "descriptionSourceUrl": "https://leetcode.com/problems/array-of-doubled-pairs/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= arr.length <= 3 * 10^4",
+      "arr.length is even.",
+      "-10^5 <= arr[i] <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "arr = [3,1,3,6]",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "arr = [2,1,2,6]",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "arr = [4,-2,2,-4]",
+        "output": "true",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def canReorderDoubled(self, arr: List[int]) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean canReorderDoubled(int[] arr) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var canReorderDoubled = function(arr) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool canReorderDoubled(vector<int>& arr) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether an even-length integer array can be reordered so every element belongs to a pair whose second value is twice the first.",
+    "description": "Given an integer array of even length, return whether its elements can be reordered into pairs (x, 2x), using every element exactly once. The array length is between 2 and 30,000, and each value is between -100,000 and 100,000."
+  },
+  "approaches": [
+    {
+      "id": "absolute-value-greedy",
+      "name": "Greedy Matching by Absolute Value",
+      "pattern": "Greedy + Frequency Map",
+      "summary": "Count each value, process values from smallest to largest absolute value, and match every remaining occurrence of x with an occurrence of 2x. Time: Time complexity is O(n log n) because sorting the array by absolute value dominates the linear matching work. Space: Space complexity is O(n) for the frequency map and sorted values.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A value should be handled before its double so that larger values are not consumed prematurely.",
+        "For negative numbers, ordinary numeric order is unsuitable, but absolute-value order places x before 2x.",
+        "Track unused occurrences and fail when a value needs more copies of its double than remain.",
+        "Zeros also work under this rule, provided their total count can be paired."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each element must be consumed exactly once in a fixed multiplicative relationship.",
+          "Both positive and negative values make absolute magnitude important.",
+          "Duplicate values require occurrence counts rather than simple membership checks."
+        ]
+      }
+    },
+    {
+      "id": "bounded-frequency-scan",
+      "name": "Bounded Frequency Scan",
+      "pattern": "Counting + Greedy",
+      "summary": "Use the bounded value range to store frequencies, then scan magnitudes outward from zero and consume each value together with the required number of its double. Time: Time complexity is O(n + U), where U is the bounded integer range scanned. Space: Space complexity is O(U) for the frequency table over the allowed values.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "The fixed value bounds allow direct frequency storage for every possible integer.",
+        "Matching must proceed by increasing magnitude for both signs to resolve dependencies consistently.",
+        "For each remaining count of x, the same number of copies of 2x must be available.",
+        "The zero frequency must be even because zero can only pair with zero."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The input values lie in a relatively small fixed range.",
+          "Pair validity depends only on frequencies of x and 2x.",
+          "Sign symmetry suggests processing values by magnitude."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "jump-game",
+        "title": "Jump Game",
+        "difficulty": "Medium",
+        "reason": "Practices a related greedy reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/array-of-doubled-pairs/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

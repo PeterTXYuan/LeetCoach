@@ -1,0 +1,89 @@
+{
+  "slug": "longest-chunked-palindrome-decomposition",
+  "spec": {
+    "title": "Longest Chunked Palindrome Decomposition",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1147,
+    "descriptionSourceUrl": "https://leetcode.com/problems/longest-chunked-palindrome-decomposition/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= text.length <= 1000",
+      "text contains lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "text = \"ghiabcdefhelloadamhelloabcdefghi\"",
+        "output": "7",
+        "explanation": null
+      },
+      {
+        "input": "text = \"merchant\"",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "text = \"antaprezatepzapreanta\"",
+        "output": "11",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def longestDecomposition(self, text: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int longestDecomposition(String text) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var longestDecomposition = function(text) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int longestDecomposition(string text) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Maximize the number of mirrored equal chunks in a lowercase string.",
+    "description": "Given a string text of 1 to 1000 lowercase English letters, split it into the greatest possible number k of nonempty consecutive chunks such that chunk i equals chunk k + 1 - i for every mirrored pair."
+  },
+  "approaches": [
+    {
+      "id": "greedy-shortest-mirrored-chunks",
+      "name": "Greedy Shortest Mirrored Chunks",
+      "pattern": "Greedy / Two Pointers",
+      "summary": "Scan inward from both ends and finalize a mirrored pair whenever the shortest unmatched prefix and suffix become equal, leaving any remainder as one central chunk. Time: The time complexity is O(n²) because repeatedly building or comparing candidate chunks can process up to O(n) characters at O(n) scan positions. Space: The space complexity is O(n) for the unmatched candidate chunks; an index-based implementation can reduce auxiliary space to O(1).",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Chunks at the two outside positions must contain identical text.",
+        "To maximize the total count, prefer the shortest available matching prefix and suffix.",
+        "After removing a matching outer pair, the same reasoning applies to the remaining middle substring.",
+        "If no outer match remains, all leftover characters form one central chunk."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The required equality is symmetric from the two ends.",
+          "The goal asks for the greatest number of chunks.",
+          "Choosing shorter valid outer chunks leaves more opportunities inside."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "jump-game",
+        "title": "Jump Game",
+        "difficulty": "Medium",
+        "reason": "Practices a related greedy reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/longest-chunked-palindrome-decomposition/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "count-servers-that-communicate",
+  "spec": {
+    "title": "Count Servers that Communicate",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1267,
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-servers-that-communicate/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= grid.length, grid[0].length <= 250",
+      "grid[i][j] is 0 or 1."
+    ],
+    "examples": [
+      {
+        "input": "grid = [[1,0],[0,1]]",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[1,0],[1,1]]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[1,1,0,0],[0,0,1,0],[0,0,1,0],[0,0,0,1]]",
+        "output": "4",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def countServers(self, grid: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int countServers(int[][] grid) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var countServers = function(grid) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int countServers(vector<vector<int>>& grid) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count all servers that have at least one other server in the same row or column.",
+    "description": "Given a binary grid with 1 to 250 rows and 1 to 250 columns, where each cell is either 0 or 1, a cell containing 1 represents a server. Count the servers that share their row or column with at least one other server."
+  },
+  "approaches": [
+    {
+      "id": "row-column-frequency-counts",
+      "name": "Row and Column Frequency Counts",
+      "pattern": "Counting / Two Passes",
+      "summary": "First count the servers in every row and column, then count each server whose row count or column count is greater than one. Time: The time complexity is O(mn) because every grid cell is examined in each of two passes. Space: The space complexity is O(m + n) for the row and column count arrays.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A server communicates if either its row or its column contains another server.",
+        "The total number of servers in each row and column provides exactly the needed information.",
+        "After those totals are known, each server can be checked independently and counted once."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The condition depends on row-wide and column-wide totals.",
+          "Only cells containing servers can contribute to the answer.",
+          "The grid dimensions make scanning all cells practical."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-servers-that-communicate/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

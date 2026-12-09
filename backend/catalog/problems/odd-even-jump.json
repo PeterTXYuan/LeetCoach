@@ -1,0 +1,111 @@
+{
+  "slug": "odd-even-jump",
+  "spec": {
+    "title": "Odd Even Jump",
+    "difficulty": "Hard",
+    "leetcodeNumber": 975,
+    "descriptionSourceUrl": "https://leetcode.com/problems/odd-even-jump/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= arr.length <= 2 * 10^4",
+      "0 <= arr[i] < 10^5"
+    ],
+    "examples": [
+      {
+        "input": "arr = [10,13,12,14,15]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "arr = [2,3,1,1,4]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "arr = [5,1,3,4,2]",
+        "output": "3",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def oddEvenJumps(self, arr: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int oddEvenJumps(int[] arr) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var oddEvenJumps = function(arr) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int oddEvenJumps(vector<int>& arr) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count the array positions from which alternating odd- and even-numbered jumps can eventually reach the final position.",
+    "description": "Given an integer array arr with 1 <= arr.length <= 2 * 10^4 and 0 <= arr[i] < 10^5, jumps are numbered starting at one. On an odd-numbered jump, move to a later index whose value is the smallest value greater than or equal to the current value; if several indices have that value, choose the smallest index. On an even-numbered jump, move to a later index whose value is the largest value less than or equal to the current value; again, break ties by choosing the smallest index. Count the starting indices from which the last index can be reached."
+  },
+  "approaches": [
+    {
+      "id": "sorted-indices-monotonic-stack-dp",
+      "name": "Sorted Indices, Monotonic Stacks, and DP",
+      "pattern": "Monotonic Stack + Dynamic Programming",
+      "summary": "Sort indices in ascending and descending value order and use monotonic stacks to precompute each index's odd- and even-jump destination, then evaluate reachability backward for both jump parities. Time: The time complexity is O(n log n) because sorting the indices dominates the linear stack and dynamic programming passes. Space: The space complexity is O(n) for the sorted indices, stacks, jump destinations, and reachability states.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Each index has at most one destination for an odd jump and at most one for an even jump.",
+        "Sorting indices by value, with index as the tie-breaker, exposes the required destinations; a monotonic stack connects each index to the first valid later index.",
+        "Track whether the end is reachable when the next jump is odd or even, using the opposite state at the selected destination.",
+        "Process indices from right to left so every destination's reachability is already known."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each jump rule chooses one deterministic later index.",
+          "The destination depends on both value order and the smallest-index tie-breaker.",
+          "Reachability alternates between two parity states."
+        ]
+      }
+    },
+    {
+      "id": "reverse-ordered-map-dp",
+      "name": "Reverse DP with an Ordered Map",
+      "pattern": "Maintain searchable suffix candidates while evaluating alternating states.",
+      "summary": "Scan from right to left while an ordered map stores the smallest processed index for each value, use ceiling and floor queries to find the odd- and even-jump destinations, and update the two reachability states. Time: The time complexity is O(n log n) because each index performs ordered-map searches and an update. Space: The space complexity is O(n) for the ordered map and the two reachability arrays.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Scanning backward makes every processed index a valid later destination.",
+        "A ceiling-value query gives the odd-jump target value, while a floor-value query gives the even-jump target value.",
+        "Replacing the stored index for a repeated value preserves the smallest later index during the reverse scan.",
+        "An index succeeds for one jump parity exactly when its chosen destination succeeds for the opposite parity."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The rules ask for ceiling and floor values in a changing suffix.",
+          "Equal destination values must favor the nearest processed index by index order.",
+          "The jump type alternates after every move."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "coin-change",
+        "title": "Coin Change",
+        "difficulty": "Medium",
+        "reason": "Practices a related dp reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/odd-even-jump/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

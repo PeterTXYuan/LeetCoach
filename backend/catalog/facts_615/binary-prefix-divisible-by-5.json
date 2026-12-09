@@ -1,0 +1,61 @@
+{
+  "slug": "binary-prefix-divisible-by-5",
+  "spec": {
+    "title": "Binary Prefix Divisible By 5",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1018,
+    "taskFacts": [
+      "For every prefix of a binary array, report whether the represented most-significant-bit-first value is divisible by five."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/binary-prefix-divisible-by-5/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 10^5",
+      "nums[i] is 0 or 1."
+    ],
+    "examples": [
+      {
+        "input": "nums = [0,1,1]",
+        "output": "[true,false,false]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,1,1]",
+        "output": "[false,false,false]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def prefixesDivBy5(self, nums: List[int]) -> List[bool]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<Boolean> prefixesDivBy5(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var prefixesDivBy5 = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<bool> prefixesDivBy5(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "powx-n",
+        "title": "Pow(x, n)",
+        "difficulty": "Medium",
+        "reason": "Practices a related math reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/binary-prefix-divisible-by-5/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

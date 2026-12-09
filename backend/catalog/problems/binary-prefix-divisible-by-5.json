@@ -1,0 +1,83 @@
+{
+  "slug": "binary-prefix-divisible-by-5",
+  "spec": {
+    "title": "Binary Prefix Divisible By 5",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1018,
+    "descriptionSourceUrl": "https://leetcode.com/problems/binary-prefix-divisible-by-5/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 10^5",
+      "nums[i] is 0 or 1."
+    ],
+    "examples": [
+      {
+        "input": "nums = [0,1,1]",
+        "output": "[true,false,false]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,1,1]",
+        "output": "[false,false,false]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def prefixesDivBy5(self, nums: List[int]) -> List[bool]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<Boolean> prefixesDivBy5(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var prefixesDivBy5 = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<bool> prefixesDivBy5(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether each most-significant-bit-first binary prefix represents a multiple of five.",
+    "description": "Given a binary array `nums`, return a boolean array with one result for every prefix, where the result is `true` exactly when that prefix’s most-significant-bit-first binary value is divisible by five. The array length is between 1 and 100,000, and every element is either 0 or 1."
+  },
+  "approaches": [
+    {
+      "id": "running-remainder",
+      "name": "Running Remainder",
+      "pattern": "Modular arithmetic",
+      "summary": "Scan the bits from left to right, updating the current prefix remainder as `(remainder * 2 + bit) % 5`, then record whether it is zero. Time: The time complexity is O(n) because each of the n bits is processed once. Space: The auxiliary space complexity is O(1) because only the current remainder is stored, excluding the required output array.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Appending a binary digit doubles the existing prefix value and adds the new bit.",
+        "Only divisibility by five matters, so keep the value modulo five instead of the full number.",
+        "After incorporating each bit, the prefix is divisible by five exactly when its remainder is zero."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for a result after every prefix.",
+          "Binary prefixes grow by doubling and adding one bit.",
+          "Only divisibility by a fixed small number matters."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "powx-n",
+        "title": "Pow(x, n)",
+        "difficulty": "Medium",
+        "reason": "Practices a related math reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/binary-prefix-divisible-by-5/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

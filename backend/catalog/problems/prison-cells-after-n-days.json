@@ -1,0 +1,107 @@
+{
+  "slug": "prison-cells-after-n-days",
+  "spec": {
+    "title": "Prison Cells After N Days",
+    "difficulty": "Medium",
+    "leetcodeNumber": 957,
+    "descriptionSourceUrl": "https://leetcode.com/problems/prison-cells-after-n-days/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "cells.length == 8",
+      "cells[i] is 0 or 1.",
+      "1 <= n <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "cells = [0,1,0,1,1,0,0,1], n = 7",
+        "output": "[0,0,1,1,0,0,0,0]",
+        "explanation": null
+      },
+      {
+        "input": "cells = [1,0,0,1,0,0,1,0], n = 1000000000",
+        "output": "[0,0,1,1,1,1,1,0]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def prisonAfterNDays(self, cells: List[int], n: int) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] prisonAfterNDays(int[] cells, int n) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var prisonAfterNDays = function(cells, n) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> prisonAfterNDays(vector<int>& cells, int n) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Compute the eight-cell state after applying the simultaneous daily update n times.",
+    "description": "There are exactly eight binary cells. Each day, all cells update simultaneously: an interior cell becomes occupied if and only if its two neighboring cells had equal values, while both edge cells become empty. Return the state after n days, where each initial value is 0 or 1 and 1 <= n <= 10^9."
+  },
+  "approaches": [
+    {
+      "id": "cycle-detection-with-state-map",
+      "name": "Cycle Detection with State Map",
+      "pattern": "Finite State Simulation",
+      "summary": "Simulate daily states while recording the day when each state first appeared, then use the detected cycle to skip complete repetitions. Time: Time is O(min(n, 2^8)) because at most 256 distinct eight-cell states can appear before a repetition. Space: Space is O(2^8) for the recorded states and their first occurrence days.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A direct day-by-day simulation is too slow when n is very large.",
+        "The update is deterministic, so seeing the same state again means all later states repeat in a cycle.",
+        "Record each state’s first day to determine the cycle’s starting point and length.",
+        "Reduce the remaining day count modulo the cycle length and select the corresponding state."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The number of cells is fixed and very small.",
+          "The day count can be extremely large.",
+          "A deterministic process over finitely many states must eventually repeat."
+        ]
+      }
+    },
+    {
+      "id": "constant-space-cycle-detection",
+      "name": "Constant-Space Cycle Detection",
+      "pattern": "Floyd's Cycle Detection",
+      "summary": "Use two simulations advancing at different speeds to find the repeating cycle, determine its start and length, and reduce n before simulating the required number of days. Time: Time is O(2^8) because cycle discovery and the final bounded simulation traverse only the finite state space. Space: Space is O(1) because only a constant number of eight-cell states are retained.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Treat each cell configuration as a node whose next node is its daily successor.",
+        "A slow and a fast simulation must meet inside the eventual cycle.",
+        "Use their meeting to determine the non-repeating prefix and cycle length.",
+        "Map day n into that prefix or cycle and simulate only to the mapped day."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Every state has exactly one successor.",
+          "The state space contains only 256 configurations.",
+          "The task asks for a far-future state rather than the full history."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/prison-cells-after-n-days/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

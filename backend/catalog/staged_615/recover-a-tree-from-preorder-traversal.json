@@ -1,0 +1,112 @@
+{
+  "slug": "recover-a-tree-from-preorder-traversal",
+  "spec": {
+    "title": "Recover a Tree From Preorder Traversal",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1028,
+    "descriptionSourceUrl": "https://leetcode.com/problems/recover-a-tree-from-preorder-traversal/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "The number of nodes is between 1 and 1000.",
+      "1 <= Node.val <= 10^9",
+      "The traversal is valid."
+    ],
+    "examples": [
+      {
+        "input": "traversal = \"1-2--3--4-5--6--7\"",
+        "output": "[1,2,5,3,4,6,7]",
+        "explanation": null
+      },
+      {
+        "input": "traversal = \"1-2--3---4-5--6---7\"",
+        "output": "[1,2,5,3,null,6,null,4,null,7]",
+        "explanation": null
+      },
+      {
+        "input": "traversal = \"1-401--349---90--88\"",
+        "output": "[1,401,null,349,88,90]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def recoverFromPreorder(self, traversal: str) -> Optional[TreeNode]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public TreeNode recoverFromPreorder(String traversal) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var recoverFromPreorder = function(traversal) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    TreeNode* recoverFromPreorder(string traversal) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Reconstruct the binary tree encoded by node depths and positive values in a valid preorder string.",
+    "description": "Each node is encoded as D dashes followed by its positive value, where D is the node's depth. Nodes appear in preorder, and any node with exactly one child has that child on the left. The traversal is valid, contains 1 to 1000 nodes, and every node value is between 1 and 10^9; reconstruct and return the tree."
+  },
+  "approaches": [
+    {
+      "id": "depth-stack",
+      "name": "Depth Stack",
+      "pattern": "Parsing + Stack",
+      "summary": "For each parsed node, remove stack entries until its size equals the node's depth, attach the node to the remaining top as its left child if empty or otherwise as its right child, then push it. Time: Time is O(n), where n is the string length, because every character is parsed once and each node enters and leaves the stack at most once. Space: Space is O(h) for the stack holding the current path, where h is the tree height.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The dash count directly identifies the depth of the next node.",
+        "Preorder guarantees that the node's parent is the most recent node at the previous depth.",
+        "A stack can represent the active path from the root to the latest node.",
+        "The left-only rule makes the first child left and a later child of the same parent right."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Depth is explicitly encoded before every value.",
+          "Nodes are listed in preorder.",
+          "A node's first encountered child must be its left child."
+        ]
+      }
+    },
+    {
+      "id": "recursive-depth-parser",
+      "name": "Recursive Expected-Depth Parser",
+      "pattern": "Recursively parse a node only when the next encoded depth matches the depth expected by the current call.",
+      "summary": "Read the next node when its dash count equals the requested depth, then recursively attempt its left and right children at the next depth while preserving the parser position when no match exists. Time: Time is O(n), where n is the string length, because the parser consumes each encoded node and its characters once. Space: Space is O(h) for the recursion stack, where h is the tree height.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "A recursive call can represent the node expected at one exact depth.",
+        "If the next dash count differs, that child position is absent and the caller continues.",
+        "After accepting a node, preorder places its left subtree before its right subtree.",
+        "The left-only rule ensures that trying the left child first reconstructs single-child nodes correctly."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Preorder naturally supports recursive subtree construction.",
+          "Encoded depths mark when a subtree ends.",
+          "The traversal is guaranteed to be valid."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "maximum-depth-of-binary-tree",
+        "title": "Maximum Depth of Binary Tree",
+        "difficulty": "Easy",
+        "reason": "Practices a related tree reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/recover-a-tree-from-preorder-traversal/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

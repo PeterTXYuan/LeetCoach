@@ -1,0 +1,86 @@
+{
+  "slug": "check-if-it-is-a-straight-line",
+  "spec": {
+    "title": "Check If It Is a Straight Line",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1232,
+    "descriptionSourceUrl": "https://leetcode.com/problems/check-if-it-is-a-straight-line/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= coordinates.length <= 1000",
+      "coordinates[i].length == 2",
+      "-10^4 <= coordinates[i][0], coordinates[i][1] <= 10^4",
+      "All points are distinct."
+    ],
+    "examples": [
+      {
+        "input": "coordinates = [[1,2],[2,3],[3,4],[4,5],[5,6],[6,7]]",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "coordinates = [[1,1],[2,2],[3,4],[4,5],[5,6],[7,7]]",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def checkStraightLine(self, coordinates: List[List[int]]) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean checkStraightLine(int[][] coordinates) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var checkStraightLine = function(coordinates) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool checkStraightLine(vector<vector<int>>& coordinates) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether all distinct 2D points are collinear.",
+    "description": "Given an array of 2D integer coordinates containing between 2 and 1000 distinct points, return whether every point lies on a single straight line; each coordinate has exactly two values, and each value is between -10^4 and 10^4."
+  },
+  "approaches": [
+    {
+      "id": "cross-product",
+      "name": "Cross-Product Collinearity Check",
+      "pattern": "Geometry / Cross Product",
+      "summary": "Define the candidate line with the first two points and verify that each remaining point forms a zero cross product with that direction. Time: Time complexity is O(n) because each point is checked once. Space: Space complexity is O(1) because only a fixed number of coordinate differences are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Any two distinct points determine exactly one line.",
+        "Use the direction between the first two points as the reference direction.",
+        "A point belongs to the same line when its displacement from the first point is parallel to the reference direction.",
+        "Test parallelism with a cross product to avoid division and vertical-line special cases."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks whether many points share one line.",
+          "All points are distinct, so the first two points define a valid direction.",
+          "Integer coordinates make exact cross multiplication possible."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "powx-n",
+        "title": "Pow(x, n)",
+        "difficulty": "Medium",
+        "reason": "Practices a related math reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/check-if-it-is-a-straight-line/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

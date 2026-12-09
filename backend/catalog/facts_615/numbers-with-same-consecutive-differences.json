@@ -1,0 +1,61 @@
+{
+  "slug": "numbers-with-same-consecutive-differences",
+  "spec": {
+    "title": "Numbers With Same Consecutive Differences",
+    "difficulty": "Medium",
+    "leetcodeNumber": 967,
+    "taskFacts": [
+      "Return all n-digit integers whose adjacent decimal digits differ by exactly k; leading zeroes are not allowed and order is arbitrary."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/numbers-with-same-consecutive-differences/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= n <= 9",
+      "0 <= k <= 9"
+    ],
+    "examples": [
+      {
+        "input": "n = 3, k = 7",
+        "output": "[181,292,707,818,929]",
+        "explanation": null
+      },
+      {
+        "input": "n = 2, k = 1",
+        "output": "[10,12,21,23,32,34,43,45,54,56,65,67,76,78,87,89,98]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def numsSameConsecDiff(self, n: int, k: int) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] numsSameConsecDiff(int n, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var numsSameConsecDiff = function(n, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> numsSameConsecDiff(int n, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "number-of-islands",
+        "title": "Number of Islands",
+        "difficulty": "Medium",
+        "reason": "Practices a related graph reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/numbers-with-same-consecutive-differences/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

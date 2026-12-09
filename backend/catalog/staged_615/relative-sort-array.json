@@ -1,0 +1,105 @@
+{
+  "slug": "relative-sort-array",
+  "spec": {
+    "title": "Relative Sort Array",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1122,
+    "descriptionSourceUrl": "https://leetcode.com/problems/relative-sort-array/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= arr1.length, arr2.length <= 1000",
+      "0 <= arr1[i], arr2[i] <= 1000",
+      "All values in arr2 are distinct and occur in arr1."
+    ],
+    "examples": [
+      {
+        "input": "arr1 = [2,3,1,3,2,4,6,7,9,2,19], arr2 = [2,1,4,3,9,6]",
+        "output": "[2,2,2,1,4,3,3,9,6,7,19]",
+        "explanation": null
+      },
+      {
+        "input": "arr1 = [28,6,22,8,44,17], arr2 = [22,28,8,6]",
+        "output": "[22,28,8,6,17,44]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def relativeSortArray(self, arr1: List[int], arr2: List[int]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] relativeSortArray(int[] arr1, int[] arr2) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var relativeSortArray = function(arr1, arr2) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> relativeSortArray(vector<int>& arr1, vector<int>& arr2) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Reorder arr1 so arr2-listed values come first in arr2 order, followed by all other values in increasing order.",
+    "description": "Given arrays arr1 and arr2, reorder arr1 so every occurrence of each value in arr2 appears first, following the order of the distinct values in arr2. Then place values not listed in arr2 afterward in increasing order. Both arrays have lengths from 1 to 1000, every value is from 0 to 1000, and every distinct value in arr2 occurs in arr1."
+  },
+  "approaches": [
+    {
+      "id": "frequency-counting",
+      "name": "Frequency Counting",
+      "pattern": "Counting Sort",
+      "summary": "Count each value in arr1, emit the requested values according to arr2, then scan the value range increasingly to emit everything that remains. Time: Time is O(n + m + U), where n and m are the array lengths and U is the bounded value range scanned once. Space: Space is O(U) for the frequency table, excluding the returned array.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The required order of values listed in arr2 is already provided directly.",
+        "Repeated values can be represented by how many times each value occurs in arr1.",
+        "After placing the arr2 values, scanning all possible values increasingly produces the required remaining order."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Array values lie in a small bounded range.",
+          "Duplicates must stay grouped by value.",
+          "Unlisted values need ordinary increasing order."
+        ]
+      }
+    },
+    {
+      "id": "ranked-sorting",
+      "name": "Ranked Sorting",
+      "pattern": "Custom Sort",
+      "summary": "Assign each arr2 value its position as a rank, then sort arr1 by listed rank first and by numeric value for unlisted elements. Time: Time is O(n log n + m) because ranks are built once and arr1 is comparison-sorted. Space: Space is O(m + log n) for the rank map and the sorting recursion or auxiliary stack, excluding the returned array.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Values in arr2 need a priority based on their positions.",
+        "Listed values should compare before every unlisted value.",
+        "Two unlisted values should compare by their numeric values to form the increasing suffix."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "One array defines a custom priority order.",
+          "Values outside that priority need a fallback order.",
+          "A custom comparator naturally combines both ordering rules."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/relative-sort-array/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "slug": "remove-sub-folders-from-the-filesystem",
+  "spec": {
+    "title": "Remove Sub-Folders from the Filesystem",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1233,
+    "taskFacts": [
+      "Given distinct absolute folder paths, return those that are not subfolders of another listed path; order is arbitrary and path components use lowercase letters."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/remove-sub-folders-from-the-filesystem/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= folder.length <= 4 * 10^4",
+      "2 <= folder[i].length <= 100",
+      "Every path starts with '/', has no trailing '/', and contains lowercase letters and separators.",
+      "All paths are distinct."
+    ],
+    "examples": [
+      {
+        "input": "folder = [\"/a\",\"/a/b\",\"/c/d\",\"/c/d/e\",\"/c/f\"]",
+        "output": "[\"/a\",\"/c/d\",\"/c/f\"]",
+        "explanation": null
+      },
+      {
+        "input": "folder = [\"/a\",\"/a/b/c\",\"/a/b/d\"]",
+        "output": "[\"/a\"]",
+        "explanation": null
+      },
+      {
+        "input": "folder = [\"/a/b/c\",\"/a/b/ca\",\"/a/b/d\"]",
+        "output": "[\"/a/b/c\",\"/a/b/ca\",\"/a/b/d\"]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def removeSubfolders(self, folder: List[str]) -> List[str]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<String> removeSubfolders(String[] folder) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var removeSubfolders = function(folder) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<string> removeSubfolders(vector<string>& folder) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Practices a related string reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/remove-sub-folders-from-the-filesystem/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

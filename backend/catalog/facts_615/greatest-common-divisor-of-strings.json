@@ -1,0 +1,66 @@
+{
+  "slug": "greatest-common-divisor-of-strings",
+  "spec": {
+    "title": "Greatest Common Divisor of Strings",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1071,
+    "taskFacts": [
+      "A string divides another when repeating it some positive number of times forms the other; return the longest string dividing both inputs, or empty if none exists."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/greatest-common-divisor-of-strings/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= str1.length, str2.length <= 1000",
+      "Both strings contain uppercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "str1 = \"ABCABC\", str2 = \"ABC\"",
+        "output": "\"ABC\"",
+        "explanation": null
+      },
+      {
+        "input": "str1 = \"ABABAB\", str2 = \"ABAB\"",
+        "output": "\"AB\"",
+        "explanation": null
+      },
+      {
+        "input": "str1 = \"LEET\", str2 = \"CODE\"",
+        "output": "\"\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def gcdOfStrings(self, str1: str, str2: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String gcdOfStrings(String str1, String str2) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var gcdOfStrings = function(str1, str2) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string gcdOfStrings(string str1, string str2) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "powx-n",
+        "title": "Pow(x, n)",
+        "difficulty": "Medium",
+        "reason": "Practices a related math reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/greatest-common-divisor-of-strings/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

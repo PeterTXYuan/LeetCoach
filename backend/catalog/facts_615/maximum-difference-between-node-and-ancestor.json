@@ -1,0 +1,61 @@
+{
+  "slug": "maximum-difference-between-node-and-ancestor",
+  "spec": {
+    "title": "Maximum Difference Between Node and Ancestor",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1026,
+    "taskFacts": [
+      "Return the maximum absolute value difference between any tree node and one of its ancestors."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-difference-between-node-and-ancestor/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "The tree has between 2 and 5000 nodes.",
+      "0 <= Node.val <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "root = [8,3,10,1,6,null,14,null,null,4,7,13]",
+        "output": "7",
+        "explanation": null
+      },
+      {
+        "input": "root = [1,null,2,null,0,3]",
+        "output": "3",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxAncestorDiff(self, root: Optional[TreeNode]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxAncestorDiff(TreeNode root) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maxAncestorDiff = function(root) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxAncestorDiff(TreeNode* root) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "maximum-depth-of-binary-tree",
+        "title": "Maximum Depth of Binary Tree",
+        "difficulty": "Easy",
+        "reason": "Practices a related tree reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-difference-between-node-and-ancestor/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

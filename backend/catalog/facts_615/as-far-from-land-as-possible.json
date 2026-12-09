@@ -1,0 +1,62 @@
+{
+  "slug": "as-far-from-land-as-possible",
+  "spec": {
+    "title": "As Far from Land as Possible",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1162,
+    "taskFacts": [
+      "In an n by n binary grid, choose a water cell maximizing Manhattan distance to the nearest land cell; return that distance, or -1 when all cells are land or all are water."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/as-far-from-land-as-possible/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == grid.length == grid[i].length",
+      "1 <= n <= 100",
+      "grid[i][j] is 0 or 1."
+    ],
+    "examples": [
+      {
+        "input": "grid = [[1,0,1],[0,0,0],[1,0,1]]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[1,0,0],[0,0,0],[0,0,0]]",
+        "output": "4",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxDistance(self, grid: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxDistance(int[][] grid) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maxDistance = function(grid) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxDistance(vector<vector<int>>& grid) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "number-of-islands",
+        "title": "Number of Islands",
+        "difficulty": "Medium",
+        "reason": "Practices a related graph reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/as-far-from-land-as-possible/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

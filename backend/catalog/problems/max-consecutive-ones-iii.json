@@ -1,0 +1,85 @@
+{
+  "slug": "max-consecutive-ones-iii",
+  "spec": {
+    "title": "Max Consecutive Ones III",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1004,
+    "descriptionSourceUrl": "https://leetcode.com/problems/max-consecutive-ones-iii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 10^5",
+      "nums[i] is 0 or 1.",
+      "0 <= k <= nums.length"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,1,1,0,0,0,1,1,1,1,0], k = 2",
+        "output": "6",
+        "explanation": null
+      },
+      {
+        "input": "nums = [0,0,1,1,1,0,0], k = 0",
+        "output": "3",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def longestOnes(self, nums: List[int], k: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int longestOnes(int[] nums, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var longestOnes = function(nums, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int longestOnes(vector<int>& nums, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the maximum length of a contiguous binary subarray containing at most k zeroes.",
+    "description": "Given a binary array nums and an integer k, return the longest contiguous run that can be made entirely ones by changing at most k zeroes. The array has between 1 and 10^5 elements, every element is 0 or 1, and k is between 0 and nums.length."
+  },
+  "approaches": [
+    {
+      "id": "sliding-window",
+      "name": "Sliding Window",
+      "pattern": "Sliding Window",
+      "summary": "Expand a window to the right, count its zeroes, and move the left boundary forward whenever the count exceeds k; the largest valid window length is the answer. Time: The time complexity is O(n) because each boundary moves across the array at most once. Space: The space complexity is O(1) because only window boundaries, a zero count, and the best length are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A run can be made all ones exactly when it contains no more than k zeroes.",
+        "Grow a contiguous window while tracking how many zeroes it contains.",
+        "If the window has too many zeroes, remove elements from its left until it is valid again.",
+        "Record the greatest valid window length encountered."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The answer must be a contiguous segment.",
+          "Validity depends on a bounded count inside the segment.",
+          "Removing elements from the left can restore validity after expansion."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/max-consecutive-ones-iii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

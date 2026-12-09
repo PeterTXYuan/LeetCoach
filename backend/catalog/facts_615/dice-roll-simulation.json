@@ -1,0 +1,67 @@
+{
+  "slug": "dice-roll-simulation",
+  "spec": {
+    "title": "Dice Roll Simulation",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1223,
+    "taskFacts": [
+      "Count length-n sequences of die faces 1 through 6 where face i never appears more than rollMax[i] consecutive times; return modulo 1,000,000,007."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/dice-roll-simulation/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 5000",
+      "rollMax.length == 6",
+      "1 <= rollMax[i] <= 15"
+    ],
+    "examples": [
+      {
+        "input": "n = 2, rollMax = [1,1,2,2,2,3]",
+        "output": "34",
+        "explanation": null
+      },
+      {
+        "input": "n = 2, rollMax = [1,1,1,1,1,1]",
+        "output": "30",
+        "explanation": null
+      },
+      {
+        "input": "n = 3, rollMax = [1,1,1,2,2,3]",
+        "output": "181",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def dieSimulator(self, n: int, rollMax: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int dieSimulator(int n, int[] rollMax) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var dieSimulator = function(n, rollMax) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int dieSimulator(int n, vector<int>& rollMax) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "coin-change",
+        "title": "Coin Change",
+        "difficulty": "Medium",
+        "reason": "Practices a related dp reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/dice-roll-simulation/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

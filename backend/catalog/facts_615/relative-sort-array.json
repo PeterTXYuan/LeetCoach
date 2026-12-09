@@ -1,0 +1,62 @@
+{
+  "slug": "relative-sort-array",
+  "spec": {
+    "title": "Relative Sort Array",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1122,
+    "taskFacts": [
+      "Sort arr1 so values listed in arr2 appear first in arr2's order; sort all remaining values increasingly."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/relative-sort-array/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= arr1.length, arr2.length <= 1000",
+      "0 <= arr1[i], arr2[i] <= 1000",
+      "All values in arr2 are distinct and occur in arr1."
+    ],
+    "examples": [
+      {
+        "input": "arr1 = [2,3,1,3,2,4,6,7,9,2,19], arr2 = [2,1,4,3,9,6]",
+        "output": "[2,2,2,1,4,3,3,9,6,7,19]",
+        "explanation": null
+      },
+      {
+        "input": "arr1 = [28,6,22,8,44,17], arr2 = [22,28,8,6]",
+        "output": "[22,28,8,6,17,44]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def relativeSortArray(self, arr1: List[int], arr2: List[int]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] relativeSortArray(int[] arr1, int[] arr2) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var relativeSortArray = function(arr1, arr2) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> relativeSortArray(vector<int>& arr1, vector<int>& arr2) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/relative-sort-array/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

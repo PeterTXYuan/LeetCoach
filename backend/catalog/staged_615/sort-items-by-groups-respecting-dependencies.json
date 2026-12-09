@@ -1,0 +1,110 @@
+{
+  "slug": "sort-items-by-groups-respecting-dependencies",
+  "spec": {
+    "title": "Sort Items by Groups Respecting Dependencies",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1203,
+    "descriptionSourceUrl": "https://leetcode.com/problems/sort-items-by-groups-respecting-dependencies/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= m <= n <= 3 * 10^4",
+      "group.length == beforeItems.length == n",
+      "-1 <= group[i] <= m-1",
+      "0 <= beforeItems[i].length <= n-1",
+      "Each dependency list has distinct valid items and excludes i.",
+      "The total number of dependencies does not exceed 3 * 10^4."
+    ],
+    "examples": [
+      {
+        "input": "n = 8, m = 2, group = [-1,-1,1,0,0,1,0,-1], beforeItems = [[],[6],[5],[6],[3,6],[],[],[]]",
+        "output": "[6,3,4,1,5,2,0,7]",
+        "explanation": "Other valid orders are accepted."
+      },
+      {
+        "input": "n = 8, m = 2, group = [-1,-1,1,0,0,1,0,-1], beforeItems = [[],[6],[5],[6],[3],[6],[4],[]]",
+        "output": "[]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def sortItems(self, n: int, m: int, group: List[int], beforeItems: List[List[int]]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] sortItems(int n, int m, int[] group, List<List<Integer>> beforeItems) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var sortItems = function(n, m, group, beforeItems) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> sortItems(int n, int m, vector<int>& group, vector<vector<int>>& beforeItems) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find a valid item order that respects all prerequisites and keeps each group together.",
+    "description": "Return an ordering of all n items such that every item listed in beforeItems[i] appears before item i and all items assigned to the same group occupy one contiguous block. An item whose group is -1 initially has no group. Return an empty ordering if no valid ordering exists."
+  },
+  "approaches": [
+    {
+      "id": "two-level-kahn-topological-sort",
+      "name": "Two-Level Kahn Topological Sort",
+      "pattern": "Hierarchical topological sorting",
+      "summary": "Give every ungrouped item its own group, build dependency graphs for both items and groups, topologically sort each graph, bucket the item order by group, and concatenate the buckets in group order. Time: The time complexity is O(n + m + E), where E is the total number of dependencies, because both graphs are built and traversed once. Space: The space complexity is O(n + m + E) for the two graphs, indegree arrays, queues, and output buckets.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Treat each item without a group as a separate group so it cannot disrupt another group's contiguous block.",
+        "A dependency connects two items and, when their groups differ, also constrains the order of those groups.",
+        "Find valid topological orders for both levels; a cycle at either level makes the task impossible.",
+        "Keep each group's internally ordered items together, then place those blocks according to the group order."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Dependencies require a topological ordering.",
+          "Group members must form contiguous blocks.",
+          "Cycles can invalidate either item order or group order."
+        ]
+      }
+    },
+    {
+      "id": "two-level-dfs-topological-sort",
+      "name": "Two-Level DFS Topological Sort",
+      "pattern": "Hierarchical topological sorting",
+      "summary": "Assign unique groups to ungrouped items, construct item and group dependency graphs, use cycle-detecting DFS to order both levels, then emit each group's ordered items as one block. Time: The time complexity is O(n + m + E) because DFS visits every item, group, and dependency edge once. Space: The space complexity is O(n + m + E), including graph storage, traversal state, buckets, and recursion stacks of up to O(n + m).",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "View the required result as an ordering of group blocks with an ordering inside every block.",
+        "Translate cross-group prerequisites into dependencies between whole blocks.",
+        "Use DFS states to detect cycles while producing reverse postorder at both levels.",
+        "Combine the item order and group order only after both are confirmed valid."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The output has two nested ordering constraints.",
+          "Cross-group prerequisites constrain entire blocks.",
+          "Cycle detection is required before an ordering can exist."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "number-of-islands",
+        "title": "Number of Islands",
+        "difficulty": "Medium",
+        "reason": "Practices a related graph reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/sort-items-by-groups-respecting-dependencies/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

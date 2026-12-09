@@ -1,0 +1,66 @@
+{
+  "slug": "longest-arithmetic-subsequence",
+  "spec": {
+    "title": "Longest Arithmetic Subsequence",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1027,
+    "taskFacts": [
+      "Return the greatest length of a subsequence whose consecutive values have one constant difference."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/longest-arithmetic-subsequence/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= nums.length <= 1000",
+      "0 <= nums[i] <= 500"
+    ],
+    "examples": [
+      {
+        "input": "nums = [3,6,9,12]",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "nums = [9,4,7,2,10]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "nums = [20,1,15,3,10,5,8]",
+        "output": "4",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def longestArithSeqLength(self, nums: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int longestArithSeqLength(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var longestArithSeqLength = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int longestArithSeqLength(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "coin-change",
+        "title": "Coin Change",
+        "difficulty": "Medium",
+        "reason": "Practices a related dp reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/longest-arithmetic-subsequence/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "slug": "moving-stones-until-consecutive-ii",
+  "spec": {
+    "title": "Moving Stones Until Consecutive II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1040,
+    "taskFacts": [
+      "Stones occupy distinct integer positions; a move takes an endpoint stone and places it at an unoccupied position where it is no longer an endpoint.",
+      "Return the minimum and maximum moves until all stones occupy consecutive positions."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/moving-stones-until-consecutive-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "3 <= stones.length <= 10^4",
+      "1 <= stones[i] <= 10^9",
+      "All positions are distinct."
+    ],
+    "examples": [
+      {
+        "input": "stones = [7,4,9]",
+        "output": "[1,2]",
+        "explanation": null
+      },
+      {
+        "input": "stones = [6,5,4,3,10]",
+        "output": "[2,3]",
+        "explanation": null
+      },
+      {
+        "input": "stones = [100,101,104,102,103]",
+        "output": "[0,0]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def numMovesStonesII(self, stones: List[int]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] numMovesStonesII(int[] stones) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var numMovesStonesII = function(stones) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> numMovesStonesII(vector<int>& stones) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/moving-stones-until-consecutive-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

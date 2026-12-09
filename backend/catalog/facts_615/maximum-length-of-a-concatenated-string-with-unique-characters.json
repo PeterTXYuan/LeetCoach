@@ -1,0 +1,67 @@
+{
+  "slug": "maximum-length-of-a-concatenated-string-with-unique-characters",
+  "spec": {
+    "title": "Maximum Length of a Concatenated String with Unique Characters",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1239,
+    "taskFacts": [
+      "Choose a subsequence of strings and concatenate it so every character appears at most once; return the maximum possible length."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-length-of-a-concatenated-string-with-unique-characters/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= arr.length <= 16",
+      "1 <= arr[i].length <= 26",
+      "arr[i] contains lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "arr = [\"un\",\"iq\",\"ue\"]",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "arr = [\"cha\",\"r\",\"act\",\"ers\"]",
+        "output": "6",
+        "explanation": null
+      },
+      {
+        "input": "arr = [\"abcdefghijklmnopqrstuvwxyz\"]",
+        "output": "26",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxLength(self, arr: List[str]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxLength(List<String> arr) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maxLength = function(arr) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxLength(vector<string>& arr) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "number-of-islands",
+        "title": "Number of Islands",
+        "difficulty": "Medium",
+        "reason": "Practices a related graph reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-length-of-a-concatenated-string-with-unique-characters/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

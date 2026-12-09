@@ -1,0 +1,89 @@
+{
+  "slug": "longest-arithmetic-subsequence",
+  "spec": {
+    "title": "Longest Arithmetic Subsequence",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1027,
+    "descriptionSourceUrl": "https://leetcode.com/problems/longest-arithmetic-subsequence/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= nums.length <= 1000",
+      "0 <= nums[i] <= 500"
+    ],
+    "examples": [
+      {
+        "input": "nums = [3,6,9,12]",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "nums = [9,4,7,2,10]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "nums = [20,1,15,3,10,5,8]",
+        "output": "4",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def longestArithSeqLength(self, nums: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int longestArithSeqLength(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var longestArithSeqLength = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int longestArithSeqLength(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the maximum length of a subsequence whose adjacent values share the same difference.",
+    "description": "Given an integer array nums with 2 to 1000 elements, where each value is between 0 and 500 inclusive, return the greatest length of a subsequence whose consecutive values have one constant difference."
+  },
+  "approaches": [
+    {
+      "id": "dynamic-programming-by-difference",
+      "name": "Dynamic Programming by Difference",
+      "pattern": "Dynamic Programming",
+      "summary": "For every pair of indices j < i, extend the best arithmetic subsequence ending at j with difference nums[i] - nums[j], or start a new length-two subsequence. Time: Time complexity is O(n²) because every ordered pair of indices is examined once. Space: Space complexity is O(n²) because each ending index can store up to O(n) differences.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "An arithmetic subsequence is determined by its final index and constant difference.",
+        "Choose two positions j < i and compute the difference created by appending nums[i] after nums[j].",
+        "Extend a matching subsequence ending at j, using length two when no earlier match exists.",
+        "Track the greatest length produced by any ending index and difference."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The result asks for a longest subsequence rather than a contiguous segment.",
+          "A pair of values determines the difference that later values must preserve.",
+          "The array length allows examining all pairs of positions."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "coin-change",
+        "title": "Coin Change",
+        "difficulty": "Medium",
+        "reason": "Practices a related dp reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/longest-arithmetic-subsequence/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

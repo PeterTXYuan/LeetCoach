@@ -1,0 +1,61 @@
+{
+  "slug": "longest-duplicate-substring",
+  "spec": {
+    "title": "Longest Duplicate Substring",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1044,
+    "taskFacts": [
+      "Return any longest nonempty substring occurring at least twice in s; occurrences may overlap, and return empty when no duplicate exists."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/longest-duplicate-substring/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= s.length <= 3 * 10^4",
+      "s contains lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "s = \"banana\"",
+        "output": "\"ana\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"abcd\"",
+        "output": "\"\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def longestDupSubstring(self, s: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String longestDupSubstring(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var longestDupSubstring = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string longestDupSubstring(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Practices a related string reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/longest-duplicate-substring/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

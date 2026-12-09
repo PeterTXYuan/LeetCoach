@@ -1,0 +1,90 @@
+{
+  "slug": "ugly-number-iii",
+  "spec": {
+    "title": "Ugly Number III",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1201,
+    "descriptionSourceUrl": "https://leetcode.com/problems/ugly-number-iii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n, a, b, c <= 10^9",
+      "1 <= a * b * c <= 10^18",
+      "The answer is guaranteed to be in [1, 2 * 10^9]."
+    ],
+    "examples": [
+      {
+        "input": "n = 3, a = 2, b = 3, c = 5",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "n = 4, a = 2, b = 3, c = 4",
+        "output": "6",
+        "explanation": null
+      },
+      {
+        "input": "n = 5, a = 2, b = 11, c = 13",
+        "output": "10",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def nthUglyNumber(self, n: int, a: int, b: int, c: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int nthUglyNumber(int n, int a, int b, int c) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var nthUglyNumber = function(n, a, b, c) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int nthUglyNumber(int n, int a, int b, int c) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the nth positive integer that is divisible by at least one of three given integers.",
+    "description": "Given positive integers n, a, b, and c, return the nth positive integer divisible by a, b, or c. Each input value is between 1 and 10^9, and the answer is guaranteed not to exceed 2 × 10^9."
+  },
+  "approaches": [
+    {
+      "id": "binary-search-inclusion-exclusion",
+      "name": "Binary Search with Inclusion-Exclusion",
+      "pattern": "Binary Search on the Answer",
+      "summary": "Binary-search the smallest value whose count of qualifying integers, computed with inclusion-exclusion over the three divisors, is at least n. Time: Time complexity is O(log(2 × 10^9)), since each binary-search step performs a constant number of gcd and arithmetic operations. Space: Space complexity is O(1), because only a fixed number of numeric variables is stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "For any candidate value x, count how many integers from 1 through x are divisible by a, b, or c.",
+        "Use inclusion-exclusion: add the three individual counts, subtract the three pairwise-overlap counts, and add back the triple-overlap count.",
+        "The count never decreases as x grows, so binary search can locate the first value whose count reaches n.",
+        "Use least common multiples for overlaps and sufficiently wide integer arithmetic for products and counts."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The requested rank n is too large for generating qualifying values one by one.",
+          "Divisibility counts up to a chosen bound are easy to compute.",
+          "The monotone phrase “at least n values” suggests binary search on the answer."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "powx-n",
+        "title": "Pow(x, n)",
+        "difficulty": "Medium",
+        "reason": "Practices a related math reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/ugly-number-iii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

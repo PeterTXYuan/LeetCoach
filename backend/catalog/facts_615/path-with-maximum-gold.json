@@ -1,0 +1,62 @@
+{
+  "slug": "path-with-maximum-gold",
+  "spec": {
+    "title": "Path with Maximum Gold",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1219,
+    "taskFacts": [
+      "Start on any positive cell and move four-directionally among positive cells without visiting a cell twice; return the maximum collected sum."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/path-with-maximum-gold/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= grid.length, grid[0].length <= 15",
+      "0 <= grid[i][j] <= 100",
+      "At most 25 cells contain gold."
+    ],
+    "examples": [
+      {
+        "input": "grid = [[0,6,0],[5,8,7],[0,9,0]]",
+        "output": "24",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[1,0,7],[2,0,6],[3,4,5],[0,3,0],[9,0,20]]",
+        "output": "28",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def getMaximumGold(self, grid: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int getMaximumGold(int[][] grid) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var getMaximumGold = function(grid) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int getMaximumGold(vector<vector<int>>& grid) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "number-of-islands",
+        "title": "Number of Islands",
+        "difficulty": "Medium",
+        "reason": "Practices a related graph reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/path-with-maximum-gold/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

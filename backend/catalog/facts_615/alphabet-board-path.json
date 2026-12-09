@@ -1,0 +1,61 @@
+{
+  "slug": "alphabet-board-path",
+  "spec": {
+    "title": "Alphabet Board Path",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1138,
+    "taskFacts": [
+      "Starting at 'a' on the five-column alphabet board, return any valid sequence of U, D, L, R moves and ! selections that spells target without stepping off the board."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/alphabet-board-path/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= target.length <= 100",
+      "target contains lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "target = \"leet\"",
+        "output": "\"DDR!UURRR!!DDD!\"",
+        "explanation": null
+      },
+      {
+        "input": "target = \"code\"",
+        "output": "\"RR!DDRR!UUL!R!\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def alphabetBoardPath(self, target: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String alphabetBoardPath(String target) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var alphabetBoardPath = function(target) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string alphabetBoardPath(string target) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Practices a related string reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/alphabet-board-path/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "slug": "ugly-number-iii",
+  "spec": {
+    "title": "Ugly Number III",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1201,
+    "taskFacts": [
+      "Return the nth positive integer divisible by at least one of a, b, or c."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/ugly-number-iii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n, a, b, c <= 10^9",
+      "1 <= a * b * c <= 10^18",
+      "The answer is guaranteed to be in [1, 2 * 10^9]."
+    ],
+    "examples": [
+      {
+        "input": "n = 3, a = 2, b = 3, c = 5",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "n = 4, a = 2, b = 3, c = 4",
+        "output": "6",
+        "explanation": null
+      },
+      {
+        "input": "n = 5, a = 2, b = 11, c = 13",
+        "output": "10",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def nthUglyNumber(self, n: int, a: int, b: int, c: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int nthUglyNumber(int n, int a, int b, int c) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var nthUglyNumber = function(n, a, b, c) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int nthUglyNumber(int n, int a, int b, int c) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "powx-n",
+        "title": "Pow(x, n)",
+        "difficulty": "Medium",
+        "reason": "Practices a related math reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/ugly-number-iii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

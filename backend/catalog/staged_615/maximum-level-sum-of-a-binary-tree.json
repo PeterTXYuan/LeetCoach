@@ -1,0 +1,104 @@
+{
+  "slug": "maximum-level-sum-of-a-binary-tree",
+  "spec": {
+    "title": "Maximum Level Sum of a Binary Tree",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1161,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-level-sum-of-a-binary-tree/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "The tree has between 1 and 10^4 nodes.",
+      "-10^5 <= Node.val <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "root = [1,7,0,7,-8,null,null]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "root = [989,null,10250,98693,-89388,null,null,null,-32127]",
+        "output": "2",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxLevelSum(self, root: Optional[TreeNode]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxLevelSum(TreeNode root) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maxLevelSum = function(root) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxLevelSum(TreeNode* root) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the earliest binary-tree level whose node values have the maximum sum.",
+    "description": "The root is level 1, and each child is one level deeper. Return the smallest level number among all levels tied for the greatest sum of node values. The tree contains between 1 and 10^4 nodes, and each node value is between -10^5 and 10^5."
+  },
+  "approaches": [
+    {
+      "id": "level-order-bfs",
+      "name": "Level-Order Breadth-First Search",
+      "pattern": "Breadth-First Search",
+      "summary": "Use a queue to visit nodes level by level, summing each level and retaining the first level that establishes each new maximum. Time: Time complexity is O(n) because every node is processed once. Space: Space complexity is O(w), where w is the maximum number of nodes on any level, due to the queue.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The required answer depends on sums grouped by depth, so examine one complete level at a time.",
+        "Keep the greatest sum seen and the corresponding level number.",
+        "Update only for a strictly greater sum so an equal later sum cannot replace the smaller level number."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The result is defined by binary-tree levels.",
+          "All node values on each depth must be aggregated.",
+          "Ties must favor the earliest level."
+        ]
+      }
+    },
+    {
+      "id": "depth-first-level-sums",
+      "name": "Depth-First Search with Level Sums",
+      "pattern": "Traverse the tree recursively, add each node value to an accumulator indexed by depth, then scan the completed sums from shallowest to deepest.",
+      "summary": "Use depth-first traversal to build one sum per level, then select the first level with the largest total. Time: Time complexity is O(n) because the traversal and the final scan together process each node or level once. Space: Space complexity is O(h) for the recursion stack plus O(h) for the level sums, where h is the tree height.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "A node's depth determines which level sum receives its value.",
+        "Accumulate values in a list indexed by depth during a full traversal.",
+        "Scan level sums in increasing level order and replace the answer only when a larger sum appears."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Depth can serve as an index for grouped totals.",
+          "Only one aggregate value is needed per level.",
+          "Scanning from shallow to deep naturally resolves ties."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "maximum-depth-of-binary-tree",
+        "title": "Maximum Depth of Binary Tree",
+        "difficulty": "Easy",
+        "reason": "Practices a related tree reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-level-sum-of-a-binary-tree/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

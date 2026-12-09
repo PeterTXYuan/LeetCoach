@@ -1,0 +1,63 @@
+{
+  "slug": "prison-cells-after-n-days",
+  "spec": {
+    "title": "Prison Cells After N Days",
+    "difficulty": "Medium",
+    "leetcodeNumber": 957,
+    "taskFacts": [
+      "Eight binary cells update simultaneously each day: an interior cell is occupied exactly when its two neighbors were equal; both edge cells become empty.",
+      "Return the state after n days."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/prison-cells-after-n-days/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "cells.length == 8",
+      "cells[i] is 0 or 1.",
+      "1 <= n <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "cells = [0,1,0,1,1,0,0,1], n = 7",
+        "output": "[0,0,1,1,0,0,0,0]",
+        "explanation": null
+      },
+      {
+        "input": "cells = [1,0,0,1,0,0,1,0], n = 1000000000",
+        "output": "[0,0,1,1,1,1,1,0]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def prisonAfterNDays(self, cells: List[int], n: int) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] prisonAfterNDays(int[] cells, int n) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var prisonAfterNDays = function(cells, n) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> prisonAfterNDays(vector<int>& cells, int n) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/prison-cells-after-n-days/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

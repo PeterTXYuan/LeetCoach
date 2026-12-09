@@ -1,0 +1,107 @@
+{
+  "slug": "queens-that-can-attack-the-king",
+  "spec": {
+    "title": "Queens That Can Attack the King",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1222,
+    "descriptionSourceUrl": "https://leetcode.com/problems/queens-that-can-attack-the-king/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= queens.length <= 63",
+      "queen and king coordinates are in [0,7].",
+      "All coordinates are distinct and no queen occupies the king's square."
+    ],
+    "examples": [
+      {
+        "input": "queens = [[0,1],[1,0],[4,0],[0,4],[3,3],[2,4]], king = [0,0]",
+        "output": "[[0,1],[1,0],[3,3]]",
+        "explanation": null
+      },
+      {
+        "input": "queens = [[0,0],[1,1],[2,2],[3,4],[3,5],[4,4],[4,5]], king = [3,3]",
+        "output": "[[2,2],[3,4],[4,4]]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def queensAttacktheKing(self, queens: List[List[int]], king: List[int]) -> List[List[int]]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<List<Integer>> queensAttacktheKing(int[][] queens, int[] king) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var queensAttacktheKing = function(queens, king) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> queensAttacktheKing(vector<vector<int>>& queens, vector<int>& king) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find every queen with an unobstructed horizontal, vertical, or diagonal line to the king on the 8 by 8 board.",
+    "description": "Given distinct queen coordinates and a distinct king coordinate, each within [0,7], return all queens that can attack the king along a shared row, column, or diagonal without another queen blocking the path; the result may be in any order."
+  },
+  "approaches": [
+    {
+      "id": "scan-eight-directions",
+      "name": "Scan Eight Directions",
+      "pattern": "Directional grid traversal",
+      "summary": "Store the queen positions, then move outward from the king in each of the eight attack directions and add the first queen encountered in every direction. Time: Time is O(Q + 8B), where Q is the number of queens and B = 8 is the board width, because positions are stored once and each direction is scanned to the board edge. Space: Space is O(Q) for the set of queen positions, excluding the output.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A queen attacks only along the eight horizontal, vertical, and diagonal directions.",
+        "In any one direction, a nearer queen blocks every queen behind it.",
+        "Start at the king and inspect squares outward in each direction.",
+        "Record the first queen found per direction, then stop scanning that direction."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The board has a fixed set of eight movement directions.",
+          "Only unobstructed attackers should be returned.",
+          "The nearest queen in each direction is the only possible attacker."
+        ]
+      }
+    },
+    {
+      "id": "nearest-queen-per-direction",
+      "name": "Track the Nearest Queen per Direction",
+      "pattern": "Directional classification",
+      "summary": "Examine each queen, classify it by its direction from the king when aligned, and retain only the closest queen for each of the eight directions. Time: Time is O(Q) because every queen is examined once and updates one of only eight direction slots. Space: Space is O(1) excluding the output because only eight nearest-queen records are maintained.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Compare each queen's row and column differences with the king.",
+        "A queen is relevant only when the row difference is zero, the column difference is zero, or their absolute values match.",
+        "The signs of those differences identify one of the eight directions.",
+        "Keep the smallest distance in each direction because closer queens block farther ones."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Attack alignment is determined by coordinate differences.",
+          "There are only eight possible attack directions.",
+          "Blocking reduces each direction to its closest aligned queen."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/queens-that-can-attack-the-king/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

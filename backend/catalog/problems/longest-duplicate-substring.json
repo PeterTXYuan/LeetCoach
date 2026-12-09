@@ -1,0 +1,106 @@
+{
+  "slug": "longest-duplicate-substring",
+  "spec": {
+    "title": "Longest Duplicate Substring",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1044,
+    "descriptionSourceUrl": "https://leetcode.com/problems/longest-duplicate-substring/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= s.length <= 3 * 10^4",
+      "s contains lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "s = \"banana\"",
+        "output": "\"ana\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"abcd\"",
+        "output": "\"\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def longestDupSubstring(self, s: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String longestDupSubstring(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var longestDupSubstring = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string longestDupSubstring(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find any longest nonempty substring that appears at least twice, allowing overlapping occurrences.",
+    "description": "Given a lowercase English string s, return any longest nonempty substring that occurs at least twice in s. The two occurrences may overlap. Return the empty string if no substring is duplicated."
+  },
+  "approaches": [
+    {
+      "id": "suffix-automaton-occurrence-counts",
+      "name": "Suffix Automaton with Occurrence Counts",
+      "pattern": "Suffix Automaton",
+      "summary": "Build a suffix automaton, aggregate how often each state occurs, and recover the longest substring represented by a state occurring at least twice. Time: The time complexity is O(n) because the fixed lowercase alphabet allows constant-time transitions and each state is processed a constant number of times. Space: The space complexity is O(n) because a suffix automaton contains at most a linear number of states and transitions for the fixed alphabet.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Repeated substrings correspond to paths that are reached by multiple prefixes of the processed string.",
+        "A suffix automaton groups substrings that share the same possible ending positions.",
+        "Occurrence counts can be passed from longer states to their suffix links so each state learns how many times its substrings appear.",
+        "Among states appearing at least twice, the largest represented length gives the answer length."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for the longest repeated substring.",
+          "Overlapping occurrences are explicitly allowed.",
+          "The input length favors a linear or near-linear string structure."
+        ]
+      }
+    },
+    {
+      "id": "suffix-array-and-lcp",
+      "name": "Suffix Array and Longest Common Prefix",
+      "pattern": "Sort all suffixes with rank doubling, then compute the longest common prefix of each adjacent suffix pair. The largest such prefix is a longest duplicate substring because any repeated substring is a common prefix of at least two suffixes, and a pair sharing the maximum prefix appears adjacently in suffix order.",
+      "summary": "Sort the suffixes and take the largest longest-common-prefix value between adjacent suffixes. Time: The time complexity is O(n log n) when each rank-doubling round sorts suffixes in O(n), and the final longest-common-prefix scan is O(n). Space: The space complexity is O(n) for the suffix array, ranks, temporary sorting storage, and longest-common-prefix data.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Every occurrence of a substring is the prefix of a suffix starting at that occurrence.",
+        "A duplicated substring is therefore a common prefix of two suffixes.",
+        "Suffixes with a large common prefix become neighbors when placed in lexicographic order.",
+        "The greatest common-prefix length among neighboring suffixes determines a longest duplicate."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The answer can be viewed as a shared prefix of two suffixes.",
+          "Only one longest duplicate needs to be returned.",
+          "The string is large enough to rule out comparing every substring pair."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Practices a related string reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/longest-duplicate-substring/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

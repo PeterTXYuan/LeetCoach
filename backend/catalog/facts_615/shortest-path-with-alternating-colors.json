@@ -1,0 +1,63 @@
+{
+  "slug": "shortest-path-with-alternating-colors",
+  "spec": {
+    "title": "Shortest Path with Alternating Colors",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1129,
+    "taskFacts": [
+      "A directed graph has red and blue edges; return the shortest distance from node 0 to every node using paths whose consecutive edge colors alternate, or -1 if unreachable."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/shortest-path-with-alternating-colors/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 100",
+      "0 <= redEdges.length, blueEdges.length <= 400",
+      "Edges contain valid node indices.",
+      "Self-edges and parallel edges are allowed."
+    ],
+    "examples": [
+      {
+        "input": "n = 3, redEdges = [[0,1],[1,2]], blueEdges = []",
+        "output": "[0,1,-1]",
+        "explanation": null
+      },
+      {
+        "input": "n = 3, redEdges = [[0,1]], blueEdges = [[2,1]]",
+        "output": "[0,1,-1]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def shortestAlternatingPaths(self, n: int, redEdges: List[List[int]], blueEdges: List[List[int]]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] shortestAlternatingPaths(int n, int[][] redEdges, int[][] blueEdges) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var shortestAlternatingPaths = function(n, redEdges, blueEdges) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> shortestAlternatingPaths(int n, vector<vector<int>>& redEdges, vector<vector<int>>& blueEdges) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "number-of-islands",
+        "title": "Number of Islands",
+        "difficulty": "Medium",
+        "reason": "Practices a related graph reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/shortest-path-with-alternating-colors/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "slug": "sequential-digits",
+  "spec": {
+    "title": "Sequential Digits",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1291,
+    "taskFacts": [
+      "Return in increasing order every integer in [low, high] whose decimal digits each increase by exactly one from the preceding digit."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/sequential-digits/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "10 <= low <= high <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "low = 100, high = 300",
+        "output": "[123,234]",
+        "explanation": null
+      },
+      {
+        "input": "low = 1000, high = 13000",
+        "output": "[1234,2345,3456,4567,5678,6789,12345]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def sequentialDigits(self, low: int, high: int) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<Integer> sequentialDigits(int low, int high) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var sequentialDigits = function(low, high) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> sequentialDigits(int low, int high) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "powx-n",
+        "title": "Pow(x, n)",
+        "difficulty": "Medium",
+        "reason": "Practices a related math reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/sequential-digits/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

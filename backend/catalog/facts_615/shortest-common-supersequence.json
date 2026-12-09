@@ -1,0 +1,61 @@
+{
+  "slug": "shortest-common-supersequence",
+  "spec": {
+    "title": "Shortest Common Supersequence",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1092,
+    "taskFacts": [
+      "Return any shortest string having both input strings as subsequences."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/shortest-common-supersequence/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-08T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= str1.length, str2.length <= 1000",
+      "Both strings contain lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "str1 = \"abac\", str2 = \"cab\"",
+        "output": "\"cabac\"",
+        "explanation": null
+      },
+      {
+        "input": "str1 = \"aaaaaaaa\", str2 = \"aaaaaaaa\"",
+        "output": "\"aaaaaaaa\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def shortestCommonSupersequence(self, str1: str, str2: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String shortestCommonSupersequence(String str1, String str2) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var shortestCommonSupersequence = function(str1, str2) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string shortestCommonSupersequence(string str1, string str2) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "coin-change",
+        "title": "Coin Change",
+        "difficulty": "Medium",
+        "reason": "Practices a related dp reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-08T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/shortest-common-supersequence/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}
