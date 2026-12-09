@@ -1,0 +1,109 @@
+{
+  "slug": "number-of-closed-islands",
+  "spec": {
+    "title": "Number of Closed Islands",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1254,
+    "descriptionSourceUrl": "https://leetcode.com/problems/number-of-closed-islands/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= grid.length, grid[0].length <= 100",
+      "grid[i][j] is 0 or 1."
+    ],
+    "examples": [
+      {
+        "input": "grid = [[1,1,1,1,1,1,1,0],[1,0,0,0,0,1,1,0],[1,0,1,0,1,1,1,0],[1,0,0,0,0,1,0,1],[1,1,1,1,1,1,1,0]]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[0,0,1,0,0],[0,1,0,1,0],[0,1,1,1,0]]",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[1,1,1,1,1,1,1],[1,0,0,0,0,0,1],[1,0,1,1,1,0,1],[1,0,1,0,1,0,1],[1,0,1,1,1,0,1],[1,0,0,0,0,0,1],[1,1,1,1,1,1,1]]",
+        "output": "2",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def closedIsland(self, grid: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int closedIsland(int[][] grid) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var closedIsland = function(grid) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int closedIsland(vector<vector<int>>& grid) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count the four-directionally connected land components that never reach the grid boundary.",
+    "description": "Given a grid with 1 to 100 rows and 1 to 100 columns, where every cell is either 0 or 1, treat 0 as land and 1 as water. An island is a group of land cells connected vertically or horizontally. Return the number of islands that are completely surrounded by water and do not touch the grid boundary."
+  },
+  "approaches": [
+    {
+      "id": "boundary-flood-fill",
+      "name": "Boundary Flood Fill",
+      "pattern": "Flood Fill",
+      "summary": "First mark every land cell connected to the boundary as open, then count and mark each remaining land component as one closed island. Time: Time complexity is O(mn) because every grid cell is processed at most a constant number of times. Space: Space complexity is O(mn) in the worst case for the flood-fill worklist or recursion stack.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Any island that reaches the boundary cannot be closed.",
+        "All land connected to boundary land belongs to an open island.",
+        "After excluding open land, each remaining unvisited land component contributes exactly one to the answer."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The grid defines connected components.",
+          "Connectivity is limited to four directions.",
+          "Boundary contact determines whether a component qualifies."
+        ]
+      }
+    },
+    {
+      "id": "component-boundary-check",
+      "name": "Component Boundary Check",
+      "pattern": "Flood Fill",
+      "summary": "Traverse each unvisited land component once, track whether any of its cells lies on the boundary, and count it only when no boundary cell is found. Time: Time complexity is O(mn) because each cell is visited at most once across all component traversals. Space: Space complexity is O(mn) in the worst case for the visited state and flood-fill worklist or recursion stack.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Treat each connected group of zero cells as one candidate island.",
+        "While examining a component, remember whether it reaches any outer edge.",
+        "Count the component only if the complete traversal finds no boundary contact."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The answer depends on a property of each whole component.",
+          "A single boundary cell disqualifies an entire island.",
+          "The grid size permits a full traversal."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "number-of-islands",
+        "title": "Number of Islands",
+        "difficulty": "Medium",
+        "reason": "Counts connected grid components with an added boundary condition."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/number-of-closed-islands/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

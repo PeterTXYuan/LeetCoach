@@ -1,0 +1,107 @@
+{
+  "slug": "minimum-number-of-taps-to-open-to-water-a-garden",
+  "spec": {
+    "title": "Minimum Number of Taps to Open to Water a Garden",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1326,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-number-of-taps-to-open-to-water-a-garden/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 10^4",
+      "ranges.length == n + 1",
+      "0 <= ranges[i] <= 100"
+    ],
+    "examples": [
+      {
+        "input": "n = 5, ranges = [3,4,1,1,0,0]",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "n = 3, ranges = [0,0,0,0]",
+        "output": "-1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def minTaps(self, n: int, ranges: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minTaps(int n, int[] ranges) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var minTaps = function(n, ranges) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minTaps(int n, vector<int>& ranges) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the minimum number of taps whose watering intervals cover the whole garden.",
+    "description": "The garden is the segment [0, n], where 1 <= n <= 10^4. There are n + 1 taps, and tap i waters from i - ranges[i] through i + ranges[i]. Each ranges[i] is between 0 and 100. Return the fewest taps needed to cover the entire garden, or -1 if complete coverage is impossible."
+  },
+  "approaches": [
+    {
+      "id": "greedy-farthest-reach",
+      "name": "Greedy Farthest Reach",
+      "pattern": "Greedy interval coverage",
+      "summary": "Record the farthest right endpoint available from every possible left boundary, then scan the garden while extending the current coverage as far as possible and opening a tap only when the existing coverage ends. Time: The time complexity is O(n) because the coverage array is built and scanned once. Space: The space complexity is O(n) for the farthest-reach array.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Treat every tap as an interval that may help cover part of the garden.",
+        "For each starting position, keep the farthest endpoint reachable by any tap beginning no later there.",
+        "While scanning from left to right, track the best endpoint currently available.",
+        "When the current covered region ends, commit to that best extension; if it does not advance, return -1."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The goal is complete coverage with the fewest intervals.",
+          "Only the farthest reachable endpoint matters at each coverage boundary.",
+          "Garden positions form a bounded integer range."
+        ]
+      }
+    },
+    {
+      "id": "sorted-interval-greedy",
+      "name": "Sorted Interval Greedy",
+      "pattern": "Minimum interval covering",
+      "summary": "Convert taps into clipped intervals, sort them by starting point, and repeatedly choose among all intervals that begin within the covered prefix the one extending farthest right. Time: The time complexity is O(n log n) because up to n + 1 intervals are sorted before a linear scan. Space: The space complexity is O(n) for storing the intervals and sorting them.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Represent each tap by the portion of its interval that lies inside the garden.",
+        "Sort the intervals so every candidate that can continue the current coverage is encountered together.",
+        "Among those candidates, extend coverage to the farthest possible endpoint and count one tap.",
+        "If no candidate extends the covered prefix, complete watering is impossible."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each tap contributes one interval.",
+          "The objective asks for the fewest intervals covering one continuous segment.",
+          "A gap anywhere makes the answer impossible."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "insert-interval",
+        "title": "Insert Interval",
+        "difficulty": "Medium",
+        "reason": "Converts coverage ranges into an interval problem."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-number-of-taps-to-open-to-water-a-garden/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

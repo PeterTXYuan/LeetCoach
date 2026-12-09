@@ -1,0 +1,111 @@
+{
+  "slug": "jump-game-iii",
+  "spec": {
+    "title": "Jump Game III",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1306,
+    "descriptionSourceUrl": "https://leetcode.com/problems/jump-game-iii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= arr.length <= 5 * 10^4",
+      "0 <= arr[i] < arr.length",
+      "0 <= start < arr.length"
+    ],
+    "examples": [
+      {
+        "input": "arr = [4,2,3,0,3,1,2], start = 5",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "arr = [4,2,3,0,3,1,2], start = 0",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "arr = [3,0,2,1,2], start = 2",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def canReach(self, arr: List[int], start: int) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean canReach(int[] arr, int start) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var canReach = function(arr, start) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool canReach(vector<int>& arr, int start) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether repeated valid jumps from the starting index can reach any index whose value is zero.",
+    "description": "Starting at `start`, you may move from index `i` to either `i + arr[i]` or `i - arr[i]`, provided the destination remains within the array. Return whether a zero-valued index is reachable."
+  },
+  "approaches": [
+    {
+      "id": "iterative-graph-search",
+      "name": "Iterative Graph Search",
+      "pattern": "Graph reachability",
+      "summary": "Treat indices as graph nodes, explore both valid jump destinations with a stack or queue, and mark visited indices to prevent cycles. Time: Time complexity is O(n) because each of the n indices is processed at most once. Space: Space complexity is O(n) for the visited set and search container.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "View every index as a state whose outgoing moves are determined by its value.",
+        "Begin searching from `start` and immediately succeed when a zero-valued state is found.",
+        "Ignore destinations outside the array and states already visited.",
+        "If the search ends without finding zero, return false."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks whether one state is reachable from another kind of state.",
+          "Each index has at most two possible next states.",
+          "Repeated jumps can form cycles, so visited tracking is necessary."
+        ]
+      }
+    },
+    {
+      "id": "breadth-first-search",
+      "name": "Breadth-First Search",
+      "pattern": "Graph BFS",
+      "summary": "Explore valid jump destinations in a queue, marking each index when it is enqueued and stopping when a zero value is reached. Time: Time complexity is O(n) because each index is processed at most once. Space: Space complexity is O(n) for visited tracking and the queue.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Treat every index as a graph state with up to two outgoing jumps.",
+        "Start a queue at the given index and mark states as soon as they are enqueued.",
+        "Ignore out-of-bounds or visited destinations and succeed when a zero-valued state is removed."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The two jump choices naturally form recursive branches.",
+          "The goal may be found before every reachable index is explored.",
+          "Cycle prevention is required because jumps can revisit earlier indices."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "jump-game",
+        "title": "Jump Game",
+        "difficulty": "Medium",
+        "reason": "Treats array positions as reachable states under constrained jumps."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/jump-game-iii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

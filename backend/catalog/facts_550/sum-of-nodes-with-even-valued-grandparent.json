@@ -1,0 +1,61 @@
+{
+  "slug": "sum-of-nodes-with-even-valued-grandparent",
+  "spec": {
+    "title": "Sum of Nodes with Even-Valued Grandparent",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1315,
+    "taskFacts": [
+      "Sum values of tree nodes whose grandparent exists and has an even value."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/sum-of-nodes-with-even-valued-grandparent/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= number of nodes <= 10^4",
+      "1 <= Node.val <= 100"
+    ],
+    "examples": [
+      {
+        "input": "root = [6,7,8,2,7,1,3,9,null,1,4,null,null,null,5]",
+        "output": "18",
+        "explanation": null
+      },
+      {
+        "input": "root = [1]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def sumEvenGrandparent(self, root: Optional[TreeNode]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int sumEvenGrandparent(TreeNode root) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var sumEvenGrandparent = function(root) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int sumEvenGrandparent(TreeNode* root) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "binary-tree-level-order-traversal",
+        "title": "Binary Tree Level Order Traversal",
+        "difficulty": "Medium",
+        "reason": "Carries ancestor context while traversing a tree."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/sum-of-nodes-with-even-valued-grandparent/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

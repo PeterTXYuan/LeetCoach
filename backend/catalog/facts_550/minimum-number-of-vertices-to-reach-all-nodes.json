@@ -1,0 +1,63 @@
+{
+  "slug": "minimum-number-of-vertices-to-reach-all-nodes",
+  "spec": {
+    "title": "Minimum Number of Vertices to Reach All Nodes",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1557,
+    "taskFacts": [
+      "For a directed acyclic graph, return the unique smallest set of start vertices from which every node is reachable; order does not matter."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-number-of-vertices-to-reach-all-nodes/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= n <= 10^5",
+      "1 <= edges.length <= min(10^5, n(n-1)/2)",
+      "All directed pairs are distinct.",
+      "The graph is acyclic."
+    ],
+    "examples": [
+      {
+        "input": "n = 6, edges = [[0,1],[0,2],[2,5],[3,4],[4,2]]",
+        "output": "[0,3]",
+        "explanation": null
+      },
+      {
+        "input": "n = 5, edges = [[0,1],[2,1],[3,1],[1,4],[2,4]]",
+        "output": "[0,2,3]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findSmallestSetOfVertices(self, n: int, edges: List[List[int]]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<Integer> findSmallestSetOfVertices(int n, List<List<Integer>> edges) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findSmallestSetOfVertices = function(n, edges) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> findSmallestSetOfVertices(int n, vector<vector<int>>& edges) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "course-schedule",
+        "title": "Course Schedule",
+        "difficulty": "Medium",
+        "reason": "Uses directed-graph structure and incoming edges."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-number-of-vertices-to-reach-all-nodes/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

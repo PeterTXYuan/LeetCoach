@@ -1,0 +1,67 @@
+{
+  "slug": "determine-if-two-strings-are-close",
+  "spec": {
+    "title": "Determine if Two Strings Are Close",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1657,
+    "taskFacts": [
+      "Allowed operations arbitrarily reorder positions or globally swap the identities of two characters that already exist.",
+      "Return whether one lowercase string can be transformed into the other."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/determine-if-two-strings-are-close/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= word1.length, word2.length <= 10^5",
+      "Both strings contain lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "word1 = \"abc\", word2 = \"bca\"",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "word1 = \"a\", word2 = \"aa\"",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "word1 = \"cabbba\", word2 = \"abbccc\"",
+        "output": "true",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def closeStrings(self, word1: str, word2: str) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean closeStrings(String word1, String word2) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var closeStrings = function(word1, word2) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool closeStrings(string word1, string word2) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Compares character support and frequency information."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/determine-if-two-strings-are-close/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

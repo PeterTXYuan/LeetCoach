@@ -1,0 +1,111 @@
+{
+  "slug": "maximum-69-number",
+  "spec": {
+    "title": "Maximum 69 Number",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1323,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-69-number/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= num <= 10^4",
+      "num contains only digits 6 and 9."
+    ],
+    "examples": [
+      {
+        "input": "num = 9669",
+        "output": "9969",
+        "explanation": null
+      },
+      {
+        "input": "num = 9996",
+        "output": "9999",
+        "explanation": null
+      },
+      {
+        "input": "num = 9999",
+        "output": "9999",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maximum69Number(self, num: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maximum69Number(int num) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maximum69Number = function(num) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maximum69Number(int num) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Maximize a number made only of 6s and 9s by changing at most one digit.",
+    "description": "Given a positive integer num with 1 <= num <= 10^4 whose digits are all 6 or 9, return the largest value obtainable by changing at most one digit from 6 to 9 or from 9 to 6."
+  },
+  "approaches": [
+    {
+      "id": "leftmost-six-greedy",
+      "name": "Change the Leftmost 6",
+      "pattern": "Greedy",
+      "summary": "Scan the digits from most significant to least significant, change the first 6 to 9, and leave the number unchanged if no 6 exists. Time: Time complexity is O(d), where d is the number of digits, because each digit is inspected at most once. Space: Space complexity is O(d) because the number is converted to a mutable digit representation.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Changing a 6 to 9 increases the number, while changing a 9 to 6 decreases it.",
+        "A change in an earlier digit has more impact than any change in a later digit.",
+        "Therefore, the best choice is the first 6 when reading from left to right.",
+        "If every digit is already 9, using no change is optimal."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Only two possible digit values appear.",
+          "At most one position may change.",
+          "Earlier digits have greater place value."
+        ]
+      }
+    },
+    {
+      "id": "place-value-greedy",
+      "name": "Track the Largest Six Place Value",
+      "pattern": "Greedy / Math",
+      "summary": "Inspect the decimal place values, remember the largest place containing a 6, and add three times that place value to turn it into a 9. Time: Time complexity is O(d), where d is the number of digits, because all decimal positions are examined once. Space: Space complexity is O(1) because only numeric variables are stored.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Replacing a 6 with a 9 adds three times that digit's place value.",
+        "The largest increase comes from the highest place value containing a 6.",
+        "Track that place while examining the digits.",
+        "If there is no 6, the original number is already maximal."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each possible change has a place-value-dependent gain.",
+          "Only one beneficial change can be selected.",
+          "The digit set makes every gain either zero or a power-of-ten multiple of three."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "maximum-swap",
+        "title": "Maximum Swap",
+        "difficulty": "Medium",
+        "reason": "Improves a number by changing the most significant useful digit."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-69-number/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

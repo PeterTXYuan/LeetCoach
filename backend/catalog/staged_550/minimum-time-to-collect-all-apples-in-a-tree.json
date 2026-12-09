@@ -1,0 +1,113 @@
+{
+  "slug": "minimum-time-to-collect-all-apples-in-a-tree",
+  "spec": {
+    "title": "Minimum Time to Collect All Apples in a Tree",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1443,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-time-to-collect-all-apples-in-a-tree/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 10^5",
+      "edges.length == n - 1",
+      "hasApple.length == n",
+      "The edges form a tree."
+    ],
+    "examples": [
+      {
+        "input": "n = 7, edges = [[0,1],[0,2],[1,4],[1,5],[2,3],[2,6]], hasApple = [false,false,true,false,true,true,false]",
+        "output": "8",
+        "explanation": null
+      },
+      {
+        "input": "n = 7, edges = [[0,1],[0,2],[1,4],[1,5],[2,3],[2,6]], hasApple = [false,false,true,false,false,true,false]",
+        "output": "6",
+        "explanation": null
+      },
+      {
+        "input": "n = 7, edges = [[0,1],[0,2],[1,4],[1,5],[2,3],[2,6]], hasApple = [false,false,false,false,false,false,false]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def minTime(self, n: int, edges: List[List[int]], hasApple: List[bool]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minTime(int n, int[][] edges, List<Boolean> hasApple) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var minTime = function(n, edges, hasApple) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minTime(int n, vector<vector<int>>& edges, vector<bool>& hasApple) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the minimum travel time needed to collect every apple in the tree and return to node 0.",
+    "description": "Given an undirected tree with n nodes and n - 1 edges, each node may contain an apple. Start at node 0, collect all apples, and return to node 0. Traversing an edge in either direction takes one second. Return the minimum total time. The input satisfies 1 <= n <= 10^5, edges.length == n - 1, hasApple.length == n, and the edges form a tree."
+  },
+  "approaches": [
+    {
+      "id": "iterative-parent-postorder",
+      "name": "Iterative Parent and Postorder Traversal",
+      "pattern": "Tree Postorder",
+      "summary": "Build parent links and an order with an explicit stack, then scan that order backward and include an edge when its child-side subtree contains an apple. Time: Time complexity is O(n) because every node and edge is processed a constant number of times. Space: Space complexity is O(n) for adjacency, parents, order, and apple-needed state.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Any edge used to reach an apple must also be crossed again to return to node 0.",
+        "Build parent links iteratively so a path-shaped tree cannot overflow the call stack.",
+        "Process children before parents by scanning the traversal order backward.",
+        "Add two seconds and propagate a need flag for every child subtree containing an apple."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The graph is guaranteed to be a tree.",
+          "The route must return to its starting node.",
+          "Only subtrees containing marked nodes matter."
+        ]
+      }
+    },
+    {
+      "id": "prune-empty-leaves",
+      "name": "Prune Empty Leaves",
+      "pattern": "Tree Pruning",
+      "summary": "Repeatedly remove non-root leaves without apples; the remaining edges form the smallest subtree connecting node 0 to every apple, and each such edge must be traversed twice. Time: Time complexity is O(n) because degree updates remove each node and edge at most once. Space: Space complexity is O(n) for the adjacency structure, degree counts, removed markers, and pruning queue.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Branches ending at apple-free leaves cannot contribute to collecting an apple.",
+        "Removing one useless leaf may expose another useless leaf.",
+        "After all such branches are removed, every remaining edge is necessary.",
+        "The return requirement makes each remaining edge cost two seconds."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Unneeded branches terminate at leaves without apples.",
+          "The tree has a unique path between any two nodes.",
+          "The answer depends on the size of the necessary connecting subtree."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "most-frequent-subtree-sum",
+        "title": "Most Frequent Subtree Sum",
+        "difficulty": "Medium",
+        "reason": "Combines information from child subtrees in postorder."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-time-to-collect-all-apples-in-a-tree/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

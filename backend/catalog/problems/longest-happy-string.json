@@ -1,0 +1,84 @@
+{
+  "slug": "longest-happy-string",
+  "spec": {
+    "title": "Longest Happy String",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1405,
+    "descriptionSourceUrl": "https://leetcode.com/problems/longest-happy-string/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= a, b, c <= 100",
+      "a + b + c > 0"
+    ],
+    "examples": [
+      {
+        "input": "a = 1, b = 1, c = 7",
+        "output": "\"ccaccbcc\"",
+        "explanation": "Other longest valid strings are accepted."
+      },
+      {
+        "input": "a = 7, b = 1, c = 0",
+        "output": "\"aabaa\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def longestDiverseString(self, a: int, b: int, c: int) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String longestDiverseString(int a, int b, int c) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var longestDiverseString = function(a, b, c) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string longestDiverseString(int a, int b, int c) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Construct any maximum-length string from the available letters while avoiding three identical consecutive characters.",
+    "description": "Given integers a, b, and c, build the longest possible string containing at most a copies of 'a', b copies of 'b', and c copies of 'c', with no run of three equal characters. Return any string achieving the maximum valid length. The inputs satisfy 0 <= a, b, c <= 100 and a + b + c > 0."
+  },
+  "approaches": [
+    {
+      "id": "greedy-max-heap",
+      "name": "Greedy Max-Heap",
+      "pattern": "Greedy selection with a max-heap",
+      "summary": "Repeatedly choose the letter with the largest remaining count, temporarily using the next-largest letter whenever the preferred choice would create three equal letters in a row. Time: Let n = a + b + c; the time complexity is O(n) because each appended character performs constant-size heap operations over at most three letters. Space: The auxiliary space is O(1) because the heap contains at most three entries, excluding the returned string.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "To maximize the length, prefer consuming the letter with the most copies remaining.",
+        "A letter is unavailable for the current position if using it would complete a run of three.",
+        "When the most frequent letter is unavailable, use the most frequent valid alternative and keep the blocked letter for later.",
+        "If no alternative exists, no remaining letter can be appended without violating the rule, so the current string is longest."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Only three letter types are available.",
+          "The objective is to use as many copies as possible under a local repetition restriction.",
+          "Any maximum-length valid result is accepted."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "reorganize-string",
+        "title": "Reorganize String",
+        "difficulty": "Medium",
+        "reason": "Greedily places frequent characters while avoiding forbidden adjacency."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/longest-happy-string/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

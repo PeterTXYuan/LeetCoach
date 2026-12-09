@@ -1,0 +1,66 @@
+{
+  "slug": "minimum-deletions-to-make-character-frequencies-unique",
+  "spec": {
+    "title": "Minimum Deletions to Make Character Frequencies Unique",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1647,
+    "taskFacts": [
+      "Delete the fewest characters so no two remaining distinct letters have the same positive frequency; zero frequencies are ignored."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-deletions-to-make-character-frequencies-unique/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 10^5",
+      "s contains lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "s = \"aab\"",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "s = \"aaabbbcc\"",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "s = \"ceabaacb\"",
+        "output": "2",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def minDeletions(self, s: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minDeletions(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var minDeletions = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minDeletions(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "reorganize-string",
+        "title": "Reorganize String",
+        "difficulty": "Medium",
+        "reason": "Reasons about feasible assignments of character frequencies."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-deletions-to-make-character-frequencies-unique/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

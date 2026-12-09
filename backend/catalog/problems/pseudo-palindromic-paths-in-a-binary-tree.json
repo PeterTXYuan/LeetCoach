@@ -1,0 +1,111 @@
+{
+  "slug": "pseudo-palindromic-paths-in-a-binary-tree",
+  "spec": {
+    "title": "Pseudo-Palindromic Paths in a Binary Tree",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1457,
+    "descriptionSourceUrl": "https://leetcode.com/problems/pseudo-palindromic-paths-in-a-binary-tree/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= number of nodes <= 10^5",
+      "1 <= Node.val <= 9"
+    ],
+    "examples": [
+      {
+        "input": "root = [2,3,1,3,1,null,1]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "root = [2,1,1,1,3,null,null,null,null,null,1]",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "root = [9]",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def pseudoPalindromicPaths(self, root: Optional[TreeNode]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int pseudoPalindromicPaths(TreeNode root) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var pseudoPalindromicPaths = function(root) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int pseudoPalindromicPaths(TreeNode* root) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count the root-to-leaf paths whose values can be reordered to form a palindrome.",
+    "description": "Given a binary tree with 1 to 100,000 nodes, where every node value is a digit from 1 through 9, return the number of root-to-leaf paths whose multiset of values can be rearranged into a palindrome."
+  },
+  "approaches": [
+    {
+      "id": "iterative-parity-bitmask-dfs",
+      "name": "Iterative DFS with Parity Bitmask",
+      "pattern": "Tree DFS with parity bitmask",
+      "summary": "Traverse with an explicit stack of node-and-mask pairs, toggling one bit for each digit and counting a leaf when at most one bit is set. Time: The time complexity is O(n) because every node is processed once. Space: The space complexity is O(n) for the explicit stack in the worst case.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A multiset can form a palindrome when at most one value has an odd count.",
+        "Represent the odd-or-even state of digits 1 through 9 with one bit each.",
+        "Carry the updated mask beside each node in an explicit stack to avoid deep recursion.",
+        "At a leaf, count the path when the mask has zero or one set bit."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Values come from a small fixed range.",
+          "Only odd versus even frequencies affect palindrome feasibility.",
+          "The required sequences are root-to-leaf paths."
+        ]
+      }
+    },
+    {
+      "id": "iterative-frequency-state",
+      "name": "Iterative DFS with Frequency State",
+      "pattern": "Tree Traversal with State",
+      "summary": "Store a fixed nine-entry frequency state with each explicit stack entry, update it for the current node, and count a leaf when at most one frequency is odd. Time: The time complexity is O(9n), which is O(n), because each node copies and checks a fixed-size state. Space: The space complexity is O(9n), which is O(n), for stack states in the worst case.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Only the parity of each digit count matters at a leaf.",
+        "Carry a small copied frequency state with each pending node so branches remain independent.",
+        "Use an explicit stack because the tree may contain 100,000 nodes.",
+        "Count a leaf when no more than one of the nine counts is odd."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Palindrome rearrangement depends on frequency parity.",
+          "There are only nine possible values to count.",
+          "Path state must change and then be restored during tree traversal."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "path-sum-iii",
+        "title": "Path Sum III",
+        "difficulty": "Medium",
+        "reason": "Carries compact path state through a binary tree."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/pseudo-palindromic-paths-in-a-binary-tree/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

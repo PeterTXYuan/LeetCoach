@@ -1,0 +1,89 @@
+{
+  "slug": "maximum-non-negative-product-in-a-matrix",
+  "spec": {
+    "title": "Maximum Non Negative Product in a Matrix",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1594,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-non-negative-product-in-a-matrix/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= m, n <= 15",
+      "-4 <= grid[i][j] <= 4"
+    ],
+    "examples": [
+      {
+        "input": "grid = [[-1,-2,-3],[-2,-3,-3],[-3,-3,-2]]",
+        "output": "-1",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[1,-2,1],[1,-2,1],[3,-4,1]]",
+        "output": "8",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[1,3],[0,-4]]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxProductPath(self, grid: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxProductPath(int[][] grid) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maxProductPath = function(grid) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxProductPath(vector<vector<int>>& grid) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the maximum nonnegative product along a right-or-down path through the matrix.",
+    "description": "Starting at the top-left cell, move only right or down until reaching the bottom-right cell, multiplying every visited cell value. Return -1 if all valid path products are negative; otherwise return the true maximum product modulo 1,000,000,007, applying the modulo only after determining that maximum."
+  },
+  "approaches": [
+    {
+      "id": "min-max-dynamic-programming",
+      "name": "Min-Max Dynamic Programming",
+      "pattern": "Dynamic Programming",
+      "summary": "For each cell, track both the smallest and largest product that can reach it, because multiplying by a negative value can swap which product is best; use the bottom-right maximum to decide whether to return -1 or its modulo. Time: Time complexity is O(mn) because each cell combines a constant number of values from its top and left neighbors. Space: Space complexity is O(mn) because the minimum and maximum products are stored for every cell.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A path reaching a cell can come only from the cell above or the cell to the left.",
+        "Keeping only the largest product is insufficient because a negative value can turn the smallest negative product into the largest positive one.",
+        "Store the minimum and maximum reachable products at each cell after multiplying the current value by both extrema from each available predecessor.",
+        "Keep signed products in a 64-bit-capable type, compare them before applying any modulo, then return -1 for a negative destination maximum or its modulo otherwise."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Moves form an acyclic grid of overlapping subproblems.",
+          "Negative values can reverse the ordering of products.",
+          "The modulo must not affect comparisons between true products."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "minimum-path-sum",
+        "title": "Minimum Path Sum",
+        "difficulty": "Medium",
+        "reason": "Uses dynamic programming over paths that move right or down."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-non-negative-product-in-a-matrix/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

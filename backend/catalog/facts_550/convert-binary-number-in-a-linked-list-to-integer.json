@@ -1,0 +1,62 @@
+{
+  "slug": "convert-binary-number-in-a-linked-list-to-integer",
+  "spec": {
+    "title": "Convert Binary Number in a Linked List to Integer",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1290,
+    "taskFacts": [
+      "A nonempty linked list stores binary digits with the most significant bit first; return its decimal value."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/convert-binary-number-in-a-linked-list-to-integer/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "The linked list is nonempty.",
+      "The number of nodes is at most 30.",
+      "Each node value is 0 or 1."
+    ],
+    "examples": [
+      {
+        "input": "head = [1,0,1]",
+        "output": "5",
+        "explanation": "Binary 101 equals decimal 5."
+      },
+      {
+        "input": "head = [0]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def getDecimalValue(self, head: Optional[ListNode]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int getDecimalValue(ListNode head) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var getDecimalValue = function(head) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int getDecimalValue(ListNode* head) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "add-binary",
+        "title": "Add Binary",
+        "difficulty": "Easy",
+        "reason": "Practices positional reasoning over binary digits."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/convert-binary-number-in-a-linked-list-to-integer/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

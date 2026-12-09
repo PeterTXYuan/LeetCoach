@@ -1,0 +1,64 @@
+{
+  "slug": "shortest-path-in-a-grid-with-obstacles-elimination",
+  "spec": {
+    "title": "Shortest Path in a Grid with Obstacles Elimination",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1293,
+    "taskFacts": [
+      "Move four-directionally from the empty top-left cell to the empty bottom-right cell.",
+      "At most k obstacle cells may be eliminated; return minimum steps or -1."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/shortest-path-in-a-grid-with-obstacles-elimination/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= m, n <= 40",
+      "1 <= k <= m * n",
+      "Cells are 0 or 1.",
+      "Both endpoints are 0."
+    ],
+    "examples": [
+      {
+        "input": "grid = [[0,0,0],[1,1,0],[0,0,0],[0,1,1],[0,0,0]], k = 1",
+        "output": "6",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[0,1,1],[1,1,1],[1,0,0]], k = 1",
+        "output": "-1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def shortestPath(self, grid: List[List[int]], k: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int shortestPath(int[][] grid, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var shortestPath = function(grid, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int shortestPath(vector<vector<int>>& grid, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "shortest-path-in-binary-matrix",
+        "title": "Shortest Path in Binary Matrix",
+        "difficulty": "Medium",
+        "reason": "Uses BFS to find a shortest route through a grid."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/shortest-path-in-a-grid-with-obstacles-elimination/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

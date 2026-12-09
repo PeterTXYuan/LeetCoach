@@ -1,0 +1,65 @@
+{
+  "slug": "design-underground-system",
+  "spec": {
+    "title": "Design Underground System",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1396,
+    "taskFacts": [
+      "Implement chronological check-in and check-out tracking by passenger ID.",
+      "Return the average duration for direct trips between an ordered station pair; reverse direction is distinct.",
+      "Calls are consistent and each queried route has at least one completed trip."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/design-underground-system/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= id, t <= 10^6",
+      "Station names have length 1 to 10 and use letters or digits.",
+      "At most 2 * 10^4 total calls.",
+      "Answers within 1e-5 are accepted."
+    ],
+    "examples": [
+      {
+        "input": "[\"UndergroundSystem\",\"checkIn\",\"checkIn\",\"checkIn\",\"checkOut\",\"checkOut\",\"checkOut\",\"getAverageTime\",\"getAverageTime\",\"checkIn\",\"getAverageTime\",\"checkOut\",\"getAverageTime\"], [[],[45,\"Leyton\",3],[32,\"Paradise\",8],[27,\"Leyton\",10],[45,\"Waterloo\",15],[27,\"Waterloo\",20],[32,\"Cambridge\",22],[\"Paradise\",\"Cambridge\"],[\"Leyton\",\"Waterloo\"],[10,\"Leyton\",24],[\"Leyton\",\"Waterloo\"],[10,\"Waterloo\",38],[\"Leyton\",\"Waterloo\"]]",
+        "output": "[null,null,null,null,null,null,null,14.00000,11.00000,null,11.00000,null,12.00000]",
+        "explanation": null
+      },
+      {
+        "input": "[\"UndergroundSystem\",\"checkIn\",\"checkOut\",\"getAverageTime\",\"checkIn\",\"checkOut\",\"getAverageTime\",\"checkIn\",\"getAverageTime\",\"checkOut\",\"getAverageTime\"], [[],[10,\"Leyton\",3],[10,\"Paradise\",8],[\"Leyton\",\"Paradise\"],[5,\"Leyton\",10],[5,\"Paradise\",16],[\"Leyton\",\"Paradise\"],[2,\"Leyton\",21],[\"Leyton\",\"Paradise\"],[2,\"Paradise\",30],[\"Leyton\",\"Paradise\"]]",
+        "output": "[null,null,null,5.00000,null,null,5.50000,null,5.50000,null,6.66667]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "class UndergroundSystem:\n    def __init__(self):\n        pass\n\n    def checkIn(self, id: int, stationName: str, t: int) -> None:\n        pass\n\n    def checkOut(self, id: int, stationName: str, t: int) -> None:\n        pass\n\n    def getAverageTime(self, startStation: str, endStation: str) -> float:\n        pass",
+      "java": "class UndergroundSystem {\n    public UndergroundSystem() {\n    }\n\n    public void checkIn(int id, String stationName, int t) {\n    }\n\n    public void checkOut(int id, String stationName, int t) {\n    }\n\n    public double getAverageTime(String startStation, String endStation) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var UndergroundSystem = function() {\n};\n\nUndergroundSystem.prototype.checkIn = function(id, stationName, t) {\n};\n\nUndergroundSystem.prototype.checkOut = function(id, stationName, t) {\n};\n\nUndergroundSystem.prototype.getAverageTime = function(startStation, endStation) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass UndergroundSystem {\npublic:\n    UndergroundSystem() {\n    }\n\n    void checkIn(int id, string stationName, int t) {\n    }\n\n    void checkOut(int id, string stationName, int t) {\n    }\n\n    double getAverageTime(string startStation, string endStation) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "time-based-key-value-store",
+        "title": "Time Based Key-Value Store",
+        "difficulty": "Medium",
+        "reason": "Designs timestamped state with efficient lookups."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/design-underground-system/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

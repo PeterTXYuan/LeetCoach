@@ -1,0 +1,112 @@
+{
+  "slug": "remove-all-adjacent-duplicates-in-string-ii",
+  "spec": {
+    "title": "Remove All Adjacent Duplicates in String II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1209,
+    "descriptionSourceUrl": "https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 10^5",
+      "2 <= k <= 10^4",
+      "s contains lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "s = \"abcd\", k = 2",
+        "output": "\"abcd\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"deeedbbcccbdaa\", k = 3",
+        "output": "\"aa\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"pbbcggttciiippooaais\", k = 2",
+        "output": "\"ps\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def removeDuplicates(self, s: str, k: int) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String removeDuplicates(String s, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var removeDuplicates = function(s, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string removeDuplicates(string s, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Reduce a lowercase string to its unique stable form by repeatedly deleting adjacent groups of exactly k equal letters.",
+    "description": "Given a lowercase English string s and an integer k, repeatedly remove any contiguous run of k equal letters until no further removal is possible, then return the unique final string. The input satisfies 1 <= s.length <= 10^5 and 2 <= k <= 10^4."
+  },
+  "approaches": [
+    {
+      "id": "stack-with-counts",
+      "name": "Stack of Characters and Counts",
+      "pattern": "stack",
+      "summary": "Scan from left to right while storing each surviving character run with its current count, removing a run as soon as its count reaches k so newly adjacent runs are handled automatically. Time: The time complexity is O(n) because each input character is added once and removed at most once. Space: The space complexity is O(n) because the stack and reconstructed answer may contain all n characters.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Process the string in order so the stack represents the fully reduced prefix.",
+        "If the next letter matches the top run, increase that run's count; otherwise, begin a new run.",
+        "Remove the top run immediately when its count reaches k.",
+        "Build the answer from the runs that remain after the scan."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Removing one group can create another removable group.",
+          "The decision for each letter depends on the latest surviving run.",
+          "The string length favors a single linear scan."
+        ]
+      }
+    },
+    {
+      "id": "in-place-counted-buffer",
+      "name": "In-Place Counted Buffer",
+      "pattern": "stack",
+      "summary": "Use the output character array itself as a stack and keep a parallel count for each surviving position, moving the write boundary backward by k whenever a group is completed. Time: The time complexity is O(n) because every character is processed once with constant work per insertion or deletion. Space: The space complexity is O(n) because the character buffer and count array can each grow with the input length.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Treat the written prefix of a buffer as the current reduced string.",
+        "Copy each new letter to the write position and record its consecutive count.",
+        "When that count becomes k, move the write boundary back to discard the completed group.",
+        "Return only the portion of the buffer before the final write boundary."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Only the current reduced suffix can interact with the next letter.",
+          "Deleting a group is equivalent to rewinding an output boundary.",
+          "A parallel count avoids rescanning long equal runs."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "remove-duplicate-letters",
+        "title": "Remove Duplicate Letters",
+        "difficulty": "Medium",
+        "reason": "Uses stack-like string processing around repeated characters."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

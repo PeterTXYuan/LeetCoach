@@ -1,0 +1,67 @@
+{
+  "slug": "angle-between-hands-of-a-clock",
+  "spec": {
+    "title": "Angle Between Hands of a Clock",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1344,
+    "taskFacts": [
+      "Return the smaller degree angle between the hour and minute hands at the given time.",
+      "Answers within 1e-5 are accepted."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/angle-between-hands-of-a-clock/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= hour <= 12",
+      "0 <= minutes <= 59"
+    ],
+    "examples": [
+      {
+        "input": "hour = 12, minutes = 30",
+        "output": "165",
+        "explanation": null
+      },
+      {
+        "input": "hour = 3, minutes = 30",
+        "output": "75",
+        "explanation": null
+      },
+      {
+        "input": "hour = 3, minutes = 15",
+        "output": "7.5",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def angleClock(self, hour: int, minutes: int) -> float:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public double angleClock(int hour, int minutes) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var angleClock = function(hour, minutes) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    double angleClock(int hour, int minutes) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "rectangle-area",
+        "title": "Rectangle Area",
+        "difficulty": "Medium",
+        "reason": "Practices translating geometry into direct coordinate arithmetic."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/angle-between-hands-of-a-clock/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

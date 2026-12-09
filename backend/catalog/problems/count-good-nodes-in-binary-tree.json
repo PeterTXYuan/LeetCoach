@@ -1,0 +1,109 @@
+{
+  "slug": "count-good-nodes-in-binary-tree",
+  "spec": {
+    "title": "Count Good Nodes in Binary Tree",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1448,
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-good-nodes-in-binary-tree/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= number of nodes <= 10^5",
+      "-10^4 <= Node.val <= 10^4"
+    ],
+    "examples": [
+      {
+        "input": "root = [3,1,4,3,null,1,5]",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "root = [3,3,null,4,2]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "root = [1]",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def goodNodes(self, root: Optional[TreeNode]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int goodNodes(TreeNode root) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var goodNodes = function(root) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int goodNodes(TreeNode* root) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count the nodes whose values are at least the maximum value seen from the root to that node.",
+    "description": "Given a binary tree, count every node for which no value on the path from the root to that node is greater than the node's value. The tree contains between 1 and 10^5 nodes, and each node value is between -10^4 and 10^4."
+  },
+  "approaches": [
+    {
+      "id": "breadth-first-path-maximum",
+      "name": "Breadth-First Search with Path Maximum",
+      "pattern": "Tree Traversal with State",
+      "summary": "Process nodes in a queue together with the greatest value on their root-to-node path, counting a node when its value is at least that maximum. Time: Time complexity is O(n) because every node is processed once. Space: Space complexity is O(n) because the queue can hold an entire tree level.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A node is good when no earlier value on its root-to-node path is larger.",
+        "Carry the path maximum with each queued node.",
+        "Count the current node when it reaches that maximum, then update the value passed to its children."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The condition refers to every root-to-node path.",
+          "Only the greatest earlier path value affects the decision.",
+          "Each subtree can be processed with inherited path state."
+        ]
+      }
+    },
+    {
+      "id": "iterative-depth-first-path-maximum",
+      "name": "Iterative DFS with Path Maximum",
+      "pattern": "Tree Traversal with State",
+      "summary": "Use an explicit stack of node-and-path-maximum pairs, counting each qualifying node before pushing its children with the updated maximum. Time: Time complexity is O(n) because every node is visited once. Space: Space complexity is O(n) for the explicit stack in the worst case.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "The decision at a node depends only on the greatest ancestor value on its path.",
+        "Store that value beside each node in an explicit DFS stack.",
+        "Update it before adding the children, avoiding recursion depth limits on a skewed tree."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Every node needs a small piece of inherited path state.",
+          "Node order does not affect the final count.",
+          "A queue avoids recursion on very deep trees."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "path-sum",
+        "title": "Path Sum",
+        "difficulty": "Easy",
+        "reason": "Carries path-specific state during a tree traversal."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-good-nodes-in-binary-tree/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

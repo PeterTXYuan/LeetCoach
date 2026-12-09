@@ -1,0 +1,106 @@
+{
+  "slug": "check-if-n-and-its-double-exist",
+  "spec": {
+    "title": "Check If N and Its Double Exist",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1346,
+    "descriptionSourceUrl": "https://leetcode.com/problems/check-if-n-and-its-double-exist/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= arr.length <= 500",
+      "-10^3 <= arr[i] <= 10^3"
+    ],
+    "examples": [
+      {
+        "input": "arr = [10,2,5,3]",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "arr = [3,1,7,11]",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def checkIfExist(self, arr: List[int]) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean checkIfExist(int[] arr) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var checkIfExist = function(arr) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool checkIfExist(vector<int>& arr) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether an array contains two values at distinct indices such that one is twice the other.",
+    "description": "Given an integer array `arr` of length 2 to 500, where each value is between -1000 and 1000 inclusive, return whether there are distinct indices `i` and `j` for which `arr[i] = 2 * arr[j]`."
+  },
+  "approaches": [
+    {
+      "id": "seen-values-hash-set",
+      "name": "Seen Values Hash Set",
+      "pattern": "Hash Set",
+      "summary": "Scan the array while storing earlier values, and for each value check whether an earlier value is its double or, when it is even, its half. Time: Time complexity is O(n) expected because each element requires constant-time hash set operations. Space: Space complexity is O(n) because the set may store every array value.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A valid pair can be recognized from either member: one value must be double the other.",
+        "While visiting a value, only compare it with values from earlier indices so the indices are automatically distinct.",
+        "The current value matches an earlier partner if its double was seen, or if it is even and its half was seen.",
+        "Store the current value after checking it so repeated zeroes are handled correctly."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks whether any pair exists, not which pair.",
+          "The two elements must come from distinct indices.",
+          "Fast membership checks fit an equality relationship between values."
+        ]
+      }
+    },
+    {
+      "id": "sort-and-binary-search",
+      "name": "Sorting and Binary Search",
+      "pattern": "Sorting and Binary Search",
+      "summary": "Sort the values, then search for twice each value while ensuring the found position differs from the current one. Time: Time complexity is O(n log n) because sorting and n binary searches each take logarithmic work per element overall. Space: Space complexity is O(log n) for a typical in-place comparison sort's recursion stack, though the exact auxiliary space depends on the sorting implementation.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Sorting makes it possible to locate a required doubled value efficiently.",
+        "For every sorted value, search for the value equal to twice it.",
+        "Accept a match only when it occupies a different position, which matters especially for zero.",
+        "If no value finds a distinct doubled partner, the answer is false."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The relationship gives an exact target value for each element.",
+          "The input is small enough for an O(n log n) method.",
+          "Duplicate values and distinct-index requirements must both be considered."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "two-sum",
+        "title": "Two Sum",
+        "difficulty": "Easy",
+        "reason": "Uses a seen-value lookup for a required partner value."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/check-if-n-and-its-double-exist/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

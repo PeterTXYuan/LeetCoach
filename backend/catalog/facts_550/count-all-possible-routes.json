@@ -1,0 +1,69 @@
+{
+  "slug": "count-all-possible-routes",
+  "spec": {
+    "title": "Count All Possible Routes",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1575,
+    "taskFacts": [
+      "Cities have distinct positions. Moving between different cities costs their absolute distance in fuel.",
+      "Count all routes from start to finish without negative fuel; cities including start and finish may be revisited, and every arrival at finish counts. Return modulo 1,000,000,007."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-all-possible-routes/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= locations.length <= 100",
+      "Locations are distinct values from 1 to 10^9.",
+      "0 <= start, finish < locations.length",
+      "1 <= fuel <= 200"
+    ],
+    "examples": [
+      {
+        "input": "locations = [2,3,6,8,4], start = 1, finish = 3, fuel = 5",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "locations = [4,3,1], start = 1, finish = 0, fuel = 6",
+        "output": "5",
+        "explanation": null
+      },
+      {
+        "input": "locations = [5,2,1], start = 0, finish = 2, fuel = 3",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def countRoutes(self, locations: List[int], start: int, finish: int, fuel: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int countRoutes(int[] locations, int start, int finish, int fuel) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var countRoutes = function(locations, start, finish, fuel) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int countRoutes(vector<int>& locations, int start, int finish, int fuel) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "unique-paths-iii",
+        "title": "Unique Paths III",
+        "difficulty": "Hard",
+        "reason": "Counts constrained paths while tracking remaining state."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-all-possible-routes/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

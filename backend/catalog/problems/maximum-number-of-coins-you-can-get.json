@@ -1,0 +1,90 @@
+{
+  "slug": "maximum-number-of-coins-you-can-get",
+  "spec": {
+    "title": "Maximum Number of Coins You Can Get",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1561,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-number-of-coins-you-can-get/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "3 <= piles.length <= 10^5",
+      "piles.length is divisible by 3",
+      "1 <= piles[i] <= 10^4"
+    ],
+    "examples": [
+      {
+        "input": "piles = [2,4,1,2,7,8]",
+        "output": "9",
+        "explanation": null
+      },
+      {
+        "input": "piles = [2,4,5]",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "piles = [9,8,7,6,5,1,2,3,4]",
+        "output": "18",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxCoins(self, piles: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxCoins(int[] piles) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maxCoins = function(piles) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxCoins(vector<int>& piles) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Maximize the coins you collect while Alice, you, and Bob divide all piles in groups of three.",
+    "description": "Given 3n coin piles, repeat until every pile is consumed: choose any three remaining piles, Alice takes the largest, you take the next largest, and Bob takes the last. Return the maximum possible total number of coins you can collect. The number of piles is divisible by 3, with 3 to 100,000 piles, and each pile contains between 1 and 10,000 coins."
+  },
+  "approaches": [
+    {
+      "id": "sort-and-pair",
+      "name": "Sort and Pair",
+      "pattern": "Greedy",
+      "summary": "Sort the piles, reserve the smallest third for Bob, and add every other pile from the remaining larger piles so each selected pile is paired with a larger one for Alice. Time: Sorting m piles takes O(m log m) time, while selecting the piles takes O(m) time. Space: Using a sorted copy requires O(m) auxiliary space, though an in-place sort may use less depending on the sorting implementation.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Alice must receive a pile larger than yours in every round.",
+        "Giving Bob the smallest third prevents valuable piles from being wasted on him.",
+        "The remaining piles can be viewed as adjacent pairs, with Alice taking the larger pile and you taking the smaller one.",
+        "Adding your pile from each pair gives the maximum total."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each round assigns three ordered roles by pile size.",
+          "The goal is to protect medium-large values from Bob.",
+          "The choices can be rearranged freely before all piles are consumed."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "sort-an-array",
+        "title": "Sort an Array",
+        "difficulty": "Medium",
+        "reason": "Uses sorted order to make repeated rank-based selections."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-number-of-coins-you-can-get/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

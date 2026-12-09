@@ -1,0 +1,65 @@
+{
+  "slug": "number-of-steps-to-reduce-a-number-to-zero",
+  "spec": {
+    "title": "Number of Steps to Reduce a Number to Zero",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1342,
+    "taskFacts": [
+      "Starting from num, repeatedly divide an even value by two or subtract one from an odd value; count steps to zero."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/number-of-steps-to-reduce-a-number-to-zero/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= num <= 10^6"
+    ],
+    "examples": [
+      {
+        "input": "num = 14",
+        "output": "6",
+        "explanation": null
+      },
+      {
+        "input": "num = 8",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "num = 123",
+        "output": "12",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def numberOfSteps(self, num: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int numberOfSteps(int num) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var numberOfSteps = function(num) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int numberOfSteps(int num) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "number-of-1-bits",
+        "title": "Number of 1 Bits",
+        "difficulty": "Easy",
+        "reason": "Processes a number through its binary parity and bits."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/number-of-steps-to-reduce-a-number-to-zero/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

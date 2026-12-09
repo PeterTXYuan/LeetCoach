@@ -1,0 +1,111 @@
+{
+  "slug": "smallest-string-with-swaps",
+  "spec": {
+    "title": "Smallest String With Swaps",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1202,
+    "descriptionSourceUrl": "https://leetcode.com/problems/smallest-string-with-swaps/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 10^5",
+      "0 <= pairs.length <= 10^5",
+      "pair indices are within s",
+      "s contains lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "s = \"dcab\", pairs = [[0,3],[1,2]]",
+        "output": "\"bacd\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"dcab\", pairs = [[0,3],[1,2],[0,2]]",
+        "output": "\"abcd\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"cba\", pairs = [[0,1],[1,2]]",
+        "output": "\"abc\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def smallestStringWithSwaps(self, s: str, pairs: List[List[int]]) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String smallestStringWithSwaps(String s, List<List<Integer>> pairs) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var smallestStringWithSwaps = function(s, pairs) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string smallestStringWithSwaps(string s, vector<vector<int>>& pairs) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the lexicographically smallest string reachable by repeatedly swapping characters at the given index pairs.",
+    "description": "Given a lowercase English string s and pairs of valid indices, each pair may be used to swap characters any number of times; return the lexicographically smallest reachable string. The string length is between 1 and 10^5, and the number of pairs is between 0 and 10^5."
+  },
+  "approaches": [
+    {
+      "id": "union-find-components",
+      "name": "Union-Find Components",
+      "pattern": "Union-Find / Disjoint Set Union",
+      "summary": "Use union-find to group mutually reachable indices, then sort each component's indices and characters so its smallest characters occupy its earliest positions. Time: The time complexity is O((n + p) α(n) + n log n), caused by union-find operations and sorting all component contents. Space: The space complexity is O(n), used by the union-find structure and component collections.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Repeated swaps make every index connected through the given pairs mutually reachable.",
+        "Characters can be rearranged freely within each connected group, but cannot cross between groups.",
+        "To minimize the whole string, assign each group's smallest characters to its smallest indices."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Swaps may be repeated without limit.",
+          "Pairs create transitive groups of reachable indices.",
+          "The target is lexicographically smallest."
+        ]
+      }
+    },
+    {
+      "id": "graph-connected-components",
+      "name": "Graph Connected Components",
+      "pattern": "Graph Traversal / Connected Components",
+      "summary": "Build an undirected graph of swappable indices, discover every component with an explicit stack, and place its sorted characters into its sorted positions. Time: The time complexity is O(n + p + n log n), caused by graph traversal and sorting component contents. Space: The space complexity is O(n + p) for adjacency, visited state, component data, and the work stack.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Treat each index as a vertex and each allowed swap as an undirected edge.",
+        "Use an explicit stack to collect each connected component without recursion-depth risk.",
+        "Sorting positions and characters within every component gives the smallest possible global result."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The pairs naturally describe an undirected graph.",
+          "Only connected indices can exchange characters.",
+          "Each connected group can be optimized independently."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "accounts-merge",
+        "title": "Accounts Merge",
+        "difficulty": "Medium",
+        "reason": "Uses connected components to group interchangeable data."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/smallest-string-with-swaps/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

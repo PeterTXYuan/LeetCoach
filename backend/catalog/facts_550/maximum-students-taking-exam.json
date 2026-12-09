@@ -1,0 +1,67 @@
+{
+  "slug": "maximum-students-taking-exam",
+  "spec": {
+    "title": "Maximum Students Taking Exam",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1349,
+    "taskFacts": [
+      "Place the maximum students in unbroken seats.",
+      "A student may not have another student immediately left, right, upper-left, or upper-right; front and behind do not enable cheating."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-students-taking-exam/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= rows, columns <= 8",
+      "Each seat is '.' or '#'."
+    ],
+    "examples": [
+      {
+        "input": "seats = [[\"#\",\".\",\"#\",\"#\",\".\",\"#\"],[\".\",\"#\",\"#\",\"#\",\"#\",\".\"],[\"#\",\".\",\"#\",\"#\",\".\",\"#\"]]",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "seats = [[\".\",\"#\"],[\"#\",\"#\"],[\"#\",\".\"],[\"#\",\"#\"],[\".\",\"#\"]]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "seats = [[\"#\",\".\",\".\",\".\",\"#\"],[\".\",\"#\",\".\",\"#\",\".\"],[\".\",\".\",\"#\",\".\",\".\"],[\".\",\"#\",\".\",\"#\",\".\"],[\"#\",\".\",\".\",\".\",\"#\"]]",
+        "output": "10",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxStudents(self, seats: List[List[str]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxStudents(char[][] seats) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maxStudents = function(seats) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxStudents(vector<vector<char>>& seats) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "is-graph-bipartite",
+        "title": "Is Graph Bipartite?",
+        "difficulty": "Medium",
+        "reason": "Models pairwise conflicts in a bipartite graph."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-students-taking-exam/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

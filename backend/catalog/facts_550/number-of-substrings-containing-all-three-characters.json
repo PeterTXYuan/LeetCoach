@@ -1,0 +1,66 @@
+{
+  "slug": "number-of-substrings-containing-all-three-characters",
+  "spec": {
+    "title": "Number of Substrings Containing All Three Characters",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1358,
+    "taskFacts": [
+      "The string contains only a, b, and c; count substrings containing at least one of each."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/number-of-substrings-containing-all-three-characters/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "3 <= s.length <= 5 * 10^4",
+      "s contains only a, b, and c."
+    ],
+    "examples": [
+      {
+        "input": "s = \"abcabc\"",
+        "output": "10",
+        "explanation": null
+      },
+      {
+        "input": "s = \"aaacb\"",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "s = \"abc\"",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def numberOfSubstrings(self, s: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int numberOfSubstrings(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var numberOfSubstrings = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int numberOfSubstrings(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "minimum-window-substring",
+        "title": "Minimum Window Substring",
+        "difficulty": "Hard",
+        "reason": "Uses a sliding window that must contain required characters."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/number-of-substrings-containing-all-three-characters/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

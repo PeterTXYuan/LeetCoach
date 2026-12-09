@@ -1,0 +1,113 @@
+{
+  "slug": "course-schedule-iv",
+  "spec": {
+    "title": "Course Schedule IV",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1462,
+    "descriptionSourceUrl": "https://leetcode.com/problems/course-schedule-iv/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= numCourses <= 100",
+      "Prerequisite pairs are unique and acyclic.",
+      "1 <= queries.length <= 10^4",
+      "Query endpoints differ."
+    ],
+    "examples": [
+      {
+        "input": "numCourses = 2, prerequisites = [[1,0]], queries = [[0,1],[1,0]]",
+        "output": "[false,true]",
+        "explanation": null
+      },
+      {
+        "input": "numCourses = 2, prerequisites = [], queries = [[1,0],[0,1]]",
+        "output": "[false,false]",
+        "explanation": null
+      },
+      {
+        "input": "numCourses = 3, prerequisites = [[1,2],[1,0],[2,0]], queries = [[1,0],[1,2]]",
+        "output": "[true,true]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def checkIfPrerequisite(self, numCourses: int, prerequisites: List[List[int]], queries: List[List[int]]) -> List[bool]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<Boolean> checkIfPrerequisite(int numCourses, int[][] prerequisites, int[][] queries) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var checkIfPrerequisite = function(numCourses, prerequisites, queries) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<bool> checkIfPrerequisite(int numCourses, vector<vector<int>>& prerequisites, vector<vector<int>>& queries) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine for every ordered query whether the first course is a direct or indirect prerequisite of the second.",
+    "description": "There are `numCourses` courses and a directed acyclic prerequisite graph whose unique prerequisite pairs may imply indirect relationships. For each query with two different endpoints, return whether its first course precedes its second through one or more prerequisite edges. The limits are `2 <= numCourses <= 100` and `1 <= queries.length <= 10^4`."
+  },
+  "approaches": [
+    {
+      "id": "transitive-closure",
+      "name": "Transitive Closure",
+      "pattern": "Transitive Closure",
+      "summary": "Build a boolean reachability table from the prerequisite pairs, then repeatedly connect course pairs through every possible intermediate course. Time: Time complexity is O(n^3 + q), caused by checking every course as an intermediate and then answering q queries. Space: Space complexity is O(n^2) for the reachability table.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A prerequisite chain means that reachability, not only direct edges, matters.",
+        "Because there are at most 100 courses, relationships for every ordered pair can be stored.",
+        "Allow each course to serve as an intermediate point when extending known relationships.",
+        "Answer every query from the completed reachability table."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Queries ask whether one node can reach another.",
+          "Indirect prerequisite chains must count.",
+          "The graph is small while the query count can be large."
+        ]
+      }
+    },
+    {
+      "id": "dfs-from-each-course",
+      "name": "DFS from Each Course",
+      "pattern": "Graph Reachability",
+      "summary": "Build the directed graph and start a depth-first search from each course, marking every course reachable through prerequisite chains. Time: Time complexity is O(n(n + e) + q), because each of n searches may inspect all courses and prerequisite edges before q lookups. Space: Space complexity is O(n^2 + n + e), including the reachability table, graph, visited data, and an O(n) recursion stack.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "View courses as nodes and prerequisite relationships as directed edges.",
+        "For each possible first query endpoint, discover every course that follows it.",
+        "Store those discoveries so repeated queries require no new traversal.",
+        "Look up each ordered query in the stored results."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task is repeated directed reachability.",
+          "Many queries benefit from preprocessing.",
+          "Acyclic edges prevent traversal cycles, though visited tracking remains useful."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "course-schedule",
+        "title": "Course Schedule",
+        "difficulty": "Medium",
+        "reason": "Uses prerequisite graphs and reachability reasoning."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/course-schedule-iv/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

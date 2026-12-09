@@ -1,0 +1,90 @@
+{
+  "slug": "number-of-good-leaf-nodes-pairs",
+  "spec": {
+    "title": "Number of Good Leaf Nodes Pairs",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1530,
+    "descriptionSourceUrl": "https://leetcode.com/problems/number-of-good-leaf-nodes-pairs/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= number of nodes <= 2^10",
+      "1 <= Node.val <= 100",
+      "1 <= distance <= 10"
+    ],
+    "examples": [
+      {
+        "input": "root = [1,2,3,null,4], distance = 3",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "root = [1,2,3,4,5,6,7], distance = 3",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "root = [7,1,4,6,null,5,3,null,null,null,null,null,2], distance = 3",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def countPairs(self, root: Optional[TreeNode], distance: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int countPairs(TreeNode root, int distance) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var countPairs = function(root, distance) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int countPairs(TreeNode* root, int distance) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count distinct unordered leaf pairs whose shortest path uses at most the allowed number of edges.",
+    "description": "Given a tree with 1 to 2^10 nodes, where each node value is between 1 and 100, count every unordered pair of distinct leaves whose shortest-path length is at most distance, where 1 <= distance <= 10."
+  },
+  "approaches": [
+    {
+      "id": "iterative-postorder-distance-histograms",
+      "name": "Iterative Postorder Distance Histograms",
+      "pattern": "Tree dynamic programming",
+      "summary": "Use an explicit postorder traversal, storing how many leaves occur at each relevant distance below every node and counting qualifying pairs when their paths meet. Time: The time complexity is O(n · distance²) because each node may compare every pair of stored distances. Space: The space complexity is O(n · distance) for histograms and explicit traversal state.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A leaf pair can be counted at the first node where its two branches meet.",
+        "Build an explicit postorder so both child summaries exist before processing their parent.",
+        "Combine child histograms and count pairs whose two distances total at most the limit.",
+        "Shift retained distances by one before storing the parent's summary."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The answer concerns pairs of leaves rather than individual nodes.",
+          "Shortest paths between leaves meet at a common ancestor.",
+          "The small distance limit supports bounded distance counts."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "path-sum-iii",
+        "title": "Path Sum III",
+        "difficulty": "Medium",
+        "reason": "Combines path information inside a binary tree."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/number-of-good-leaf-nodes-pairs/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

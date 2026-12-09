@@ -1,0 +1,68 @@
+{
+  "slug": "restore-the-array",
+  "spec": {
+    "title": "Restore The Array",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1416,
+    "taskFacts": [
+      "Split a digit string with no overall leading zero into values from 1 through k, with no token leading zeros.",
+      "Count possible arrays modulo 1,000,000,007."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/restore-the-array/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 10^5",
+      "s contains digits and has no leading zero.",
+      "1 <= k <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "s = \"1000\", k = 10000",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "s = \"1000\", k = 10",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "s = \"1317\", k = 2000",
+        "output": "8",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def numberOfArrays(self, s: str, k: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int numberOfArrays(String s, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var numberOfArrays = function(s, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int numberOfArrays(string s, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "decode-ways",
+        "title": "Decode Ways",
+        "difficulty": "Medium",
+        "reason": "Counts valid ways to split a digit string with DP."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/restore-the-array/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

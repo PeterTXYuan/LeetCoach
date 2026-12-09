@@ -1,0 +1,113 @@
+{
+  "slug": "count-all-possible-routes",
+  "spec": {
+    "title": "Count All Possible Routes",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1575,
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-all-possible-routes/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= locations.length <= 100",
+      "Locations are distinct values from 1 to 10^9.",
+      "0 <= start, finish < locations.length",
+      "1 <= fuel <= 200"
+    ],
+    "examples": [
+      {
+        "input": "locations = [2,3,6,8,4], start = 1, finish = 3, fuel = 5",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "locations = [4,3,1], start = 1, finish = 0, fuel = 6",
+        "output": "5",
+        "explanation": null
+      },
+      {
+        "input": "locations = [5,2,1], start = 0, finish = 2, fuel = 3",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def countRoutes(self, locations: List[int], start: int, finish: int, fuel: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int countRoutes(int[] locations, int start, int finish, int fuel) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var countRoutes = function(locations, start, finish, fuel) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int countRoutes(vector<int>& locations, int start, int finish, int fuel) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count every fuel-feasible route from the start city to the finish city, including repeated visits, modulo 1,000,000,007.",
+    "description": "Cities occupy distinct positions, and traveling between two different cities consumes fuel equal to the absolute difference between their positions. A route is valid while its fuel never becomes negative. Cities may be revisited, including the start and finish, and each arrival at the finish contributes one route even if travel continues afterward. Return the total modulo 1,000,000,007."
+  },
+  "approaches": [
+    {
+      "id": "memoized-city-fuel-dp",
+      "name": "Memoized City-and-Fuel DP",
+      "pattern": "Dynamic Programming",
+      "summary": "Define a state by the current city and remaining fuel, count the current state once when it is at the finish, and recursively add every affordable move while memoizing results. Time: The time complexity is O(n² · fuel) because each of O(n · fuel) states considers all n cities. Space: The space complexity is O(n · fuel) for memoization plus an O(fuel) recursion stack because every move consumes at least one unit of fuel.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Future route choices depend only on the current city and the fuel still available.",
+        "Being at the finish immediately contributes one valid route, even though more moves may follow.",
+        "Try every other city whose travel cost fits within the remaining fuel.",
+        "Cache each city-and-fuel result and apply the modulus while combining counts."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Routes may revisit cities, so direct path enumeration repeats many subproblems.",
+          "Fuel is small enough to serve as a dynamic-programming dimension.",
+          "Each visit to the finish must be counted independently."
+        ]
+      }
+    },
+    {
+      "id": "bottom-up-city-fuel-dp",
+      "name": "Bottom-Up City-and-Fuel DP",
+      "pattern": "Dynamic Programming",
+      "summary": "Build route counts for every city at increasing fuel amounts, using already computed states with less fuel after each possible move. Time: The time complexity is O(n² · fuel) because every city-and-fuel state checks all possible destination cities. Space: The space complexity is O(n · fuel) for the table of route counts, with no recursion stack.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Let each table entry represent routes beginning at one city with a fixed fuel allowance.",
+        "Initialize each finish-city state with one route for the arrival already achieved.",
+        "Process fuel from low to high because every move leads to a state with strictly less fuel.",
+        "Add counts from all affordable next cities and reduce the result modulo 1,000,000,007."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Every transition strictly decreases the remaining fuel.",
+          "The same city and fuel combinations occur across many routes.",
+          "A bounded fuel value permits an iterative state table."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "unique-paths-iii",
+        "title": "Unique Paths III",
+        "difficulty": "Hard",
+        "reason": "Counts constrained paths while tracking remaining state."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-all-possible-routes/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

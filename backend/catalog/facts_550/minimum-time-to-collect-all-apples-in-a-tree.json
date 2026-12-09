@@ -1,0 +1,69 @@
+{
+  "slug": "minimum-time-to-collect-all-apples-in-a-tree",
+  "spec": {
+    "title": "Minimum Time to Collect All Apples in a Tree",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1443,
+    "taskFacts": [
+      "An undirected n-node tree marks which vertices have apples.",
+      "Starting at node 0, collect every apple and return to node 0; each edge traversal costs one second."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-time-to-collect-all-apples-in-a-tree/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 10^5",
+      "edges.length == n - 1",
+      "hasApple.length == n",
+      "The edges form a tree."
+    ],
+    "examples": [
+      {
+        "input": "n = 7, edges = [[0,1],[0,2],[1,4],[1,5],[2,3],[2,6]], hasApple = [false,false,true,false,true,true,false]",
+        "output": "8",
+        "explanation": null
+      },
+      {
+        "input": "n = 7, edges = [[0,1],[0,2],[1,4],[1,5],[2,3],[2,6]], hasApple = [false,false,true,false,false,true,false]",
+        "output": "6",
+        "explanation": null
+      },
+      {
+        "input": "n = 7, edges = [[0,1],[0,2],[1,4],[1,5],[2,3],[2,6]], hasApple = [false,false,false,false,false,false,false]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def minTime(self, n: int, edges: List[List[int]], hasApple: List[bool]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minTime(int n, int[][] edges, List<Boolean> hasApple) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var minTime = function(n, edges, hasApple) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minTime(int n, vector<vector<int>>& edges, vector<bool>& hasApple) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "most-frequent-subtree-sum",
+        "title": "Most Frequent Subtree Sum",
+        "difficulty": "Medium",
+        "reason": "Combines information from child subtrees in postorder."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-time-to-collect-all-apples-in-a-tree/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

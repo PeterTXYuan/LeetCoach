@@ -1,0 +1,67 @@
+{
+  "slug": "count-number-of-nice-subarrays",
+  "spec": {
+    "title": "Count Number of Nice Subarrays",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1248,
+    "taskFacts": [
+      "Count contiguous subarrays containing exactly k odd values."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-number-of-nice-subarrays/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 50000",
+      "1 <= nums[i] <= 10^5",
+      "1 <= k <= nums.length"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,1,2,1,1], k = 3",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "nums = [2,4,6], k = 1",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "nums = [2,2,2,1,2,2,1,2,2,2], k = 2",
+        "output": "16",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def numberOfSubarrays(self, nums: List[int], k: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int numberOfSubarrays(int[] nums, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var numberOfSubarrays = function(nums, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int numberOfSubarrays(vector<int>& nums, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "subarray-sum-equals-k",
+        "title": "Subarray Sum Equals K",
+        "difficulty": "Medium",
+        "reason": "Counts subarrays by matching prefix-state differences."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-number-of-nice-subarrays/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

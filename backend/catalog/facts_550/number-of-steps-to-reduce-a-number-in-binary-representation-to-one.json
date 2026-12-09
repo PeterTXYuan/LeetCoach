@@ -1,0 +1,68 @@
+{
+  "slug": "number-of-steps-to-reduce-a-number-in-binary-representation-to-one",
+  "spec": {
+    "title": "Number of Steps to Reduce a Number in Binary Representation to One",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1404,
+    "taskFacts": [
+      "A binary string represents a positive integer.",
+      "Repeatedly divide an even value by two or add one to an odd value; count steps to reach one without assuming it fits a primitive integer."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/number-of-steps-to-reduce-a-number-in-binary-representation-to-one/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 500",
+      "s contains 0 and 1 characters.",
+      "s[0] == '1'"
+    ],
+    "examples": [
+      {
+        "input": "s = \"1101\"",
+        "output": "6",
+        "explanation": null
+      },
+      {
+        "input": "s = \"10\"",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "s = \"1\"",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def numSteps(self, s: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int numSteps(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var numSteps = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int numSteps(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "add-binary",
+        "title": "Add Binary",
+        "difficulty": "Easy",
+        "reason": "Tracks carries while processing a binary string."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/number-of-steps-to-reduce-a-number-in-binary-representation-to-one/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "slug": "sell-diminishing-valued-colored-balls",
+  "spec": {
+    "title": "Sell Diminishing-Valued Colored Balls",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1648,
+    "descriptionSourceUrl": "https://leetcode.com/problems/sell-diminishing-valued-colored-balls/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= inventory.length <= 10^5",
+      "1 <= inventory[i] <= 10^9",
+      "1 <= orders <= min(sum(inventory), 10^9)"
+    ],
+    "examples": [
+      {
+        "input": "inventory = [2,5], orders = 4",
+        "output": "14",
+        "explanation": null
+      },
+      {
+        "input": "inventory = [3,5], orders = 6",
+        "output": "19",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxProfit(self, inventory: List[int], orders: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxProfit(int[] inventory, int orders) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maxProfit = function(inventory, orders) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxProfit(vector<int>& inventory, int orders) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Maximize revenue from exactly the required number of sales as each color’s value decreases with its inventory.",
+    "description": "Given an inventory array, selling a ball earns the current remaining inventory of its color and then decreases that color’s inventory by one. Choose the order of exactly `orders` sales to maximize total revenue, and return the result modulo 1,000,000,007. The bounds are `1 <= inventory.length <= 10^5`, `1 <= inventory[i] <= 10^9`, and `1 <= orders <= min(sum(inventory), 10^9)`."
+  },
+  "approaches": [
+    {
+      "id": "sorted-level-batching",
+      "name": "Sorted Level Batching",
+      "pattern": "Greedy",
+      "summary": "Sort inventories from largest to smallest and greedily sell complete value levels in batches, using arithmetic-series sums and handling the final partial level separately. Time: Time complexity is O(n log n) because sorting the n inventory counts dominates the linear scan. Space: Space complexity is O(n) because the sorted inventory values are stored, depending on the sorting implementation.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A sale should always take a ball with the greatest current value because choosing a smaller value cannot improve future revenue.",
+        "Equalize the largest inventories down to the next distinct level instead of processing individual balls.",
+        "Compute each complete batch with an arithmetic-series sum, then stop when the remaining orders cannot cover another full level.",
+        "For the last partial batch, sell as many complete sublevels as possible and use the next value for any leftover sales.",
+        "Use wide integer arithmetic for counts and arithmetic-series products, reducing revenue modulo 1,000,000,007."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each choice decreases only the selected color’s future value.",
+          "The largest available value is always the most profitable next sale.",
+          "Large inventory and order bounds require grouping consecutive values."
+        ]
+      }
+    },
+    {
+      "id": "binary-search-value-threshold",
+      "name": "Binary Search on the Final Value Threshold",
+      "pattern": "Binary Search",
+      "summary": "Binary-search the lowest fully sold value threshold, sum all sales above it with arithmetic series, and fill any remaining orders at the threshold value. Time: Time complexity is O(n log M), where M is the largest inventory, because each threshold check scans all n colors. Space: Space complexity is O(1) beyond the input because only counters and accumulated sums are maintained.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "For a candidate threshold, count how many balls have values strictly above it across all colors.",
+        "This count changes monotonically as the threshold moves, which makes binary search possible.",
+        "After locating the boundary, sum every value above it with arithmetic-series formulas.",
+        "Use the boundary value for any orders not covered by those complete ranges.",
+        "Use wide integer arithmetic for counts and arithmetic-series products, reducing revenue modulo 1,000,000,007."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each color contributes a descending consecutive sequence of sale values.",
+          "The number of sales above a chosen value is monotonic.",
+          "Inventory values are too large to simulate sales individually."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "task-scheduler",
+        "title": "Task Scheduler",
+        "difficulty": "Medium",
+        "reason": "Uses frequency levels and greedy batching."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/sell-diminishing-valued-colored-balls/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

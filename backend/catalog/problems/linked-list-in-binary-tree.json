@@ -1,0 +1,111 @@
+{
+  "slug": "linked-list-in-binary-tree",
+  "spec": {
+    "title": "Linked List in Binary Tree",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1367,
+    "descriptionSourceUrl": "https://leetcode.com/problems/linked-list-in-binary-tree/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= tree nodes <= 2500",
+      "1 <= list nodes <= 100",
+      "1 <= node values <= 100"
+    ],
+    "examples": [
+      {
+        "input": "head = [4,2,8], root = [1,4,4,null,2,2,null,1,null,6,8,null,null,null,null,1,3]",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "head = [1,4,2,6], root = [1,4,4,null,2,2,null,1,null,6,8,null,null,null,null,1,3]",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "head = [1,4,2,6,8], root = [1,4,4,null,2,2,null,1,null,6,8,null,null,null,null,1,3]",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def isSubPath(self, head: Optional[ListNode], root: Optional[TreeNode]) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean isSubPath(ListNode head, TreeNode root) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var isSubPath = function(head, root) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool isSubPath(ListNode* head, TreeNode* root) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether the linked-list sequence occurs along any connected downward path in the binary tree.",
+    "description": "Given a linked list and a binary tree, return whether the complete sequence of linked-list values appears along a connected path that moves downward from any tree node. The tree has 1 to 2500 nodes, the list has 1 to 100 nodes, and every node value is between 1 and 100."
+  },
+  "approaches": [
+    {
+      "id": "kmp-automaton-iterative-tree-search",
+      "name": "KMP Automaton with Iterative Tree Search",
+      "pattern": "KMP / Tree Traversal",
+      "summary": "Convert the list into a pattern, precompute the next matched length for every pattern state and node value from 1 through 100, then traverse the tree iteratively while carrying that state. Time: Time complexity is O(100L + N), where L is the list length and N is the number of tree nodes. Space: Space complexity is O(100L + N) for the transition table and explicit tree stack.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Convert the linked list into the value pattern that must appear on a downward path.",
+        "Precompute every KMP transition because node values are restricted to 1 through 100.",
+        "Carry only the current matched length with each node in an explicit tree stack.",
+        "Return true when a transition reaches the full pattern length."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "A fixed sequence must be found inside many tree paths.",
+          "A valid match may start at any tree node.",
+          "Overlapping value prefixes can cause repeated comparisons."
+        ]
+      }
+    },
+    {
+      "id": "iterative-start-and-bounded-match",
+      "name": "Iterative Starts with Bounded Path Matching",
+      "pattern": "Tree Traversal",
+      "summary": "Use an explicit stack to try every tree node as a starting point, then compare the remaining list along both child directions; the matching depth is bounded by the list's maximum length of 100. Time: Time complexity is O(NL) in the worst case. Space: Space complexity is O(N + L) for the tree worklist and bounded path-matching calls.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Every tree node can be the beginning of the required downward path.",
+        "Use an explicit worklist to enumerate starting nodes without deep tree recursion.",
+        "When values match, compare the next list node with each child until the list is consumed or the match fails."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The path must move from parent to child.",
+          "Either child may continue a partial match.",
+          "The small list length permits direct matching from each node."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "subtree-of-another-tree",
+        "title": "Subtree of Another Tree",
+        "difficulty": "Easy",
+        "reason": "Searches for one structure embedded inside a tree."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/linked-list-in-binary-tree/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

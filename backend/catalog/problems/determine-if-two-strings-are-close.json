@@ -1,0 +1,109 @@
+{
+  "slug": "determine-if-two-strings-are-close",
+  "spec": {
+    "title": "Determine if Two Strings Are Close",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1657,
+    "descriptionSourceUrl": "https://leetcode.com/problems/determine-if-two-strings-are-close/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= word1.length, word2.length <= 10^5",
+      "Both strings contain lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "word1 = \"abc\", word2 = \"bca\"",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "word1 = \"a\", word2 = \"aa\"",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "word1 = \"cabbba\", word2 = \"abbccc\"",
+        "output": "true",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def closeStrings(self, word1: str, word2: str) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean closeStrings(String word1, String word2) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var closeStrings = function(word1, word2) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool closeStrings(string word1, string word2) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Decide whether one lowercase string can reach the other through arbitrary position reordering and global swaps between characters already present.",
+    "description": "Given two lowercase English strings, return whether the first can be transformed into the second using any number of operations that either arbitrarily reorder positions or globally swap the identities of two characters that already exist. Each string has length from 1 to 100,000."
+  },
+  "approaches": [
+    {
+      "id": "character-support-and-frequency-multiset",
+      "name": "Character Support and Frequency Multiset",
+      "pattern": "Counting / invariants",
+      "summary": "Count each letter in both strings, then verify that the same letters occur and that the two collections of nonzero character frequencies are equal after sorting. Time: Time is O(n + m), since counting scans both strings and sorting at most 26 frequencies is constant-sized. Space: Space is O(1), because the frequency arrays contain only 26 entries.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Reordering positions means the order of characters does not matter.",
+        "A global identity swap can move a frequency from one existing character to another, but it cannot introduce or remove a character.",
+        "Therefore, the strings must have identical character sets and identical multisets of character frequencies."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The alphabet is limited to 26 lowercase letters.",
+          "Both operations preserve the collection of character frequencies.",
+          "Identity swaps preserve which characters are present."
+        ]
+      }
+    },
+    {
+      "id": "sorted-characters-and-run-lengths",
+      "name": "Sorted Characters and Run Lengths",
+      "pattern": "Sorting / run-length counting",
+      "summary": "Sort both strings to expose their character sets and run lengths, then compare the distinct characters and the sorted collections of run lengths. Time: Time is O(n log n + m log m), caused by sorting the characters of both strings. Space: Space is O(n + m) when the sorted character sequences are stored in new arrays.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Sorting places equal characters together and removes positional order from consideration.",
+        "The resulting runs reveal both the characters that exist and their occurrence counts.",
+        "Transformation is possible exactly when the distinct characters match and the run-length collections match."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Original character positions are irrelevant.",
+          "Only character presence and occurrence counts constrain the transformation.",
+          "Sorting naturally exposes groups of equal characters."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Compares character support and frequency information."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/determine-if-two-strings-are-close/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

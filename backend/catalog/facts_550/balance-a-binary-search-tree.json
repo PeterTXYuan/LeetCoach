@@ -1,0 +1,62 @@
+{
+  "slug": "balance-a-binary-search-tree",
+  "spec": {
+    "title": "Balance a Binary Search Tree",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1382,
+    "taskFacts": [
+      "Return any height-balanced BST containing exactly the input BST's values.",
+      "At every node, left and right subtree depths may differ by at most one."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/balance-a-binary-search-tree/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= number of nodes <= 10^4",
+      "1 <= Node.val <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "root = [1,null,2,null,3,null,4,null,null]",
+        "output": "[2,1,3,null,null,null,4]",
+        "explanation": "Other balanced BSTs with the same values are accepted."
+      },
+      {
+        "input": "root = [2,1,3]",
+        "output": "[2,1,3]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def balanceBST(self, root: Optional[TreeNode]) -> Optional[TreeNode]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public TreeNode balanceBST(TreeNode root) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var balanceBST = function(root) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    TreeNode* balanceBST(TreeNode* root) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "convert-sorted-array-to-binary-search-tree",
+        "title": "Convert Sorted Array to Binary Search Tree",
+        "difficulty": "Easy",
+        "reason": "Rebuilds a balanced BST by choosing middle values from sorted data."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/balance-a-binary-search-tree/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

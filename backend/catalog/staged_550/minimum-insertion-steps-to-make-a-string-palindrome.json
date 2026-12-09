@@ -1,0 +1,111 @@
+{
+  "slug": "minimum-insertion-steps-to-make-a-string-palindrome",
+  "spec": {
+    "title": "Minimum Insertion Steps to Make a String Palindrome",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1312,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-insertion-steps-to-make-a-string-palindrome/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 500",
+      "s contains lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "s = \"zzazz\"",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "s = \"mbadm\"",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "s = \"leetcode\"",
+        "output": "5",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def minInsertions(self, s: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minInsertions(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var minInsertions = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minInsertions(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the fewest character insertions required to turn a lowercase string into a palindrome.",
+    "description": "Given a string s containing only lowercase English letters, insert any lowercase characters at any positions and return the minimum number of insertions needed to make s a palindrome. The string length is between 1 and 500 inclusive."
+  },
+  "approaches": [
+    {
+      "id": "interval-dynamic-programming",
+      "name": "Interval Dynamic Programming",
+      "pattern": "Dynamic Programming",
+      "summary": "Compute the minimum insertions for every substring: matching endpoints inherit the inner result, while different endpoints require one insertion plus the better of the two smaller intervals. Time: The time complexity is O(n²) because the algorithm evaluates O(n²) substring intervals once. Space: The space complexity is O(n²) because the table stores one result for each substring interval.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Consider a substring and compare its first and last characters.",
+        "If the endpoints match, they already form a valid outer pair, so focus on the substring inside them.",
+        "If they differ, insert a character matching either endpoint and choose the option requiring fewer total insertions.",
+        "Build answers for shorter substrings before using them for longer ones."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The goal is to make the whole string symmetric.",
+          "A decision at both endpoints reduces the problem to a smaller substring.",
+          "The length limit permits a quadratic dynamic programming table."
+        ]
+      }
+    },
+    {
+      "id": "longest-palindromic-subsequence",
+      "name": "Longest Palindromic Subsequence",
+      "pattern": "Dynamic Programming",
+      "summary": "Find the longest subsequence that is already palindromic, then insert counterparts for every character outside that subsequence. Time: The time complexity is O(n²) because the longest palindromic subsequence is computed across quadratic pairs of positions. Space: The space complexity is O(n) because only the previous and current dynamic programming rows are retained.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Characters in a palindromic subsequence can remain paired without requiring insertions.",
+        "Every character outside the longest such subsequence needs a matching character inserted.",
+        "Therefore, subtract the longest palindromic subsequence length from the original string length.",
+        "Compute that subsequence length with dynamic programming while reusing rows."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Insertions can supply partners for unmatched characters.",
+          "Keeping the largest already-palindromic part minimizes the missing partners.",
+          "The answer can be expressed as the string length minus a maximum preserved subsequence."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "longest-palindromic-subsequence",
+        "title": "Longest Palindromic Subsequence",
+        "difficulty": "Medium",
+        "reason": "Uses the longest palindromic subsequence to measure needed edits."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-insertion-steps-to-make-a-string-palindrome/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

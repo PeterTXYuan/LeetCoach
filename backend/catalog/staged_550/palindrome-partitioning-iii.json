@@ -1,0 +1,111 @@
+{
+  "slug": "palindrome-partitioning-iii",
+  "spec": {
+    "title": "Palindrome Partitioning III",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1278,
+    "descriptionSourceUrl": "https://leetcode.com/problems/palindrome-partitioning-iii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= k <= s.length <= 100",
+      "s contains lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "s = \"abc\", k = 2",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "s = \"aabbc\", k = 3",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "s = \"leetcode\", k = 8",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def palindromePartition(self, s: str, k: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int palindromePartition(String s, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var palindromePartition = function(s, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int palindromePartition(string s, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the minimum character changes needed to split the entire string into exactly k nonempty palindromic substrings.",
+    "description": "Given a lowercase English string s, change as few characters as possible so that the whole string can be divided into exactly k nonempty contiguous substrings, each of which is a palindrome. The constraints are 1 <= k <= s.length <= 100."
+  },
+  "approaches": [
+    {
+      "id": "bottom-up-partition-dp",
+      "name": "Bottom-Up Partition DP",
+      "pattern": "Dynamic Programming",
+      "summary": "First compute each substring's palindrome-conversion cost by counting mismatched mirrored character pairs, then build a table where each state stores the minimum cost to divide a prefix into an exact number of nonempty parts. Time: The time complexity is O(k·n²) because every partition count and prefix considers all valid final cut positions after O(n²) cost preprocessing. Space: The space complexity is O(n² + k·n) for the substring-cost table and partition DP table.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A substring becomes a palindrome by changing one character for every mismatched mirrored pair.",
+        "The total cost of a partition is the sum of the independent conversion costs of its substrings.",
+        "For each prefix and required part count, consider every valid starting position of the final substring.",
+        "The answer is the minimum cost for the full string using exactly k parts."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The string must be covered by exactly k contiguous pieces.",
+          "Each piece has a cost determined only by its own endpoints.",
+          "The small string length supports interval preprocessing and partition DP."
+        ]
+      }
+    },
+    {
+      "id": "top-down-memoized-partitioning",
+      "name": "Top-Down Memoized Partitioning",
+      "pattern": "Memoized Dynamic Programming",
+      "summary": "After computing the cost of turning every substring into a palindrome, recursively try each valid endpoint for the next part and cache the minimum remaining cost for each position and number of parts left. Time: The time complexity is O(k·n²) because O(k·n) memoized states each examine up to n partition endpoints, alongside O(n²) preprocessing. Space: The space complexity is O(n² + k·n + k) for substring costs, memoized states, and a recursion stack of depth at most k.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Measure each candidate substring by its number of mismatched mirrored pairs.",
+        "Describe a state by the current string position and the exact number of parts still required.",
+        "Try every endpoint that leaves enough characters for the remaining nonempty parts.",
+        "Cache each state so the same suffix decision is solved only once."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Choosing a cut creates the same suffix subproblems repeatedly.",
+          "The required number of pieces belongs in the state.",
+          "Exact nonempty partitioning limits which cut positions are valid."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "palindrome-partitioning-ii",
+        "title": "Palindrome Partitioning II",
+        "difficulty": "Hard",
+        "reason": "Uses the same palindrome-substring costs with a different partition objective."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/palindrome-partitioning-iii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "slug": "path-in-zigzag-labelled-binary-tree",
+  "spec": {
+    "title": "Path In Zigzag Labelled Binary Tree",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1104,
+    "descriptionSourceUrl": "https://leetcode.com/problems/path-in-zigzag-labelled-binary-tree/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= label <= 10^6"
+    ],
+    "examples": [
+      {
+        "input": "label = 14",
+        "output": "[1,3,4,14]",
+        "explanation": null
+      },
+      {
+        "input": "label = 26",
+        "output": "[1,2,6,10,26]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def pathInZigZagTree(self, label: int) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<Integer> pathInZigZagTree(int label) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var pathInZigZagTree = function(label) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> pathInZigZagTree(int label) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the sequence of labels from the root to a target in a binary tree whose row directions alternate.",
+    "description": "An infinite perfect binary tree is labelled one row at a time, alternating between left-to-right and right-to-left order. Given a target label between 1 and 10^6 inclusive, return the labels along its path from the root to the target."
+  },
+  "approaches": [
+    {
+      "id": "mirrored-parent-arithmetic",
+      "name": "Mirrored Parent Arithmetic",
+      "pattern": "Tree Level Arithmetic",
+      "summary": "Work upward from the target, using each level's label range to mirror the usual binary-tree parent into the preceding zigzag-labelled row, then reverse the collected path. Time: The time complexity is O(log label) because the path contains one node per tree level. Space: The space complexity is O(log label) for the returned path, with O(1) auxiliary space beyond it.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A label's highest power of two identifies the first label and depth of its row.",
+        "Each row spans from 2^d through 2^(d+1) - 1, regardless of its displayed direction.",
+        "For a label x on a row, its zigzag parent is obtained by mirroring the ordinary parent within the preceding row.",
+        "Collect labels while moving upward, then reverse them to produce root-to-target order."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The tree is perfect, so row boundaries are powers of two.",
+          "Alternating row direction suggests a mirror relationship between labels.",
+          "Only one ancestor per level belongs in the answer."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "binary-tree-zigzag-level-order-traversal",
+        "title": "Binary Tree Zigzag Level Order Traversal",
+        "difficulty": "Medium",
+        "reason": "Practices reasoning about alternating tree-level order."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/path-in-zigzag-labelled-binary-tree/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

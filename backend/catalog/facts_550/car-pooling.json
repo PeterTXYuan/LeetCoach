@@ -1,0 +1,66 @@
+{
+  "slug": "car-pooling",
+  "spec": {
+    "title": "Car Pooling",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1094,
+    "taskFacts": [
+      "The car travels only east and has a fixed capacity.",
+      "Each trip gives passenger count, pickup, and drop-off positions; drop-offs happen before pickups at the same position.",
+      "Return whether occupancy never exceeds capacity."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/car-pooling/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= trips.length <= 1000",
+      "trips[i].length == 3",
+      "1 <= passengers <= 100",
+      "0 <= from < to <= 1000",
+      "1 <= capacity <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "trips = [[2,1,5],[3,3,7]], capacity = 4",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "trips = [[2,1,5],[3,3,7]], capacity = 5",
+        "output": "true",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def carPooling(self, trips: List[List[int]], capacity: int) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean carPooling(int[][] trips, int capacity) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var carPooling = function(trips, capacity) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool carPooling(vector<vector<int>>& trips, int capacity) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "non-overlapping-intervals",
+        "title": "Non-overlapping Intervals",
+        "difficulty": "Medium",
+        "reason": "Practices ordering and processing interval boundaries."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/car-pooling/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

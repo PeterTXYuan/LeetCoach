@@ -1,0 +1,111 @@
+{
+  "slug": "constrained-subsequence-sum",
+  "spec": {
+    "title": "Constrained Subsequence Sum",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1425,
+    "descriptionSourceUrl": "https://leetcode.com/problems/constrained-subsequence-sum/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= k <= nums.length <= 10^5",
+      "-10^4 <= nums[i] <= 10^4"
+    ],
+    "examples": [
+      {
+        "input": "nums = [10,2,-10,5,20], k = 2",
+        "output": "37",
+        "explanation": null
+      },
+      {
+        "input": "nums = [-1,-2,-3], k = 1",
+        "output": "-1",
+        "explanation": null
+      },
+      {
+        "input": "nums = [10,-2,-10,-5,20], k = 2",
+        "output": "23",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def constrainedSubsetSum(self, nums: List[int], k: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int constrainedSubsetSum(int[] nums, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var constrainedSubsetSum = function(nums, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int constrainedSubsetSum(vector<int>& nums, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the largest sum obtainable from a nonempty subsequence whose neighboring selected indices are at most k positions apart.",
+    "description": "Given an integer array nums and an integer k, return the maximum sum of a nonempty subsequence. Selected indices must remain in increasing order, and the difference between every pair of consecutive selected indices must be at most k. The inputs satisfy 1 <= k <= nums.length <= 10^5 and -10^4 <= nums[i] <= 10^4."
+  },
+  "approaches": [
+    {
+      "id": "monotonic-deque-dp",
+      "name": "Dynamic Programming with a Monotonic Deque",
+      "pattern": "monotonic-queue",
+      "summary": "Let dp[i] be the best valid subsequence sum ending at i, and use a decreasing deque to obtain the largest positive dp value among the previous k indices. Time: The time complexity is O(n) because each index enters and leaves the deque at most once. Space: The space complexity is O(n) for the dp array and up to O(k) deque entries.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A valid subsequence ending at index i may start at i or extend one ending within the previous k indices.",
+        "This gives dp[i] = nums[i] + max(0, max(dp[j])) over eligible indices j.",
+        "Only the largest eligible dp value matters for each transition.",
+        "A decreasing deque maintains that maximum while expired indices are removed."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each state depends on a maximum over a moving index window.",
+          "The array length makes a quadratic scan too expensive.",
+          "Negative values mean starting a new nonempty subsequence may be better."
+        ]
+      }
+    },
+    {
+      "id": "max-heap-dp",
+      "name": "Dynamic Programming with a Max Heap",
+      "pattern": "heap",
+      "summary": "Compute the same ending-at-index dynamic programming states while a max heap tracks candidate values and lazily removes indices older than k. Time: The time complexity is O(n log n) because each state is inserted into and removed from the heap at logarithmic cost. Space: The space complexity is O(n) for the dp states and heap entries.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Define dp[i] as the maximum valid sum whose final selected index is i.",
+        "Extend only the best eligible earlier state when it is positive; otherwise begin at i.",
+        "Store earlier states with their indices in a max heap.",
+        "Discard expired heap entries before using its maximum and take the largest dp value as the answer."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Transitions need the maximum recent state rather than every recent state.",
+          "Eligibility expires according to index distance.",
+          "A priority queue provides a simpler logarithmic alternative to a monotonic deque."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "sliding-window-maximum",
+        "title": "Sliding Window Maximum",
+        "difficulty": "Hard",
+        "reason": "Uses a monotonic deque to maintain the best value in a moving range."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/constrained-subsequence-sum/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

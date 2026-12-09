@@ -1,0 +1,109 @@
+{
+  "slug": "number-of-substrings-containing-all-three-characters",
+  "spec": {
+    "title": "Number of Substrings Containing All Three Characters",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1358,
+    "descriptionSourceUrl": "https://leetcode.com/problems/number-of-substrings-containing-all-three-characters/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "3 <= s.length <= 5 * 10^4",
+      "s contains only a, b, and c."
+    ],
+    "examples": [
+      {
+        "input": "s = \"abcabc\"",
+        "output": "10",
+        "explanation": null
+      },
+      {
+        "input": "s = \"aaacb\"",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "s = \"abc\"",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def numberOfSubstrings(self, s: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int numberOfSubstrings(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var numberOfSubstrings = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int numberOfSubstrings(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count the substrings of a string over a, b, and c that contain all three characters at least once.",
+    "description": "Given a string s with 3 <= s.length <= 5 * 10^4 containing only a, b, and c, return the number of substrings that include at least one a, one b, and one c."
+  },
+  "approaches": [
+    {
+      "id": "sliding-window",
+      "name": "Sliding Window",
+      "pattern": "Sliding Window",
+      "summary": "Expand a window until it contains all three characters, then shrink it while adding the number of valid endings for each valid start. Time: Time complexity is O(n) because each pointer moves across the string at most once. Space: Space complexity is O(1) because only three character counts are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A substring becomes valid as soon as its window contains a, b, and c.",
+        "Once a window is valid, extending its right end keeps it valid.",
+        "Count every valid extension, then move the left boundary to find the next valid start."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The alphabet has only three characters.",
+          "Validity is preserved when a substring is extended.",
+          "The task asks for a count of qualifying substrings."
+        ]
+      }
+    },
+    {
+      "id": "last-seen-positions",
+      "name": "Last-Seen Positions",
+      "pattern": "Last Seen Positions",
+      "summary": "Track the latest position of each character; at every right endpoint, the earliest of those positions determines how many valid substrings end there. Time: Time complexity is O(n) because the string is scanned once with constant work per character. Space: Space complexity is O(1) because only three latest positions are maintained.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Fix the right endpoint of a substring and consider possible starting positions.",
+        "A substring ending there contains all three characters only after each has appeared.",
+        "The smallest latest position is the furthest valid starting boundary, so it gives the number of valid starts."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Only the most recent occurrence of each required character matters.",
+          "Each endpoint contributes a directly countable set of starts.",
+          "The required character set has constant size."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "minimum-window-substring",
+        "title": "Minimum Window Substring",
+        "difficulty": "Hard",
+        "reason": "Uses a sliding window that must contain required characters."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/number-of-substrings-containing-all-three-characters/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

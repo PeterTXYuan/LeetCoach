@@ -1,0 +1,67 @@
+{
+  "slug": "number-of-ways-to-split-a-string",
+  "spec": {
+    "title": "Number of Ways to Split a String",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1573,
+    "taskFacts": [
+      "Split a binary string into exactly three nonempty consecutive parts having equal counts of ones.",
+      "Return the number of split pairs modulo 1,000,000,007."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/number-of-ways-to-split-a-string/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "3 <= s.length <= 10^5",
+      "s contains only 0 and 1."
+    ],
+    "examples": [
+      {
+        "input": "s = \"10101\"",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "s = \"1001\"",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "s = \"0000\"",
+        "output": "3",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def numWays(self, s: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int numWays(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var numWays = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int numWays(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "partition-labels",
+        "title": "Partition Labels",
+        "difficulty": "Medium",
+        "reason": "Chooses valid split boundaries from string structure."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/number-of-ways-to-split-a-string/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

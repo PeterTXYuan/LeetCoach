@@ -1,0 +1,113 @@
+{
+  "slug": "furthest-building-you-can-reach",
+  "spec": {
+    "title": "Furthest Building You Can Reach",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1642,
+    "descriptionSourceUrl": "https://leetcode.com/problems/furthest-building-you-can-reach/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= heights.length <= 10^5",
+      "1 <= heights[i] <= 10^6",
+      "0 <= bricks <= 10^9",
+      "0 <= ladders <= heights.length"
+    ],
+    "examples": [
+      {
+        "input": "heights = [4,2,7,6,9,14,12], bricks = 5, ladders = 1",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "heights = [4,12,2,7,3,18,20,3,19], bricks = 10, ladders = 2",
+        "output": "7",
+        "explanation": null
+      },
+      {
+        "input": "heights = [14,3,19,3], bricks = 17, ladders = 0",
+        "output": "3",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def furthestBuilding(self, heights: List[int], bricks: int, ladders: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int furthestBuilding(int[] heights, int bricks, int ladders) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var furthestBuilding = function(heights, bricks, ladders) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int furthestBuilding(vector<int>& heights, int bricks, int ladders) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the last building reachable by assigning limited bricks and ladders optimally across positive climbs.",
+    "description": "Traverse the buildings from left to right. Moving to an equal or lower height costs nothing, while every positive height difference must be covered by either the same number of bricks or one ladder. Return the greatest reachable index. The limits are 1 <= heights.length <= 10^5, 1 <= heights[i] <= 10^6, 0 <= bricks <= 10^9, and 0 <= ladders <= heights.length."
+  },
+  "approaches": [
+    {
+      "id": "min-heap-ladder-allocation",
+      "name": "Min-Heap Ladder Allocation",
+      "pattern": "Greedy + min-heap",
+      "summary": "Tentatively assign ladders to positive climbs, then replace the smallest ladder-covered climb with bricks whenever more than the available number of ladders is needed. Time: The time complexity is O(n log(ladders + 1)) because each positive climb is inserted into a heap whose size is kept near the ladder count. Space: The space complexity is O(ladders) because the heap stores only the climbs currently assigned to ladders.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Ignore moves that do not increase the height because they consume no resources.",
+        "Ladders provide the most value on the largest positive climbs, while bricks are better spent on smaller climbs.",
+        "Keep the climbs currently reserved for ladders in a min-heap so the smallest reservation can be converted to bricks.",
+        "If the required bricks exceed the supply, the current climb cannot be completed and the previous building is the answer."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Resources must be assigned among a sequence of positive costs.",
+          "One resource has a fixed use count while the other pays the exact cost.",
+          "Optimal progress depends on reserving the fixed-use resource for the largest costs seen so far."
+        ]
+      }
+    },
+    {
+      "id": "max-heap-brick-refund",
+      "name": "Max-Heap Brick Refund",
+      "pattern": "Greedy + max-heap",
+      "summary": "Pay every positive climb with bricks first, and whenever the brick total becomes too large, use a ladder to refund the largest brick payment made so far. Time: The time complexity is O(n log n) because each positive climb may be inserted into and removed from a heap containing prior climbs. Space: The space complexity is O(n) because the heap may retain all positive climbs encountered so far.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Treat bricks as the initial payment for each positive climb.",
+        "Track all brick-paid climbs in a max-heap so the most expensive payment can be found.",
+        "When bricks run short, replace the largest prior brick payment with a ladder.",
+        "If bricks remain insufficient after all ladders are used, stop before the current building."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Earlier resource choices may need to be revised after seeing a larger cost.",
+          "Replacing the largest exact-cost payment gives the greatest refund.",
+          "The buildings must be processed in order, so failure identifies the furthest reachable index."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "last-stone-weight",
+        "title": "Last Stone Weight",
+        "difficulty": "Easy",
+        "reason": "Uses a heap to repeatedly manage the most important resource value."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/furthest-building-you-can-reach/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

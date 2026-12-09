@@ -1,0 +1,84 @@
+{
+  "slug": "convert-binary-number-in-a-linked-list-to-integer",
+  "spec": {
+    "title": "Convert Binary Number in a Linked List to Integer",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1290,
+    "descriptionSourceUrl": "https://leetcode.com/problems/convert-binary-number-in-a-linked-list-to-integer/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "The linked list is nonempty.",
+      "The number of nodes is at most 30.",
+      "Each node value is 0 or 1."
+    ],
+    "examples": [
+      {
+        "input": "head = [1,0,1]",
+        "output": "5",
+        "explanation": "Binary 101 equals decimal 5."
+      },
+      {
+        "input": "head = [0]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def getDecimalValue(self, head: Optional[ListNode]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int getDecimalValue(ListNode head) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var getDecimalValue = function(head) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int getDecimalValue(ListNode* head) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Convert the most-significant-bit-first binary digits in a nonempty linked list into their decimal value.",
+    "description": "A nonempty linked list contains at most 30 nodes, each storing either 0 or 1. The digits are ordered from the most significant bit to the least significant bit; return the represented decimal integer."
+  },
+  "approaches": [
+    {
+      "id": "iterative-binary-accumulation",
+      "name": "Iterative Binary Accumulation",
+      "pattern": "Place-Value Accumulation",
+      "summary": "Traverse the list from left to right, doubling the accumulated value and adding the current binary digit at each node. Time: Time complexity is O(n) because each of the n nodes is visited once. Space: Space complexity is O(1) because only one accumulated value is maintained.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Reading a new bit on the right shifts the existing binary value one position left.",
+        "A left shift in binary is equivalent to multiplying the current value by 2.",
+        "After doubling, add the current node's digit to obtain the new prefix value."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The digits arrive from most significant to least significant.",
+          "Every node contains a binary digit.",
+          "The value can be built while scanning once."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "add-binary",
+        "title": "Add Binary",
+        "difficulty": "Easy",
+        "reason": "Practices positional reasoning over binary digits."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/convert-binary-number-in-a-linked-list-to-integer/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

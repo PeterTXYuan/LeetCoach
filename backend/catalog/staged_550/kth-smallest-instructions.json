@@ -1,0 +1,90 @@
+{
+  "slug": "kth-smallest-instructions",
+  "spec": {
+    "title": "Kth Smallest Instructions",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1643,
+    "descriptionSourceUrl": "https://leetcode.com/problems/kth-smallest-instructions/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "destination.length == 2",
+      "1 <= row, column <= 15",
+      "1 <= k <= C(row + column, row)"
+    ],
+    "examples": [
+      {
+        "input": "destination = [2,3], k = 1",
+        "output": "\"HHHVV\"",
+        "explanation": null
+      },
+      {
+        "input": "destination = [2,3], k = 2",
+        "output": "\"HHVHV\"",
+        "explanation": null
+      },
+      {
+        "input": "destination = [2,3], k = 3",
+        "output": "\"HHVVH\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def kthSmallestPath(self, destination: List[int], k: int) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String kthSmallestPath(int[] destination, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var kthSmallestPath = function(destination, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string kthSmallestPath(vector<int>& destination, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Construct the one-indexed kth lexicographically smallest valid sequence of horizontal and vertical moves to reach the destination.",
+    "description": "Given destination [row, column], return a string containing exactly row `V` moves and column `H` moves, with `H` ordered before `V`, such that the string is the one-indexed kth smallest among all valid strings. The destination has exactly two values, 1 <= row, column <= 15, and 1 <= k <= C(row + column, row)."
+  },
+  "approaches": [
+    {
+      "id": "combinatorial-greedy",
+      "name": "Combinatorial Greedy",
+      "pattern": "Greedy with binomial counting",
+      "summary": "Build the answer from left to right, counting how many valid strings begin with `H`; choose `H` when k lies in that group, otherwise choose `V` after subtracting that group’s size. Time: Time is O(row + column) because one character is chosen for each required move. Space: Auxiliary space is O(1), excluding the returned string, because only counters and binomial values are maintained.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "At any position, all valid strings beginning with `H` come before every valid string beginning with `V`.",
+        "If `H` is placed next, the remaining moves can be arranged in C(remaining H + remaining V, remaining V) ways.",
+        "Compare k with that count to identify the correct prefix group, adjusting k only when skipping the `H` group.",
+        "Continue until one move type is exhausted, then append all remaining moves."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The alphabet order explicitly places `H` before `V`.",
+          "Every valid answer is a fixed-count arrangement of two symbols.",
+          "A kth lexicographic choice can be made by counting strings under each possible prefix."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "unique-paths",
+        "title": "Unique Paths",
+        "difficulty": "Medium",
+        "reason": "Counts grid paths to guide a combinatorial choice."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/kth-smallest-instructions/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

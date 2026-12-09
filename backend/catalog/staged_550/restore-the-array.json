@@ -1,0 +1,90 @@
+{
+  "slug": "restore-the-array",
+  "spec": {
+    "title": "Restore The Array",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1416,
+    "descriptionSourceUrl": "https://leetcode.com/problems/restore-the-array/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 10^5",
+      "s contains digits and has no leading zero.",
+      "1 <= k <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "s = \"1000\", k = 10000",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "s = \"1000\", k = 10",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "s = \"1317\", k = 2000",
+        "output": "8",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def numberOfArrays(self, s: str, k: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int numberOfArrays(String s, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var numberOfArrays = function(s, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int numberOfArrays(string s, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count, modulo 1,000,000,007, the valid ways to split a digit string into bounded positive integers.",
+    "description": "Given a digit string s that has no overall leading zero and an integer k, split s into an array of values from 1 through k. Every digit must belong to exactly one token, and no token may have a leading zero. Return the number of possible arrays modulo 1,000,000,007."
+  },
+  "approaches": [
+    {
+      "id": "prefix-dynamic-programming",
+      "name": "Prefix Dynamic Programming",
+      "pattern": "Dynamic Programming",
+      "summary": "Count valid splits for each prefix, extending it by digit substrings until their value exceeds k. Time: Time is O(n log k) because each of the n positions considers at most the number of digits in k. Space: Space is O(n) for the prefix-count array.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Treat each split position as the end of a smaller prefix problem.",
+        "From a reachable prefix, consider consecutive digits as the next value.",
+        "Stop extending when the value exceeds k, and reject any token starting with zero.",
+        "Add every valid extension modulo 1,000,000,007."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The answer counts ways to partition a string.",
+          "Each token has a numeric upper bound.",
+          "Leading zeros make otherwise numeric substrings invalid."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "decode-ways",
+        "title": "Decode Ways",
+        "difficulty": "Medium",
+        "reason": "Counts valid ways to split a digit string with DP."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/restore-the-array/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

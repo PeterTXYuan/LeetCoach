@@ -1,0 +1,112 @@
+{
+  "slug": "number-of-steps-to-reduce-a-number-in-binary-representation-to-one",
+  "spec": {
+    "title": "Number of Steps to Reduce a Number in Binary Representation to One",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1404,
+    "descriptionSourceUrl": "https://leetcode.com/problems/number-of-steps-to-reduce-a-number-in-binary-representation-to-one/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 500",
+      "s contains 0 and 1 characters.",
+      "s[0] == '1'"
+    ],
+    "examples": [
+      {
+        "input": "s = \"1101\"",
+        "output": "6",
+        "explanation": null
+      },
+      {
+        "input": "s = \"10\"",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "s = \"1\"",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def numSteps(self, s: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int numSteps(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var numSteps = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int numSteps(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count the operations needed to reduce a positive binary-encoded integer to one.",
+    "description": "Given a binary string s representing a positive integer, repeatedly divide the value by two when it is even or add one when it is odd, and return the number of steps required to reach one without assuming the value fits in a primitive integer. The string length is between 1 and 500, contains only '0' and '1', and begins with '1'."
+  },
+  "approaches": [
+    {
+      "id": "right-to-left-carry-scan",
+      "name": "Right-to-Left Carry Scan",
+      "pattern": "Greedy",
+      "summary": "Scan the bits from right to left while tracking whether earlier additions created a carry, counting the operations implied by each effective bit until only the leading value remains. Time: The time complexity is O(n) because each of the n bits is examined once. Space: The space complexity is O(1) because only a step counter and carry state are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Dividing an even binary value by two removes its trailing zero.",
+        "An odd value must first become even by adding one, which can carry into higher bits.",
+        "A single carry flag captures the effect of those additions without constructing the full integer.",
+        "Count the operations contributed by each effective bit while moving toward the leading bit."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The binary value may exceed primitive integer sizes.",
+          "Parity is determined by the current least-significant bit.",
+          "Adding one can propagate a carry across multiple bits."
+        ]
+      }
+    },
+    {
+      "id": "mutable-binary-simulation",
+      "name": "Mutable Binary Simulation",
+      "pattern": "Simulation",
+      "summary": "Store the binary digits in mutable form and directly simulate each required division or binary increment until the representation becomes one. Time: The time complexity is O(n²) in the worst case because repeated increments may scan through many of the n bits. Space: The space complexity is O(n) because the mutable binary representation can contain up to a linear number of bits.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "The final bit reveals whether the current value is even or odd.",
+        "For an even value, removing the final zero performs division by two.",
+        "For an odd value, binary addition changes trailing ones and may create a new leading bit.",
+        "Repeat the matching operation and count it until the representation is one."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The operation rules directly describe a simulation.",
+          "The input is already a digit-by-digit binary representation.",
+          "Values cannot safely be converted to a primitive integer."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "add-binary",
+        "title": "Add Binary",
+        "difficulty": "Easy",
+        "reason": "Tracks carries while processing a binary string."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/number-of-steps-to-reduce-a-number-in-binary-representation-to-one/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

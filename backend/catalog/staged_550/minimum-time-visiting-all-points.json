@@ -1,0 +1,86 @@
+{
+  "slug": "minimum-time-visiting-all-points",
+  "spec": {
+    "title": "Minimum Time Visiting All Points",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1266,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-time-visiting-all-points/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "points.length == n",
+      "1 <= n <= 100",
+      "points[i].length == 2",
+      "-1000 <= points[i][0], points[i][1] <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "points = [[1,1],[3,4],[-1,0]]",
+        "output": "7",
+        "explanation": null
+      },
+      {
+        "input": "points = [[3,2],[-2,2]]",
+        "output": "5",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def minTimeToVisitAllPoints(self, points: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minTimeToVisitAllPoints(int[][] points) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var minTimeToVisitAllPoints = function(points) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minTimeToVisitAllPoints(vector<vector<int>>& points) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the minimum seconds needed to visit every given plane point in its listed order.",
+    "description": "Visit n plane points in their given order, where 1 ≤ n ≤ 100, every point contains exactly two integer coordinates in the range [-1000, 1000], and each second allows one unit of horizontal, vertical, or diagonal movement; crossing a later point does not count as visiting it before its turn."
+  },
+  "approaches": [
+    {
+      "id": "sum-chebyshev-distances",
+      "name": "Sum Chebyshev Distances",
+      "pattern": "Greedy",
+      "summary": "For each consecutive pair, add the larger absolute coordinate difference, since diagonal moves reduce both differences together and straight moves finish the remainder. Time: The time complexity is O(n) because each of the n points is processed once. Space: The extra space complexity is O(1) because only coordinate differences and the running total are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The required order makes the route a sequence of independent trips between consecutive points.",
+        "For one trip, a diagonal move can reduce both the horizontal and vertical gaps by one.",
+        "Use diagonal moves while both gaps remain, then cover the unmatched gap with straight moves.",
+        "Add the resulting maximum coordinate gap for every consecutive pair."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Points must be visited in a fixed order.",
+          "Horizontal, vertical, and diagonal unit moves are allowed.",
+          "Each consecutive pair can be optimized independently."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "k-closest-points-to-origin",
+        "title": "K Closest Points to Origin",
+        "difficulty": "Medium",
+        "reason": "Uses coordinate differences and geometric distance reasoning."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-time-visiting-all-points/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

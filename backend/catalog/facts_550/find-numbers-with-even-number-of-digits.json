@@ -1,0 +1,61 @@
+{
+  "slug": "find-numbers-with-even-number-of-digits",
+  "spec": {
+    "title": "Find Numbers with Even Number of Digits",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1295,
+    "taskFacts": [
+      "Count array values whose decimal representation has an even number of digits."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-numbers-with-even-number-of-digits/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 500",
+      "1 <= nums[i] <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "nums = [12,345,2,6,7896]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "nums = [555,901,482,1771]",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findNumbers(self, nums: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int findNumbers(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findNumbers = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int findNumbers(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "palindrome-number",
+        "title": "Palindrome Number",
+        "difficulty": "Easy",
+        "reason": "Uses decimal digit structure without changing the value's meaning."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-numbers-with-even-number-of-digits/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

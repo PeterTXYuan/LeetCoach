@@ -1,0 +1,111 @@
+{
+  "slug": "maximum-students-taking-exam",
+  "spec": {
+    "title": "Maximum Students Taking Exam",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1349,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-students-taking-exam/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= rows, columns <= 8",
+      "Each seat is '.' or '#'."
+    ],
+    "examples": [
+      {
+        "input": "seats = [[\"#\",\".\",\"#\",\"#\",\".\",\"#\"],[\".\",\"#\",\"#\",\"#\",\"#\",\".\"],[\"#\",\".\",\"#\",\"#\",\".\",\"#\"]]",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "seats = [[\".\",\"#\"],[\"#\",\"#\"],[\"#\",\".\"],[\"#\",\"#\"],[\".\",\"#\"]]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "seats = [[\"#\",\".\",\".\",\".\",\"#\"],[\".\",\"#\",\".\",\"#\",\".\"],[\".\",\".\",\"#\",\".\",\".\"],[\".\",\"#\",\".\",\"#\",\".\"],[\"#\",\".\",\".\",\".\",\"#\"]]",
+        "output": "10",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxStudents(self, seats: List[List[str]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxStudents(char[][] seats) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maxStudents = function(seats) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxStudents(vector<vector<char>>& seats) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the largest group of students that can occupy usable seats without any prohibited neighboring pair.",
+    "description": "Given a grid with 1 to 8 rows and 1 to 8 columns, where '.' is an unbroken seat and '#' is a broken seat, place as many students as possible in unbroken seats. Two students may not sit immediately left or right of each other, nor diagonally upper-left or upper-right of each other. Students directly in front of or behind one another are allowed. Return the maximum possible number of students."
+  },
+  "approaches": [
+    {
+      "id": "row-bitmask-dp",
+      "name": "Row Bitmask Dynamic Programming",
+      "pattern": "Bitmask DP",
+      "summary": "Represent each row’s chosen seats by a bitmask, keep only masks using available nonadjacent seats, and combine consecutive rows whose diagonal positions do not conflict. Time: The time complexity is O(rows × 4^columns) because pairs of current-row and previous-row masks may be checked. Space: The space complexity is O(2^columns) because rolling DP stores one value per row mask.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A row has at most eight seats, so every choice within that row can be represented by a small bitmask.",
+        "Discard row choices that use broken seats or place students beside each other.",
+        "A valid current-row choice must avoid diagonal conflicts with the previous row’s choice.",
+        "Track the best total ending with each valid row choice and take the largest final value."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The number of columns is at most eight.",
+          "Conflicts occur only within one row or between consecutive rows.",
+          "The objective asks for a maximum valid subset."
+        ]
+      }
+    },
+    {
+      "id": "bipartite-matching",
+      "name": "Bipartite Matching and Independent Set",
+      "pattern": "Bipartite Matching",
+      "summary": "Build a conflict graph on usable seats, split it by column parity, find a maximum matching, and subtract its size from the number of usable seats. Time: The time complexity is O(VE) with augmenting-path matching, where V is the number of usable seats and E is the number of conflicting seat pairs. Space: The space complexity is O(V + E), including the graph, matching arrays, visited state, and an O(V) recursion stack.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Treat each usable seat as a vertex and connect every pair that cannot both contain students.",
+        "Every conflict changes column parity, so the conflict graph is bipartite.",
+        "Choosing students is choosing a maximum independent set in this graph.",
+        "In a bipartite graph, its size equals the vertex count minus the maximum matching size."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Every forbidden pair lies between opposite column parities.",
+          "The task asks for the largest set containing no conflicting pair.",
+          "Bipartite maximum independent set is related to maximum matching."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "is-graph-bipartite",
+        "title": "Is Graph Bipartite?",
+        "difficulty": "Medium",
+        "reason": "Models pairwise conflicts in a bipartite graph."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-students-taking-exam/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

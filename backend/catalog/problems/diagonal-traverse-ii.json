@@ -1,0 +1,86 @@
+{
+  "slug": "diagonal-traverse-ii",
+  "spec": {
+    "title": "Diagonal Traverse II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1424,
+    "descriptionSourceUrl": "https://leetcode.com/problems/diagonal-traverse-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 10^5",
+      "1 <= nums[i].length <= 10^5",
+      "Total elements <= 10^5",
+      "1 <= nums[i][j] <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "nums = [[1,2,3],[4,5,6],[7,8,9]]",
+        "output": "[1,4,2,7,5,3,8,6,9]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [[1,2,3,4,5],[6,7],[8],[9,10,11],[12,13,14,15,16]]",
+        "output": "[1,6,2,8,7,3,9,4,12,10,5,13,11,14,15,16]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findDiagonalOrder(self, nums: List[List[int]]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] findDiagonalOrder(List<List<Integer>> nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findDiagonalOrder = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> findDiagonalOrder(vector<vector<int>>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Traverse every value in a jagged 2D list in the required diagonal order.",
+    "description": "Given a possibly jagged 2D list nums, return all elements grouped by diagonals from top-left onward, with each diagonal ordered from lower row indices toward upper row indices. There are between 1 and 10^5 rows, each row contains between 1 and 10^5 elements, the total number of elements is at most 10^5, and every value is between 1 and 10^5."
+  },
+  "approaches": [
+    {
+      "id": "diagonal-buckets",
+      "name": "Diagonal Buckets",
+      "pattern": "Grouping by invariant",
+      "summary": "Group each element by its row-plus-column diagonal index while scanning rows from top to bottom, then emit the groups in increasing diagonal order and reverse the insertion order within each group. Time: Time complexity is O(N), where N is the total number of elements, because every element is stored and emitted once. Space: Space complexity is O(N) because the diagonal groups and result collectively hold all N elements.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Cells on the same diagonal share the same sum of row and column indices.",
+        "The diagonal sums increase in the required top-left-to-bottom-right traversal order.",
+        "A top-to-bottom scan encounters each diagonal from upper rows to lower rows, opposite the required order.",
+        "Reversing each diagonal group produces the requested lower-to-upper ordering."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Rows may have different lengths.",
+          "Each element belongs to exactly one diagonal.",
+          "The order inside a diagonal is the reverse of row traversal order."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "diagonal-traverse",
+        "title": "Diagonal Traverse",
+        "difficulty": "Medium",
+        "reason": "Orders matrix values by diagonals."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/diagonal-traverse-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

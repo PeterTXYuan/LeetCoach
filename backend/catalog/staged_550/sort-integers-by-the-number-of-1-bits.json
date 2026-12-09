@@ -1,0 +1,104 @@
+{
+  "slug": "sort-integers-by-the-number-of-1-bits",
+  "spec": {
+    "title": "Sort Integers by The Number of 1 Bits",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1356,
+    "descriptionSourceUrl": "https://leetcode.com/problems/sort-integers-by-the-number-of-1-bits/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= arr.length <= 500",
+      "0 <= arr[i] <= 10^4"
+    ],
+    "examples": [
+      {
+        "input": "arr = [0,1,2,3,4,5,6,7,8]",
+        "output": "[0,1,2,4,8,3,5,6,7]",
+        "explanation": null
+      },
+      {
+        "input": "arr = [1024,512,256,128,64,32,16,8,4,2,1]",
+        "output": "[1,2,4,8,16,32,64,128,256,512,1024]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def sortByBits(self, arr: List[int]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] sortByBits(int[] arr) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var sortByBits = function(arr) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> sortByBits(vector<int>& arr) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Order each integer by its set-bit count, breaking ties by numeric value.",
+    "description": "Given an array of 1 to 500 integers, where each value is between 0 and 10^4 inclusive, sort the integers in ascending order of the number of 1 bits in their binary representation; if two integers have the same set-bit count, place the smaller integer first."
+  },
+  "approaches": [
+    {
+      "id": "precompute-and-sort",
+      "name": "Precompute Bit Counts and Sort",
+      "pattern": "Decorate–sort–undecorate",
+      "summary": "Pair every integer with its set-bit count, sort the pairs by count and then value, and extract the integers in that order. Time: The time complexity is O(n log M + n log n), where counting bits costs O(log M) per integer and sorting n pairs costs O(n log n). Space: The space complexity is O(n) for the stored pairs and sorting support.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The required order has two priorities: set-bit count first and numeric value second.",
+        "Compute each integer's set-bit count once so comparisons can reuse it.",
+        "Sort using the pair of priorities, then return the values in the resulting order."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task defines a primary key and a tie-breaker.",
+          "Each integer has a small derived property used for ordering.",
+          "The array is small enough for comparison sorting."
+        ]
+      }
+    },
+    {
+      "id": "direct-comparator-sort",
+      "name": "Sort with a Bit-Count Comparator",
+      "pattern": "Custom comparator",
+      "summary": "Sort the integers directly with a comparator that evaluates set-bit counts and uses numeric order when those counts match. Time: The time complexity is O(n log n log M) because sorting makes O(n log n) comparisons and each comparison may count O(log M) bits. Space: The auxiliary space complexity is O(log n) for the sorting recursion stack, assuming an in-place comparison sort.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Compare two values by their numbers of set bits.",
+        "When the counts differ, the smaller count determines the order.",
+        "When the counts match, compare the integers themselves."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The ordering rule can be expressed as a custom comparator.",
+          "A numeric tie-breaker makes the ordering deterministic.",
+          "The input limits allow repeated bit counting during sorting."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "counting-bits",
+        "title": "Counting Bits",
+        "difficulty": "Easy",
+        "reason": "Uses bit counts as computed data."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/sort-integers-by-the-number-of-1-bits/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

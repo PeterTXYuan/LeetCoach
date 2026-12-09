@@ -1,0 +1,91 @@
+{
+  "slug": "circle-and-rectangle-overlapping",
+  "spec": {
+    "title": "Circle and Rectangle Overlapping",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1401,
+    "descriptionSourceUrl": "https://leetcode.com/problems/circle-and-rectangle-overlapping/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= radius <= 2000",
+      "-10^4 <= center coordinates <= 10^4",
+      "-10^4 <= x1 < x2 <= 10^4",
+      "-10^4 <= y1 < y2 <= 10^4"
+    ],
+    "examples": [
+      {
+        "input": "radius = 1, xCenter = 0, yCenter = 0, x1 = 1, y1 = -1, x2 = 3, y2 = 1",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "radius = 1, xCenter = 1, yCenter = 1, x1 = 1, y1 = -3, x2 = 2, y2 = -1",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "radius = 1, xCenter = 0, yCenter = 0, x1 = -1, y1 = 0, x2 = 0, y2 = 1",
+        "output": "true",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def checkOverlap(self, radius: int, xCenter: int, yCenter: int, x1: int, y1: int, x2: int, y2: int) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean checkOverlap(int radius, int xCenter, int yCenter, int x1, int y1, int x2, int y2) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var checkOverlap = function(radius, xCenter, yCenter, x1, y1, x2, y2) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool checkOverlap(int radius, int xCenter, int yCenter, int x1, int y1, int x2, int y2) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether a circle and an axis-aligned rectangle overlap or touch.",
+    "description": "Given a circle with positive radius and center `(xCenter, yCenter)`, and a non-degenerate axis-aligned rectangle whose opposite corners are `(x1, y1)` and `(x2, y2)`, return whether they share at least one point. A contact along either boundary counts as an overlap."
+  },
+  "approaches": [
+    {
+      "id": "closest-point-clamping",
+      "name": "Closest Point by Clamping",
+      "pattern": "Geometry",
+      "summary": "Clamp each circle-center coordinate to the rectangle’s corresponding interval, then compare the squared distance to that closest point with the squared radius. Time: The time complexity is O(1) because the method performs a fixed number of arithmetic and comparison operations. Space: The space complexity is O(1) because it uses only a few scalar variables.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Overlap exists exactly when the rectangle contains a point no farther than the radius from the circle’s center.",
+        "For each axis, the closest rectangle coordinate is the center coordinate when it lies inside the interval, or the nearer endpoint otherwise.",
+        "Combine the two coordinate differences to get the squared distance to the rectangle.",
+        "Count equality with the squared radius as overlap because boundary touching is valid."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "One shape is an axis-aligned rectangle.",
+          "Boundary contact counts as intersection.",
+          "Only the minimum distance between the center and rectangle matters."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "rectangle-area",
+        "title": "Rectangle Area",
+        "difficulty": "Medium",
+        "reason": "Practices coordinate-based overlap reasoning."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/circle-and-rectangle-overlapping/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "slug": "subtract-the-product-and-sum-of-digits-of-an-integer",
+  "spec": {
+    "title": "Subtract the Product and Sum of Digits of an Integer",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1281,
+    "descriptionSourceUrl": "https://leetcode.com/problems/subtract-the-product-and-sum-of-digits-of-an-integer/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "n = 234",
+        "output": "15",
+        "explanation": "The product is 24 and the sum is 9."
+      },
+      {
+        "input": "n = 4421",
+        "output": "21",
+        "explanation": "The product is 32 and the sum is 11."
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def subtractProductAndSum(self, n: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int subtractProductAndSum(int n) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var subtractProductAndSum = function(n) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int subtractProductAndSum(int n) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Compute the product of a positive integer's decimal digits and subtract the sum of those digits.",
+    "description": "Given a positive integer n with 1 <= n <= 10^5, return the product of its decimal digits minus their sum."
+  },
+  "approaches": [
+    {
+      "id": "digit-extraction",
+      "name": "Digit Extraction",
+      "pattern": "Digit Processing",
+      "summary": "Repeatedly take the last digit with modulo, add and multiply it into running totals, then remove it with integer division. Time: Time complexity is O(log n) because each decimal digit is processed once. Space: Space complexity is O(1) because only a few running values are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The result depends on both the sum and product of every decimal digit.",
+        "Keep separate running totals initialized to 0 for the sum and 1 for the product.",
+        "Extract and process digits one at a time until no digits remain.",
+        "Return the product total minus the sum total."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for arithmetic over decimal digits.",
+          "Each digit contributes independently to two aggregates.",
+          "The positive-input rule avoids a special zero-digit loop case."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "happy-number",
+        "title": "Happy Number",
+        "difficulty": "Easy",
+        "reason": "Repeatedly extracts and combines decimal digits."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/subtract-the-product-and-sum-of-digits-of-an-integer/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "slug": "number-of-ways-to-split-a-string",
+  "spec": {
+    "title": "Number of Ways to Split a String",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1573,
+    "descriptionSourceUrl": "https://leetcode.com/problems/number-of-ways-to-split-a-string/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "3 <= s.length <= 10^5",
+      "s contains only 0 and 1."
+    ],
+    "examples": [
+      {
+        "input": "s = \"10101\"",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "s = \"1001\"",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "s = \"0000\"",
+        "output": "3",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def numWays(self, s: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int numWays(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var numWays = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int numWays(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count the ways to divide a binary string into three nonempty consecutive parts with equal numbers of ones, modulo 1,000,000,007.",
+    "description": "Choose two split positions between characters so that the three resulting consecutive parts are nonempty and contain the same number of ones. Return the number of valid split pairs modulo 1,000,000,007."
+  },
+  "approaches": [
+    {
+      "id": "count-boundary-choices",
+      "name": "Count Boundary Choices",
+      "pattern": "Combinatorial counting",
+      "summary": "Count all ones first; if the total is positive and divisible by three, multiply the numbers of possible split positions between the first and second target groups and between the second and third, while handling the all-zero string with a binomial count. Time: The time complexity is O(n) because the string is scanned a constant number of times. Space: The space complexity is O(1) because only counters and boundary information are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Each part must contain one third of the string's total number of ones, so a positive total that is not divisible by three makes a split impossible.",
+        "When the total is positive, every split after the first target group of ones is valid until the next one, and the same reasoning applies after the second target group.",
+        "The two boundary choices are independent, so their counts can be multiplied and reduced modulo 1,000,000,007.",
+        "If the string has no ones, any two distinct gaps among the n−1 internal gaps create three nonempty valid parts, giving (n−1)(n−2)/2 choices."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Only the count of ones in each part matters.",
+          "Runs of zeros create multiple equivalent split positions.",
+          "Exactly three consecutive parts means choosing two internal boundaries."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "partition-labels",
+        "title": "Partition Labels",
+        "difficulty": "Medium",
+        "reason": "Chooses valid split boundaries from string structure."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/number-of-ways-to-split-a-string/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

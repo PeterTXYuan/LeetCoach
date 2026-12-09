@@ -1,0 +1,66 @@
+{
+  "slug": "maximum-69-number",
+  "spec": {
+    "title": "Maximum 69 Number",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1323,
+    "taskFacts": [
+      "A positive integer contains only 6 and 9 digits; maximize it by changing at most one digit in either direction."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-69-number/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= num <= 10^4",
+      "num contains only digits 6 and 9."
+    ],
+    "examples": [
+      {
+        "input": "num = 9669",
+        "output": "9969",
+        "explanation": null
+      },
+      {
+        "input": "num = 9996",
+        "output": "9999",
+        "explanation": null
+      },
+      {
+        "input": "num = 9999",
+        "output": "9999",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maximum69Number(self, num: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maximum69Number(int num) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maximum69Number = function(num) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maximum69Number(int num) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "maximum-swap",
+        "title": "Maximum Swap",
+        "difficulty": "Medium",
+        "reason": "Improves a number by changing the most significant useful digit."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-69-number/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

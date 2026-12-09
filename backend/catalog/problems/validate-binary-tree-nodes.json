@@ -1,0 +1,110 @@
+{
+  "slug": "validate-binary-tree-nodes",
+  "spec": {
+    "title": "Validate Binary Tree Nodes",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1361,
+    "descriptionSourceUrl": "https://leetcode.com/problems/validate-binary-tree-nodes/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == leftChild.length == rightChild.length",
+      "1 <= n <= 10^4",
+      "-1 <= child index <= n - 1"
+    ],
+    "examples": [
+      {
+        "input": "n = 4, leftChild = [1,-1,3,-1], rightChild = [2,-1,-1,-1]",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "n = 4, leftChild = [1,-1,3,-1], rightChild = [2,3,-1,-1]",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "n = 2, leftChild = [1,0], rightChild = [-1,-1]",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def validateBinaryTreeNodes(self, n: int, leftChild: List[int], rightChild: List[int]) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean validateBinaryTreeNodes(int n, int[] leftChild, int[] rightChild) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var validateBinaryTreeNodes = function(n, leftChild, rightChild) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool validateBinaryTreeNodes(int n, vector<int>& leftChild, vector<int>& rightChild) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether the given child relationships connect every node into one valid binary tree.",
+    "description": "Nodes are labeled from 0 through n - 1, and each node specifies a left and right child index, with -1 indicating no child. Return whether all n nodes form exactly one valid binary tree. The input satisfies n == leftChild.length == rightChild.length, 1 <= n <= 10^4, and every child index is between -1 and n - 1."
+  },
+  "approaches": [
+    {
+      "id": "indegree-and-traversal",
+      "name": "Indegree Check and Tree Traversal",
+      "pattern": "Graph validation",
+      "summary": "Count parents to identify a unique root and reject shared children, then traverse from that root to ensure every node is reached exactly once. Time: The time complexity is O(n) because each node and child reference is processed a constant number of times. Space: The space complexity is O(n) for the indegree array, visited set, and traversal stack or queue.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A valid tree gives every non-root node exactly one parent and gives the root no parent.",
+        "Reject any child that is assigned to more than one parent, then require exactly one node with no parent.",
+        "Traverse from the unique root, rejecting repeated visits and confirming that all n nodes are reached."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Child indices describe a directed graph.",
+          "A tree must have one root and no shared child.",
+          "Every node must belong to the same structure."
+        ]
+      }
+    },
+    {
+      "id": "disjoint-set-validation",
+      "name": "Disjoint Set Validation",
+      "pattern": "Union-Find",
+      "summary": "Process each parent-child edge with disjoint sets, rejecting multiple parents and any edge whose endpoints are already connected, then verify that the result has one root and one component. Time: The time complexity is O(n α(n)) because at most 2n union-find operations are performed. Space: The space complexity is O(n) for parent counts and the disjoint-set arrays.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Track whether each node has already received a parent so that no child is shared.",
+        "Before joining a parent and child, reject the edge if they are already in the same component because it creates a cycle.",
+        "After processing all edges, require one parentless node and one connected component."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The input provides explicit edges between nodes.",
+          "Cycles and disconnected components invalidate a tree.",
+          "Each non-root node must have one incoming edge."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "verify-preorder-serialization-of-a-binary-tree",
+        "title": "Verify Preorder Serialization of a Binary Tree",
+        "difficulty": "Medium",
+        "reason": "Checks whether node relationships form exactly one valid tree."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/validate-binary-tree-nodes/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

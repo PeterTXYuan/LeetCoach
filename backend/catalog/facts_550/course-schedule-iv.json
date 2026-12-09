@@ -1,0 +1,69 @@
+{
+  "slug": "course-schedule-iv",
+  "spec": {
+    "title": "Course Schedule IV",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1462,
+    "taskFacts": [
+      "A directed acyclic prerequisite graph may imply indirect prerequisites.",
+      "Answer each ordered query asking whether its first course precedes its second."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/course-schedule-iv/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= numCourses <= 100",
+      "Prerequisite pairs are unique and acyclic.",
+      "1 <= queries.length <= 10^4",
+      "Query endpoints differ."
+    ],
+    "examples": [
+      {
+        "input": "numCourses = 2, prerequisites = [[1,0]], queries = [[0,1],[1,0]]",
+        "output": "[false,true]",
+        "explanation": null
+      },
+      {
+        "input": "numCourses = 2, prerequisites = [], queries = [[1,0],[0,1]]",
+        "output": "[false,false]",
+        "explanation": null
+      },
+      {
+        "input": "numCourses = 3, prerequisites = [[1,2],[1,0],[2,0]], queries = [[1,0],[1,2]]",
+        "output": "[true,true]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def checkIfPrerequisite(self, numCourses: int, prerequisites: List[List[int]], queries: List[List[int]]) -> List[bool]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<Boolean> checkIfPrerequisite(int numCourses, int[][] prerequisites, int[][] queries) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var checkIfPrerequisite = function(numCourses, prerequisites, queries) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<bool> checkIfPrerequisite(int numCourses, vector<vector<int>>& prerequisites, vector<vector<int>>& queries) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "course-schedule",
+        "title": "Course Schedule",
+        "difficulty": "Medium",
+        "reason": "Uses prerequisite graphs and reachability reasoning."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/course-schedule-iv/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "slug": "minimum-deletions-to-make-character-frequencies-unique",
+  "spec": {
+    "title": "Minimum Deletions to Make Character Frequencies Unique",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1647,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-deletions-to-make-character-frequencies-unique/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 10^5",
+      "s contains lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "s = \"aab\"",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "s = \"aaabbbcc\"",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "s = \"ceabaacb\"",
+        "output": "2",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def minDeletions(self, s: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minDeletions(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var minDeletions = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minDeletions(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the minimum number of character deletions needed to make every positive letter frequency distinct.",
+    "description": "Given a string of lowercase English letters, delete as few characters as possible so that no two distinct remaining letters have the same positive frequency; letters reduced to frequency zero are ignored."
+  },
+  "approaches": [
+    {
+      "id": "greedy-used-frequencies",
+      "name": "Greedy with Used Frequencies",
+      "pattern": "Greedy Frequency Assignment",
+      "summary": "Count each letter, then greedily lower any conflicting positive frequency until it becomes unused or reaches zero, counting every reduction as a deletion. Time: Time complexity is O(n + A²), where n is the string length and A = 26, because counting is linear and each letter's frequency may be reduced past at most A used frequencies. Space: Space complexity is O(A) for the letter counts and used positive frequencies, with A = 26.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "First count how often each lowercase letter appears.",
+        "A frequency can only be decreased because the allowed operation is deletion.",
+        "When a positive frequency is already taken, lower it until it becomes available or reaches zero.",
+        "Add every decrease to the deletion total and reserve each surviving positive frequency."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Only character counts matter, not character order.",
+          "Deletions can only lower frequencies.",
+          "Positive frequencies must become pairwise distinct."
+        ]
+      }
+    },
+    {
+      "id": "sort-and-cap",
+      "name": "Sort Frequencies and Apply Decreasing Caps",
+      "pattern": "Sorting / Greedy",
+      "summary": "Sort the positive frequencies in descending order, then keep each frequency as large as possible while forcing it below the previously kept value. Time: Time complexity is O(n + A log A), where n is the string length and A = 26, due to counting and sorting the letter frequencies. Space: Space complexity is O(A) for the frequency array and sorting storage, with A = 26.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Count the frequency of every letter and discard zero counts.",
+        "Sort the positive counts from largest to smallest.",
+        "For each count, keep at most one less than the previous kept frequency, but never below zero.",
+        "The amount removed from each count contributes to the minimum deletions."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The objective depends only on a small collection of frequencies.",
+          "Each value may decrease but cannot increase.",
+          "Distinct positive values can be arranged in strictly decreasing order."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "reorganize-string",
+        "title": "Reorganize String",
+        "difficulty": "Medium",
+        "reason": "Reasons about feasible assignments of character frequencies."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-deletions-to-make-character-frequencies-unique/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

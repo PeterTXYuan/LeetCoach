@@ -1,0 +1,63 @@
+{
+  "slug": "diagonal-traverse-ii",
+  "spec": {
+    "title": "Diagonal Traverse II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1424,
+    "taskFacts": [
+      "Return elements of a possibly jagged 2D list by diagonals, ordering each diagonal from lower rows toward upper rows as illustrated."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/diagonal-traverse-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 10^5",
+      "1 <= nums[i].length <= 10^5",
+      "Total elements <= 10^5",
+      "1 <= nums[i][j] <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "nums = [[1,2,3],[4,5,6],[7,8,9]]",
+        "output": "[1,4,2,7,5,3,8,6,9]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [[1,2,3,4,5],[6,7],[8],[9,10,11],[12,13,14,15,16]]",
+        "output": "[1,6,2,8,7,3,9,4,12,10,5,13,11,14,15,16]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findDiagonalOrder(self, nums: List[List[int]]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] findDiagonalOrder(List<List<Integer>> nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findDiagonalOrder = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> findDiagonalOrder(vector<vector<int>>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "diagonal-traverse",
+        "title": "Diagonal Traverse",
+        "difficulty": "Medium",
+        "reason": "Orders matrix values by diagonals."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/diagonal-traverse-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

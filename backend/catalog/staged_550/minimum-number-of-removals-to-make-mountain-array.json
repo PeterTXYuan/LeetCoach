@@ -1,0 +1,107 @@
+{
+  "slug": "minimum-number-of-removals-to-make-mountain-array",
+  "spec": {
+    "title": "Minimum Number of Removals to Make Mountain Array",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1671,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-number-of-removals-to-make-mountain-array/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "3 <= nums.length <= 1000",
+      "1 <= nums[i] <= 10^9",
+      "A mountain array can be formed."
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,3,1]",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "nums = [2,1,1,5,6,2,3,1]",
+        "output": "3",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def minimumMountainRemovals(self, nums: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minimumMountainRemovals(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var minimumMountainRemovals = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minimumMountainRemovals(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the fewest elements to remove while preserving a valid mountain-shaped subsequence.",
+    "description": "Given an array nums of length 3 to 1000, remove as few values as possible so the remaining subsequence has at least three elements, strictly increases to an interior peak, and then strictly decreases. Each value is between 1 and 10^9, and the input is guaranteed to contain at least one valid mountain subsequence."
+  },
+  "approaches": [
+    {
+      "id": "per-index-lis-binary-search",
+      "name": "Per-Index LIS with Binary Search",
+      "pattern": "Longest increasing subsequence",
+      "summary": "Compute the longest strictly increasing subsequence ending at every index and the longest strictly decreasing subsequence starting there using binary-search LIS passes, then choose a peak with both lengths greater than one and subtract its best mountain length from the original length. Time: The time complexity is O(n log n) because each element performs a binary search in each of two passes. Space: The space complexity is O(n) for the per-index lengths and binary-search tail arrays.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Any retained mountain is a subsequence, so its peak separates an increasing side from a decreasing side.",
+        "For each possible peak, determine the longest valid left and right sides that include it.",
+        "Reject endpoints and any candidate lacking at least one smaller-side element on both sides.",
+        "Maximize left length plus right length minus the shared peak, then remove every other element."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The result may skip values, which signals a subsequence problem.",
+          "Strict ordering points to longest increasing-subsequence lengths.",
+          "An interior peak requires valid contributions from both directions."
+        ]
+      }
+    },
+    {
+      "id": "quadratic-peak-dp",
+      "name": "Quadratic Peak Dynamic Programming",
+      "pattern": "Bidirectional dynamic programming",
+      "summary": "Use dynamic programming to find the longest strictly increasing subsequence ending at each position and the longest strictly decreasing subsequence starting there, then combine both values at every valid peak. Time: The time complexity is O(n^2) because each position compares itself with positions before it and after it. Space: The space complexity is O(n) for the two dynamic-programming arrays.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Treat every interior position as a possible peak.",
+        "Build the best strictly rising subsequence ending at each position.",
+        "Build the best strictly falling subsequence starting at each position.",
+        "Combine only candidates whose two sides both contain another element, and convert the longest mountain length into removals."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The length bound of 1000 permits pairwise dynamic programming.",
+          "The mountain naturally splits into two directional subsequence states.",
+          "The peak belongs to both sides and must be counted once."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "longest-increasing-subsequence",
+        "title": "Longest Increasing Subsequence",
+        "difficulty": "Medium",
+        "reason": "Combines increasing-subsequence lengths around a peak."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-number-of-removals-to-make-mountain-array/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "slug": "number-of-ways-to-stay-in-the-same-place-after-some-steps",
+  "spec": {
+    "title": "Number of Ways to Stay in the Same Place After Some Steps",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1269,
+    "descriptionSourceUrl": "https://leetcode.com/problems/number-of-ways-to-stay-in-the-same-place-after-some-steps/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= steps <= 500",
+      "1 <= arrLen <= 10^6"
+    ],
+    "examples": [
+      {
+        "input": "steps = 3, arrLen = 2",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "steps = 2, arrLen = 4",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "steps = 4, arrLen = 2",
+        "output": "8",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def numWays(self, steps: int, arrLen: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int numWays(int steps, int arrLen) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var numWays = function(steps, arrLen) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int numWays(int steps, int arrLen) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count the valid sequences of exactly steps moves that return to index zero.",
+    "description": "Begin at index 0 in an array of length arrLen. On each of exactly steps moves, go one index left, go one index right, or remain at the current index, while never leaving the array. Return the number of ways to finish at index 0 modulo 1,000,000,007."
+  },
+  "approaches": [
+    {
+      "id": "rolling-dynamic-programming",
+      "name": "Rolling Dynamic Programming",
+      "pattern": "Dynamic Programming",
+      "summary": "Track the number of ways to occupy each reachable index after every move, using two rolling arrays and combining transitions from the same and adjacent indices. Time: Time is O(steps × min(arrLen, steps)) because only indices reachable from zero need processing after each move. Space: Space is O(min(arrLen, steps)) because only the previous and current move counts are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "After a limited number of moves, only a small prefix of the potentially huge array can be reached.",
+        "The ways to reach an index after one more move come from staying there or arriving from either neighboring index.",
+        "Invalid neighbors outside the array contribute nothing.",
+        "Repeat the transition for exactly steps moves and read the count at index zero modulo 1,000,000,007."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The answer counts sequences of choices rather than a single path.",
+          "The next state depends only on the previous move.",
+          "The large array length contrasts with the small number of moves."
+        ]
+      }
+    },
+    {
+      "id": "full-table-dynamic-programming",
+      "name": "Full-Table Dynamic Programming",
+      "pattern": "Dynamic Programming",
+      "summary": "Build a table where each row records the number of ways to reach every relevant index after a fixed number of moves. Time: Time is O(steps × min(arrLen, steps)) because each reachable index is evaluated for every move count. Space: Space is O(steps × min(arrLen, steps)) because counts for all move counts and reachable indices are retained.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Represent progress using both the number of moves used and the current index.",
+        "Initialize the starting state as one way to be at index zero before any moves.",
+        "Each table entry receives ways from the same index and its valid neighbors in the preceding row.",
+        "The required result is the entry for index zero after exactly steps moves."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Both elapsed moves and current position define a state.",
+          "Every move has three local choices.",
+          "The same states are reached through many different move sequences."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "unique-paths",
+        "title": "Unique Paths",
+        "difficulty": "Medium",
+        "reason": "Counts move sequences with dynamic programming."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/number-of-ways-to-stay-in-the-same-place-after-some-steps/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "slug": "smallest-string-with-swaps",
+  "spec": {
+    "title": "Smallest String With Swaps",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1202,
+    "taskFacts": [
+      "Index pairs may be used for swaps any number of times.",
+      "Return the lexicographically smallest reachable string."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/smallest-string-with-swaps/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 10^5",
+      "0 <= pairs.length <= 10^5",
+      "pair indices are within s",
+      "s contains lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "s = \"dcab\", pairs = [[0,3],[1,2]]",
+        "output": "\"bacd\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"dcab\", pairs = [[0,3],[1,2],[0,2]]",
+        "output": "\"abcd\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"cba\", pairs = [[0,1],[1,2]]",
+        "output": "\"abc\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def smallestStringWithSwaps(self, s: str, pairs: List[List[int]]) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String smallestStringWithSwaps(String s, List<List<Integer>> pairs) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var smallestStringWithSwaps = function(s, pairs) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string smallestStringWithSwaps(string s, vector<vector<int>>& pairs) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "accounts-merge",
+        "title": "Accounts Merge",
+        "difficulty": "Medium",
+        "reason": "Uses connected components to group interchangeable data."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/smallest-string-with-swaps/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

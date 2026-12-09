@@ -1,0 +1,63 @@
+{
+  "slug": "minimum-number-of-removals-to-make-mountain-array",
+  "spec": {
+    "title": "Minimum Number of Removals to Make Mountain Array",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1671,
+    "taskFacts": [
+      "Remove the fewest values so the remaining subsequence has length at least three, strictly rises to an interior peak, then strictly falls.",
+      "The input is guaranteed to admit a mountain subsequence."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-number-of-removals-to-make-mountain-array/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "3 <= nums.length <= 1000",
+      "1 <= nums[i] <= 10^9",
+      "A mountain array can be formed."
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,3,1]",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "nums = [2,1,1,5,6,2,3,1]",
+        "output": "3",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def minimumMountainRemovals(self, nums: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minimumMountainRemovals(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var minimumMountainRemovals = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minimumMountainRemovals(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "longest-increasing-subsequence",
+        "title": "Longest Increasing Subsequence",
+        "difficulty": "Medium",
+        "reason": "Combines increasing-subsequence lengths around a peak."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-number-of-removals-to-make-mountain-array/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

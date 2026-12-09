@@ -1,0 +1,83 @@
+{
+  "slug": "replace-elements-with-greatest-element-on-right-side",
+  "spec": {
+    "title": "Replace Elements with Greatest Element on Right Side",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1299,
+    "descriptionSourceUrl": "https://leetcode.com/problems/replace-elements-with-greatest-element-on-right-side/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= arr.length <= 10^4",
+      "1 <= arr[i] <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "arr = [17,18,5,4,6,1]",
+        "output": "[18,6,6,6,1,-1]",
+        "explanation": null
+      },
+      {
+        "input": "arr = [400]",
+        "output": "[-1]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def replaceElements(self, arr: List[int]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] replaceElements(int[] arr) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var replaceElements = function(arr) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> replaceElements(vector<int>& arr) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Replace every array value with the maximum value strictly after it, using -1 for the final position.",
+    "description": "For each position in the array, replace its value with the greatest value among all positions to its right. Since the last position has no value to its right, replace it with -1, then return the modified array."
+  },
+  "approaches": [
+    {
+      "id": "reverse-running-maximum",
+      "name": "Reverse Running Maximum",
+      "pattern": "Reverse Scan / Greedy",
+      "summary": "Scan the array from right to left, write the current right-side maximum into each position, and then update that maximum using the position's original value. Time: The time complexity is O(n) because each array element is processed once. Space: The extra space complexity is O(1) because only a running maximum and a temporary value are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The answer for a position depends only on values that appear later in the array.",
+        "A right-to-left scan makes all values to the right conceptually available.",
+        "Keep one running maximum, assign it before incorporating the current original value, and begin with -1 for the last position."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each position asks for information about its suffix.",
+          "Only the greatest value to the right matters.",
+          "The final position has a fixed replacement value."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "daily-temperatures",
+        "title": "Daily Temperatures",
+        "difficulty": "Medium",
+        "reason": "Scans right-side information to answer each position."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/replace-elements-with-greatest-element-on-right-side/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

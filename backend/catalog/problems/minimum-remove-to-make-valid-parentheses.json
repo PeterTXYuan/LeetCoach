@@ -1,0 +1,111 @@
+{
+  "slug": "minimum-remove-to-make-valid-parentheses",
+  "spec": {
+    "title": "Minimum Remove to Make Valid Parentheses",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1249,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-remove-to-make-valid-parentheses/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 10^5",
+      "s contains parentheses or lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "s = \"lee(t(c)o)de)\"",
+        "output": "\"lee(t(c)o)de\"",
+        "explanation": "Other minimum-removal valid outputs are accepted."
+      },
+      {
+        "input": "s = \"a)b(c)d\"",
+        "output": "\"ab(c)d\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"))((\"",
+        "output": "\"\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def minRemoveToMakeValid(self, s: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String minRemoveToMakeValid(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var minRemoveToMakeValid = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string minRemoveToMakeValid(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Remove the minimum number of parentheses while retaining every lowercase letter so that the resulting string is valid.",
+    "description": "Given a string containing lowercase English letters and parentheses, remove as few parentheses as possible to make the parentheses balanced and properly ordered. Every lowercase letter must remain, and any result using the minimum number of removals is accepted."
+  },
+  "approaches": [
+    {
+      "id": "two-pass-balance-filter",
+      "name": "Two-Pass Balance Filter",
+      "pattern": "Greedy Filtering",
+      "summary": "Scan left to right to discard closing parentheses without an earlier match, then scan the filtered sequence right to left to discard excess opening parentheses. Time: Time complexity is O(n) because each character is processed by at most two linear scans. Space: Space complexity is O(n) for the filtered characters and final result.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A valid prefix can never contain more closing parentheses than opening parentheses.",
+        "During a forward scan, keep every letter and only keep a closing parenthesis when an unmatched opening parenthesis exists.",
+        "After that scan, any remaining imbalance comes only from extra opening parentheses.",
+        "Remove those extra openings from the right so all earlier valid matches are preserved."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The goal asks for the fewest removals, suggesting unmatched parentheses alone should be discarded.",
+          "Letters are always retained and do not affect balance.",
+          "The input can be large, favoring linear scans."
+        ]
+      }
+    },
+    {
+      "id": "stack-mark-unmatched",
+      "name": "Mark Unmatched Parentheses",
+      "pattern": "Stack Matching",
+      "summary": "Track opening-parenthesis indices with a stack, mark unmatched closing parentheses immediately, then omit all marked closings and openings left in the stack when building the result. Time: Time complexity is O(n) because matching and result construction each scan the string once. Space: Space complexity is O(n) for the stack, removal markers, and output.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Only unmatched parentheses need to be removed; matched pairs and every letter can stay.",
+        "Store the position of each opening parenthesis that might match a later closing parenthesis.",
+        "If a closing parenthesis has no stored opening, mark it for removal; openings left afterward are also unmatched.",
+        "Build the answer while skipping exactly those unmatched positions."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Matching delimiters naturally suggests tracking unmatched opening positions.",
+          "The task accepts any minimum-removal result, so preserving every matched pair is sufficient.",
+          "Indices are useful because selected characters must be omitted from the original order."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "remove-invalid-parentheses",
+        "title": "Remove Invalid Parentheses",
+        "difficulty": "Hard",
+        "reason": "Removes unmatched parentheses while preserving valid structure."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-remove-to-make-valid-parentheses/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

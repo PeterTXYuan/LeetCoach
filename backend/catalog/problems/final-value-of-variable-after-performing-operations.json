@@ -1,0 +1,89 @@
+{
+  "slug": "final-value-of-variable-after-performing-operations",
+  "spec": {
+    "title": "Final Value of Variable After Performing Operations",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2011,
+    "descriptionSourceUrl": "https://leetcode.com/problems/final-value-of-variable-after-performing-operations/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= operations.length <= 100",
+      "Each operation is ++X, X++, --X, or X--."
+    ],
+    "examples": [
+      {
+        "input": "operations = [\"--X\",\"X++\",\"X++\"]",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "operations = [\"++X\",\"++X\",\"X++\"]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "operations = [\"X++\",\"++X\",\"--X\",\"X--\"]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def finalValueAfterOperations(self, operations: List[str]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int finalValueAfterOperations(String[] operations) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var finalValueAfterOperations = function(operations) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int finalValueAfterOperations(vector<string>& operations) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Compute the final value of X after applying every increment or decrement operation in order.",
+    "description": "Initialize X to zero. For each operation, increase X by one if it is ++X or X++, and decrease X by one if it is --X or X--. Return X after all operations have been processed. The operations array has between 1 and 100 elements, and every element is one of the four valid operations."
+  },
+  "approaches": [
+    {
+      "id": "linear-simulation",
+      "name": "Linear Simulation",
+      "pattern": "Simulation",
+      "summary": "Scan the operations once and update X by one according to whether each operation increments or decrements it. Time: The time complexity is O(n) because each of the n operations is processed once. Space: The space complexity is O(1) because only the current value of X is stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Begin with X equal to zero.",
+        "Each operation changes X by exactly one.",
+        "Add one for an increment operation and subtract one for a decrement operation.",
+        "Return X after processing the entire array."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The input directly describes a sequence of state changes.",
+          "Every operation changes the same variable by one.",
+          "The small fixed set of operations makes direct simulation natural."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "number-of-steps-to-reduce-a-number-to-zero",
+        "title": "Number of Steps to Reduce a Number to Zero",
+        "difficulty": "Easy",
+        "reason": "Practices direct simulation of a small operation set."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/final-value-of-variable-after-performing-operations/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "slug": "minimum-insertion-steps-to-make-a-string-palindrome",
+  "spec": {
+    "title": "Minimum Insertion Steps to Make a String Palindrome",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1312,
+    "taskFacts": [
+      "Insert arbitrary lowercase characters at arbitrary positions; return the minimum insertions needed to make the string a palindrome."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-insertion-steps-to-make-a-string-palindrome/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 500",
+      "s contains lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "s = \"zzazz\"",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "s = \"mbadm\"",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "s = \"leetcode\"",
+        "output": "5",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def minInsertions(self, s: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minInsertions(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var minInsertions = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minInsertions(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "longest-palindromic-subsequence",
+        "title": "Longest Palindromic Subsequence",
+        "difficulty": "Medium",
+        "reason": "Uses the longest palindromic subsequence to measure needed edits."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-insertion-steps-to-make-a-string-palindrome/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

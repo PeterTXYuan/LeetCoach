@@ -1,0 +1,86 @@
+{
+  "slug": "design-underground-system",
+  "spec": {
+    "title": "Design Underground System",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1396,
+    "descriptionSourceUrl": "https://leetcode.com/problems/design-underground-system/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= id, t <= 10^6",
+      "Station names have length 1 to 10 and use letters or digits.",
+      "At most 2 * 10^4 total calls.",
+      "Answers within 1e-5 are accepted."
+    ],
+    "examples": [
+      {
+        "input": "[\"UndergroundSystem\",\"checkIn\",\"checkIn\",\"checkIn\",\"checkOut\",\"checkOut\",\"checkOut\",\"getAverageTime\",\"getAverageTime\",\"checkIn\",\"getAverageTime\",\"checkOut\",\"getAverageTime\"], [[],[45,\"Leyton\",3],[32,\"Paradise\",8],[27,\"Leyton\",10],[45,\"Waterloo\",15],[27,\"Waterloo\",20],[32,\"Cambridge\",22],[\"Paradise\",\"Cambridge\"],[\"Leyton\",\"Waterloo\"],[10,\"Leyton\",24],[\"Leyton\",\"Waterloo\"],[10,\"Waterloo\",38],[\"Leyton\",\"Waterloo\"]]",
+        "output": "[null,null,null,null,null,null,null,14.00000,11.00000,null,11.00000,null,12.00000]",
+        "explanation": null
+      },
+      {
+        "input": "[\"UndergroundSystem\",\"checkIn\",\"checkOut\",\"getAverageTime\",\"checkIn\",\"checkOut\",\"getAverageTime\",\"checkIn\",\"getAverageTime\",\"checkOut\",\"getAverageTime\"], [[],[10,\"Leyton\",3],[10,\"Paradise\",8],[\"Leyton\",\"Paradise\"],[5,\"Leyton\",10],[5,\"Paradise\",16],[\"Leyton\",\"Paradise\"],[2,\"Leyton\",21],[\"Leyton\",\"Paradise\"],[2,\"Paradise\",30],[\"Leyton\",\"Paradise\"]]",
+        "output": "[null,null,null,5.00000,null,null,5.50000,null,5.50000,null,6.66667]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "class UndergroundSystem:\n    def __init__(self):\n        pass\n\n    def checkIn(self, id: int, stationName: str, t: int) -> None:\n        pass\n\n    def checkOut(self, id: int, stationName: str, t: int) -> None:\n        pass\n\n    def getAverageTime(self, startStation: str, endStation: str) -> float:\n        pass",
+      "java": "class UndergroundSystem {\n    public UndergroundSystem() {\n    }\n\n    public void checkIn(int id, String stationName, int t) {\n    }\n\n    public void checkOut(int id, String stationName, int t) {\n    }\n\n    public double getAverageTime(String startStation, String endStation) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var UndergroundSystem = function() {\n};\n\nUndergroundSystem.prototype.checkIn = function(id, stationName, t) {\n};\n\nUndergroundSystem.prototype.checkOut = function(id, stationName, t) {\n};\n\nUndergroundSystem.prototype.getAverageTime = function(startStation, endStation) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass UndergroundSystem {\npublic:\n    UndergroundSystem() {\n    }\n\n    void checkIn(int id, string stationName, int t) {\n    }\n\n    void checkOut(int id, string stationName, int t) {\n    }\n\n    double getAverageTime(string startStation, string endStation) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Track passenger journeys and report the mean travel time for each directed station pair.",
+    "description": "Implement a system whose calls arrive chronologically: check in a passenger by ID with a station and time, check them out with a destination and time, and return the average duration of all completed direct trips for an ordered station pair, treating the reverse direction as a different route. Calls are consistent, and every queried route has at least one completed trip. Passenger IDs and times are between 1 and 10^6. Station names contain 1 to 10 letters or digits. There are at most 2 * 10^4 calls, and answers within 1e-5 are accepted."
+  },
+  "approaches": [
+    {
+      "id": "active-trips-and-route-aggregates",
+      "name": "Active Trips and Route Aggregates",
+      "pattern": "Hash maps",
+      "summary": "Store each active passenger's starting station and time, then add every completed trip's duration to a route-specific total and count so its average is available immediately. Time: Each operation takes O(1) average time because it performs a constant number of hash-map accesses. Space: The space usage is O(P + R) for P currently checked-in passengers and R distinct completed directed routes.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A check-in contains exactly the information needed later to calculate that passenger's trip duration.",
+        "A route average does not require retaining every duration; its cumulative duration and trip count are sufficient.",
+        "Because direction matters, the starting and ending station together form the route identity.",
+        "Dividing a route's cumulative duration by its completed-trip count gives the requested average."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Events arrive in chronological order and are matched by passenger ID.",
+          "Queries ask for averages over repeated observations.",
+          "The station pair is ordered, so opposite directions are separate routes."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "time-based-key-value-store",
+        "title": "Time Based Key-Value Store",
+        "difficulty": "Medium",
+        "reason": "Designs timestamped state with efficient lookups."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/design-underground-system/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

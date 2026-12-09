@@ -1,0 +1,68 @@
+{
+  "slug": "jump-game-iii",
+  "spec": {
+    "title": "Jump Game III",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1306,
+    "taskFacts": [
+      "From start, an index i can jump to i plus or minus arr[i] without leaving the array.",
+      "Return whether any zero-valued index is reachable."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/jump-game-iii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= arr.length <= 5 * 10^4",
+      "0 <= arr[i] < arr.length",
+      "0 <= start < arr.length"
+    ],
+    "examples": [
+      {
+        "input": "arr = [4,2,3,0,3,1,2], start = 5",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "arr = [4,2,3,0,3,1,2], start = 0",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "arr = [3,0,2,1,2], start = 2",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def canReach(self, arr: List[int], start: int) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean canReach(int[] arr, int start) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var canReach = function(arr, start) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool canReach(vector<int>& arr, int start) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "jump-game",
+        "title": "Jump Game",
+        "difficulty": "Medium",
+        "reason": "Treats array positions as reachable states under constrained jumps."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/jump-game-iii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

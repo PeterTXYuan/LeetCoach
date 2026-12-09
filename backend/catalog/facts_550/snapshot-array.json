@@ -1,0 +1,60 @@
+{
+  "slug": "snapshot-array",
+  "spec": {
+    "title": "Snapshot Array",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1146,
+    "taskFacts": [
+      "Implement SnapshotArray(length), set(index,val), snap(), and get(index,snap_id).",
+      "All entries begin at zero; snap returns the zero-based snapshot identifier; get reads the value at that snapshot."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/snapshot-array/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= length <= 5 * 10^4",
+      "0 <= index < length",
+      "0 <= val <= 10^9",
+      "0 <= snap_id < number of snapshots",
+      "At most 5 * 10^4 calls are made."
+    ],
+    "examples": [
+      {
+        "input": "[\"SnapshotArray\",\"set\",\"snap\",\"set\",\"get\"], [[3],[0,5],[],[0,6],[0,0]]",
+        "output": "[null,null,0,null,5]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "class SnapshotArray:\n    def __init__(self, length: int):\n        pass\n\n    def set(self, index: int, val: int) -> None:\n        pass\n\n    def snap(self) -> int:\n        pass\n\n    def get(self, index: int, snap_id: int) -> int:\n        pass",
+      "java": "class SnapshotArray {\n    public SnapshotArray(int length) {\n    }\n\n    public void set(int index, int val) {\n    }\n\n    public int snap() {\n        throw new UnsupportedOperationException();\n    }\n\n    public int get(int index, int snap_id) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var SnapshotArray = function(length) {\n};\n\nSnapshotArray.prototype.set = function(index, val) {\n};\n\nSnapshotArray.prototype.snap = function() {\n};\n\nSnapshotArray.prototype.get = function(index, snap_id) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass SnapshotArray {\npublic:\n    SnapshotArray(int length) {\n    }\n\n    void set(int index, int val) {\n    }\n\n    int snap() {\n        throw runtime_error(\"not implemented\");\n    }\n\n    int get(int index, int snap_id) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "time-based-key-value-store",
+        "title": "Time Based Key-Value Store",
+        "difficulty": "Medium",
+        "reason": "Stores versioned values and retrieves the latest applicable version."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/snapshot-array/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

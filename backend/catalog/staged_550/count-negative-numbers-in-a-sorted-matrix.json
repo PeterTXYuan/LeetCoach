@@ -1,0 +1,108 @@
+{
+  "slug": "count-negative-numbers-in-a-sorted-matrix",
+  "spec": {
+    "title": "Count Negative Numbers in a Sorted Matrix",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1351,
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-negative-numbers-in-a-sorted-matrix/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": "Optional follow-up: achieve O(m + n) time.",
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "m == grid.length",
+      "n == grid[i].length",
+      "1 <= m, n <= 100",
+      "-100 <= grid[i][j] <= 100"
+    ],
+    "examples": [
+      {
+        "input": "grid = [[4,3,2,-1],[3,2,1,-1],[1,1,-1,-2],[-1,-1,-2,-3]]",
+        "output": "8",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[3,2],[1,0]]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def countNegatives(self, grid: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int countNegatives(int[][] grid) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var countNegatives = function(grid) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int countNegatives(vector<vector<int>>& grid) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count all negative values in a matrix sorted in non-increasing order across every row and column.",
+    "description": "Given an m × n integer matrix grid, return the number of entries less than zero. Every row and every column is sorted in non-increasing order. The dimensions satisfy m = grid.length, n = grid[i].length, and 1 ≤ m, n ≤ 100; each entry is between -100 and 100 inclusive."
+  },
+  "approaches": [
+    {
+      "id": "bottom-left-staircase",
+      "name": "Bottom-Left Staircase Scan",
+      "pattern": "Monotonic Matrix Traversal",
+      "summary": "Start at the bottom-left corner and use the matrix ordering to discard either an entire row segment of negative values or one nonnegative column entry at each step. Time: The scan takes O(m + n) time because each step moves up one row or right one column. Space: The scan uses O(1) auxiliary space because it stores only indices and the running count.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A negative value implies that every value to its right in the same row is also negative.",
+        "At the bottom-left corner, the current value determines whether a whole row segment can be counted or whether the scan must move right.",
+        "Each move permanently removes a row or column from consideration.",
+        "Continue until the position leaves the matrix."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Both rows and columns have the same monotonic ordering.",
+          "The goal is a count rather than the locations of matching entries.",
+          "The optional O(m + n) bound suggests eliminating a row or column per step."
+        ]
+      }
+    },
+    {
+      "id": "row-wise-binary-search",
+      "name": "Binary Search Each Row",
+      "pattern": "Binary Search on Monotonic Rows",
+      "summary": "For each row, binary-search for its first negative value and add the length of the remaining negative suffix. Time: The method takes O(m log n) time because it performs one binary search across n columns for each of m rows. Space: The iterative searches use O(1) auxiliary space because they keep only boundary indices and a count.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Each row changes at most once from nonnegative values to negative values.",
+        "Finding that boundary reveals how many negatives the row contains.",
+        "Binary search locates the boundary without examining every entry.",
+        "Add the negative suffix lengths from all rows."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Every row is monotonic.",
+          "Negative entries form a suffix within each row.",
+          "The matrix dimensions are small enough that a per-row search is practical."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "search-a-2d-matrix",
+        "title": "Search a 2D Matrix",
+        "difficulty": "Medium",
+        "reason": "Uses matrix ordering to discard rows or columns efficiently."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-negative-numbers-in-a-sorted-matrix/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

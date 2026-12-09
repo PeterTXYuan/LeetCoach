@@ -1,0 +1,68 @@
+{
+  "slug": "kth-smallest-instructions",
+  "spec": {
+    "title": "Kth Smallest Instructions",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1643,
+    "taskFacts": [
+      "Reach [row,column] using exactly row V moves and column H moves.",
+      "Return the one-indexed kth lexicographically smallest valid instruction string, where H precedes V."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/kth-smallest-instructions/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "destination.length == 2",
+      "1 <= row, column <= 15",
+      "1 <= k <= C(row + column, row)"
+    ],
+    "examples": [
+      {
+        "input": "destination = [2,3], k = 1",
+        "output": "\"HHHVV\"",
+        "explanation": null
+      },
+      {
+        "input": "destination = [2,3], k = 2",
+        "output": "\"HHVHV\"",
+        "explanation": null
+      },
+      {
+        "input": "destination = [2,3], k = 3",
+        "output": "\"HHVVH\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def kthSmallestPath(self, destination: List[int], k: int) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String kthSmallestPath(int[] destination, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var kthSmallestPath = function(destination, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string kthSmallestPath(vector<int>& destination, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "unique-paths",
+        "title": "Unique Paths",
+        "difficulty": "Medium",
+        "reason": "Counts grid paths to guide a combinatorial choice."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/kth-smallest-instructions/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

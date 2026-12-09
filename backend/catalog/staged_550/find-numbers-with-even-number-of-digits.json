@@ -1,0 +1,104 @@
+{
+  "slug": "find-numbers-with-even-number-of-digits",
+  "spec": {
+    "title": "Find Numbers with Even Number of Digits",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1295,
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-numbers-with-even-number-of-digits/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 500",
+      "1 <= nums[i] <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "nums = [12,345,2,6,7896]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "nums = [555,901,482,1771]",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findNumbers(self, nums: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int findNumbers(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findNumbers = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int findNumbers(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count how many integers in the array contain an even number of decimal digits.",
+    "description": "Given an array `nums` of 1 to 500 positive integers, where each value is between 1 and 100,000 inclusive, return the number of values whose decimal representation has an even number of digits."
+  },
+  "approaches": [
+    {
+      "id": "digit-range-check",
+      "name": "Digit Range Check",
+      "pattern": "Range classification",
+      "summary": "Classify each value by its decimal range and count it when it has 2, 4, or 6 digits. Time: The time complexity is O(n) because each of the n values is checked a constant number of times. Space: The space complexity is O(1) because only the running count is stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The constraints limit every value to at most six decimal digits.",
+        "Within that range, the possible even digit counts are 2, 4, and 6.",
+        "Count values that fall into a decimal range with one of those lengths."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The values have a small fixed upper bound.",
+          "Only the parity of each digit count matters.",
+          "Each array element can be classified independently."
+        ]
+      }
+    },
+    {
+      "id": "string-length-parity",
+      "name": "String Length Parity",
+      "pattern": "Direct representation",
+      "summary": "Convert each value to its decimal string and count it when the string length is even. Time: The time complexity is O(n · d) because converting each of n values processes up to d digits. Space: The space complexity is O(d) because the temporary string contains up to d digits.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "A positive integer's decimal string contains exactly one character per digit.",
+        "An even string length therefore means an even number of digits.",
+        "Test every value and increase the result for each even length."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task refers directly to decimal digit counts.",
+          "All values are positive, so no sign character needs special handling.",
+          "Each value can be evaluated separately."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "palindrome-number",
+        "title": "Palindrome Number",
+        "difficulty": "Easy",
+        "reason": "Uses decimal digit structure without changing the value's meaning."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-numbers-with-even-number-of-digits/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

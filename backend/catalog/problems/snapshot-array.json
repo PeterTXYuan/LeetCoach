@@ -1,0 +1,81 @@
+{
+  "slug": "snapshot-array",
+  "spec": {
+    "title": "Snapshot Array",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1146,
+    "descriptionSourceUrl": "https://leetcode.com/problems/snapshot-array/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= length <= 5 * 10^4",
+      "0 <= index < length",
+      "0 <= val <= 10^9",
+      "0 <= snap_id < number of snapshots",
+      "At most 5 * 10^4 calls are made."
+    ],
+    "examples": [
+      {
+        "input": "[\"SnapshotArray\",\"set\",\"snap\",\"set\",\"get\"], [[3],[0,5],[],[0,6],[0,0]]",
+        "output": "[null,null,0,null,5]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "class SnapshotArray:\n    def __init__(self, length: int):\n        pass\n\n    def set(self, index: int, val: int) -> None:\n        pass\n\n    def snap(self) -> int:\n        pass\n\n    def get(self, index: int, snap_id: int) -> int:\n        pass",
+      "java": "class SnapshotArray {\n    public SnapshotArray(int length) {\n    }\n\n    public void set(int index, int val) {\n    }\n\n    public int snap() {\n        throw new UnsupportedOperationException();\n    }\n\n    public int get(int index, int snap_id) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var SnapshotArray = function(length) {\n};\n\nSnapshotArray.prototype.set = function(index, val) {\n};\n\nSnapshotArray.prototype.snap = function() {\n};\n\nSnapshotArray.prototype.get = function(index, snap_id) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass SnapshotArray {\npublic:\n    SnapshotArray(int length) {\n    }\n\n    void set(int index, int val) {\n    }\n\n    int snap() {\n        throw runtime_error(\"not implemented\");\n    }\n\n    int get(int index, int snap_id) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Implement a fixed-length array that supports updates, snapshots, and historical value queries.",
+    "description": "Create SnapshotArray(length) with indices from 0 to length - 1, where every entry initially equals 0. set(index, val) updates the current value at index, snap() records the current state and returns its zero-based snapshot identifier, and get(index, snap_id) returns the value stored at index when that snapshot was recorded. The limits are 1 <= length <= 5 * 10^4, 0 <= index < length, 0 <= val <= 10^9, 0 <= snap_id < the number of recorded snapshots, and at most 5 * 10^4 total method calls."
+  },
+  "approaches": [
+    {
+      "id": "per-index-version-history",
+      "name": "Per-Index Version History",
+      "pattern": "Versioned history with binary search",
+      "summary": "Store only value changes for each index, label them with the current snapshot identifier, and binary-search an index's history for the latest change not newer than the requested snapshot. Time: Construction takes O(length), set and snap take O(1) amortized time, and get takes O(log h) time for h recorded changes at the queried index. Space: Space is O(length + u), where u is the number of stored updates after combining repeated writes within the same snapshot.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A snapshot query needs an older value even after later updates occur.",
+        "Only indices that change need new historical records; unchanged entries keep their previous values.",
+        "A requested snapshot uses the most recent record whose snapshot identifier does not exceed snap_id."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Queries ask for values from earlier states.",
+          "The number of calls is much smaller than all possible full snapshot data.",
+          "Snapshot identifiers increase monotonically."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "time-based-key-value-store",
+        "title": "Time Based Key-Value Store",
+        "difficulty": "Medium",
+        "reason": "Stores versioned values and retrieves the latest applicable version."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/snapshot-array/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

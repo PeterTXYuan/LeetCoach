@@ -1,0 +1,86 @@
+{
+  "slug": "corporate-flight-bookings",
+  "spec": {
+    "title": "Corporate Flight Bookings",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1109,
+    "descriptionSourceUrl": "https://leetcode.com/problems/corporate-flight-bookings/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 2 * 10^4",
+      "1 <= bookings.length <= 2 * 10^4",
+      "bookings[i].length == 3",
+      "1 <= first <= last <= n",
+      "1 <= seats <= 10^4"
+    ],
+    "examples": [
+      {
+        "input": "bookings = [[1,2,10],[2,3,20],[2,5,25]], n = 5",
+        "output": "[10,55,45,25,25]",
+        "explanation": null
+      },
+      {
+        "input": "bookings = [[1,2,10],[2,2,15]], n = 2",
+        "output": "[10,25]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def corpFlightBookings(self, bookings: List[List[int]], n: int) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] corpFlightBookings(int[][] bookings, int n) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var corpFlightBookings = function(bookings, n) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> corpFlightBookings(vector<vector<int>>& bookings, int n) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Compute the total seats reserved on each flight after all range bookings.",
+    "description": "Flights are numbered from 1 through n. Each booking contains first, last, and seats, and adds seats to every flight from first through last, inclusive. Return an array containing the total reserved seats for each flight. The inputs satisfy 1 <= n <= 2 * 10^4, 1 <= bookings.length <= 2 * 10^4, bookings[i].length == 3, 1 <= first <= last <= n, and 1 <= seats <= 10^4."
+  },
+  "approaches": [
+    {
+      "id": "difference-array",
+      "name": "Difference Array",
+      "pattern": "Range Addition / Difference Array",
+      "summary": "Record each booking only at its range boundaries, then take prefix sums to recover the total seats for every flight. Time: The time complexity is O(n + m), where m is the number of bookings, because each booking and flight is processed once. Space: The space complexity is O(n) for the difference array used to accumulate range changes.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Updating every flight in every booking range repeats substantial work when ranges overlap.",
+        "A range addition can be represented by starting its contribution at the first flight and canceling it immediately after the last flight.",
+        "The running sum of these boundary changes gives the reserved-seat total for each flight."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Every operation adds one value across an inclusive range.",
+          "The result is required for all positions after many overlapping updates.",
+          "The constraints discourage visiting every position in every range."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "continuous-subarray-sum",
+        "title": "Continuous Subarray Sum",
+        "difficulty": "Medium",
+        "reason": "Builds on prefix-sum reasoning over an array."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/corporate-flight-bookings/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

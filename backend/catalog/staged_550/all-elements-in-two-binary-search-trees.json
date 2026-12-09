@@ -1,0 +1,104 @@
+{
+  "slug": "all-elements-in-two-binary-search-trees",
+  "spec": {
+    "title": "All Elements in Two Binary Search Trees",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1305,
+    "descriptionSourceUrl": "https://leetcode.com/problems/all-elements-in-two-binary-search-trees/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "Each tree has 0 to 5000 nodes.",
+      "-10^5 <= Node.val <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "root1 = [2,1,4], root2 = [1,0,3]",
+        "output": "[0,1,1,2,3,4]",
+        "explanation": null
+      },
+      {
+        "input": "root1 = [1,null,8], root2 = [8,1]",
+        "output": "[1,1,8,8]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def getAllElements(self, root1: Optional[TreeNode], root2: Optional[TreeNode]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<Integer> getAllElements(TreeNode root1, TreeNode root2) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var getAllElements = function(root1, root2) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> getAllElements(TreeNode* root1, TreeNode* root2) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Combine the values from two binary search trees into one ascending list while preserving duplicates.",
+    "description": "Given two possibly empty binary search trees, return every node value in ascending order, including repeated values. Each tree contains at most 5000 nodes, and each value is between -100000 and 100000."
+  },
+  "approaches": [
+    {
+      "id": "inorder-and-merge",
+      "name": "Inorder Traversal and Merge",
+      "pattern": "Binary Search Tree Inorder Traversal",
+      "summary": "Traverse each tree with an explicit inorder stack to obtain two sorted lists, then merge them by repeatedly taking the smaller current value. Time: Time complexity is O(n + m) because every node and collected value is processed once. Space: Space complexity is O(n + m) for the lists and result, plus O(h1 + h2) for the explicit traversal stacks.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "An inorder traversal of a binary search tree visits its values in ascending order.",
+        "Use an explicit stack for each traversal so a highly skewed tree cannot overflow the call stack.",
+        "Merge the two sorted lists without discarding equal values."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Both inputs are binary search trees.",
+          "The output must be globally sorted.",
+          "Duplicate values must remain in the result."
+        ]
+      }
+    },
+    {
+      "id": "collect-and-sort",
+      "name": "Collect and Sort",
+      "pattern": "Traversal and Sorting",
+      "summary": "Visit every node in both trees with an explicit stack, collect all values, and sort the combined list. Time: Time complexity is O((n + m) log(n + m)) because sorting dominates the traversals. Space: Space complexity is O(n + m) for collected values, the result, sorting support, and traversal stacks.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "The result must contain every value from both trees, including duplicates.",
+        "An explicit stack can gather every value without relying on recursive call depth.",
+        "Sorting the combined values produces the required ascending order."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Only the final ordering matters.",
+          "Both trees may be empty.",
+          "The total input size is small enough for comparison sorting."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "binary-tree-inorder-traversal",
+        "title": "Binary Tree Inorder Traversal",
+        "difficulty": "Easy",
+        "reason": "Uses inorder traversal to expose BST values in sorted order."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/all-elements-in-two-binary-search-trees/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

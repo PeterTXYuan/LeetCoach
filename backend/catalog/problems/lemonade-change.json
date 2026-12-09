@@ -1,0 +1,84 @@
+{
+  "slug": "lemonade-change",
+  "spec": {
+    "title": "Lemonade Change",
+    "difficulty": "Easy",
+    "leetcodeNumber": 860,
+    "descriptionSourceUrl": "https://leetcode.com/problems/lemonade-change/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= bills.length <= 10^5",
+      "bills[i] is 5, 10, or 20."
+    ],
+    "examples": [
+      {
+        "input": "bills = [5,5,5,10,20]",
+        "output": "true",
+        "explanation": "Available smaller bills cover every change request."
+      },
+      {
+        "input": "bills = [5,5,10,10,20]",
+        "output": "false",
+        "explanation": "The final fifteen dollars of change cannot be formed."
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def lemonadeChange(self, bills: List[int]) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean lemonadeChange(int[] bills) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var lemonadeChange = function(bills) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool lemonadeChange(vector<int>& bills) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether every customer can receive exact change when payments are processed in order from an initially empty register.",
+    "description": "Each item costs five dollars, and customers must be served in the given order. Every customer pays with a 5-, 10-, or 20-dollar bill. Starting with no change, return whether exact change can be provided for every payment."
+  },
+  "approaches": [
+    {
+      "id": "greedy-bill-counts",
+      "name": "Greedy Bill Counts",
+      "pattern": "Greedy",
+      "summary": "Track the available 5- and 10-dollar bills, giving a 20-dollar customer one of each when possible and otherwise three 5-dollar bills. Time: Time is O(n) because each payment is processed once. Space: Space is O(1) because only two bill counts are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A 5-dollar payment needs no change and adds a useful small bill.",
+        "A 10-dollar payment requires one available 5-dollar bill.",
+        "For a 20-dollar payment, prefer a 10 and a 5 because this preserves more 5-dollar bills than using three of them.",
+        "If the required bills are unavailable at any point, exact change is impossible."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Customers must be handled in a fixed order.",
+          "Only three bill values are possible.",
+          "Preserving smaller bills helps satisfy future change requests."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "jump-game",
+        "title": "Jump Game",
+        "difficulty": "Medium",
+        "reason": "Uses a locally optimal greedy choice that preserves future feasibility."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/lemonade-change/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

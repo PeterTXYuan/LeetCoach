@@ -1,0 +1,68 @@
+{
+  "slug": "maximum-profit-in-job-scheduling",
+  "spec": {
+    "title": "Maximum Profit in Job Scheduling",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1235,
+    "taskFacts": [
+      "Choose a maximum-profit subset of jobs with no overlapping half-open time ranges.",
+      "A job ending at time X is compatible with one starting at X."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-profit-in-job-scheduling/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= number of jobs <= 5 * 10^4",
+      "1 <= startTime[i] < endTime[i] <= 10^9",
+      "1 <= profit[i] <= 10^4"
+    ],
+    "examples": [
+      {
+        "input": "startTime = [1,2,3,3], endTime = [3,4,5,6], profit = [50,10,40,70]",
+        "output": "120",
+        "explanation": null
+      },
+      {
+        "input": "startTime = [1,2,3,4,6], endTime = [3,5,10,6,9], profit = [20,20,100,70,60]",
+        "output": "150",
+        "explanation": null
+      },
+      {
+        "input": "startTime = [1,1,1], endTime = [2,3,4], profit = [5,6,4]",
+        "output": "6",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def jobScheduling(self, startTime: List[int], endTime: List[int], profit: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int jobScheduling(int[] startTime, int[] endTime, int[] profit) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var jobScheduling = function(startTime, endTime, profit) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int jobScheduling(vector<int>& startTime, vector<int>& endTime, vector<int>& profit) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "non-overlapping-intervals",
+        "title": "Non-overlapping Intervals",
+        "difficulty": "Medium",
+        "reason": "Chooses compatible intervals after sorting by an endpoint."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-profit-in-job-scheduling/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

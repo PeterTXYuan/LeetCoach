@@ -1,0 +1,61 @@
+{
+  "slug": "all-elements-in-two-binary-search-trees",
+  "spec": {
+    "title": "All Elements in Two Binary Search Trees",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1305,
+    "taskFacts": [
+      "Return all values from two possibly empty binary search trees in ascending order, preserving duplicates."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/all-elements-in-two-binary-search-trees/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-11-29T18:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "Each tree has 0 to 5000 nodes.",
+      "-10^5 <= Node.val <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "root1 = [2,1,4], root2 = [1,0,3]",
+        "output": "[0,1,1,2,3,4]",
+        "explanation": null
+      },
+      {
+        "input": "root1 = [1,null,8], root2 = [8,1]",
+        "output": "[1,1,8,8]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def getAllElements(self, root1: Optional[TreeNode], root2: Optional[TreeNode]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<Integer> getAllElements(TreeNode root1, TreeNode root2) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var getAllElements = function(root1, root2) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> getAllElements(TreeNode* root1, TreeNode* root2) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "binary-tree-inorder-traversal",
+        "title": "Binary Tree Inorder Traversal",
+        "difficulty": "Easy",
+        "reason": "Uses inorder traversal to expose BST values in sorted order."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-11-29T18:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/all-elements-in-two-binary-search-trees/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}
