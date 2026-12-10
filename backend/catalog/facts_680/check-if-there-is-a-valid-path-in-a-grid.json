@@ -1,0 +1,68 @@
+{
+  "slug": "check-if-there-is-a-valid-path-in-a-grid",
+  "spec": {
+    "title": "Check if There is a Valid Path in a Grid",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1391,
+    "taskFacts": [
+      "Each grid value 1 through 6 describes a fixed pair of street directions. Return whether connected street ends form a path from the upper-left to lower-right without changing tiles."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/check-if-there-is-a-valid-path-in-a-grid/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "m == grid.length",
+      "n == grid[i].length",
+      "1 <= m, n <= 300",
+      "1 <= grid[i][j] <= 6"
+    ],
+    "examples": [
+      {
+        "input": "grid = [[2,4,3],[6,5,2]]",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[1,2,1],[1,2,1]]",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[1,1,2]]",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def hasValidPath(self, grid: List[List[int]]) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean hasValidPath(int[][] grid) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var hasValidPath = function(grid) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool hasValidPath(vector<vector<int>>& grid) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "number-of-islands",
+        "title": "Number of Islands",
+        "difficulty": "Medium",
+        "reason": "Practices a related graph reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/check-if-there-is-a-valid-path-in-a-grid/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

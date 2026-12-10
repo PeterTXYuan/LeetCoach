@@ -1,0 +1,88 @@
+{
+  "slug": "find-the-minimum-number-of-fibonacci-numbers-whose-sum-is-k",
+  "spec": {
+    "title": "Find the Minimum Number of Fibonacci Numbers Whose Sum Is K",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1414,
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-the-minimum-number-of-fibonacci-numbers-whose-sum-is-k/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= k <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "k = 7",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "k = 10",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "k = 19",
+        "output": "3",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findMinFibonacciNumbers(self, k: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int findMinFibonacciNumbers(int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findMinFibonacciNumbers = function(k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int findMinFibonacciNumbers(int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the fewest reusable Fibonacci numbers needed to form exactly k.",
+    "description": "Return the minimum number of Fibonacci numbers whose sum is k. The sequence begins with F1 = F2 = 1, and every later term is the sum of the previous two terms. A Fibonacci number may be used more than once, and an exact representation always exists. The input satisfies 1 <= k <= 10^9."
+  },
+  "approaches": [
+    {
+      "id": "largest-first-greedy",
+      "name": "Largest-First Greedy",
+      "pattern": "Greedy",
+      "summary": "Generate Fibonacci numbers up to k, then repeatedly subtract the largest number that does not exceed the remaining sum. Time: The time complexity is O(log k) because there are O(log k) relevant Fibonacci numbers and each greedy subtraction removes a largest available term. Space: The space complexity is O(log k) for storing the Fibonacci numbers up to k.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Fibonacci numbers grow quickly, so only a small number of them can be at most k.",
+        "For the current remainder, choosing the largest usable Fibonacci number makes the most progress with one term.",
+        "After subtracting that number, apply the same choice to the smaller remainder until it becomes zero.",
+        "The largest-first property of Fibonacci numbers guarantees that these choices use the minimum possible count."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The goal minimizes the number of selected values.",
+          "The available values follow the rapidly growing Fibonacci sequence.",
+          "Every target is guaranteed to have an exact representation."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "jump-game",
+        "title": "Jump Game",
+        "difficulty": "Medium",
+        "reason": "Practices a related greedy reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-the-minimum-number-of-fibonacci-numbers-whose-sum-is-k/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

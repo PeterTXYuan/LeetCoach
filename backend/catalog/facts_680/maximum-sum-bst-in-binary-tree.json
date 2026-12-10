@@ -1,0 +1,66 @@
+{
+  "slug": "maximum-sum-bst-in-binary-tree",
+  "spec": {
+    "title": "Maximum Sum BST in Binary Tree",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1373,
+    "taskFacts": [
+      "Return the greatest key sum among all subtrees satisfying strict BST ordering recursively. An empty BST with sum zero is allowed."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-sum-bst-in-binary-tree/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "The tree has 1 to 4 * 10^4 nodes.",
+      "-4 * 10^4 <= Node.val <= 4 * 10^4"
+    ],
+    "examples": [
+      {
+        "input": "root = [1,4,3,2,4,2,5,null,null,null,null,null,null,4,6]",
+        "output": "20",
+        "explanation": null
+      },
+      {
+        "input": "root = [4,3,null,1,2]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "root = [-4,-2,-5]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxSumBST(self, root: Optional[TreeNode]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxSumBST(TreeNode root) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maxSumBST = function(root) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxSumBST(TreeNode* root) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "maximum-depth-of-binary-tree",
+        "title": "Maximum Depth of Binary Tree",
+        "difficulty": "Easy",
+        "reason": "Practices a related tree reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-sum-bst-in-binary-tree/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

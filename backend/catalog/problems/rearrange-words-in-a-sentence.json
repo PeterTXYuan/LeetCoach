@@ -1,0 +1,89 @@
+{
+  "slug": "rearrange-words-in-a-sentence",
+  "spec": {
+    "title": "Rearrange Words in a Sentence",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1451,
+    "descriptionSourceUrl": "https://leetcode.com/problems/rearrange-words-in-a-sentence/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= text.length <= 10^5",
+      "text starts with an uppercase letter and otherwise has lowercase letters with one space between words."
+    ],
+    "examples": [
+      {
+        "input": "text = \"Leetcode is cool\"",
+        "output": "\"Is cool leetcode\"",
+        "explanation": null
+      },
+      {
+        "input": "text = \"Keep calm and code on\"",
+        "output": "\"On and keep calm code\"",
+        "explanation": null
+      },
+      {
+        "input": "text = \"To be or not to be\"",
+        "output": "\"To be or to be not\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def arrangeWords(self, text: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String arrangeWords(String text) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var arrangeWords = function(text) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string arrangeWords(string text) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Reorder the words by increasing length while preserving ties, then normalize capitalization in the resulting sentence.",
+    "description": "Given a sentence that begins with an uppercase letter and otherwise contains lowercase letters, with exactly one space between adjacent words, stable-sort its words by increasing length. Words of equal length must retain their original relative order. Lowercase every noninitial word in the result, capitalize the result's first word, and join the words with single spaces."
+  },
+  "approaches": [
+    {
+      "id": "stable-sort-by-length",
+      "name": "Stable Sort by Length",
+      "pattern": "Stable Sorting",
+      "summary": "Split the sentence into words, lowercase the original first word, apply a stable sort using word length as the key, then capitalize the first sorted word and join the words. Time: Time complexity is O(n + w log w), where n is the text length and w is the number of words, due to processing the text and sorting the words. Space: Space complexity is O(n + w), including the stored words, rebuilt result, and sorting's auxiliary storage.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The required order depends only on each word's length.",
+        "Equal-length words must stay in their original order, so the ordering operation must be stable.",
+        "Normalize the original capitalization before sorting so a moved word does not remain uppercase.",
+        "After ordering, capitalize only the first word and join everything with one space."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Items are ordered by a simple numeric key.",
+          "Ties must preserve their original relative order.",
+          "Capitalization depends on the final position."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Practices a related string reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/rearrange-words-in-a-sentence/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

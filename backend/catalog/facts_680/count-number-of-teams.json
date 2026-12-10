@@ -1,0 +1,68 @@
+{
+  "slug": "count-number-of-teams",
+  "spec": {
+    "title": "Count Number of Teams",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1395,
+    "taskFacts": [
+      "Count index triples i < j < k whose distinct ratings are strictly increasing or strictly decreasing. Soldiers may appear in multiple teams."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-number-of-teams/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == rating.length",
+      "3 <= n <= 1000",
+      "1 <= rating[i] <= 10^5",
+      "All ratings are unique."
+    ],
+    "examples": [
+      {
+        "input": "rating = [2,5,3,4,1]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "rating = [2,1,3]",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "rating = [1,2,3,4]",
+        "output": "4",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def numTeams(self, rating: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int numTeams(int[] rating) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var numTeams = function(rating) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int numTeams(vector<int>& rating) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-number-of-teams/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

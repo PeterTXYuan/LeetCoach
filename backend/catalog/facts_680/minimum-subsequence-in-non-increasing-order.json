@@ -1,0 +1,62 @@
+{
+  "slug": "minimum-subsequence-in-non-increasing-order",
+  "spec": {
+    "title": "Minimum Subsequence in Non-Increasing Order",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1403,
+    "taskFacts": [
+      "Choose the shortest subsequence whose sum is strictly greater than the sum of omitted elements; among equal-size choices maximize its sum and return it in nonincreasing order.",
+      "The answer is unique under the constraints."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-subsequence-in-non-increasing-order/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 500",
+      "1 <= nums[i] <= 100"
+    ],
+    "examples": [
+      {
+        "input": "nums = [4,3,10,9,8]",
+        "output": "[10,9]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [4,4,7,6,7]",
+        "output": "[7,7,6]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def minSubsequence(self, nums: List[int]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<Integer> minSubsequence(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var minSubsequence = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> minSubsequence(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "jump-game",
+        "title": "Jump Game",
+        "difficulty": "Medium",
+        "reason": "Practices a related greedy reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-subsequence-in-non-increasing-order/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

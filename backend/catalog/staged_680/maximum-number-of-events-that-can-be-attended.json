@@ -1,0 +1,85 @@
+{
+  "slug": "maximum-number-of-events-that-can-be-attended",
+  "spec": {
+    "title": "Maximum Number of Events That Can Be Attended",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1353,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-number-of-events-that-can-be-attended/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= events.length <= 10^5",
+      "events[i].length == 2",
+      "1 <= startDay_i <= endDay_i <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "events = [[1,2],[2,3],[3,4]]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "events = [[1,2],[2,3],[3,4],[1,2]]",
+        "output": "4",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxEvents(self, events: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxEvents(int[][] events) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maxEvents = function(events) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxEvents(vector<vector<int>>& events) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Choose attendance days within event intervals to attend as many events as possible while attending at most one event per day.",
+    "description": "Each event has an inclusive integer-day interval from its start day to its end day. An event can be attended on exactly one day in that interval, and no day can be used for more than one event. Return the maximum number of events that can be attended."
+  },
+  "approaches": [
+    {
+      "id": "earliest-ending-event-greedy",
+      "name": "Earliest-Ending Event Greedy",
+      "pattern": "Greedy scheduling with a min-heap",
+      "summary": "Sort events by start day, scan days in order, and use a min-heap of active end days to attend the event that expires soonest each day after removing expired events. Time: The time complexity is O(n log n) because sorting takes O(n log n) and each event is inserted into and removed from the heap once. Space: The space complexity is O(n) because the heap may contain up to n active events, excluding sorting storage.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "On any day, only events whose intervals include that day are available.",
+        "Among available events, choosing the one with the earliest end day preserves more future options.",
+        "Process days chronologically, adding newly started events and discarding events that have already ended.",
+        "Count one attended event whenever the active set is nonempty."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each event needs one resource slot within an interval.",
+          "Only one event can use each integer day.",
+          "Maximizing choices suggests prioritizing the most urgent active interval."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "top-k-frequent-elements",
+        "title": "Top K Frequent Elements",
+        "difficulty": "Medium",
+        "reason": "Practices a related heap reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-number-of-events-that-can-be-attended/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

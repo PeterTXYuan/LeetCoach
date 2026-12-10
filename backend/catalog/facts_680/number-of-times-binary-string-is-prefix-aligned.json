@@ -1,0 +1,62 @@
+{
+  "slug": "number-of-times-binary-string-is-prefix-aligned",
+  "spec": {
+    "title": "Number of Times Binary String Is Prefix-Aligned",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1375,
+    "taskFacts": [
+      "Bits start at zero and are flipped once in the given permutation. Count steps i at which exactly the first i one-indexed bits are on."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/number-of-times-binary-string-is-prefix-aligned/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == flips.length",
+      "1 <= n <= 5 * 10^4",
+      "flips is a permutation of 1 through n."
+    ],
+    "examples": [
+      {
+        "input": "flips = [3,2,4,1,5]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "flips = [4,1,2,3]",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def numTimesAllBlue(self, flips: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int numTimesAllBlue(int[] flips) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var numTimesAllBlue = function(flips) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int numTimesAllBlue(vector<int>& flips) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/number-of-times-binary-string-is-prefix-aligned/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

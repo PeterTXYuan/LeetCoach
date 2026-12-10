@@ -1,0 +1,67 @@
+{
+  "slug": "check-if-a-string-can-break-another-string",
+  "spec": {
+    "title": "Check If a String Can Break Another String",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1433,
+    "taskFacts": [
+      "Determine whether permutations can be chosen so one equal-length string has a character at least as large as the other at every position."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/check-if-a-string-can-break-another-string/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "s1.length == s2.length == n",
+      "1 <= n <= 10^5",
+      "Strings contain lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "s1 = \"abc\", s2 = \"xya\"",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "s1 = \"abe\", s2 = \"acd\"",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "s1 = \"leetcodee\", s2 = \"interview\"",
+        "output": "true",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def checkIfCanBreak(self, s1: str, s2: str) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean checkIfCanBreak(String s1, String s2) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var checkIfCanBreak = function(s1, s2) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool checkIfCanBreak(string s1, string s2) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Practices a related string reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/check-if-a-string-can-break-another-string/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

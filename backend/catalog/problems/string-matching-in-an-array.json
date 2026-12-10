@@ -1,0 +1,91 @@
+{
+  "slug": "string-matching-in-an-array",
+  "spec": {
+    "title": "String Matching in an Array",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1408,
+    "descriptionSourceUrl": "https://leetcode.com/problems/string-matching-in-an-array/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= words.length <= 100",
+      "1 <= words[i].length <= 30",
+      "words contain lowercase English letters.",
+      "All words are unique."
+    ],
+    "examples": [
+      {
+        "input": "words = [\"mass\",\"as\",\"hero\",\"superhero\"]",
+        "output": "[\"as\",\"hero\"]",
+        "explanation": null
+      },
+      {
+        "input": "words = [\"leetcode\",\"et\",\"code\"]",
+        "output": "[\"et\",\"code\"]",
+        "explanation": null
+      },
+      {
+        "input": "words = [\"blue\",\"green\",\"bu\"]",
+        "output": "[]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def stringMatching(self, words: List[str]) -> List[str]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<String> stringMatching(String[] words) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var stringMatching = function(words) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<string> stringMatching(vector<string>& words) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find all words that appear contiguously inside a different word in the array.",
+    "description": "Given an array of unique lowercase English words, return every word that occurs as a substring of another word in the array; the result may be in any order."
+  },
+  "approaches": [
+    {
+      "id": "pairwise-substring-check",
+      "name": "Pairwise Substring Check",
+      "pattern": "Brute Force",
+      "summary": "Compare each word with every other word and include it once a different word contains it as a substring. Time: Time is O(n²L²) in the worst case because there are O(n²) word pairs and a straightforward substring check can compare O(L²) characters. Space: Auxiliary space is O(1), excluding the returned list, because each pair can be checked without additional storage.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Consider each word as a candidate for the result.",
+        "Check the candidate against every different word in the array.",
+        "If any other word contains it contiguously, add the candidate once and stop checking it.",
+        "Return all candidates that were found inside another word."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The array contains at most 100 words.",
+          "Each word has length at most 30.",
+          "The condition directly compares each word with other words."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Practices a related string reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/string-matching-in-an-array/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

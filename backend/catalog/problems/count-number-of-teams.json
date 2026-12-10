@@ -1,0 +1,113 @@
+{
+  "slug": "count-number-of-teams",
+  "spec": {
+    "title": "Count Number of Teams",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1395,
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-number-of-teams/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == rating.length",
+      "3 <= n <= 1000",
+      "1 <= rating[i] <= 10^5",
+      "All ratings are unique."
+    ],
+    "examples": [
+      {
+        "input": "rating = [2,5,3,4,1]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "rating = [2,1,3]",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "rating = [1,2,3,4]",
+        "output": "4",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def numTeams(self, rating: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int numTeams(int[] rating) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var numTeams = function(rating) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int numTeams(vector<int>& rating) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count ordered triples of soldiers whose unique ratings form a strictly monotonic sequence.",
+    "description": "Given an array rating of n soldiers, count triples of indices i < j < k such that rating[i] < rating[j] < rating[k] or rating[i] > rating[j] > rating[k]. Ratings are unique, and a soldier may belong to multiple teams. The constraints are n == rating.length, 3 <= n <= 1000, and 1 <= rating[i] <= 10^5."
+  },
+  "approaches": [
+    {
+      "id": "count-around-middle",
+      "name": "Count Around Each Middle Soldier",
+      "pattern": "Counting with a fixed middle element",
+      "summary": "Treat each soldier as the middle member and multiply the compatible choices on the left and right for increasing and decreasing teams. Time: The time complexity is O(n²) because every middle index scans the elements on both sides. Space: The space complexity is O(1) because only counters are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Fix an index j as the middle position of a team.",
+        "Count ratings smaller and larger than rating[j] on each side.",
+        "Increasing teams contribute left-smaller times right-larger.",
+        "Decreasing teams contribute left-larger times right-smaller."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each valid object is an index triple with a natural middle position.",
+          "Strict ordering and unique ratings make every comparison unambiguous.",
+          "The answer asks for a count rather than the teams themselves."
+        ]
+      }
+    },
+    {
+      "id": "fenwick-rank-counting",
+      "name": "Fenwick Tree Rank Counting",
+      "pattern": "Coordinate compression with prefix-frequency queries",
+      "summary": "Compress ratings into ranks, use Fenwick trees to obtain smaller and larger counts on both sides, and combine those counts for every middle soldier. Time: The time complexity is O(n log n) because sorting and each Fenwick tree query or update take logarithmic time. Space: The space complexity is O(n) for the compressed ranks, count arrays, and Fenwick trees.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Only the relative order of ratings matters, so represent each value by its rank.",
+        "Gather counts of smaller and larger ratings to the left of every index.",
+        "Gather the corresponding counts on the right.",
+        "Combine opposite-side counts for both monotonic directions."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Rating values are bounded but their relative ranks determine validity.",
+          "The same smaller-or-larger queries are needed at every position.",
+          "Prefix frequency queries can replace repeated scans."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-number-of-teams/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

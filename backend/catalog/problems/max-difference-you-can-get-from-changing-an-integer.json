@@ -1,0 +1,83 @@
+{
+  "slug": "max-difference-you-can-get-from-changing-an-integer",
+  "spec": {
+    "title": "Max Difference You Can Get From Changing an Integer",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1432,
+    "descriptionSourceUrl": "https://leetcode.com/problems/max-difference-you-can-get-from-changing-an-integer/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= num <= 10^8"
+    ],
+    "examples": [
+      {
+        "input": "num = 555",
+        "output": "888",
+        "explanation": null
+      },
+      {
+        "input": "num = 9",
+        "output": "8",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxDiff(self, num: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxDiff(int num) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maxDiff = function(num) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxDiff(int num) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Construct the largest and smallest valid values obtainable by one global digit replacement each, then return their difference.",
+    "description": "Given a positive decimal integer num, perform two independent transformations. In each transformation, choose one decimal digit and replace every occurrence of it with another decimal digit. Each resulting integer must be positive and must not contain a leading zero. Return the maximum possible difference between the two results."
+  },
+  "approaches": [
+    {
+      "id": "greedy-extremes",
+      "name": "Greedy Construction of Both Extremes",
+      "pattern": "Greedy",
+      "summary": "Build the maximum by changing every occurrence of the first non-9 digit to 9; build the minimum by changing the leading digit to 1 when it is not already 1, or otherwise changing the first later digit other than 0 or 1 to 0, then subtract. Time: The time complexity is O(d), where d is the number of digits, because the digits are scanned and transformed a constant number of times. Space: The space complexity is O(d) because digit representations of the transformed values are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Maximizing the difference means independently making one result as large as possible and the other as small as possible.",
+        "For the maximum, the earliest digit below 9 has the greatest positional impact, so replace all of its occurrences with 9.",
+        "For the minimum, reduce the leading digit to 1 if possible; when it is already 1, reduce the earliest later digit that is neither 0 nor 1 to 0.",
+        "Apply each chosen replacement globally and subtract the minimum result from the maximum result."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Every occurrence of the selected digit must change together.",
+          "Earlier decimal positions have greater influence on the value.",
+          "The leading-zero rule makes minimizing the first digit a special case."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "jump-game",
+        "title": "Jump Game",
+        "difficulty": "Medium",
+        "reason": "Practices a related greedy reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/max-difference-you-can-get-from-changing-an-integer/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

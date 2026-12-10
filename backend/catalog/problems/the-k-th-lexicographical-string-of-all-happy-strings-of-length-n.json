@@ -1,0 +1,111 @@
+{
+  "slug": "the-k-th-lexicographical-string-of-all-happy-strings-of-length-n",
+  "spec": {
+    "title": "The k-th Lexicographical String of All Happy Strings of Length n",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1415,
+    "descriptionSourceUrl": "https://leetcode.com/problems/the-k-th-lexicographical-string-of-all-happy-strings-of-length-n/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 10",
+      "1 <= k <= 100"
+    ],
+    "examples": [
+      {
+        "input": "n = 1, k = 3",
+        "output": "\"c\"",
+        "explanation": null
+      },
+      {
+        "input": "n = 1, k = 4",
+        "output": "\"\"",
+        "explanation": null
+      },
+      {
+        "input": "n = 3, k = 9",
+        "output": "\"cab\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def getHappyString(self, n: int, k: int) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String getHappyString(int n, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var getHappyString = function(n, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string getHappyString(int n, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the kth lexicographically smallest length-n string whose adjacent characters differ.",
+    "description": "A happy string contains only `a`, `b`, and `c` and has no two equal adjacent characters. Given `1 <= n <= 10` and `1 <= k <= 100`, return the kth happy string of length `n` in lexicographic order, or an empty string if fewer than `k` such strings exist."
+  },
+  "approaches": [
+    {
+      "id": "lexicographic-unranking",
+      "name": "Lexicographic Unranking",
+      "pattern": "Combinatorial counting",
+      "summary": "Build the answer from left to right, using the number of valid completions for each allowed next character to skip entire lexicographic groups until locating the group containing the kth string. Time: The time complexity is O(n) because each position considers only the three fixed characters. Space: The space complexity is O(n) for the constructed result.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "After choosing the first character, every later position has two choices because it cannot match the previous character.",
+        "For any valid candidate at the current position, the remaining suffix has a known number of possible completions.",
+        "Compare k with each candidate group's size to either choose that character or skip the entire group.",
+        "If k exceeds the total number of happy strings, return an empty string."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The strings follow a fixed lexicographic order.",
+          "Each prefix represents an equally sized group of valid suffixes.",
+          "The small alphabet makes counting completions straightforward."
+        ]
+      }
+    },
+    {
+      "id": "lexicographic-backtracking",
+      "name": "Lexicographic Backtracking",
+      "pattern": "Backtracking",
+      "summary": "Generate happy strings with depth-first search by trying `a`, `b`, and `c` in order, stopping when the kth complete string is reached. Time: The time complexity is O(n * 2^n) in the worst case because up to 3 * 2^(n-1) strings of length n may be constructed or examined. Space: The space complexity is O(n) for the current string and recursion stack.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Trying characters in sorted order makes completed strings appear lexicographically.",
+        "At each position, exclude the character used immediately before it.",
+        "Count each complete length-n string as it is reached.",
+        "Stop once the count reaches k, or return an empty string if the search ends first."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The constraints allow enumeration of all valid strings.",
+          "Validity depends only on the previous character.",
+          "The desired ordering matches depth-first traversal in character order."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Practices a related string reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/the-k-th-lexicographical-string-of-all-happy-strings-of-length-n/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

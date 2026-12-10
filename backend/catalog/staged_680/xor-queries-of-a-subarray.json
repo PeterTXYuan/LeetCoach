@@ -1,0 +1,86 @@
+{
+  "slug": "xor-queries-of-a-subarray",
+  "spec": {
+    "title": "XOR Queries of a Subarray",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1310,
+    "descriptionSourceUrl": "https://leetcode.com/problems/xor-queries-of-a-subarray/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= arr.length, queries.length <= 3 * 10^4",
+      "1 <= arr[i] <= 10^9",
+      "queries[i].length == 2",
+      "0 <= left_i <= right_i < arr.length"
+    ],
+    "examples": [
+      {
+        "input": "arr = [1,3,4,8], queries = [[0,1],[1,2],[0,3],[3,3]]",
+        "output": "[2,7,14,8]",
+        "explanation": null
+      },
+      {
+        "input": "arr = [4,8,2,10], queries = [[2,3],[1,3],[0,0],[0,3]]",
+        "output": "[8,0,4,4]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def xorQueries(self, arr: List[int], queries: List[List[int]]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] xorQueries(int[] arr, int[][] queries) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var xorQueries = function(arr, queries) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> xorQueries(vector<int>& arr, vector<vector<int>>& queries) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Compute the XOR of all array values inside each inclusive query interval.",
+    "description": "Given a nonempty integer array and a nonempty list of queries, return one result per query, where each query contains exactly two indices, left and right, satisfying 0 <= left <= right < arr.length, and its result is the XOR of arr[left] through arr[right]. The array and query counts are each at most 3 * 10^4, and every array value is between 1 and 10^9."
+  },
+  "approaches": [
+    {
+      "id": "prefix-xor",
+      "name": "Prefix XOR",
+      "pattern": "Prefix XOR",
+      "summary": "Create a prefix array where prefix[i] is the XOR of the first i elements, then answer [left, right] as prefix[right + 1] XOR prefix[left]. Time: Time is O(n + q) because the array is processed once and each of the q queries takes constant time. Space: Space is O(n) for the prefix XOR array, excluding the required output.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Repeated interval queries suggest preprocessing the array once.",
+        "XORing the same value twice cancels it, so two cumulative XOR values can isolate an interval.",
+        "Store the XOR of the first i elements to make the empty prefix and zero-based indices easy to handle.",
+        "For each query, combine the prefix after right with the prefix before left."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Many queries ask for an associative range result.",
+          "XOR is self-inverse: x XOR x equals zero.",
+          "Query intervals are inclusive and may contain one element."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "single-number",
+        "title": "Single Number",
+        "difficulty": "Easy",
+        "reason": "Practices a related bit reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/xor-queries-of-a-subarray/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

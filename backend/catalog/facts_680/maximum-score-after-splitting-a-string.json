@@ -1,0 +1,66 @@
+{
+  "slug": "maximum-score-after-splitting-a-string",
+  "spec": {
+    "title": "Maximum Score After Splitting a String",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1422,
+    "taskFacts": [
+      "Split a binary string into two nonempty parts and maximize zeros on the left plus ones on the right."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-score-after-splitting-a-string/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= s.length <= 500",
+      "s contains only '0' and '1'."
+    ],
+    "examples": [
+      {
+        "input": "s = \"011101\"",
+        "output": "5",
+        "explanation": null
+      },
+      {
+        "input": "s = \"00111\"",
+        "output": "5",
+        "explanation": null
+      },
+      {
+        "input": "s = \"1111\"",
+        "output": "3",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxScore(self, s: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxScore(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maxScore = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxScore(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-score-after-splitting-a-string/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

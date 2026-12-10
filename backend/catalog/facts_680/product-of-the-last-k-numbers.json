@@ -1,0 +1,59 @@
+{
+  "slug": "product-of-the-last-k-numbers",
+  "spec": {
+    "title": "Product of the Last K Numbers",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1352,
+    "taskFacts": [
+      "Design a stream object supporting add(num) and getProduct(k), which returns the product of the latest k values.",
+      "A query always has at least k preceding values, and any contiguous product fits a signed 32-bit integer."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/product-of-the-last-k-numbers/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": "Optional follow-up: make both add and getProduct run in O(1) time rather than O(k).",
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= num <= 100",
+      "1 <= k <= 4 * 10^4",
+      "At most 4 * 10^4 total add and getProduct calls are made.",
+      "Every relevant contiguous product fits a 32-bit integer."
+    ],
+    "examples": [
+      {
+        "input": "[\"ProductOfNumbers\",\"add\",\"add\",\"add\",\"add\",\"add\",\"getProduct\",\"getProduct\",\"getProduct\",\"add\",\"getProduct\"], [[],[3],[0],[2],[5],[4],[2],[3],[4],[8],[2]]",
+        "output": "[null,null,null,null,null,null,20,40,0,null,32]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "class ProductOfNumbers:\n    def __init__(self):\n        pass\n\n    def add(self, num: int) -> None:\n        pass\n\n    def getProduct(self, k: int) -> int:\n        pass",
+      "java": "class ProductOfNumbers {\n    public ProductOfNumbers() {\n    }\n\n    public void add(int num) {\n    }\n\n    public int getProduct(int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var ProductOfNumbers = function() {\n};\n\nProductOfNumbers.prototype.add = function(num) {\n};\n\nProductOfNumbers.prototype.getProduct = function(k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass ProductOfNumbers {\npublic:\n    ProductOfNumbers() {\n    }\n\n    void add(int num) {\n    }\n\n    int getProduct(int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "lru-cache",
+        "title": "LRU Cache",
+        "difficulty": "Medium",
+        "reason": "Practices a related design reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/product-of-the-last-k-numbers/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

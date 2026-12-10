@@ -1,0 +1,111 @@
+{
+  "slug": "how-many-numbers-are-smaller-than-the-current-number",
+  "spec": {
+    "title": "How Many Numbers Are Smaller Than the Current Number",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1365,
+    "descriptionSourceUrl": "https://leetcode.com/problems/how-many-numbers-are-smaller-than-the-current-number/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= nums.length <= 500",
+      "0 <= nums[i] <= 100"
+    ],
+    "examples": [
+      {
+        "input": "nums = [8,1,2,2,3]",
+        "output": "[4,0,1,1,3]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [6,5,4,8]",
+        "output": "[2,1,0,3]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [7,7,7,7]",
+        "output": "[0,0,0,0]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def smallerNumbersThanCurrent(self, nums: List[int]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] smallerNumbersThanCurrent(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var smallerNumbersThanCurrent = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> smallerNumbersThanCurrent(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Compute, for each value, how many other array elements are strictly smaller than it.",
+    "description": "Given an integer array nums with 2 to 500 elements, where each value is between 0 and 100 inclusive, return an array in which each position contains the number of other elements in nums that are strictly smaller than the value at that position."
+  },
+  "approaches": [
+    {
+      "id": "frequency-prefix-counts",
+      "name": "Frequency Prefix Counts",
+      "pattern": "Counting / Prefix Sum",
+      "summary": "Count each possible value, convert those frequencies into counts of smaller values, and map every original element to its result. Time: Time complexity is O(n + V), where n is the array length and V = 101 is the value range, because the array and value range are each scanned once. Space: Space complexity is O(V) for the frequency and smaller-count tables, excluding the required output array.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The small fixed value range allows equal numbers to be grouped by value.",
+        "Count how often every possible value occurs.",
+        "Accumulate frequencies of lower values so each value knows how many elements are strictly smaller.",
+        "Use each original value to retrieve its accumulated count."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Array values lie in a small bounded range.",
+          "The answer depends only on the frequency of lower values.",
+          "Duplicate values must receive identical counts."
+        ]
+      }
+    },
+    {
+      "id": "sorted-first-index",
+      "name": "Sorted First Index",
+      "pattern": "Sorting / Rank Mapping",
+      "summary": "Sort a copy of the array and record the first index of each value, which equals the number of elements strictly smaller than that value. Time: Time complexity is O(n log n) because sorting dominates the linear scans. Space: Space complexity is O(n) for the sorted copy and value-to-count mapping, excluding the required output array.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "In sorted order, every smaller element appears before the current value.",
+        "For duplicates, only the first occurrence gives the strictly smaller count.",
+        "Record that first position for each distinct value.",
+        "Translate the original array through the recorded positions."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for each value's rank by strictly smaller elements.",
+          "Sorting places all smaller values before a value.",
+          "Duplicates require the same rank rather than consecutive ranks."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/how-many-numbers-are-smaller-than-the-current-number/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

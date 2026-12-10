@@ -1,0 +1,112 @@
+{
+  "slug": "construct-k-palindrome-strings",
+  "spec": {
+    "title": "Construct K Palindrome Strings",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1400,
+    "descriptionSourceUrl": "https://leetcode.com/problems/construct-k-palindrome-strings/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 10^5",
+      "s contains lowercase English letters.",
+      "1 <= k <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "s = \"annabelle\", k = 2",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "s = \"leetcode\", k = 3",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "s = \"true\", k = 4",
+        "output": "true",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def canConstruct(self, s: str, k: int) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean canConstruct(String s, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var canConstruct = function(s, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool canConstruct(string s, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether all characters of a string can form exactly k nonempty palindromes.",
+    "description": "Given a lowercase English string s, use every character exactly once and determine whether the characters can be partitioned into exactly k nonempty palindrome strings. The limits are 1 <= s.length <= 10^5 and 1 <= k <= 10^5."
+  },
+  "approaches": [
+    {
+      "id": "parity-bitmask",
+      "name": "Parity Bitmask",
+      "pattern": "Greedy / Character Parity",
+      "summary": "Toggle one bit per letter while scanning s, then check that the number of odd-frequency letters is at most k and that k does not exceed the string length. Time: Time complexity is O(n) because each of the n characters is processed once. Space: Space complexity is O(1) because the fixed 26-letter alphabet fits in one bitmask.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Each palindrome can contain at most one character with an odd frequency.",
+        "Therefore, every odd-frequency letter needs a different palindrome center.",
+        "If there are no more than k odd counts, paired characters can be distributed while keeping every palindrome valid.",
+        "Exactly k nonempty strings are possible only when k is at most the number of characters."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Only character frequencies matter, not their original order.",
+          "Palindrome feasibility is controlled by odd frequency counts.",
+          "The requirement of exactly k nonempty strings adds a length bound."
+        ]
+      }
+    },
+    {
+      "id": "frequency-counting",
+      "name": "Frequency Counting",
+      "pattern": "Counting",
+      "summary": "Count all 26 letter frequencies, count how many are odd, and accept precisely when that count is at most k and k is at most s.length. Time: Time complexity is O(n) because building the frequency table scans the entire string once. Space: Space complexity is O(1) because the frequency table always has 26 entries.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Count how often each lowercase letter appears.",
+        "A palindrome needs at most one odd-frequency letter at its center.",
+        "At least one palindrome is required for every odd count.",
+        "Additional palindromes can be created until reaching the limit of one character per nonempty palindrome."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The characters may be rearranged across multiple strings.",
+          "The alphabet has a fixed size of 26.",
+          "Both a minimum and maximum feasible number of palindromes can be derived."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Practices a related string reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/construct-k-palindrome-strings/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

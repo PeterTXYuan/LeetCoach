@@ -1,0 +1,66 @@
+{
+  "slug": "print-words-vertically",
+  "spec": {
+    "title": "Print Words Vertically",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1324,
+    "taskFacts": [
+      "Write the sentence's words as columns in their original order and return each horizontal row, retaining necessary leading/interior spaces but removing trailing spaces."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/print-words-vertically/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 200",
+      "s contains uppercase English letters and exactly one space between adjacent words."
+    ],
+    "examples": [
+      {
+        "input": "s = \"HOW ARE YOU\"",
+        "output": "[\"HAY\",\"ORO\",\"WEU\"]",
+        "explanation": null
+      },
+      {
+        "input": "s = \"TO BE OR NOT TO BE\"",
+        "output": "[\"TBONTB\",\"OEROOE\",\"   T\"]",
+        "explanation": null
+      },
+      {
+        "input": "s = \"CONTEST IS COMING\"",
+        "output": "[\"CIC\",\"OSO\",\"N M\",\"T I\",\"E N\",\"S G\",\"T\"]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def printVertically(self, s: str) -> List[str]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<String> printVertically(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var printVertically = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<string> printVertically(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Practices a related string reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/print-words-vertically/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

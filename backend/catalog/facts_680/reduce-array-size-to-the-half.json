@@ -1,0 +1,62 @@
+{
+  "slug": "reduce-array-size-to-the-half",
+  "spec": {
+    "title": "Reduce Array Size to The Half",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1338,
+    "taskFacts": [
+      "Choose the smallest set of distinct values whose complete removal deletes at least half the array."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/reduce-array-size-to-the-half/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= arr.length <= 10^5",
+      "arr.length is even.",
+      "1 <= arr[i] <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "arr = [3,3,3,3,5,5,5,2,2,7]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "arr = [7,7,7,7,7,7]",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def minSetSize(self, arr: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minSetSize(int[] arr) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var minSetSize = function(arr) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minSetSize(vector<int>& arr) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "jump-game",
+        "title": "Jump Game",
+        "difficulty": "Medium",
+        "reason": "Practices a related greedy reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/reduce-array-size-to-the-half/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

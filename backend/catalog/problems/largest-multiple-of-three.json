@@ -1,0 +1,89 @@
+{
+  "slug": "largest-multiple-of-three",
+  "spec": {
+    "title": "Largest Multiple of Three",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1363,
+    "descriptionSourceUrl": "https://leetcode.com/problems/largest-multiple-of-three/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= digits.length <= 10^4",
+      "0 <= digits[i] <= 9"
+    ],
+    "examples": [
+      {
+        "input": "digits = [8,1,9]",
+        "output": "\"981\"",
+        "explanation": null
+      },
+      {
+        "input": "digits = [8,6,7,1,0]",
+        "output": "\"8760\"",
+        "explanation": null
+      },
+      {
+        "input": "digits = [1]",
+        "output": "\"\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def largestMultipleOfThree(self, digits: List[int]) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String largestMultipleOfThree(int[] digits) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var largestMultipleOfThree = function(digits) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string largestMultipleOfThree(vector<int>& digits) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Choose and arrange supplied digits to produce the largest possible multiple of three.",
+    "description": "Use any subset of the supplied digits, in any order, to form the numerically largest multiple of three. Return the result as a string without unnecessary leading zeroes, or return an empty string if no such number can be formed."
+  },
+  "approaches": [
+    {
+      "id": "digit-counting-and-remainder-adjustment",
+      "name": "Digit Counting and Remainder Adjustment",
+      "pattern": "Greedy",
+      "summary": "Count each digit and use the total digit sum modulo three; when necessary, discard either the smallest single digit with the needed remainder or the two smallest digits with the complementary remainder, then emit all remaining digits in descending order and collapse an all-zero result to \"0\". Time: The time complexity is O(n) because the digits are counted once and the fixed set of ten digit values is scanned a constant number of times. Space: The auxiliary space complexity is O(1) because only ten digit counts are stored, while the returned string uses O(n) space.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A number is divisible by three exactly when the sum of its digits is divisible by three.",
+        "Using more digits produces a larger number, so remove as few digits as possible to repair the sum's remainder.",
+        "Among repairs removing the same number of digits, sacrificing the smallest digits preserves the largest result.",
+        "Once the subset is fixed, descending digit order gives its greatest numerical arrangement."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Divisibility by three depends only on the digit sum.",
+          "Digits may be reordered freely.",
+          "Each value is one of only ten possible digits."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "jump-game",
+        "title": "Jump Game",
+        "difficulty": "Medium",
+        "reason": "Practices a related greedy reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/largest-multiple-of-three/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

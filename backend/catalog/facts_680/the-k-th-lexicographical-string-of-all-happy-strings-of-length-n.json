@@ -1,0 +1,66 @@
+{
+  "slug": "the-k-th-lexicographical-string-of-all-happy-strings-of-length-n",
+  "spec": {
+    "title": "The k-th Lexicographical String of All Happy Strings of Length n",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1415,
+    "taskFacts": [
+      "A happy string uses only a, b, and c with no equal adjacent characters. Return the kth length-n happy string in lexicographic order, or empty if fewer exist."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/the-k-th-lexicographical-string-of-all-happy-strings-of-length-n/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 10",
+      "1 <= k <= 100"
+    ],
+    "examples": [
+      {
+        "input": "n = 1, k = 3",
+        "output": "\"c\"",
+        "explanation": null
+      },
+      {
+        "input": "n = 1, k = 4",
+        "output": "\"\"",
+        "explanation": null
+      },
+      {
+        "input": "n = 3, k = 9",
+        "output": "\"cab\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def getHappyString(self, n: int, k: int) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String getHappyString(int n, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var getHappyString = function(n, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string getHappyString(int n, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Practices a related string reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/the-k-th-lexicographical-string-of-all-happy-strings-of-length-n/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

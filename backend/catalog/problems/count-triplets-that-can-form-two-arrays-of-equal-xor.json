@@ -1,0 +1,105 @@
+{
+  "slug": "count-triplets-that-can-form-two-arrays-of-equal-xor",
+  "spec": {
+    "title": "Count Triplets That Can Form Two Arrays of Equal XOR",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1442,
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-triplets-that-can-form-two-arrays-of-equal-xor/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= arr.length <= 300",
+      "1 <= arr[i] <= 10^8"
+    ],
+    "examples": [
+      {
+        "input": "arr = [2,3,1,6,7]",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "arr = [1,1,1,1,1]",
+        "output": "10",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def countTriplets(self, arr: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int countTriplets(int[] arr) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var countTriplets = function(arr) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int countTriplets(vector<int>& arr) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count all split points whose adjacent subarrays have the same XOR.",
+    "description": "Given an integer array arr, return the number of triples (i, j, k) satisfying 0 <= i < j <= k < arr.length and XOR(arr[i..j-1]) = XOR(arr[j..k]). The array length is between 1 and 300, and every value is between 1 and 10^8."
+  },
+  "approaches": [
+    {
+      "id": "prefix-xor-aggregation",
+      "name": "Prefix XOR Aggregation",
+      "pattern": "Prefix XOR + Hash Map",
+      "summary": "Equal segment XORs imply XOR(arr[i..k]) is zero, so group equal prefix XOR values and aggregate every valid split count with stored frequencies and index sums. Time: Time complexity is O(n) because each prefix position is processed once. Space: Space complexity is O(n) because the maps may store one entry per distinct prefix XOR.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Combine the two equal XOR expressions to see that the entire range from i through k must have XOR zero.",
+        "A zero-XOR range occurs when its two surrounding prefix XOR values are equal.",
+        "For equal prefix positions q and p, the range contributes p - q - 1 possible choices of j.",
+        "Maintain each prefix XOR's previous count and index sum to total these contributions immediately."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The condition compares XORs of two adjacent ranges.",
+          "Equal XOR values cancel when XORed together.",
+          "Many pairs of equal prefix states must be counted."
+        ]
+      }
+    },
+    {
+      "id": "quadratic-zero-xor-intervals",
+      "name": "Enumerate Zero-XOR Intervals",
+      "pattern": "Running XOR Enumeration",
+      "summary": "Fix each left endpoint, extend a running XOR through every right endpoint, and add the number of interior split points whenever the complete interval has XOR zero. Time: Time complexity is O(n²) because every pair of interval endpoints is examined. Space: Space complexity is O(1) because only the running XOR and answer are stored.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "The two adjacent XORs are equal exactly when their combined interval has XOR zero.",
+        "Choose a left endpoint and update the interval XOR while moving the right endpoint.",
+        "When the running XOR becomes zero, every interior boundary is a valid j, giving k - i choices."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The maximum array length permits examining all endpoint pairs.",
+          "Each qualifying interval represents several triples.",
+          "A running XOR updates an extended interval in constant time."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "single-number",
+        "title": "Single Number",
+        "difficulty": "Easy",
+        "reason": "Practices a related bit reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-triplets-that-can-form-two-arrays-of-equal-xor/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

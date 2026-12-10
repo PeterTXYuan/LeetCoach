@@ -1,0 +1,67 @@
+{
+  "slug": "build-array-where-you-can-find-the-maximum-exactly-k-comparisons",
+  "spec": {
+    "title": "Build Array Where You Can Find The Maximum Exactly K Comparisons",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1420,
+    "taskFacts": [
+      "Count length-n arrays with values 1 through m whose left-to-right running maximum increases exactly k times. Return the count modulo 10^9 + 7."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/build-array-where-you-can-find-the-maximum-exactly-k-comparisons/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 50",
+      "1 <= m <= 100",
+      "0 <= k <= n"
+    ],
+    "examples": [
+      {
+        "input": "n = 2, m = 3, k = 1",
+        "output": "6",
+        "explanation": null
+      },
+      {
+        "input": "n = 5, m = 2, k = 3",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "n = 9, m = 1, k = 1",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def numOfArrays(self, n: int, m: int, k: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int numOfArrays(int n, int m, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var numOfArrays = function(n, m, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int numOfArrays(int n, int m, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "coin-change",
+        "title": "Coin Change",
+        "difficulty": "Medium",
+        "reason": "Practices a related dp reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/build-array-where-you-can-find-the-maximum-exactly-k-comparisons/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

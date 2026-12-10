@@ -1,0 +1,85 @@
+{
+  "slug": "matrix-block-sum",
+  "spec": {
+    "title": "Matrix Block Sum",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1314,
+    "descriptionSourceUrl": "https://leetcode.com/problems/matrix-block-sum/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "m == mat.length",
+      "n == mat[i].length",
+      "1 <= m, n, k <= 100",
+      "1 <= mat[i][j] <= 100"
+    ],
+    "examples": [
+      {
+        "input": "mat = [[1,2,3],[4,5,6],[7,8,9]], k = 1",
+        "output": "[[12,21,16],[27,45,33],[24,39,28]]",
+        "explanation": null
+      },
+      {
+        "input": "mat = [[1,2,3],[4,5,6],[7,8,9]], k = 2",
+        "output": "[[45,45,45],[45,45,45],[45,45,45]]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def matrixBlockSum(self, mat: List[List[int]], k: int) -> List[List[int]]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[][] matrixBlockSum(int[][] mat, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var matrixBlockSum = function(mat, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> matrixBlockSum(vector<vector<int>>& mat, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Compute the sum of the valid k-neighborhood around every matrix cell.",
+    "description": "Given an m × n matrix mat, return a matrix where each cell (i, j) contains the sum of all valid mat[r][c] with |r - i| ≤ k and |c - j| ≤ k. The dimensions satisfy m = mat.length and n = mat[i].length; 1 ≤ m, n, k ≤ 100, and 1 ≤ mat[i][j] ≤ 100."
+  },
+  "approaches": [
+    {
+      "id": "two-dimensional-prefix-sums",
+      "name": "Two-Dimensional Prefix Sums",
+      "pattern": "Prefix Sum",
+      "summary": "Build a prefix-sum grid, then obtain each clipped rectangular neighborhood with four prefix values. Time: The time complexity is O(mn) because building the prefix grid and answering all cell queries each take O(mn). Space: The space complexity is O(mn) for the prefix-sum grid, excluding the returned matrix.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Each cell needs the sum of a rectangular region clipped to the matrix boundaries.",
+        "Repeated rectangle sums suggest precomputing cumulative totals.",
+        "Use inclusion-exclusion on the prefix grid to evaluate each neighborhood in constant time."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Every answer is a rectangular range sum.",
+          "Many overlapping regions are queried.",
+          "The same matrix values contribute to several answers."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/matrix-block-sum/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

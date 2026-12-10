@@ -1,0 +1,66 @@
+{
+  "slug": "four-divisors",
+  "spec": {
+    "title": "Four Divisors",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1390,
+    "taskFacts": [
+      "For each array value with exactly four positive divisors, add those divisors to the answer; values without exactly four contribute nothing."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/four-divisors/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 10^4",
+      "1 <= nums[i] <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "nums = [21,4,7]",
+        "output": "32",
+        "explanation": null
+      },
+      {
+        "input": "nums = [21,21]",
+        "output": "64",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,2,3,4,5]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def sumFourDivisors(self, nums: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int sumFourDivisors(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var sumFourDivisors = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int sumFourDivisors(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/four-divisors/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

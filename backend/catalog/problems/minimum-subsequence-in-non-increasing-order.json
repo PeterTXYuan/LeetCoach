@@ -1,0 +1,104 @@
+{
+  "slug": "minimum-subsequence-in-non-increasing-order",
+  "spec": {
+    "title": "Minimum Subsequence in Non-Increasing Order",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1403,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-subsequence-in-non-increasing-order/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 500",
+      "1 <= nums[i] <= 100"
+    ],
+    "examples": [
+      {
+        "input": "nums = [4,3,10,9,8]",
+        "output": "[10,9]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [4,4,7,6,7]",
+        "output": "[7,7,6]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def minSubsequence(self, nums: List[int]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<Integer> minSubsequence(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var minSubsequence = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> minSubsequence(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the smallest subsequence that outweighs the omitted values, preferring the greatest sum and returning it in nonincreasing order.",
+    "description": "Given an array of positive integers, choose a subsequence whose sum is strictly greater than the sum of all omitted elements. Use the fewest possible elements; if multiple choices have that size, choose the one with the greatest sum. Return the chosen values in nonincreasing order. The answer is unique under the constraints."
+  },
+  "approaches": [
+    {
+      "id": "descending-greedy-prefix",
+      "name": "Descending Greedy Prefix",
+      "pattern": "Greedy",
+      "summary": "Sort the values from largest to smallest, then take the shortest prefix whose running sum exceeds the remaining sum. Time: Sorting costs O(n log n), while the single prefix scan costs O(n). Space: The selected output uses O(n) space in the worst case, excluding any space used by the sorting implementation.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Rewrite the condition as selected sum being greater than total sum minus selected sum.",
+        "To minimize the number chosen, consider the largest values first because they produce the greatest sum for any fixed size.",
+        "Accumulate values in descending order until the selected sum becomes strictly greater than the remaining sum."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "All values are positive.",
+          "The goal first minimizes count, then maximizes sum.",
+          "The result must already be in nonincreasing order."
+        ]
+      }
+    },
+    {
+      "id": "frequency-counting-greedy",
+      "name": "Frequency Counting Greedy",
+      "pattern": "Counting / Greedy",
+      "summary": "Count each possible value, then consume values from 100 down to 1 until the chosen sum is strictly greater than the omitted sum. Time: Counting and constructing the answer take O(n + V) time, where V = 100 is the value range. Space: The frequency table uses O(V) auxiliary space, and the output uses O(n) space in the worst case.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Use the small bounded value range to count occurrences instead of comparison sorting.",
+        "Visit values from largest to smallest so every chosen size has the maximum possible sum.",
+        "Add occurrences until the accumulated sum strictly exceeds the sum left out."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each value lies between 1 and 100.",
+          "Larger positive values best satisfy a minimum-size objective.",
+          "The required output order matches descending counting traversal."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "jump-game",
+        "title": "Jump Game",
+        "difficulty": "Medium",
+        "reason": "Practices a related greedy reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-subsequence-in-non-increasing-order/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

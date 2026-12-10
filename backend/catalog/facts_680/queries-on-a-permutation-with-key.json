@@ -1,0 +1,67 @@
+{
+  "slug": "queries-on-a-permutation-with-key",
+  "spec": {
+    "title": "Queries on a Permutation With Key",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1409,
+    "taskFacts": [
+      "Start with [1..m]. For each query, record its zero-based position in the current permutation, then move that value to the front."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/queries-on-a-permutation-with-key/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= m <= 10^3",
+      "1 <= queries.length <= m",
+      "1 <= queries[i] <= m"
+    ],
+    "examples": [
+      {
+        "input": "queries = [3,1,2,1], m = 5",
+        "output": "[2,1,2,1]",
+        "explanation": null
+      },
+      {
+        "input": "queries = [4,1,2,2], m = 4",
+        "output": "[3,1,2,0]",
+        "explanation": null
+      },
+      {
+        "input": "queries = [7,5,5,8,3], m = 8",
+        "output": "[6,5,0,7,5]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def processQueries(self, queries: List[int], m: int) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] processQueries(int[] queries, int m) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var processQueries = function(queries, m) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> processQueries(vector<int>& queries, int m) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/queries-on-a-permutation-with-key/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "slug": "number-of-operations-to-make-network-connected",
+  "spec": {
+    "title": "Number of Operations to Make Network Connected",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1319,
+    "taskFacts": [
+      "Cables join pairs of computers. A cable may be removed and reconnected between two disconnected computers.",
+      "Return the minimum cable moves needed to connect all computers, or -1 when too few cables exist."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/number-of-operations-to-make-network-connected/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 10^5",
+      "1 <= connections.length <= min(n * (n - 1) / 2, 10^5)",
+      "connections[i].length == 2",
+      "0 <= a_i, b_i < n",
+      "a_i != b_i",
+      "Connections are unique."
+    ],
+    "examples": [
+      {
+        "input": "n = 4, connections = [[0,1],[0,2],[1,2]]",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "n = 6, connections = [[0,1],[0,2],[0,3],[1,2],[1,3]]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "n = 6, connections = [[0,1],[0,2],[0,3],[1,2]]",
+        "output": "-1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def makeConnected(self, n: int, connections: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int makeConnected(int n, int[][] connections) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var makeConnected = function(n, connections) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int makeConnected(int n, vector<vector<int>>& connections) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "number-of-islands",
+        "title": "Number of Islands",
+        "difficulty": "Medium",
+        "reason": "Practices a related graph reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/number-of-operations-to-make-network-connected/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

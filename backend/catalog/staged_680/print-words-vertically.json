@@ -1,0 +1,89 @@
+{
+  "slug": "print-words-vertically",
+  "spec": {
+    "title": "Print Words Vertically",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1324,
+    "descriptionSourceUrl": "https://leetcode.com/problems/print-words-vertically/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 200",
+      "s contains uppercase English letters and exactly one space between adjacent words."
+    ],
+    "examples": [
+      {
+        "input": "s = \"HOW ARE YOU\"",
+        "output": "[\"HAY\",\"ORO\",\"WEU\"]",
+        "explanation": null
+      },
+      {
+        "input": "s = \"TO BE OR NOT TO BE\"",
+        "output": "[\"TBONTB\",\"OEROOE\",\"   T\"]",
+        "explanation": null
+      },
+      {
+        "input": "s = \"CONTEST IS COMING\"",
+        "output": "[\"CIC\",\"OSO\",\"N M\",\"T I\",\"E N\",\"S G\",\"T\"]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def printVertically(self, s: str) -> List[str]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<String> printVertically(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var printVertically = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<string> printVertically(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Convert a space-separated sentence into trimmed horizontal rows formed by reading its words vertically.",
+    "description": "Given a sentence of uppercase English words separated by exactly one space, keep the words in their original order as columns and return each horizontal row. Preserve spaces needed before or between letters, remove every row's trailing spaces, and produce rows through the longest word. The sentence length is between 1 and 200 characters."
+  },
+  "approaches": [
+    {
+      "id": "row-by-row-construction",
+      "name": "Row-by-Row Construction",
+      "pattern": "Simulation",
+      "summary": "Split the sentence into words, then build each output row by taking the character at that row index from every word or a space when the word is shorter, finally removing trailing spaces. Time: Time complexity is O(km), where k is the number of words and m is the maximum word length, because every position in the output rectangle is examined. Space: Space complexity is O(km) for the returned rows; excluding the output, the split words and current-row buffer use O(n + k) space, where n is the sentence length.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Treat each word as a column while preserving the original word order.",
+        "The number of horizontal rows equals the length of the longest word.",
+        "For each row, use a word's character when present and a space otherwise.",
+        "Remove only trailing spaces so meaningful leading and interior gaps remain."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Words are explicitly arranged as columns.",
+          "Unequal word lengths require blank placeholders.",
+          "Only trailing spaces are discarded."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Practices a related string reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/print-words-vertically/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

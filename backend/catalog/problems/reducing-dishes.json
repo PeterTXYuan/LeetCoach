@@ -1,0 +1,90 @@
+{
+  "slug": "reducing-dishes",
+  "spec": {
+    "title": "Reducing Dishes",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1402,
+    "descriptionSourceUrl": "https://leetcode.com/problems/reducing-dishes/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == satisfaction.length",
+      "1 <= n <= 500",
+      "-1000 <= satisfaction[i] <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "satisfaction = [-1,-8,0,5,-9]",
+        "output": "14",
+        "explanation": null
+      },
+      {
+        "input": "satisfaction = [4,3,2]",
+        "output": "20",
+        "explanation": null
+      },
+      {
+        "input": "satisfaction = [-1,-4,-5]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxSatisfaction(self, satisfaction: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxSatisfaction(int[] satisfaction) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maxSatisfaction = function(satisfaction) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxSatisfaction(vector<int>& satisfaction) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Choose and order any subset of dishes to maximize the total completion-time-weighted satisfaction.",
+    "description": "Given an array `satisfaction` of length `n`, where `1 <= n <= 500` and each value is between `-1000` and `1000`, each chosen dish takes one unit of time and contributes its completion time multiplied by its satisfaction; return the maximum total over any subset and ordering, with choosing no dishes allowed for a total of `0`."
+  },
+  "approaches": [
+    {
+      "id": "descending-prefix-greedy",
+      "name": "Descending Prefix Greedy",
+      "pattern": "Greedy Sorting",
+      "summary": "Sort satisfaction from largest to smallest, repeatedly prepend the next dish while the running satisfaction sum remains positive, and add that running sum to the answer after each accepted dish. Time: Time complexity is O(n log n) because sorting dominates the linear scan. Space: Space complexity is O(log n) for the sorting stack when the array is sorted in place.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "For any chosen subset, smaller satisfaction values should finish earlier and larger values later.",
+        "Consider building that optimal order backward by taking values from largest to smallest.",
+        "Prepending a new dish delays every selected dish by one unit, changing the score by the new running satisfaction sum.",
+        "Continue only while this change is positive, since later candidates are no larger and cannot restore a non-positive running sum."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The order changes every chosen value's multiplier.",
+          "Any subset may be selected, so harmful dishes can be skipped.",
+          "Adding a dish at the front shifts all existing completion times."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "jump-game",
+        "title": "Jump Game",
+        "difficulty": "Medium",
+        "reason": "Practices a related greedy reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/reducing-dishes/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

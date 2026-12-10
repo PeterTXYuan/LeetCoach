@@ -1,0 +1,66 @@
+{
+  "slug": "find-lucky-integer-in-an-array",
+  "spec": {
+    "title": "Find Lucky Integer in an Array",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1394,
+    "taskFacts": [
+      "A value is lucky when its frequency equals the value. Return the largest lucky value, or -1 if none exists."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-lucky-integer-in-an-array/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= arr.length <= 500",
+      "1 <= arr[i] <= 500"
+    ],
+    "examples": [
+      {
+        "input": "arr = [2,2,3,4]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "arr = [1,2,2,3,3,3]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "arr = [2,2,2,3,3]",
+        "output": "-1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findLucky(self, arr: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int findLucky(int[] arr) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findLucky = function(arr) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int findLucky(vector<int>& arr) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-lucky-integer-in-an-array/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

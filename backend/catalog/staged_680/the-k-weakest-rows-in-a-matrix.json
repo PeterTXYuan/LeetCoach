@@ -1,0 +1,109 @@
+{
+  "slug": "the-k-weakest-rows-in-a-matrix",
+  "spec": {
+    "title": "The K Weakest Rows in a Matrix",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1337,
+    "descriptionSourceUrl": "https://leetcode.com/problems/the-k-weakest-rows-in-a-matrix/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "m == mat.length",
+      "n == mat[i].length",
+      "2 <= m, n <= 100",
+      "1 <= k <= m",
+      "mat[i][j] is 0 or 1."
+    ],
+    "examples": [
+      {
+        "input": "mat = [[1,1,0,0,0],[1,1,1,1,0],[1,0,0,0,0],[1,1,0,0,0],[1,1,1,1,1]], k = 3",
+        "output": "[2,0,3]",
+        "explanation": null
+      },
+      {
+        "input": "mat = [[1,0,0,0],[1,1,1,1],[1,0,0,0],[1,0,0,0]], k = 2",
+        "output": "[0,2]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def kWeakestRows(self, mat: List[List[int]], k: int) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] kWeakestRows(int[][] mat, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var kWeakestRows = function(mat, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> kWeakestRows(vector<vector<int>>& mat, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the k row indices with the smallest soldier counts, using row index to break ties.",
+    "description": "Given an m × n binary matrix, each row contains all 1s before any 0s. A 1 represents a soldier and a 0 represents a civilian. Return exactly k row indices ordered by increasing soldier count, breaking equal-count ties by smaller row index. Here, m equals mat.length, n equals mat[i].length, 2 ≤ m, n ≤ 100, 1 ≤ k ≤ m, and every entry is either 0 or 1."
+  },
+  "approaches": [
+    {
+      "id": "binary-search-and-sort",
+      "name": "Binary Search and Sort",
+      "pattern": "Binary Search + Sorting",
+      "summary": "Find each row's soldier count by locating its first zero, then sort count-index pairs lexicographically and return the first k indices. Time: The time complexity is O(m log n + m log m) because each row is searched and all m pairs are sorted. Space: The space complexity is O(m) because the count-index pairs and sorting storage contain up to m entries.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A row's strength is determined solely by how many soldiers it contains.",
+        "Because every row changes from 1s to 0s at most once, the soldier count can be found with binary search.",
+        "Pair each count with its row index so ordinary pair ordering handles both ranking rules.",
+        "After sorting the pairs, take the indices from the first k entries."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each row has a sorted binary structure.",
+          "The result depends on a primary value and an index tie-breaker.",
+          "Only the first k rows in a total ordering are needed."
+        ]
+      }
+    },
+    {
+      "id": "linear-count-and-sort",
+      "name": "Linear Count and Sort",
+      "pattern": "Counting + Sorting",
+      "summary": "Scan every row to count its soldiers, sort the resulting count-index pairs, and return the first k indices. Time: The time complexity is O(mn + m log m) because all matrix entries may be scanned before sorting m pairs. Space: The space complexity is O(m) because one count-index pair is stored for each row.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Count the 1s in every row to measure its strength.",
+        "Store each strength together with its original row index.",
+        "Sort first by strength and then by index.",
+        "Return the indices of the first k sorted entries."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The matrix dimensions are small enough for a full scan.",
+          "Rows must be ranked by soldier count.",
+          "Smaller indices resolve equal strengths."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/the-k-weakest-rows-in-a-matrix/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

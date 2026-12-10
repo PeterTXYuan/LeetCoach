@@ -1,0 +1,108 @@
+{
+  "slug": "sort-the-matrix-diagonally",
+  "spec": {
+    "title": "Sort the Matrix Diagonally",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1329,
+    "descriptionSourceUrl": "https://leetcode.com/problems/sort-the-matrix-diagonally/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "m == mat.length",
+      "n == mat[i].length",
+      "1 <= m, n <= 100",
+      "1 <= mat[i][j] <= 100"
+    ],
+    "examples": [
+      {
+        "input": "mat = [[3,3,1,1],[2,2,1,2],[1,1,1,2]]",
+        "output": "[[1,1,1,1],[1,2,2,2],[1,2,3,3]]",
+        "explanation": null
+      },
+      {
+        "input": "mat = [[11,25,66,1,69,7],[23,55,17,45,15,52],[75,31,36,44,58,8],[22,27,33,25,68,4],[84,28,14,11,5,50]]",
+        "output": "[[5,17,4,1,52,7],[11,11,25,45,8,69],[14,23,25,44,58,15],[22,27,31,36,50,66],[84,28,75,33,55,68]]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def diagonalSort(self, mat: List[List[int]]) -> List[List[int]]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[][] diagonalSort(int[][] mat) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var diagonalSort = function(mat) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> diagonalSort(vector<vector<int>>& mat) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Reorder each descending-right matrix diagonal so its values appear in ascending order.",
+    "description": "Given an m × n integer matrix mat, sort every diagonal running from top-left to bottom-right in ascending order while keeping values on their original diagonal. The dimensions satisfy m == mat.length, n == mat[i].length, and 1 <= m, n <= 100; every value satisfies 1 <= mat[i][j] <= 100."
+  },
+  "approaches": [
+    {
+      "id": "frequency-counting-per-diagonal",
+      "name": "Frequency Counting per Diagonal",
+      "pattern": "Counting Sort",
+      "summary": "Process each diagonal independently, count its values, and write them back from smallest to largest. Time: Time is O(mn + V(m + n)), where V = 100, because all cells are processed and each diagonal scans the bounded value range. Space: Space is O(V) for the reusable frequency array.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Cells belong together when their row and column increase by the same amount.",
+        "Each diagonal can be reordered without affecting any other diagonal.",
+        "The small fixed value range allows frequencies to replace comparison sorting.",
+        "Writing counted values in increasing order produces the required result."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Diagonals run down and to the right.",
+          "Every cell belongs to exactly one diagonal.",
+          "Matrix values lie in a small bounded range."
+        ]
+      }
+    },
+    {
+      "id": "collect-sort-and-rewrite",
+      "name": "Collect, Sort, and Rewrite",
+      "pattern": "Sorting",
+      "summary": "Collect the values from each diagonal, sort them, and place them back along that same diagonal. Time: Time is O(mn log(min(m,n))) because each cell participates in sorting a diagonal of length at most min(m,n). Space: Space is O(min(m,n)) for the values of the longest diagonal.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Identify each diagonal by where it begins on the top row or left column.",
+        "Read all values belonging to one diagonal.",
+        "Sort those values in ascending order.",
+        "Rewrite them along the same sequence of cells."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The required ordering is independent for each diagonal.",
+          "A diagonal contains at most min(m,n) cells.",
+          "The dimensions are small enough for comparison sorting."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/sort-the-matrix-diagonally/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

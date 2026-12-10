@@ -1,0 +1,88 @@
+{
+  "slug": "count-all-valid-pickup-and-delivery-options",
+  "spec": {
+    "title": "Count All Valid Pickup and Delivery Options",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1359,
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-all-valid-pickup-and-delivery-options/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 500"
+    ],
+    "examples": [
+      {
+        "input": "n = 1",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "n = 2",
+        "output": "6",
+        "explanation": null
+      },
+      {
+        "input": "n = 3",
+        "output": "90",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def countOrders(self, n: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int countOrders(int n) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var countOrders = function(n) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int countOrders(int n) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count valid orderings of labeled pickup-delivery pairs while ensuring every delivery follows its matching pickup.",
+    "description": "Given an integer n with 1 <= n <= 500, count the sequences containing all n labeled pickups and n labeled deliveries such that each delivery appears after its corresponding pickup, and return the count modulo 10^9 + 7."
+  },
+  "approaches": [
+    {
+      "id": "multiplicative-recurrence",
+      "name": "Multiplicative Recurrence",
+      "pattern": "Combinatorics",
+      "summary": "Build the answer by adding one labeled pair at a time, multiplying the previous count by i choices for the new delivery position and 2i - 1 compatible pickup positions. Time: The time complexity is O(n) because each of the n pairs is processed once. Space: The space complexity is O(1) because only the running result is stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Suppose all valid sequences for i - 1 pairs have already been counted.",
+        "When pair i is added, its delivery can occupy any of i delivery-relative positions.",
+        "For each such choice, there are 2i - 1 earlier slots where its pickup can be placed, giving the factor i(2i - 1).",
+        "Multiply these factors from 1 through n and apply the modulus after every multiplication."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Every pair has the same precedence rule: pickup before delivery.",
+          "The labels make different pair orderings distinct.",
+          "The bound permits a linear combinatorial recurrence."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "coin-change",
+        "title": "Coin Change",
+        "difficulty": "Medium",
+        "reason": "Practices a related dp reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-all-valid-pickup-and-delivery-options/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

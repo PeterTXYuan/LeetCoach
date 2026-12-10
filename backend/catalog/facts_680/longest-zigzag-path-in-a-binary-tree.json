@@ -1,0 +1,66 @@
+{
+  "slug": "longest-zigzag-path-in-a-binary-tree",
+  "spec": {
+    "title": "Longest ZigZag Path in a Binary Tree",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1372,
+    "taskFacts": [
+      "A ZigZag path alternates left and right child moves and may start at any node. Return its maximum number of edges."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/longest-zigzag-path-in-a-binary-tree/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "The tree has 1 to 5 * 10^4 nodes.",
+      "1 <= Node.val <= 100"
+    ],
+    "examples": [
+      {
+        "input": "root = [1,null,1,1,1,null,null,1,1,null,1,null,null,null,1]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "root = [1,1,1,null,1,null,null,1,1,null,1]",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "root = [1]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def longestZigZag(self, root: Optional[TreeNode]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int longestZigZag(TreeNode root) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var longestZigZag = function(root) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int longestZigZag(TreeNode* root) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "maximum-depth-of-binary-tree",
+        "title": "Maximum Depth of Binary Tree",
+        "difficulty": "Easy",
+        "reason": "Practices a related tree reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/longest-zigzag-path-in-a-binary-tree/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "slug": "find-the-longest-substring-containing-vowels-in-even-counts",
+  "spec": {
+    "title": "Find the Longest Substring Containing Vowels in Even Counts",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1371,
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-the-longest-substring-containing-vowels-in-even-counts/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 5 * 10^5",
+      "s contains lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "s = \"eleetminicoworoep\"",
+        "output": "13",
+        "explanation": null
+      },
+      {
+        "input": "s = \"leetcodeisgreat\"",
+        "output": "5",
+        "explanation": null
+      },
+      {
+        "input": "s = \"bcbcbc\"",
+        "output": "6",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findTheLongestSubstring(self, s: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int findTheLongestSubstring(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findTheLongestSubstring = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int findTheLongestSubstring(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the maximum length of a substring where all five vowels occur an even number of times.",
+    "description": "Given a lowercase English string s with 1 <= s.length <= 5 * 10^5, return the length of its longest substring in which each of a, e, i, o, and u appears an even number of times."
+  },
+  "approaches": [
+    {
+      "id": "prefix-parity-bitmask",
+      "name": "Prefix Parity Bitmask",
+      "pattern": "Prefix State / Bitmask",
+      "summary": "Represent the parity of the five vowel counts with a 5-bit prefix state, store the earliest index of each state, and maximize the distance whenever that state appears again. Time: The time complexity is O(n) because the string is scanned once with constant work per character. Space: The space complexity is O(1) because there are only 32 possible vowel-parity states.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Only whether each vowel count is odd or even matters, so five parity values fully describe a prefix.",
+        "A substring has even counts for every vowel when the prefix states at its two boundaries are equal.",
+        "Record the earliest boundary for each state because it produces the longest substring ending at any later occurrence.",
+        "Start the all-even state before the first character so valid prefixes are included."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The condition depends on count parity rather than exact frequencies.",
+          "Only five specific characters affect validity.",
+          "Equal prefix states imply that the segment between them has even changes."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "single-number",
+        "title": "Single Number",
+        "difficulty": "Easy",
+        "reason": "Practices a related bit reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-the-longest-substring-containing-vowels-in-even-counts/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

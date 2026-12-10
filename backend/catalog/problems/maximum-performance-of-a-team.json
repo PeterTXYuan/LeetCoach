@@ -1,0 +1,91 @@
+{
+  "slug": "maximum-performance-of-a-team",
+  "spec": {
+    "title": "Maximum Performance of a Team",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1383,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-performance-of-a-team/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= k <= n <= 10^5",
+      "speed.length == efficiency.length == n",
+      "1 <= speed[i] <= 10^5",
+      "1 <= efficiency[i] <= 10^8"
+    ],
+    "examples": [
+      {
+        "input": "n = 6, speed = [2,10,3,1,5,8], efficiency = [5,4,3,9,7,2], k = 2",
+        "output": "60",
+        "explanation": null
+      },
+      {
+        "input": "n = 6, speed = [2,10,3,1,5,8], efficiency = [5,4,3,9,7,2], k = 3",
+        "output": "68",
+        "explanation": null
+      },
+      {
+        "input": "n = 6, speed = [2,10,3,1,5,8], efficiency = [5,4,3,9,7,2], k = 4",
+        "output": "72",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxPerformance(self, n: int, speed: List[int], efficiency: List[int], k: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxPerformance(int n, int[] speed, int[] efficiency, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maxPerformance = function(n, speed, efficiency, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxPerformance(int n, vector<int>& speed, vector<int>& efficiency, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Select up to k engineers to maximize the product of their total speed and lowest efficiency, then return it modulo 10^9 + 7.",
+    "description": "Given n engineers with equally sized speed and efficiency arrays, choose a team containing at most k engineers. Its performance is the sum of the selected speeds multiplied by the minimum selected efficiency. Return the maximum possible performance modulo 10^9 + 7, where 1 <= k <= n <= 10^5, 1 <= speed[i] <= 10^5, and 1 <= efficiency[i] <= 10^8."
+  },
+  "approaches": [
+    {
+      "id": "efficiency-sweep-min-heap",
+      "name": "Efficiency Sweep with a Min-Heap",
+      "pattern": "Greedy + Min-Heap",
+      "summary": "Process engineers from highest to lowest efficiency, treating each current efficiency as the team minimum while a min-heap retains up to k largest speeds seen so far; multiply the current speed sum by that efficiency and keep the maximum. Time: Sorting costs O(n log n), and n heap updates of size at most k cost O(n log k), for O(n log n) time overall. Space: The sorted engineer pairs and the heap use O(n) auxiliary space overall.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "If engineers are considered from higher to lower efficiency, the current engineer can define the minimum efficiency of a candidate team.",
+        "For that fixed minimum efficiency, maximizing performance means maximizing the sum of speeds among engineers already considered.",
+        "Keep only the k largest available speeds because a valid team may contain at most k engineers.",
+        "Evaluate the product at every efficiency threshold and apply the modulo only after finding the true maximum."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The objective combines a sum with the minimum value in the chosen group.",
+          "Fixing the minimum efficiency turns the remaining choice into selecting the largest speeds.",
+          "The limit of k selected items suggests maintaining a bounded top-k collection."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "top-k-frequent-elements",
+        "title": "Top K Frequent Elements",
+        "difficulty": "Medium",
+        "reason": "Practices a related heap reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-performance-of-a-team/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

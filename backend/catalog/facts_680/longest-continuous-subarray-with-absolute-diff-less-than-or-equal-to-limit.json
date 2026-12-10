@@ -1,0 +1,67 @@
+{
+  "slug": "longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit",
+  "spec": {
+    "title": "Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1438,
+    "taskFacts": [
+      "Return the maximum nonempty subarray length whose minimum and maximum differ by at most limit."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 10^5",
+      "1 <= nums[i] <= 10^9",
+      "0 <= limit <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "nums = [8,2,4,7], limit = 4",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "nums = [10,1,2,4,7,2], limit = 5",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "nums = [4,2,2,2,4,4,2,2], limit = 0",
+        "output": "3",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def longestSubarray(self, nums: List[int], limit: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int longestSubarray(int[] nums, int limit) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var longestSubarray = function(nums, limit) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int longestSubarray(vector<int>& nums, int limit) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

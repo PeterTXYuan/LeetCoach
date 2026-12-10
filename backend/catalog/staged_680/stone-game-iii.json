@@ -1,0 +1,111 @@
+{
+  "slug": "stone-game-iii",
+  "spec": {
+    "title": "Stone Game III",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1406,
+    "descriptionSourceUrl": "https://leetcode.com/problems/stone-game-iii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= stoneValue.length <= 5 * 10^4",
+      "-1000 <= stoneValue[i] <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "stoneValue = [1,2,3,7]",
+        "output": "\"Bob\"",
+        "explanation": null
+      },
+      {
+        "input": "stoneValue = [1,2,3,-9]",
+        "output": "\"Alice\"",
+        "explanation": null
+      },
+      {
+        "input": "stoneValue = [1,2,3,6]",
+        "output": "\"Tie\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def stoneGameIII(self, stoneValue: List[int]) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String stoneGameIII(int[] stoneValue) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var stoneGameIII = function(stoneValue) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string stoneGameIII(vector<int>& stoneValue) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine the outcome of an optimal game where Alice and Bob alternately take up to three front stones.",
+    "description": "Given an array `stoneValue` of length 1 to 50,000, Alice and Bob alternately take one, two, or three values from the front and add them to their scores, with Alice moving first and both players playing optimally. Each value is between -1000 and 1000. Return `\"Alice\"` if Alice's final sum is greater, `\"Bob\"` if Bob's is greater, or `\"Tie\"` if the sums are equal."
+  },
+  "approaches": [
+    {
+      "id": "rolling-score-difference-dp",
+      "name": "Rolling Score-Difference DP",
+      "pattern": "Game theory + dynamic programming",
+      "summary": "Process positions from right to left while tracking the best score difference for only the next three positions, since each move consumes at most three values. Time: The time complexity is O(n) because each position considers exactly three possible moves. Space: The auxiliary space complexity is O(1) because only three future DP values are retained.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Measure a game state by the current player's score minus the opponent's score.",
+        "For each possible take, add the chosen values and subtract the opponent's best difference from the remaining suffix.",
+        "Keep the maximum difference because the current player acts optimally.",
+        "Use the sign of the starting difference to choose Alice, Bob, or Tie."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Two optimal players compete over a shared sequence.",
+          "Each turn has only three possible move sizes.",
+          "Only the final score comparison matters."
+        ]
+      }
+    },
+    {
+      "id": "suffix-score-difference-dp",
+      "name": "Suffix Score-Difference DP",
+      "pattern": "Game theory + dynamic programming",
+      "summary": "Store for every suffix the greatest score advantage the player whose turn it is can guarantee by trying all legal take counts. Time: The time complexity is O(n) because each of the n suffixes checks at most three moves. Space: The auxiliary space complexity is O(n) for the score-difference table.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Define each suffix state from the perspective of the player about to move.",
+        "Taking stones earns their sum but gives the opponent the next suffix's optimal advantage.",
+        "Choose the move producing the largest net advantage.",
+        "Interpret a positive, negative, or zero initial advantage as Alice, Bob, or Tie."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Optimal alternating play suggests minimax reasoning.",
+          "Suffixes completely describe the remaining game.",
+          "A bounded move size gives a constant number of transitions."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "coin-change",
+        "title": "Coin Change",
+        "difficulty": "Medium",
+        "reason": "Practices a related dp reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/stone-game-iii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

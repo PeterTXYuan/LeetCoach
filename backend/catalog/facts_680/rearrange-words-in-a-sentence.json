@@ -1,0 +1,66 @@
+{
+  "slug": "rearrange-words-in-a-sentence",
+  "spec": {
+    "title": "Rearrange Words in a Sentence",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1451,
+    "taskFacts": [
+      "Stable-sort the sentence's words by increasing length, lowercase all noninitial words, and capitalize the first word of the result."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/rearrange-words-in-a-sentence/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= text.length <= 10^5",
+      "text starts with an uppercase letter and otherwise has lowercase letters with one space between words."
+    ],
+    "examples": [
+      {
+        "input": "text = \"Leetcode is cool\"",
+        "output": "\"Is cool leetcode\"",
+        "explanation": null
+      },
+      {
+        "input": "text = \"Keep calm and code on\"",
+        "output": "\"On and keep calm code\"",
+        "explanation": null
+      },
+      {
+        "input": "text = \"To be or not to be\"",
+        "output": "\"To be or to be not\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def arrangeWords(self, text: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String arrangeWords(String text) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var arrangeWords = function(text) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string arrangeWords(string text) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Practices a related string reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/rearrange-words-in-a-sentence/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

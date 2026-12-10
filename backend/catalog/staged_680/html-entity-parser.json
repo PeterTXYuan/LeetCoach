@@ -1,0 +1,84 @@
+{
+  "slug": "html-entity-parser",
+  "spec": {
+    "title": "HTML Entity Parser",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1410,
+    "descriptionSourceUrl": "https://leetcode.com/problems/html-entity-parser/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= text.length <= 10^5",
+      "text may contain any of the 256 ASCII characters."
+    ],
+    "examples": [
+      {
+        "input": "text = \"&amp; is an HTML entity but &ambassador; is not.\"",
+        "output": "\"& is an HTML entity but &ambassador; is not.\"",
+        "explanation": null
+      },
+      {
+        "input": "text = \"and I quote: &quot;...&quot;\"",
+        "output": "\"and I quote: \\\"...\\\"\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def entityParser(self, text: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String entityParser(String text) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var entityParser = function(text) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string entityParser(string text) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Convert exactly six supported HTML entity sequences to characters while preserving every other ASCII character unchanged.",
+    "description": "Given an ASCII string of length 1 to 100,000, replace `&quot;`, `&apos;`, `&amp;`, `&gt;`, `&lt;`, and `&frasl;` with their corresponding characters (`\"`, `'`, `&`, `>`, `<`, and `/`). Leave all other text, including unrecognized entity-like sequences, unchanged."
+  },
+  "approaches": [
+    {
+      "id": "single-pass-token-matching",
+      "name": "Single-Pass Token Matching",
+      "pattern": "String scanning with fixed token lookup",
+      "summary": "Scan from left to right, replacing a recognized entity whenever one begins at the current position and otherwise copying the current character. Time: Time complexity is O(n) because each position is processed once and only six constant-length tokens are checked. Space: Space complexity is O(n) for the output buffer.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Only six complete sequences have special meanings; everything else must be preserved exactly.",
+        "At an ampersand, compare the following characters with the supported entities.",
+        "When a match is found, append its decoded character and advance past the whole entity.",
+        "Otherwise, append the current character and advance by one."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The set of recognized replacements is small and fixed.",
+          "Unknown entity-like text must remain unchanged.",
+          "The input can be large, favoring one linear scan."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Practices a related string reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/html-entity-parser/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

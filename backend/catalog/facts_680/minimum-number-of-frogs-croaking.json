@@ -1,0 +1,66 @@
+{
+  "slug": "minimum-number-of-frogs-croaking",
+  "spec": {
+    "title": "Minimum Number of Frogs Croaking",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1419,
+    "taskFacts": [
+      "The input interleaves complete sequential spellings of 'croak' from concurrent frogs. Return the minimum frogs required, or -1 if the sequence cannot be decomposed into valid complete croaks."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-number-of-frogs-croaking/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= croakOfFrogs.length <= 10^5",
+      "Every character is c, r, o, a, or k."
+    ],
+    "examples": [
+      {
+        "input": "croakOfFrogs = \"croakcroak\"",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "croakOfFrogs = \"crcoakroak\"",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "croakOfFrogs = \"croakcrook\"",
+        "output": "-1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def minNumberOfFrogs(self, croakOfFrogs: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minNumberOfFrogs(String croakOfFrogs) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var minNumberOfFrogs = function(croakOfFrogs) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minNumberOfFrogs(string croakOfFrogs) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Practices a related string reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-number-of-frogs-croaking/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. The normal description endpoint was inaccessible; the indexed official LeetCode problem page was reviewed instead."
+  }
+}

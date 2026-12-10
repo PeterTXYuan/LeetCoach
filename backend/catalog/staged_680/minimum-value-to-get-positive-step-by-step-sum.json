@@ -1,0 +1,88 @@
+{
+  "slug": "minimum-value-to-get-positive-step-by-step-sum",
+  "spec": {
+    "title": "Minimum Value to Get Positive Step by Step Sum",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1413,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-value-to-get-positive-step-by-step-sum/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 100",
+      "-100 <= nums[i] <= 100"
+    ],
+    "examples": [
+      {
+        "input": "nums = [-3,2,-3,4,2]",
+        "output": "5",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,2]",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,-2,-3]",
+        "output": "5",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def minStartValue(self, nums: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minStartValue(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var minStartValue = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minStartValue(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the smallest positive initial value that keeps every left-to-right running total at least one.",
+    "description": "Given an integer array, choose a positive starting value and add each element in order. Return the smallest starting value for which the running total never falls below one."
+  },
+  "approaches": [
+    {
+      "id": "minimum-prefix-sum",
+      "name": "Minimum Prefix Sum",
+      "pattern": "Prefix Sum",
+      "summary": "Scan the array once, track the lowest prefix sum, and choose the smallest start that raises that low point to one. Time: The time complexity is O(n) because each array element is processed once. Space: The space complexity is O(1) because only the running sum and minimum prefix sum are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Treat the sum before processing any elements as a prefix sum of zero.",
+        "Track how far below zero any prefix sum falls while scanning left to right.",
+        "Choose a starting value that makes the lowest resulting total exactly one, unless one already works."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Every intermediate running total must satisfy a lower bound.",
+          "The same starting value shifts all prefix sums equally.",
+          "Only the smallest prefix sum determines the answer."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-value-to-get-positive-step-by-step-sum/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

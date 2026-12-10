@@ -1,0 +1,66 @@
+{
+  "slug": "reformat-the-string",
+  "spec": {
+    "title": "Reformat The String",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1417,
+    "taskFacts": [
+      "Permute an alphanumeric string so letters and digits alternate. Return any valid permutation, or an empty string when impossible."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/reformat-the-string/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 500",
+      "s contains lowercase English letters and digits."
+    ],
+    "examples": [
+      {
+        "input": "s = \"a0b1c2\"",
+        "output": "\"0a1b2c\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"leetcode\"",
+        "output": "\"\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"1229857369\"",
+        "output": "\"\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def reformat(self, s: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String reformat(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var reformat = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string reformat(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Practices a related string reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/reformat-the-string/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

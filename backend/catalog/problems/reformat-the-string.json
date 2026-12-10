@@ -1,0 +1,88 @@
+{
+  "slug": "reformat-the-string",
+  "spec": {
+    "title": "Reformat The String",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1417,
+    "descriptionSourceUrl": "https://leetcode.com/problems/reformat-the-string/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 500",
+      "s contains lowercase English letters and digits."
+    ],
+    "examples": [
+      {
+        "input": "s = \"a0b1c2\"",
+        "output": "\"0a1b2c\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"leetcode\"",
+        "output": "\"\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"1229857369\"",
+        "output": "\"\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def reformat(self, s: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String reformat(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var reformat = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string reformat(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Rearrange a nonempty lowercase alphanumeric string so letters and digits alternate, returning any valid permutation or an empty string if none exists.",
+    "description": "Given a string of 1 to 500 lowercase English letters and digits, permute all of its characters so that every adjacent pair contains one letter and one digit. Return any valid permutation, or an empty string when such an arrangement is impossible."
+  },
+  "approaches": [
+    {
+      "id": "separate-and-interleave",
+      "name": "Separate and Interleave",
+      "pattern": "Categorization and Interleaving",
+      "summary": "Separate letters from digits, reject counts that differ by more than one, then alternate the two groups starting with the larger group. Time: The time complexity is O(n) because the string is scanned and rebuilt once. Space: The space complexity is O(n) because the separated groups and returned string store n characters.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Alternation requires the numbers of letters and digits to be nearly equal.",
+        "If their counts differ by more than one, the larger group cannot be separated completely.",
+        "Otherwise, begin with the larger group and repeatedly take one character from each group."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The characters naturally form two categories.",
+          "Adjacent characters must come from different categories.",
+          "Any valid ordering is accepted."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Practices a related string reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/reformat-the-string/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

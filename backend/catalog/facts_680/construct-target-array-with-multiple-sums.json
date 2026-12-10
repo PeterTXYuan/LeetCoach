@@ -1,0 +1,67 @@
+{
+  "slug": "construct-target-array-with-multiple-sums",
+  "spec": {
+    "title": "Construct Target Array With Multiple Sums",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1354,
+    "taskFacts": [
+      "Begin with n ones. An operation replaces one element by the current total sum. Determine whether repeated operations can produce target."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/construct-target-array-with-multiple-sums/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == target.length",
+      "1 <= n <= 5 * 10^4",
+      "1 <= target[i] <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "target = [9,3,5]",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "target = [1,1,1,2]",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "target = [8,5]",
+        "output": "true",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def isPossible(self, target: List[int]) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean isPossible(int[] target) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var isPossible = function(target) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool isPossible(vector<int>& target) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "top-k-frequent-elements",
+        "title": "Top K Frequent Elements",
+        "difficulty": "Medium",
+        "reason": "Practices a related heap reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/construct-target-array-with-multiple-sums/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

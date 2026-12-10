@@ -1,0 +1,89 @@
+{
+  "slug": "four-divisors",
+  "spec": {
+    "title": "Four Divisors",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1390,
+    "descriptionSourceUrl": "https://leetcode.com/problems/four-divisors/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 10^4",
+      "1 <= nums[i] <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "nums = [21,4,7]",
+        "output": "32",
+        "explanation": null
+      },
+      {
+        "input": "nums = [21,21]",
+        "output": "64",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,2,3,4,5]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def sumFourDivisors(self, nums: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int sumFourDivisors(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var sumFourDivisors = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int sumFourDivisors(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Sum all positive divisors of each array value that has exactly four positive divisors.",
+    "description": "Process every value in `nums` independently. If a value has exactly four positive divisors, add all four divisors to the answer; otherwise, add nothing. Repeated values are processed each time they occur."
+  },
+  "approaches": [
+    {
+      "id": "divisor-pair-enumeration",
+      "name": "Divisor Pair Enumeration",
+      "pattern": "Bounded factor enumeration",
+      "summary": "For each value, examine possible divisors up to its square root, count both members of every divisor pair, and add the divisor sum only when the final count is exactly four. Time: The time complexity is O(n√M), where n is the array length and M is the largest value, because each value checks possible divisors through its square root. Space: The space complexity is O(1) because only counters and running sums are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Each array value can be evaluated independently.",
+        "Divisors occur in pairs, so checking candidates only through the square root finds every positive divisor.",
+        "A perfect-square divisor pair contributes one divisor rather than two.",
+        "Add the collected divisor sum only when the divisor count finishes at exactly four."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The result depends on both the number and sum of divisors.",
+          "Values are independent, including repeated occurrences.",
+          "Divisor pairs allow a square-root search."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/four-divisors/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "slug": "break-a-palindrome",
+  "spec": {
+    "title": "Break a Palindrome",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1328,
+    "descriptionSourceUrl": "https://leetcode.com/problems/break-a-palindrome/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= palindrome.length <= 1000",
+      "palindrome contains lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "palindrome = \"abccba\"",
+        "output": "\"aaccba\"",
+        "explanation": null
+      },
+      {
+        "input": "palindrome = \"a\"",
+        "output": "\"\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def breakPalindrome(self, palindrome: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String breakPalindrome(String palindrome) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var breakPalindrome = function(palindrome) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string breakPalindrome(string palindrome) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Change exactly one character of a palindrome to form the smallest possible non-palindrome.",
+    "description": "Given a palindromic string of 1 to 1000 lowercase English letters, replace exactly one character with another lowercase English letter so the result is not a palindrome and is lexicographically smallest; return an empty string if this is impossible."
+  },
+  "approaches": [
+    {
+      "id": "greedy-first-half",
+      "name": "Greedy First-Half Replacement",
+      "pattern": "Greedy",
+      "summary": "Change the earliest non-'a' character in the first half to 'a'; if none exists, change the final character to 'b', unless the string has length one. Time: The time complexity is O(n) because at most half of the string is scanned and the result is constructed. Space: The space complexity is O(n) for the mutable character copy used to build the result.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A one-character string cannot become a non-palindrome after one replacement.",
+        "Changing an earlier position to a smaller character gives a lexicographically smaller result than changing a later position.",
+        "Only the first half needs consideration because changing its earliest non-'a' character breaks the mirrored equality.",
+        "If the first half is entirely 'a', increasing the last character to 'b' is the smallest remaining valid change."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The input already has mirrored characters.",
+          "The objective asks for the lexicographically smallest valid result.",
+          "Exactly one character must be replaced."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "jump-game",
+        "title": "Jump Game",
+        "difficulty": "Medium",
+        "reason": "Practices a related greedy reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/break-a-palindrome/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

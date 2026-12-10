@@ -1,0 +1,87 @@
+{
+  "slug": "closest-divisors",
+  "spec": {
+    "title": "Closest Divisors",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1362,
+    "descriptionSourceUrl": "https://leetcode.com/problems/closest-divisors/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= num <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "num = 8",
+        "output": "[3,3]",
+        "explanation": null
+      },
+      {
+        "input": "num = 123",
+        "output": "[5,25]",
+        "explanation": null
+      },
+      {
+        "input": "num = 999",
+        "output": "[40,25]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def closestDivisors(self, num: int) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] closestDivisors(int num) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var closestDivisors = function(num) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> closestDivisors(int num) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the closest factor pair belonging to either num + 1 or num + 2.",
+    "description": "Consider every integer factor pair whose product is num + 1 or num + 2, and return a pair with the minimum absolute difference; the two values may be returned in either order."
+  },
+  "approaches": [
+    {
+      "id": "descending-square-root-search",
+      "name": "Descending Square-Root Search",
+      "pattern": "Math",
+      "summary": "For each candidate product, search downward from its square root until finding a divisor, form the corresponding factor pair, and return the pair with the smaller difference. Time: The time complexity is O(sqrt(num)) because each of the two candidate products may require scanning up to its square root. Space: The space complexity is O(1) because only a fixed number of values and factor pairs are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A product's closest factors lie around its square root.",
+        "For each of num + 1 and num + 2, find the divisor nearest to but not exceeding that square root.",
+        "Pair each divisor with its quotient, then compare the two absolute differences."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Only two neighboring products are eligible.",
+          "The objective compares the gap within a factor pair.",
+          "The constraint permits square-root-scale work."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/closest-divisors/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "slug": "design-a-stack-with-increment-operation",
+  "spec": {
+    "title": "Design a Stack With Increment Operation",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1381,
+    "descriptionSourceUrl": "https://leetcode.com/problems/design-a-stack-with-increment-operation/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= maxSize, x, k <= 1000",
+      "0 <= val <= 100",
+      "At most 1000 calls are made to each operation."
+    ],
+    "examples": [
+      {
+        "input": "[\"CustomStack\",\"push\",\"push\",\"pop\",\"push\",\"push\",\"push\",\"increment\",\"increment\",\"pop\",\"pop\",\"pop\",\"pop\"], [[3],[1],[2],[],[2],[3],[4],[5,100],[2,100],[],[],[],[]]",
+        "output": "[null,null,null,2,null,null,null,null,null,103,202,201,-1]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "class CustomStack:\n    def __init__(self, maxSize: int):\n        pass\n\n    def push(self, x: int) -> None:\n        pass\n\n    def pop(self) -> int:\n        pass\n\n    def increment(self, k: int, val: int) -> None:\n        pass",
+      "java": "class CustomStack {\n    public CustomStack(int maxSize) {\n    }\n\n    public void push(int x) {\n    }\n\n    public int pop() {\n        throw new UnsupportedOperationException();\n    }\n\n    public void increment(int k, int val) {\n    }\n}",
+      "javascript": "var CustomStack = function(maxSize) {\n};\n\nCustomStack.prototype.push = function(x) {\n};\n\nCustomStack.prototype.pop = function() {\n};\n\nCustomStack.prototype.increment = function(k, val) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass CustomStack {\npublic:\n    CustomStack(int maxSize) {\n    }\n\n    void push(int x) {\n    }\n\n    int pop() {\n        throw runtime_error(\"not implemented\");\n    }\n\n    void increment(int k, int val) {\n    }\n};"
+    },
+    "summary": "Build a fixed-capacity stack that supports pushing, popping, and incrementing a bottom prefix.",
+    "description": "Implement `CustomStack(maxSize)` with three operations: `push(x)` adds `x` only when the stack contains fewer than `maxSize` elements; `pop()` removes and returns the top element, or returns `-1` when the stack is empty; and `increment(k, val)` adds `val` to the bottom `min(k, size)` elements. The limits are `1 <= maxSize, x, k <= 1000`, `0 <= val <= 100`, and at most 1000 calls to each operation."
+  },
+  "approaches": [
+    {
+      "id": "lazy-prefix-increments",
+      "name": "Lazy Prefix Increments",
+      "pattern": "Lazy propagation",
+      "summary": "Store a pending increment at the highest affected position, then transfer it downward when that position is popped. Time: Each push, pop, and increment takes O(1) time because every operation touches only a constant number of entries. Space: The stack and pending-increment array use O(maxSize) space.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Updating every affected element immediately may repeat the same work across many increment calls.",
+        "A bottom prefix can be represented by recording its increment at the prefix's top boundary.",
+        "When popping that boundary, apply its pending value and pass the same value to the next element below."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Updates always affect a prefix from the bottom.",
+          "Only the top element is removed or returned.",
+          "Repeated range updates suggest delaying their effects."
+        ]
+      }
+    },
+    {
+      "id": "direct-prefix-update",
+      "name": "Direct Prefix Update",
+      "pattern": "Array-backed stack",
+      "summary": "Store the stack in an array and immediately add `val` to each element in the affected bottom prefix. Time: Push and pop take O(1) time, while increment takes O(min(k, size)) time because it visits every affected element. Space: The stored stack uses O(maxSize) space because its capacity is bounded.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "An array naturally stores stack elements from bottom to top.",
+        "The current length determines whether pushing is allowed and whether popping returns `-1`.",
+        "An increment operation can visit exactly the first `min(k, size)` entries."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The capacity and operation counts are small.",
+          "The updated elements form a contiguous bottom prefix.",
+          "A straightforward simulation fits the stated limits."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "lru-cache",
+        "title": "LRU Cache",
+        "difficulty": "Medium",
+        "reason": "Practices a related design reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/design-a-stack-with-increment-operation/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

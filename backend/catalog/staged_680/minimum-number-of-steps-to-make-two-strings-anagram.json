@@ -1,0 +1,90 @@
+{
+  "slug": "minimum-number-of-steps-to-make-two-strings-anagram",
+  "spec": {
+    "title": "Minimum Number of Steps to Make Two Strings Anagram",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1347,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-number-of-steps-to-make-two-strings-anagram/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 5 * 10^4",
+      "s.length == t.length",
+      "s and t contain lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "s = \"bab\", t = \"aba\"",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "s = \"leetcode\", t = \"practice\"",
+        "output": "5",
+        "explanation": null
+      },
+      {
+        "input": "s = \"anagram\", t = \"mangaar\"",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def minSteps(self, s: str, t: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minSteps(String s, String t) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var minSteps = function(s, t) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minSteps(string s, string t) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the fewest character replacements in t needed to match the character frequencies of s.",
+    "description": "Given equal-length lowercase English strings s and t, one step may replace any single character in t. Return the minimum number of steps required to make s and t anagrams. The input satisfies 1 <= s.length <= 5 * 10^4, s.length == t.length, and both strings contain only lowercase English letters."
+  },
+  "approaches": [
+    {
+      "id": "frequency-deficit-count",
+      "name": "Frequency Deficit Count",
+      "pattern": "Frequency Counting",
+      "summary": "Count each letter in s, cancel those counts with letters from t, and sum the remaining deficits that must be supplied through replacements. Time: Time complexity is O(n) because both strings are scanned once and the fixed alphabet is processed in constant time. Space: Space complexity is O(1) because the frequency array has exactly 26 entries.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Anagrams must contain the same number of each letter.",
+        "Record how many copies of every letter s requires.",
+        "Use the letters already present in t to satisfy those requirements.",
+        "Each still-missing copy requires one replacement in t."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Only character frequencies matter for anagrams.",
+          "Each operation changes one character in t.",
+          "The alphabet has a fixed size of 26."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Practices a related string reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-number-of-steps-to-make-two-strings-anagram/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

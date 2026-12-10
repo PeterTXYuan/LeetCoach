@@ -1,0 +1,61 @@
+{
+  "slug": "longest-happy-prefix",
+  "spec": {
+    "title": "Longest Happy Prefix",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1392,
+    "taskFacts": [
+      "Return the longest nonempty proper prefix that is also a suffix; the two occurrences may overlap. Return empty if none exists."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/longest-happy-prefix/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 10^5",
+      "s contains lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "s = \"level\"",
+        "output": "\"l\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"ababab\"",
+        "output": "\"abab\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def longestPrefix(self, s: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String longestPrefix(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var longestPrefix = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string longestPrefix(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Practices a related string reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/longest-happy-prefix/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

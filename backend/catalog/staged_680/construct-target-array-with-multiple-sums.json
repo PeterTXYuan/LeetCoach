@@ -1,0 +1,90 @@
+{
+  "slug": "construct-target-array-with-multiple-sums",
+  "spec": {
+    "title": "Construct Target Array With Multiple Sums",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1354,
+    "descriptionSourceUrl": "https://leetcode.com/problems/construct-target-array-with-multiple-sums/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == target.length",
+      "1 <= n <= 5 * 10^4",
+      "1 <= target[i] <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "target = [9,3,5]",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "target = [1,1,1,2]",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "target = [8,5]",
+        "output": "true",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def isPossible(self, target: List[int]) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean isPossible(int[] target) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var isPossible = function(target) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool isPossible(vector<int>& target) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Decide whether an array of ones can be transformed into the target by repeatedly replacing one element with the array’s current sum.",
+    "description": "Given an integer array target of length n, start with an array of n ones. In one operation, choose one element and replace it with the sum of all current elements. Return whether any sequence of operations can produce target. Constraints: n equals target.length, 1 <= n <= 5 * 10^4, and 1 <= target[i] <= 10^9."
+  },
+  "approaches": [
+    {
+      "id": "reverse-max-heap",
+      "name": "Reverse Process with a Max-Heap",
+      "pattern": "Greedy / Heap",
+      "summary": "Work backward by repeatedly removing the largest value and recovering its previous positive value using the sum of the remaining elements and modulo reduction. Time: The time complexity is O(n log n log M), where M is the largest target value, because heap operations cost O(log n) and modulo reductions rapidly decrease large values. Space: The space complexity is O(n) for the max-heap.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "In a forward operation, the newly replaced element becomes the current largest value, so reverse the process from the target.",
+        "Keep the current largest element in a max-heap and let the sum of all other elements be rest.",
+        "The largest element previously had a positive value congruent to largest modulo rest; reject states where no positive predecessor exists.",
+        "Succeed when every remaining value can be reduced to one, with single-element and rest-equals-one cases handled directly."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each operation makes one element depend on the entire array sum.",
+          "The most recently changed element must be a current maximum.",
+          "Large values suggest reversing many repeated additions with modulo."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "top-k-frequent-elements",
+        "title": "Top K Frequent Elements",
+        "difficulty": "Medium",
+        "reason": "Practices a related heap reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/construct-target-array-with-multiple-sums/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

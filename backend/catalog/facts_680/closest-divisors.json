@@ -1,0 +1,65 @@
+{
+  "slug": "closest-divisors",
+  "spec": {
+    "title": "Closest Divisors",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1362,
+    "taskFacts": [
+      "Among factor pairs of num + 1 and num + 2, return a pair with the smallest absolute difference, in either order."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/closest-divisors/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= num <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "num = 8",
+        "output": "[3,3]",
+        "explanation": null
+      },
+      {
+        "input": "num = 123",
+        "output": "[5,25]",
+        "explanation": null
+      },
+      {
+        "input": "num = 999",
+        "output": "[40,25]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def closestDivisors(self, num: int) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] closestDivisors(int num) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var closestDivisors = function(num) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> closestDivisors(int num) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/closest-divisors/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

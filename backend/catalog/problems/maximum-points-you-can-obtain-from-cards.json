@@ -1,0 +1,112 @@
+{
+  "slug": "maximum-points-you-can-obtain-from-cards",
+  "spec": {
+    "title": "Maximum Points You Can Obtain from Cards",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1423,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-points-you-can-obtain-from-cards/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= cardPoints.length <= 10^5",
+      "1 <= cardPoints[i] <= 10^4",
+      "1 <= k <= cardPoints.length"
+    ],
+    "examples": [
+      {
+        "input": "cardPoints = [1,2,3,4,5,6,1], k = 3",
+        "output": "12",
+        "explanation": null
+      },
+      {
+        "input": "cardPoints = [2,2,2], k = 2",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "cardPoints = [9,7,7,9,7,7,9], k = 7",
+        "output": "55",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxScore(self, cardPoints: List[int], k: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxScore(int[] cardPoints, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maxScore = function(cardPoints, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxScore(vector<int>& cardPoints, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Choose exactly k cards from the two ends of a row to obtain the maximum possible point total.",
+    "description": "You are given a row of positive card point values. Perform exactly k moves, taking one remaining card from either the left or right end on each move, and return the largest total points achievable."
+  },
+  "approaches": [
+    {
+      "id": "sliding-end-split",
+      "name": "Slide the Left-Right Split",
+      "pattern": "Sliding Window",
+      "summary": "Start with all k chosen cards from one end, then shift the split one card at a time toward the other end while tracking the largest sum. Time: The time complexity is O(k) because all k + 1 possible splits between left-end and right-end picks are examined once. Space: The space complexity is O(1) because only the running sum and best total are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Any valid result consists of a prefix and a suffix whose lengths add up to k.",
+        "Begin with the sum of the first k cards.",
+        "For each shift, remove one selected card from the left side and add one card from the right side.",
+        "Keep the greatest sum seen across every split."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Cards may be selected only from the two ends.",
+          "The exact number of selections is fixed.",
+          "Only k + 1 prefix-suffix combinations are possible."
+        ]
+      }
+    },
+    {
+      "id": "exclude-minimum-middle-window",
+      "name": "Exclude the Minimum Middle Window",
+      "pattern": "Sliding Window",
+      "summary": "Treat the unchosen cards as one contiguous middle window and subtract the minimum such window sum from the total points. Time: The time complexity is O(n) because the total and every window of length n - k are processed with linear scans. Space: The space complexity is O(1) because the window sum and minimum are maintained with a constant number of variables.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Taking cards only from the ends leaves a contiguous block in the middle.",
+        "Exactly n - k cards must remain unchosen.",
+        "Maximizing selected points is equivalent to minimizing the sum of that remaining block.",
+        "Find the minimum fixed-length window and subtract it from the total sum."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "End-only choices leave the untouched cards contiguous.",
+          "The chosen count determines a fixed remaining length.",
+          "A maximum selected sum can be reframed as a minimum excluded sum."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-points-you-can-obtain-from-cards/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

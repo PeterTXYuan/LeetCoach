@@ -1,0 +1,111 @@
+{
+  "slug": "longest-zigzag-path-in-a-binary-tree",
+  "spec": {
+    "title": "Longest ZigZag Path in a Binary Tree",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1372,
+    "descriptionSourceUrl": "https://leetcode.com/problems/longest-zigzag-path-in-a-binary-tree/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "The tree has 1 to 5 * 10^4 nodes.",
+      "1 <= Node.val <= 100"
+    ],
+    "examples": [
+      {
+        "input": "root = [1,null,1,1,1,null,null,1,1,null,1,null,null,null,1]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "root = [1,1,1,null,1,null,null,1,1,null,1]",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "root = [1]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def longestZigZag(self, root: Optional[TreeNode]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int longestZigZag(TreeNode root) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var longestZigZag = function(root) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int longestZigZag(TreeNode* root) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the greatest number of edges in any binary-tree path whose moves alternate between left and right.",
+    "description": "A ZigZag path may begin at any node and must alternate between moving to a left child and moving to a right child. Return the maximum path length measured in edges. The tree contains 1 to 5 * 10^4 nodes, and each node value is between 1 and 100."
+  },
+  "approaches": [
+    {
+      "id": "iterative-directional-dfs",
+      "name": "Iterative Directional DFS",
+      "pattern": "Tree traversal with state",
+      "summary": "Traverse the tree with an explicit stack, storing for each state the node, the direction of the previous move, and the current alternating path length; extend the length on the opposite move and restart it at one on the same-direction move. Time: Time is O(n) because each node and its outgoing child moves are processed a constant number of times. Space: Space is O(n) in the worst case because the explicit traversal stack can hold a linear number of states.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A path can start anywhere, so every node must be considered as a possible new starting point.",
+        "The useful state at a node is the direction of the previous edge and the current alternating length.",
+        "Moving in the opposite direction extends the path, while repeating a direction starts a new one-edge path.",
+        "Track the largest length seen during the traversal."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The answer is a path length measured in edges.",
+          "Valid moves alternate between two directions.",
+          "A path may begin at any tree node."
+        ]
+      }
+    },
+    {
+      "id": "recursive-two-direction-dp",
+      "name": "Recursive Two-Direction DP",
+      "pattern": "Postorder tree dynamic programming",
+      "summary": "For each node, compute the longest ZigZag starting there with a left move and with a right move, using the child's opposite-direction result, and take the maximum over all nodes. Time: Time is O(n) because the two directional values are computed once for each node. Space: Space is O(h) for the recursion stack, which is O(n) for a completely skewed tree.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "At each node, distinguish paths by whether their first move goes left or right.",
+        "After a left move, the remaining path must begin with a right move from the left child, and vice versa.",
+        "A missing child contributes no edge, while an existing child adds one edge to its compatible result.",
+        "Compare both directional lengths at every node to obtain the global maximum."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Alternation makes the next valid direction depend on the previous one.",
+          "Each node has two natural directional states.",
+          "Child results can be combined into a parent result."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "maximum-depth-of-binary-tree",
+        "title": "Maximum Depth of Binary Tree",
+        "difficulty": "Easy",
+        "reason": "Practices a related tree reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/longest-zigzag-path-in-a-binary-tree/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

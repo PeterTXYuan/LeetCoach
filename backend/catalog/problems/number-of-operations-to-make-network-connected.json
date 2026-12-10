@@ -1,0 +1,115 @@
+{
+  "slug": "number-of-operations-to-make-network-connected",
+  "spec": {
+    "title": "Number of Operations to Make Network Connected",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1319,
+    "descriptionSourceUrl": "https://leetcode.com/problems/number-of-operations-to-make-network-connected/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 10^5",
+      "1 <= connections.length <= min(n * (n - 1) / 2, 10^5)",
+      "connections[i].length == 2",
+      "0 <= a_i, b_i < n",
+      "a_i != b_i",
+      "Connections are unique."
+    ],
+    "examples": [
+      {
+        "input": "n = 4, connections = [[0,1],[0,2],[1,2]]",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "n = 6, connections = [[0,1],[0,2],[0,3],[1,2],[1,3]]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "n = 6, connections = [[0,1],[0,2],[0,3],[1,2]]",
+        "output": "-1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def makeConnected(self, n: int, connections: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int makeConnected(int n, int[][] connections) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var makeConnected = function(n, connections) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int makeConnected(int n, vector<vector<int>>& connections) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the fewest cable relocations needed to connect every computer, or report that the available cables are insufficient.",
+    "description": "There are n computers labeled from 0 to n - 1 and a list of unique connections, where each connection contains two distinct valid computer labels and represents one cable. A cable may be removed and reconnected between two computers that are currently disconnected. Return the minimum number of cable moves required to connect all computers, or -1 if there are fewer than n - 1 cables. The limits are 1 <= n <= 10^5 and 1 <= connections.length <= min(n * (n - 1) / 2, 10^5)."
+  },
+  "approaches": [
+    {
+      "id": "disjoint-set-union",
+      "name": "Disjoint Set Union",
+      "pattern": "Union-Find / Connected Components",
+      "summary": "First reject networks with fewer than n - 1 cables, then union every connected pair and return one less than the number of remaining components. Time: The time complexity is O(n + m α(n)) for initialization and m union operations, where m is the number of connections. Space: The space complexity is O(n) for the parent, rank, or size arrays.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A connected network of n computers requires at least n - 1 cables.",
+        "When enough cables exist, any redundant cable can be moved to join two separate components.",
+        "Use disjoint set union to merge computers connected by each cable.",
+        "If k components remain, exactly k - 1 moves are necessary."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks whether an undirected network can become connected.",
+          "Only the number of connected components matters.",
+          "Edges repeatedly merge groups of computers."
+        ]
+      }
+    },
+    {
+      "id": "graph-component-traversal",
+      "name": "Graph Component Traversal",
+      "pattern": "Graph Traversal / Connected Components",
+      "summary": "Build an undirected adjacency list, count its connected components with DFS or BFS, and return the component count minus one after verifying that enough cables exist. Time: The time complexity is O(n + m) because every computer and connection is processed a constant number of times. Space: The space complexity is O(n + m) for the adjacency list, visited array, and traversal stack or queue, including an O(n) recursion stack if recursive DFS is used.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Check whether the total number of cables can support any connected network.",
+        "Treat computers as vertices and cables as undirected edges.",
+        "Traverse from each unvisited computer to count connected components.",
+        "Connecting k components requires k - 1 cable moves."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The input directly describes an undirected graph.",
+          "The answer depends on counting disconnected groups.",
+          "DFS or BFS naturally discovers each connected component."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "number-of-islands",
+        "title": "Number of Islands",
+        "difficulty": "Medium",
+        "reason": "Practices a related graph reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/number-of-operations-to-make-network-connected/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

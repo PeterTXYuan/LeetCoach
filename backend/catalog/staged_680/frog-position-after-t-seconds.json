@@ -1,0 +1,110 @@
+{
+  "slug": "frog-position-after-t-seconds",
+  "spec": {
+    "title": "Frog Position After T Seconds",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1377,
+    "descriptionSourceUrl": "https://leetcode.com/problems/frog-position-after-t-seconds/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 100",
+      "edges.length == n - 1",
+      "edges[i].length == 2",
+      "1 <= a_i, b_i <= n",
+      "1 <= t <= 50",
+      "1 <= target <= n"
+    ],
+    "examples": [
+      {
+        "input": "n = 7, edges = [[1,2],[1,3],[1,7],[2,4],[2,6],[3,5]], t = 2, target = 4",
+        "output": "0.16666666666666666",
+        "explanation": null
+      },
+      {
+        "input": "n = 7, edges = [[1,2],[1,3],[1,7],[2,4],[2,6],[3,5]], t = 1, target = 7",
+        "output": "0.3333333333333333",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def frogPosition(self, n: int, edges: List[List[int]], t: int, target: int) -> float:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public double frogPosition(int n, int[][] edges, int t, int target) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var frogPosition = function(n, edges, t, target) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    double frogPosition(int n, vector<vector<int>>& edges, int t, int target) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Compute the probability that a frog following uniformly random, non-revisiting moves on a tree occupies the target after exactly t seconds.",
+    "description": "A frog begins at vertex 1 of a tree with n vertices and n - 1 edges. Every second, it chooses uniformly among its neighboring vertices that it has not visited and jumps to the chosen vertex. If no unvisited neighbor exists, it remains at its current vertex forever. Return the probability that the frog is at target after exactly t seconds. The inputs satisfy 1 <= n <= 100, edges.length == n - 1, each edge has two endpoints between 1 and n, 1 <= t <= 50, and 1 <= target <= n."
+  },
+  "approaches": [
+    {
+      "id": "dfs-probability-propagation",
+      "name": "DFS Probability Propagation",
+      "pattern": "Tree DFS",
+      "summary": "Traverse outward from vertex 1 while carrying the elapsed time and path probability, dividing that probability equally among each vertex's unvisited children; count the target only at time t or when it has no available move and would stay there. Time: The time complexity is O(n) because each tree vertex and edge is processed at most once. Space: The space complexity is O(n) for the adjacency list, visited state, and recursion stack in the worst case.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Because the graph is a tree and visited vertices cannot be revisited, every move proceeds away from the parent.",
+        "At a vertex with k available neighbors, each outgoing choice receives one kth of the current probability.",
+        "Reaching the target early is sufficient only when the frog has no unvisited neighbor and therefore remains there.",
+        "Stop exploring after t moves because later positions cannot affect the requested probability."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The input graph is a tree, so each vertex has a unique route from vertex 1.",
+          "Uniform choices make path probabilities a product of branching fractions.",
+          "The permanent-stay rule makes leaves different from other vertices reached before t."
+        ]
+      }
+    },
+    {
+      "id": "bfs-time-layer-simulation",
+      "name": "BFS Time-Layer Simulation",
+      "pattern": "Breadth-First Search",
+      "summary": "Process reachable states one second at a time, distributing each state's probability across unvisited neighbors and retaining it at the same vertex whenever no such neighbor exists. Time: The time complexity is O(n) because the tree's outward states are discovered once, while stationary leaf states require at most O(t) additional processing. Space: The space complexity is O(n) for the adjacency list, visited state, probabilities, and BFS queue.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Treat the current probability at each vertex as mass that must be distributed during the next second.",
+        "A non-leaf state splits its mass evenly across all neighbors not visited on its route.",
+        "A state with no available neighbor keeps all its mass at the same vertex in later layers.",
+        "After processing t layers, read the probability stored at target."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The process changes in discrete one-second rounds.",
+          "Only the probability distribution at the requested time matters.",
+          "Tree structure prevents different outward paths from merging at a vertex."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "maximum-depth-of-binary-tree",
+        "title": "Maximum Depth of Binary Tree",
+        "difficulty": "Easy",
+        "reason": "Practices a related tree reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/frog-position-after-t-seconds/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

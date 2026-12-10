@@ -1,0 +1,65 @@
+{
+  "slug": "frog-position-after-t-seconds",
+  "spec": {
+    "title": "Frog Position After T Seconds",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1377,
+    "taskFacts": [
+      "A frog starts at vertex 1 of a tree. Each second it chooses uniformly among unvisited neighbors; if none remain it stays forever. Return its probability of being at target after t seconds."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/frog-position-after-t-seconds/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 100",
+      "edges.length == n - 1",
+      "edges[i].length == 2",
+      "1 <= a_i, b_i <= n",
+      "1 <= t <= 50",
+      "1 <= target <= n"
+    ],
+    "examples": [
+      {
+        "input": "n = 7, edges = [[1,2],[1,3],[1,7],[2,4],[2,6],[3,5]], t = 2, target = 4",
+        "output": "0.16666666666666666",
+        "explanation": null
+      },
+      {
+        "input": "n = 7, edges = [[1,2],[1,3],[1,7],[2,4],[2,6],[3,5]], t = 1, target = 7",
+        "output": "0.3333333333333333",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def frogPosition(self, n: int, edges: List[List[int]], t: int, target: int) -> float:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public double frogPosition(int n, int[][] edges, int t, int target) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var frogPosition = function(n, edges, t, target) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    double frogPosition(int n, vector<vector<int>>& edges, int t, int target) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "maximum-depth-of-binary-tree",
+        "title": "Maximum Depth of Binary Tree",
+        "difficulty": "Easy",
+        "reason": "Practices a related tree reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/frog-position-after-t-seconds/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

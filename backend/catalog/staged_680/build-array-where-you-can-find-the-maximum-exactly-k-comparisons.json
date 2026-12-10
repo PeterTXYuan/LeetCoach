@@ -1,0 +1,112 @@
+{
+  "slug": "build-array-where-you-can-find-the-maximum-exactly-k-comparisons",
+  "spec": {
+    "title": "Build Array Where You Can Find The Maximum Exactly K Comparisons",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1420,
+    "descriptionSourceUrl": "https://leetcode.com/problems/build-array-where-you-can-find-the-maximum-exactly-k-comparisons/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 50",
+      "1 <= m <= 100",
+      "0 <= k <= n"
+    ],
+    "examples": [
+      {
+        "input": "n = 2, m = 3, k = 1",
+        "output": "6",
+        "explanation": null
+      },
+      {
+        "input": "n = 5, m = 2, k = 3",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "n = 9, m = 1, k = 1",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def numOfArrays(self, n: int, m: int, k: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int numOfArrays(int n, int m, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var numOfArrays = function(n, m, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int numOfArrays(int n, int m, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count bounded arrays whose running maximum changes exactly k times.",
+    "description": "Given integers n, m, and k, count the arrays of length n whose values are between 1 and m inclusive and whose left-to-right running maximum increases exactly k times, counting the first element as the first increase. Return the result modulo 10^9 + 7. The constraints are 1 <= n <= 50, 1 <= m <= 100, and 0 <= k <= n."
+  },
+  "approaches": [
+    {
+      "id": "prefix-sum-dynamic-programming",
+      "name": "Prefix-Sum Dynamic Programming",
+      "pattern": "Dynamic programming with prefix sums",
+      "summary": "Track counts by length, number of maximum increases, and current maximum, using prefix sums to combine all smaller previous maxima efficiently. Time: The time complexity is O(nkm) because each state is updated in constant time after maintaining prefix sums over maximum values. Space: The space complexity is O(km) because only the previous and current array lengths must be stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The future depends on both the current maximum and how many times that maximum has increased.",
+        "If the next value does not exceed the current maximum, there are current-maximum choices that preserve the increase count.",
+        "If the next value becomes a new maximum, all states with a smaller previous maximum contribute.",
+        "Prefix sums collect those smaller-maximum contributions without scanning them for every state."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The count depends on a left-to-right statistic.",
+          "The current maximum summarizes the relevant prefix history.",
+          "Transitions require sums over all smaller maximum values."
+        ]
+      }
+    },
+    {
+      "id": "direct-dynamic-programming",
+      "name": "Direct Dynamic Programming",
+      "pattern": "Multidimensional dynamic programming",
+      "summary": "Track the same length, increase-count, and current-maximum states, explicitly summing over every smaller previous maximum when a new maximum appears. Time: The time complexity is O(nkm^2) because each new-maximum transition may inspect every smaller previous maximum. Space: The space complexity is O(km) because rolling arrays retain only two consecutive lengths.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Represent each prefix by its current maximum and number of maximum increases.",
+        "Appending a value at most equal to the maximum leaves both state attributes unchanged.",
+        "Appending a larger value increases the count and replaces the maximum.",
+        "Enumerate all compatible previous maxima to compute each state directly."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The array is built one position at a time.",
+          "Only the running maximum and its increase count affect later choices.",
+          "The small bounds permit a direct state-transition baseline."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "coin-change",
+        "title": "Coin Change",
+        "difficulty": "Medium",
+        "reason": "Practices a related dp reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/build-array-where-you-can-find-the-maximum-exactly-k-comparisons/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

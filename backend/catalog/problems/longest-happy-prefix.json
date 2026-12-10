@@ -1,0 +1,106 @@
+{
+  "slug": "longest-happy-prefix",
+  "spec": {
+    "title": "Longest Happy Prefix",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1392,
+    "descriptionSourceUrl": "https://leetcode.com/problems/longest-happy-prefix/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 10^5",
+      "s contains lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "s = \"level\"",
+        "output": "\"l\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"ababab\"",
+        "output": "\"abab\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def longestPrefix(self, s: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String longestPrefix(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var longestPrefix = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string longestPrefix(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the longest proper prefix of the string that also appears as its suffix.",
+    "description": "Given a lowercase English string s with 1 <= s.length <= 10^5, return its longest nonempty proper prefix that is also a suffix. The prefix and suffix occurrences may overlap. Return an empty string when no such prefix exists."
+  },
+  "approaches": [
+    {
+      "id": "prefix-function",
+      "name": "Prefix Function",
+      "pattern": "KMP",
+      "summary": "Build the prefix-function array, whose final value directly gives the length of the longest proper prefix matching a suffix, then return that prefix. Time: The time complexity is O(n) because the prefix function processes the string with bounded fallback steps. Space: The space complexity is O(n) for the prefix-function array.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A valid answer must match characters at both ends of the string.",
+        "For every position, track the longest prefix matching a suffix ending there.",
+        "The value computed for the final position represents the whole string's longest prefix-suffix match.",
+        "Use that match length to take the answer from the start of the string."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for a prefix that is also a suffix.",
+          "Overlapping occurrences are explicitly allowed.",
+          "The large input size suggests linear-time string matching."
+        ]
+      }
+    },
+    {
+      "id": "z-function",
+      "name": "Z-Function",
+      "pattern": "Z Algorithm",
+      "summary": "Compute Z-values and choose the largest position whose match reaches the end of the string, making that matched prefix a suffix as well. Time: The time complexity is O(n) because the Z-function computes all prefix-match lengths in one linear scan. Space: The space complexity is O(n) for the Z-value array.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "A suffix beginning at position i is valid when it matches the string's prefix.",
+        "The Z-value at i measures how many prefix characters match from that position.",
+        "If i plus its Z-value reaches the string's end, that match is also a suffix.",
+        "Select the longest qualifying match while excluding the whole string."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The desired substring must begin at index zero.",
+          "A matching occurrence must extend exactly to the string's end.",
+          "All candidate suffixes must be checked efficiently."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Practices a related string reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/longest-happy-prefix/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

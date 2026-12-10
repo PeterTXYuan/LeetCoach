@@ -1,0 +1,90 @@
+{
+  "slug": "rank-teams-by-votes",
+  "spec": {
+    "title": "Rank Teams by Votes",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1366,
+    "descriptionSourceUrl": "https://leetcode.com/problems/rank-teams-by-votes/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= votes.length <= 1000",
+      "1 <= votes[i].length <= 26",
+      "All votes contain the same unique uppercase team letters exactly once."
+    ],
+    "examples": [
+      {
+        "input": "votes = [\"ABC\",\"ACB\",\"ABC\",\"ACB\",\"ACB\"]",
+        "output": "\"ACB\"",
+        "explanation": null
+      },
+      {
+        "input": "votes = [\"WXYZ\",\"XYZW\"]",
+        "output": "\"XWYZ\"",
+        "explanation": null
+      },
+      {
+        "input": "votes = [\"ZMNAGUEDSJYLBOPHRQICWFXTVK\"]",
+        "output": "\"ZMNAGUEDSJYLBOPHRQICWFXTVK\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def rankTeams(self, votes: List[str]) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String rankTeams(String[] votes) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var rankTeams = function(votes) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string rankTeams(vector<string>& votes) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Rank every team by its vote totals at successive positions, using alphabetical order only when all totals tie.",
+    "description": "Each vote ranks the same set of distinct uppercase teams exactly once. Order the teams by comparing how many votes place them first, then second, and continuing through every position; if two teams have identical counts at all positions, place the alphabetically earlier team first."
+  },
+  "approaches": [
+    {
+      "id": "position-count-vectors",
+      "name": "Position Count Vectors",
+      "pattern": "Counting + Custom Sorting",
+      "summary": "Build a vector for each team containing its count at every rank, then sort teams by those vectors in descending lexicographic order with the team letter as the final ascending tie-breaker. Time: O(VT + T² log T) time counts all V votes of length T and sorts T teams while comparing up to T positions per comparison. Space: O(T²) space stores one T-length position-count vector for each of the T teams.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A team's standing depends on more than its total appearances because every team appears in every vote.",
+        "Record separately how often each team receives each possible position.",
+        "Compare teams starting from the highest-priority position and stop at the first unequal count.",
+        "If every position count matches, use the required alphabetical tie-breaker."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each vote is a complete ordering of the same teams.",
+          "Earlier positions have strict priority over all later positions.",
+          "The tie-breaker is alphabetical only after every position matches."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/rank-teams-by-votes/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

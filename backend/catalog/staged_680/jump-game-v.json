@@ -1,0 +1,90 @@
+{
+  "slug": "jump-game-v",
+  "spec": {
+    "title": "Jump Game V",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1340,
+    "descriptionSourceUrl": "https://leetcode.com/problems/jump-game-v/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= arr.length <= 1000",
+      "1 <= arr[i] <= 10^5",
+      "1 <= d <= arr.length"
+    ],
+    "examples": [
+      {
+        "input": "arr = [6,4,14,6,8,13,9,7,10,6,12], d = 2",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "arr = [3,3,3,3,3], d = 3",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "arr = [7,6,5,4,3,2,1], d = 1",
+        "output": "7",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxJumps(self, arr: List[int], d: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxJumps(int[] arr, int d) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maxJumps = function(arr, d) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxJumps(vector<int>& arr, int d) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the maximum number of indices visitable through valid bounded jumps to lower values.",
+    "description": "You may start at any index. From index i, you may jump left or right by at most d positions to an index with a strictly smaller value, provided every intervening value is also smaller than arr[i]. Return the maximum number of indices that can be visited, counting the starting index."
+  },
+  "approaches": [
+    {
+      "id": "value-ordered-dynamic-programming",
+      "name": "Value-Ordered Dynamic Programming",
+      "pattern": "Bottom-Up Dynamic Programming",
+      "summary": "Process indices from smaller values to larger values so every valid destination already has a computed best path, then scan outward within distance d until a blocking value is encountered. Time: The time complexity is O(n log n + n·d) because sorting the indices costs O(n log n) and each index scans at most d positions per direction. Space: The space complexity is O(n) for the sorted indices and dynamic-programming array.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A jump always ends at a strictly smaller value, which gives a natural processing order.",
+        "Once all smaller values are processed, an index can extend their known path lengths.",
+        "Only positions before the first blocking value in each direction can be destinations.",
+        "The largest computed path length is the answer."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Transitions depend only on strictly smaller values.",
+          "The constraints allow scanning up to d neighbors for every index.",
+          "A bottom-up value order avoids recursion."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "coin-change",
+        "title": "Coin Change",
+        "difficulty": "Medium",
+        "reason": "Practices a related dp reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/jump-game-v/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

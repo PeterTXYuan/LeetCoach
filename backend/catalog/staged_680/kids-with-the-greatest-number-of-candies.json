@@ -1,0 +1,90 @@
+{
+  "slug": "kids-with-the-greatest-number-of-candies",
+  "spec": {
+    "title": "Kids With the Greatest Number of Candies",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1431,
+    "descriptionSourceUrl": "https://leetcode.com/problems/kids-with-the-greatest-number-of-candies/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == candies.length",
+      "2 <= n <= 100",
+      "1 <= candies[i] <= 100",
+      "1 <= extraCandies <= 50"
+    ],
+    "examples": [
+      {
+        "input": "candies = [2,3,5,1,3], extraCandies = 3",
+        "output": "[true,true,true,false,true]",
+        "explanation": null
+      },
+      {
+        "input": "candies = [4,2,1,1,2], extraCandies = 1",
+        "output": "[true,false,false,false,false]",
+        "explanation": null
+      },
+      {
+        "input": "candies = [12,1,12], extraCandies = 10",
+        "output": "[true,false,true]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def kidsWithCandies(self, candies: List[int], extraCandies: int) -> List[bool]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<Boolean> kidsWithCandies(int[] candies, int extraCandies) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var kidsWithCandies = function(candies, extraCandies) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<bool> kidsWithCandies(vector<int>& candies, int extraCandies) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine for every child whether all extra candies would bring them to at least the current largest amount.",
+    "description": "Given an array `candies` and an integer `extraCandies`, return a boolean for each child indicating whether giving all extra candies to that child would make their total greater than or equal to the current maximum. Ties are allowed. The input satisfies `n == candies.length`, `2 <= n <= 100`, `1 <= candies[i] <= 100`, and `1 <= extraCandies <= 50`."
+  },
+  "approaches": [
+    {
+      "id": "maximum-then-compare",
+      "name": "Maximum Then Compare",
+      "pattern": "Two Passes",
+      "summary": "Find the current maximum once, then compare each child’s possible total with that maximum. Time: The time complexity is O(n) because the array is scanned to find the maximum and again to produce the results. Space: The auxiliary space complexity is O(1), excluding the required output array, because only the maximum and temporary values are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Identify the largest number of candies currently held by any child.",
+        "For each child, add `extraCandies` to their current amount.",
+        "Mark the child as `true` when the resulting amount is at least the maximum; otherwise mark it as `false`."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Every child is compared against the same threshold.",
+          "The threshold is the current maximum value.",
+          "Equality qualifies because multiple children may tie."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/kids-with-the-greatest-number-of-candies/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

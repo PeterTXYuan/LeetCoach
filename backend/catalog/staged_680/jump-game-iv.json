@@ -1,0 +1,89 @@
+{
+  "slug": "jump-game-iv",
+  "spec": {
+    "title": "Jump Game IV",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1345,
+    "descriptionSourceUrl": "https://leetcode.com/problems/jump-game-iv/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= arr.length <= 5 * 10^4",
+      "-10^8 <= arr[i] <= 10^8"
+    ],
+    "examples": [
+      {
+        "input": "arr = [100,-23,-23,404,100,23,23,23,3,404]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "arr = [7]",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "arr = [7,6,9,6,9,6,9,7]",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def minJumps(self, arr: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minJumps(int[] arr) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var minJumps = function(arr) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minJumps(vector<int>& arr) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the minimum number of moves from index zero to the final index using adjacent jumps or jumps between equal values.",
+    "description": "Given an integer array, start at index 0. In one move, go to index i - 1 or i + 1 when that index is within the array, or to any different index whose value equals the current value. Return the fewest moves needed to reach the last index. The array length is between 1 and 5 × 10^4, and each value is between -10^8 and 10^8."
+  },
+  "approaches": [
+    {
+      "id": "breadth-first-search-by-value",
+      "name": "Breadth-First Search by Value",
+      "pattern": "Breadth-First Search",
+      "summary": "Build a map from each value to its indices, then run breadth-first search from index 0 while expanding adjacent indices and all same-value indices; remove each value group after its first expansion to avoid repeated work. Time: The time complexity is O(n) because every index and every stored same-value connection is processed at most once. Space: The space complexity is O(n) for the value map, visited states, and breadth-first search queue.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Treat every array index as a state and every allowed move as an unweighted connection.",
+        "Because each move has equal cost, breadth-first search discovers the final index in the fewest moves.",
+        "Group indices by value so all equal-value destinations can be found without scanning the entire array.",
+        "After using a value group, discard it because expanding that group again cannot reveal a new destination."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for the fewest number of equal-cost moves.",
+          "Moves define an implicit graph over array indices.",
+          "Repeated values create large groups of connected states."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "number-of-islands",
+        "title": "Number of Islands",
+        "difficulty": "Medium",
+        "reason": "Practices a related graph reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/jump-game-iv/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

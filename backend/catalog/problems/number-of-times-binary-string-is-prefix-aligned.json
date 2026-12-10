@@ -1,0 +1,85 @@
+{
+  "slug": "number-of-times-binary-string-is-prefix-aligned",
+  "spec": {
+    "title": "Number of Times Binary String Is Prefix-Aligned",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1375,
+    "descriptionSourceUrl": "https://leetcode.com/problems/number-of-times-binary-string-is-prefix-aligned/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == flips.length",
+      "1 <= n <= 5 * 10^4",
+      "flips is a permutation of 1 through n."
+    ],
+    "examples": [
+      {
+        "input": "flips = [3,2,4,1,5]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "flips = [4,1,2,3]",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def numTimesAllBlue(self, flips: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int numTimesAllBlue(int[] flips) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var numTimesAllBlue = function(flips) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int numTimesAllBlue(vector<int>& flips) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count the moments when all currently flipped bits form a complete prefix of the binary string.",
+    "description": "A binary string of length n starts with every bit set to 0. At step i, the one-indexed position flips[i] is changed to 1, and each position is flipped exactly once because flips is a permutation of 1 through n. Count the steps i when exactly positions 1 through i are on. Here, n equals flips.length, 1 <= n <= 5 * 10^4, and flips contains every integer from 1 through n exactly once."
+  },
+  "approaches": [
+    {
+      "id": "running-maximum",
+      "name": "Running Maximum",
+      "pattern": "prefix alignment",
+      "summary": "Track the largest position flipped so far; after i steps, the bits are prefix-aligned exactly when that position equals i. Time: The time complexity is O(n) because each flip is processed once. Space: The extra space complexity is O(1) because only the running maximum and answer are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "After i steps, exactly i distinct bits are on because every position appears once.",
+        "Those bits form the first i positions only if none of them lies beyond position i.",
+        "The largest flipped position captures whether any active bit lies beyond that boundary.",
+        "Count the step whenever the largest position seen so far equals the number of processed flips."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The updates arrive as a permutation, so no bit is flipped twice.",
+          "The desired state is an exact prefix whose length matches the current step.",
+          "Only the farthest activated position determines whether the prefix is complete."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/number-of-times-binary-string-is-prefix-aligned/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

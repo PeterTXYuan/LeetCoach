@@ -1,0 +1,115 @@
+{
+  "slug": "cinema-seat-allocation",
+  "spec": {
+    "title": "Cinema Seat Allocation",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1386,
+    "descriptionSourceUrl": "https://leetcode.com/problems/cinema-seat-allocation/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 10^9",
+      "1 <= reservedSeats.length <= min(10 * n, 10^4)",
+      "reservedSeats[i] == [row_i, seat_i]",
+      "1 <= row_i <= n",
+      "1 <= seat_i <= 10",
+      "Reserved seats are distinct."
+    ],
+    "examples": [
+      {
+        "input": "n = 3, reservedSeats = [[1,2],[1,3],[1,8],[2,6],[3,1],[3,10]]",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "n = 2, reservedSeats = [[2,1],[1,8],[2,6]]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "n = 4, reservedSeats = [[4,3],[1,4],[4,6],[1,7]]",
+        "output": "4",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxNumberOfFamilies(self, n: int, reservedSeats: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxNumberOfFamilies(int n, int[][] reservedSeats) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maxNumberOfFamilies = function(n, reservedSeats) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxNumberOfFamilies(int n, vector<vector<int>>& reservedSeats) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Compute the maximum number of non-overlapping four-person groups that can be seated across all rows despite reserved seats.",
+    "description": "There are n rows, each containing seats 1 through 10. In one row, a four-person group can use seats 2–5, 4–7, or 6–9 only when every seat in the chosen block is free. No seat may be assigned to more than one group. Given a list of distinct reserved seats, return the maximum total number of groups that can be seated across all rows."
+  },
+  "approaches": [
+    {
+      "id": "reserved-row-bitmask",
+      "name": "Reserved-Row Bitmask",
+      "pattern": "Bitmask",
+      "summary": "Start with two groups for every row, then encode reservations only for affected rows and determine whether each such row supports two, one, or zero non-overlapping valid blocks. Time: Time is O(r), where r is reservedSeats.length, because each reservation and each affected row is processed once. Space: Space is O(k), where k is the number of rows containing reservations, because one seat mask is stored per affected row.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A row with no reservations always fits two groups using the left and right blocks.",
+        "Because n can be very large, account for untouched rows together instead of examining every row.",
+        "For each affected row, represent which seats are reserved and test the three allowed blocks.",
+        "Count two groups when both outer blocks are free, otherwise count one when any allowed block is free."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The number of rows may be far larger than the reservation list.",
+          "Only three fixed seat blocks need to be checked in each affected row.",
+          "At most two groups can fit in one row."
+        ]
+      }
+    },
+    {
+      "id": "reserved-row-sets",
+      "name": "Reserved-Row Sets",
+      "pattern": "Hash Map",
+      "summary": "Group reserved seat numbers by row, give every untouched row two groups, and directly test the three allowed blocks for each affected row to choose its best compatible allocation. Time: Time is O(r), where r is reservedSeats.length, because grouping reservations and checking a constant number of seats per affected row are linear overall. Space: Space is O(r) because the reserved seat numbers are stored across their affected rows.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Separate rows with reservations from rows that are completely free.",
+        "Add two groups for each completely free row.",
+        "For an affected row, check whether the left and right blocks are both available.",
+        "If two groups are impossible, check whether at least one of the three allowed blocks is available."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Reservations are distinct and can be grouped by row.",
+          "Each candidate placement contains exactly four known seat numbers.",
+          "The two outer placements are the only pair that can coexist."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/cinema-seat-allocation/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "slug": "pizza-with-3n-slices",
+  "spec": {
+    "title": "Pizza With 3n Slices",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1388,
+    "descriptionSourceUrl": "https://leetcode.com/problems/pizza-with-3n-slices/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "3 * n == slices.length",
+      "1 <= slices.length <= 500",
+      "1 <= slices[i] <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "slices = [1,2,3,4,5,6]",
+        "output": "10",
+        "explanation": null
+      },
+      {
+        "input": "slices = [8,9,8,6,1,1]",
+        "output": "16",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxSizeSlices(self, slices: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxSizeSlices(int[] slices) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maxSizeSlices = function(slices) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxSizeSlices(vector<int>& slices) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Choose n slices from a circular pizza of 3n slices to maximize their total value under the neighbor-removal rule.",
+    "description": "You are given a circular array slices containing 3n positive-valued pizza slices. Whenever you pick a slice, its two current neighbors are removed for the other players. You make exactly n picks and must return the maximum possible sum of your picked slices. The input satisfies 3 * n == slices.length, 1 <= slices.length <= 500, and 1 <= slices[i] <= 1000."
+  },
+  "approaches": [
+    {
+      "id": "two-linear-exact-pick-dp",
+      "name": "Two Linear Exact-Pick DP",
+      "pattern": "Dynamic Programming",
+      "summary": "Break the circle into two cases—exclude the first slice or exclude the last—then use dynamic programming to select exactly n nonadjacent slices from each resulting line and take the larger total. Time: The time complexity is O(n²) because each of O(n) positions is processed for up to n pick counts in both linear cases. Space: The space complexity is O(n) because rolling arrays store only the previous states for every possible pick count.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A valid set of your slices cannot contain adjacent positions in the original circle.",
+        "The circular boundary is handled by considering one case without the first slice and another without the last slice.",
+        "For each line, track the best sum for every exact number of picks while distinguishing whether the current slice is chosen.",
+        "Compute both cases for exactly n picks and return the larger result."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The slices form a circle, so the first and last positions conflict.",
+          "Exactly n choices are required, not merely any profitable subset.",
+          "Choosing neighboring positions is forbidden, suggesting selection-count dynamic programming."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "coin-change",
+        "title": "Coin Change",
+        "difficulty": "Medium",
+        "reason": "Practices a related dp reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/pizza-with-3n-slices/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

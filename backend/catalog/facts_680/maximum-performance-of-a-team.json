@@ -1,0 +1,68 @@
+{
+  "slug": "maximum-performance-of-a-team",
+  "spec": {
+    "title": "Maximum Performance of a Team",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1383,
+    "taskFacts": [
+      "Choose at most k engineers. Team performance is total speed times minimum efficiency. Return the maximum modulo 10^9 + 7."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-performance-of-a-team/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= k <= n <= 10^5",
+      "speed.length == efficiency.length == n",
+      "1 <= speed[i] <= 10^5",
+      "1 <= efficiency[i] <= 10^8"
+    ],
+    "examples": [
+      {
+        "input": "n = 6, speed = [2,10,3,1,5,8], efficiency = [5,4,3,9,7,2], k = 2",
+        "output": "60",
+        "explanation": null
+      },
+      {
+        "input": "n = 6, speed = [2,10,3,1,5,8], efficiency = [5,4,3,9,7,2], k = 3",
+        "output": "68",
+        "explanation": null
+      },
+      {
+        "input": "n = 6, speed = [2,10,3,1,5,8], efficiency = [5,4,3,9,7,2], k = 4",
+        "output": "72",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxPerformance(self, n: int, speed: List[int], efficiency: List[int], k: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxPerformance(int n, int[] speed, int[] efficiency, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maxPerformance = function(n, speed, efficiency, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxPerformance(int n, vector<int>& speed, vector<int>& efficiency, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "top-k-frequent-elements",
+        "title": "Top K Frequent Elements",
+        "difficulty": "Medium",
+        "reason": "Practices a related heap reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-performance-of-a-team/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

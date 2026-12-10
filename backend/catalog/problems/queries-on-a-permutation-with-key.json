@@ -1,0 +1,112 @@
+{
+  "slug": "queries-on-a-permutation-with-key",
+  "spec": {
+    "title": "Queries on a Permutation With Key",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1409,
+    "descriptionSourceUrl": "https://leetcode.com/problems/queries-on-a-permutation-with-key/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= m <= 10^3",
+      "1 <= queries.length <= m",
+      "1 <= queries[i] <= m"
+    ],
+    "examples": [
+      {
+        "input": "queries = [3,1,2,1], m = 5",
+        "output": "[2,1,2,1]",
+        "explanation": null
+      },
+      {
+        "input": "queries = [4,1,2,2], m = 4",
+        "output": "[3,1,2,0]",
+        "explanation": null
+      },
+      {
+        "input": "queries = [7,5,5,8,3], m = 8",
+        "output": "[6,5,0,7,5]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def processQueries(self, queries: List[int], m: int) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] processQueries(int[] queries, int m) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var processQueries = function(queries, m) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> processQueries(vector<int>& queries, int m) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Report each queried value's current zero-based position while repeatedly moving that value to the front of the permutation.",
+    "description": "Initialize the permutation as the integers from 1 through m in increasing order. Process the queries in order; for each value, append its zero-based position in the current permutation to the result, then remove that value and insert it at the front. Return all recorded positions."
+  },
+  "approaches": [
+    {
+      "id": "direct-list-simulation",
+      "name": "Direct List Simulation",
+      "pattern": "Simulation",
+      "summary": "Store the current permutation in a list, linearly find each queried value, record its index, remove it, and insert it at the front. Time: Time complexity is O(m + q·m), where q is the number of queries, because each search and list update can shift or inspect up to m elements. Space: Space complexity is O(m) for the mutable permutation, excluding the required output array.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Represent the current ordering explicitly, starting with the values 1 through m.",
+        "For each query, find where its value currently appears and save that index.",
+        "Update the ordering by moving the queried value to the beginning.",
+        "Repeat in query order because every move affects later positions."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The permutation size is at most 1,000.",
+          "Each operation directly changes the state used by later queries.",
+          "The task asks for positions before a simple move-to-front update."
+        ]
+      }
+    },
+    {
+      "id": "front-slots-fenwick-tree",
+      "name": "Fenwick Tree with Reserved Front Slots",
+      "pattern": "Fenwick Tree",
+      "summary": "Assign each value a position after q reserved front slots, track occupied positions with a Fenwick tree, and move queried values into unused reserved slots from right to left. Time: Time complexity is O((m + q) log(m + q)), where q is the number of queries, because initialization, position counting, removals, and insertions use Fenwick tree operations. Space: Space complexity is O(m + q) for the Fenwick tree and the current position stored for each value.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Place the initial permutation after a block of empty positions reserved for future moves to the front.",
+        "Use prefix counts of occupied positions to convert a value's stored position into its current zero-based index.",
+        "After answering a query, clear the value's old position and place it in the next reserved front position.",
+        "Update the value's stored position so repeated queries remain correct."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Queries repeatedly move existing values to the front.",
+          "Current positions can be derived from counts of active slots before a value.",
+          "Reserved indices turn front insertion into point updates."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/queries-on-a-permutation-with-key/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

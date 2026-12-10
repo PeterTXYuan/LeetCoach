@@ -1,0 +1,111 @@
+{
+  "slug": "maximum-score-after-splitting-a-string",
+  "spec": {
+    "title": "Maximum Score After Splitting a String",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1422,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-score-after-splitting-a-string/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= s.length <= 500",
+      "s contains only '0' and '1'."
+    ],
+    "examples": [
+      {
+        "input": "s = \"011101\"",
+        "output": "5",
+        "explanation": null
+      },
+      {
+        "input": "s = \"00111\"",
+        "output": "5",
+        "explanation": null
+      },
+      {
+        "input": "s = \"1111\"",
+        "output": "3",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxScore(self, s: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxScore(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maxScore = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxScore(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the maximum score among all splits of a binary string into nonempty left and right parts.",
+    "description": "Given a binary string `s` of length 2 to 500, choose a split that leaves at least one character on each side. The score is the number of `0`s in the left part plus the number of `1`s in the right part, and the goal is to maximize this score."
+  },
+  "approaches": [
+    {
+      "id": "running-counts",
+      "name": "Running Counts",
+      "pattern": "Prefix counting",
+      "summary": "Count all right-side ones initially, then move the split from left to right while updating the left-zero and right-one counts. Time: Time complexity is O(n) because the string is scanned once to count ones and once to evaluate every valid split. Space: Space complexity is O(1) because only a few counters are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Every valid split lies after positions 0 through n - 2 so both parts remain nonempty.",
+        "Start with all ones counted on the right and no zeros counted on the left.",
+        "As each character crosses the split, add it to the left-zero count or remove it from the right-one count.",
+        "Track the largest sum of the two counts across all valid splits."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The score depends only on two character counts.",
+          "Adjacent split positions differ by one moved character.",
+          "All valid splits must be checked."
+        ]
+      }
+    },
+    {
+      "id": "prefix-suffix-counts",
+      "name": "Prefix and Suffix Counts",
+      "pattern": "Prefix and suffix preprocessing",
+      "summary": "Precompute zeros through each position and ones from each position, then combine the two values at every valid split. Time: Time complexity is O(n) because the prefix, suffix, and split scans each take linear time. Space: Space complexity is O(n) because prefix-zero and suffix-one counts are stored for the string.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "For a split after index i, the left contribution is the number of zeros through i.",
+        "The right contribution is the number of ones starting at i + 1.",
+        "Precompute these contributions so each split score can be obtained immediately.",
+        "Take the maximum score over split indices 0 through n - 2."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each candidate divides the input into a prefix and suffix.",
+          "The score combines one statistic from each side.",
+          "Prefix and suffix counts make repeated range counting unnecessary."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-score-after-splitting-a-string/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

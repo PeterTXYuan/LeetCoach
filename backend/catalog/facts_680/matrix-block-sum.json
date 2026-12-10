@@ -1,0 +1,63 @@
+{
+  "slug": "matrix-block-sum",
+  "spec": {
+    "title": "Matrix Block Sum",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1314,
+    "taskFacts": [
+      "For each matrix cell, sum every valid cell within k rows and k columns of it."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/matrix-block-sum/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "m == mat.length",
+      "n == mat[i].length",
+      "1 <= m, n, k <= 100",
+      "1 <= mat[i][j] <= 100"
+    ],
+    "examples": [
+      {
+        "input": "mat = [[1,2,3],[4,5,6],[7,8,9]], k = 1",
+        "output": "[[12,21,16],[27,45,33],[24,39,28]]",
+        "explanation": null
+      },
+      {
+        "input": "mat = [[1,2,3],[4,5,6],[7,8,9]], k = 2",
+        "output": "[[45,45,45],[45,45,45],[45,45,45]]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def matrixBlockSum(self, mat: List[List[int]], k: int) -> List[List[int]]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[][] matrixBlockSum(int[][] mat, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var matrixBlockSum = function(mat, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> matrixBlockSum(vector<vector<int>>& mat, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/matrix-block-sum/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

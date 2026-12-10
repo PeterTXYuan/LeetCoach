@@ -1,0 +1,60 @@
+{
+  "slug": "max-difference-you-can-get-from-changing-an-integer",
+  "spec": {
+    "title": "Max Difference You Can Get From Changing an Integer",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1432,
+    "taskFacts": [
+      "Independently twice, replace every occurrence of one chosen decimal digit by another. Results must remain positive without leading zeroes. Maximize the difference between the two results."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/max-difference-you-can-get-from-changing-an-integer/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= num <= 10^8"
+    ],
+    "examples": [
+      {
+        "input": "num = 555",
+        "output": "888",
+        "explanation": null
+      },
+      {
+        "input": "num = 9",
+        "output": "8",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxDiff(self, num: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxDiff(int num) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maxDiff = function(num) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxDiff(int num) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "jump-game",
+        "title": "Jump Game",
+        "difficulty": "Medium",
+        "reason": "Practices a related greedy reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/max-difference-you-can-get-from-changing-an-integer/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

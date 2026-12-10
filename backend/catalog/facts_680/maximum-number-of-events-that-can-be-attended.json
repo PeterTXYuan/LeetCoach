@@ -1,0 +1,62 @@
+{
+  "slug": "maximum-number-of-events-that-can-be-attended",
+  "spec": {
+    "title": "Maximum Number of Events That Can Be Attended",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1353,
+    "taskFacts": [
+      "Each event may be attended on one integer day from its inclusive start/end interval, and at most one event may be attended per day. Maximize attended events."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-number-of-events-that-can-be-attended/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= events.length <= 10^5",
+      "events[i].length == 2",
+      "1 <= startDay_i <= endDay_i <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "events = [[1,2],[2,3],[3,4]]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "events = [[1,2],[2,3],[3,4],[1,2]]",
+        "output": "4",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxEvents(self, events: List[List[int]]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxEvents(int[][] events) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maxEvents = function(events) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxEvents(vector<vector<int>>& events) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "top-k-frequent-elements",
+        "title": "Top K Frequent Elements",
+        "difficulty": "Medium",
+        "reason": "Practices a related heap reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-number-of-events-that-can-be-attended/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

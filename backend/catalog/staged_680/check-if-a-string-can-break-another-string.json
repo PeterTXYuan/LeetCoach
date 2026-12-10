@@ -1,0 +1,111 @@
+{
+  "slug": "check-if-a-string-can-break-another-string",
+  "spec": {
+    "title": "Check If a String Can Break Another String",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1433,
+    "descriptionSourceUrl": "https://leetcode.com/problems/check-if-a-string-can-break-another-string/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "s1.length == s2.length == n",
+      "1 <= n <= 10^5",
+      "Strings contain lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "s1 = \"abc\", s2 = \"xya\"",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "s1 = \"abe\", s2 = \"acd\"",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "s1 = \"leetcodee\", s2 = \"interview\"",
+        "output": "true",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def checkIfCanBreak(self, s1: str, s2: str) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean checkIfCanBreak(String s1, String s2) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var checkIfCanBreak = function(s1, s2) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool checkIfCanBreak(string s1, string s2) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Check whether either string can be permuted to dominate the other character by character.",
+    "description": "Given two lowercase English strings s1 and s2 of the same length n, determine whether their characters can be independently permuted so that, at every position, the character from one chosen string is lexicographically greater than or equal to the character from the other. The dominating string may be either s1 or s2. The strings satisfy 1 <= n <= 10^5 and contain only lowercase English letters."
+  },
+  "approaches": [
+    {
+      "id": "frequency-prefix-comparison",
+      "name": "Frequency Prefix Comparison",
+      "pattern": "Counting / Prefix balance",
+      "summary": "Count each letter in both strings, then scan the alphabet while tracking cumulative counts to verify that one string can consistently supply characters at least as large as the other's. Time: Time complexity is O(n) because each character is counted once and the fixed 26-letter alphabet is scanned. Space: Space complexity is O(1) because the two frequency arrays always contain 26 entries.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Permuting removes positional meaning, so only the number of occurrences of each letter matters.",
+        "For one string to dominate, it cannot have too many characters among the smaller letters compared with the other string.",
+        "Scan cumulative letter counts to test each possible dominance direction.",
+        "Return true if either direction remains valid across the whole alphabet."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Both strings may be freely permuted.",
+          "The alphabet has a fixed size of 26.",
+          "The comparison must hold consistently in either direction."
+        ]
+      }
+    },
+    {
+      "id": "sort-and-compare",
+      "name": "Sort and Compare",
+      "pattern": "Sorting / Greedy pairing",
+      "summary": "Sort both strings and compare equal-ranked characters, accepting when every comparison holds in the same direction. Time: Time complexity is O(n log n) because sorting both strings dominates the linear comparison. Space: Space complexity is O(n) for materializing sortable character sequences, though exact sorting overhead depends on the language.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Sorting exposes each string's characters from smallest to largest.",
+        "Pairing characters of the same rank gives the natural feasibility test for two multisets.",
+        "Check whether all pairs satisfy s1 >= s2 or all pairs satisfy s2 >= s1."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Order can be changed arbitrarily.",
+          "Every paired position needs the same comparison direction.",
+          "Sorted ranks provide a direct multiset comparison."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Practices a related string reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/check-if-a-string-can-break-another-string/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

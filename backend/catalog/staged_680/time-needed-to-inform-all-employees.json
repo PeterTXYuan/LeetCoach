@@ -1,0 +1,89 @@
+{
+  "slug": "time-needed-to-inform-all-employees",
+  "spec": {
+    "title": "Time Needed to Inform All Employees",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1376,
+    "descriptionSourceUrl": "https://leetcode.com/problems/time-needed-to-inform-all-employees/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 10^5",
+      "0 <= headID < n",
+      "manager.length == informTime.length == n",
+      "manager[headID] == -1",
+      "0 <= informTime[i] <= 1000",
+      "Leaves have informTime zero.",
+      "The management structure is a tree and every employee is reachable."
+    ],
+    "examples": [
+      {
+        "input": "n = 1, headID = 0, manager = [-1], informTime = [0]",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "n = 6, headID = 2, manager = [2,2,-1,2,2,2], informTime = [0,0,1,0,0,0]",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def numOfMinutes(self, n: int, headID: int, manager: List[int], informTime: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int numOfMinutes(int n, int headID, int[] manager, int[] informTime) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var numOfMinutes = function(n, headID, manager, informTime) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int numOfMinutes(int n, int headID, vector<int>& manager, vector<int>& informTime) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the earliest time by which news from the head has reached every employee in the management tree.",
+    "description": "Employees form a rooted management tree with employee headID as the root, manager[headID] equal to -1, and every employee reachable. After manager i becomes informed, informTime[i] minutes pass before all direct reports can continue spreading the news simultaneously. Return the time when every employee is informed. The input satisfies 1 <= n <= 10^5, 0 <= headID < n, manager.length == informTime.length == n, 0 <= informTime[i] <= 1000, and every leaf has informTime zero."
+  },
+  "approaches": [
+    {
+      "id": "iterative-path-times",
+      "name": "Iterative Path Times",
+      "pattern": "Tree Traversal",
+      "summary": "Traverse the reporting tree from the head while carrying each employee's informed time, then take the largest time reached. Time: Time complexity is O(n) because the traversal visits every employee and reporting edge once. Space: Space complexity is O(n) for the reporting tree and the traversal stack or queue.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Each employee's informed time equals the manager's informed time plus the manager's delay.",
+        "Begin with the head informed at time zero.",
+        "Propagate the corresponding time to every direct report during a tree traversal.",
+        "The greatest informed time encountered is when everyone has received the news."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each employee has one manager except the head.",
+          "Information flows only from parent to child.",
+          "Accumulated root-to-node times determine the result."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "maximum-depth-of-binary-tree",
+        "title": "Maximum Depth of Binary Tree",
+        "difficulty": "Easy",
+        "reason": "Practices a related tree reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/time-needed-to-inform-all-employees/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "slug": "sort-integers-by-the-power-value",
+  "spec": {
+    "title": "Sort Integers by The Power Value",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1387,
+    "descriptionSourceUrl": "https://leetcode.com/problems/sort-integers-by-the-power-value/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= lo <= hi <= 1000",
+      "1 <= k <= hi - lo + 1"
+    ],
+    "examples": [
+      {
+        "input": "lo = 12, hi = 15, k = 2",
+        "output": "13",
+        "explanation": null
+      },
+      {
+        "input": "lo = 7, hi = 11, k = 4",
+        "output": "7",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def getKth(self, lo: int, hi: int, k: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int getKth(int lo, int hi, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var getKth = function(lo, hi, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int getKth(int lo, int hi, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the kth integer after ordering every value from lo through hi by its Collatz power and then by value.",
+    "description": "For each integer x in the inclusive range [lo, hi], define its power as the number of Collatz steps needed to reach 1: replace an even value with x / 2 and an odd value with 3x + 1. Sort the integers by increasing power, breaking ties by increasing numeric value, and return the kth integer using one-based indexing. Every integer in the range reaches 1, and every power fits in a signed 32-bit integer."
+  },
+  "approaches": [
+    {
+      "id": "memoized-power-sort",
+      "name": "Memoized Power Computation and Sorting",
+      "pattern": "memoization-and-sorting",
+      "summary": "Compute Collatz powers with a shared cache, sort the range by each integer's power and numeric value, then select the kth element. Time: O(S + n log n) time, where n = hi - lo + 1 and S is the number of distinct Collatz states evaluated before reaching cached states, plus comparison sorting. Space: O(S + n) space stores the memoized powers and the integers being sorted, including up to O(S) recursive stack space in the worst case.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Each integer needs a score: its number of Collatz steps to reach 1.",
+        "Different Collatz sequences can merge, so previously computed powers can be reused.",
+        "The required order is represented by the pair (power, integer).",
+        "After sorting these pairs, the answer is at index k - 1."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task defines a deterministic sequence ending at a known base case.",
+          "Sequences from different starting values may share later states.",
+          "The ordering uses a computed key with a numeric tie-breaker."
+        ]
+      }
+    },
+    {
+      "id": "direct-power-sort",
+      "name": "Direct Power Computation and Sorting",
+      "pattern": "simulation-and-sorting",
+      "summary": "Simulate the Collatz sequence independently for every integer, sort by the resulting power and numeric value, and return the kth element. Time: O(T + n log n) time, where T is the total number of independently simulated Collatz steps and n = hi - lo + 1. Space: O(n) space stores the powers and integers for sorting because each sequence can be simulated iteratively with constant extra space.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Simulate the stated transformation until each integer reaches 1.",
+        "Count the transformations to obtain that integer's power.",
+        "Sort using power first and integer value second.",
+        "Use k - 1 to access the requested position."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The range contains at most 1000 integers.",
+          "Every sequence is guaranteed to terminate.",
+          "A full ordering is sufficient to answer the kth-position query."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "coin-change",
+        "title": "Coin Change",
+        "difficulty": "Medium",
+        "reason": "Practices a related dp reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/sort-integers-by-the-power-value/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

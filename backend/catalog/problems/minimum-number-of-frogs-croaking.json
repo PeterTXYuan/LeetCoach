@@ -1,0 +1,89 @@
+{
+  "slug": "minimum-number-of-frogs-croaking",
+  "spec": {
+    "title": "Minimum Number of Frogs Croaking",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1419,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-number-of-frogs-croaking/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= croakOfFrogs.length <= 10^5",
+      "Every character is c, r, o, a, or k."
+    ],
+    "examples": [
+      {
+        "input": "croakOfFrogs = \"croakcroak\"",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "croakOfFrogs = \"crcoakroak\"",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "croakOfFrogs = \"croakcrook\"",
+        "output": "-1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def minNumberOfFrogs(self, croakOfFrogs: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minNumberOfFrogs(String croakOfFrogs) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var minNumberOfFrogs = function(croakOfFrogs) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minNumberOfFrogs(string croakOfFrogs) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the minimum number of frogs whose overlapping complete \"croak\" sequences form the input, or return -1 when no valid decomposition exists.",
+    "description": "Each frog must produce the letters c, r, o, a, k in that exact order before starting another croak. Croaks from multiple frogs may be interleaved. Return the smallest number of frogs needed to form the entire input; return -1 if any character cannot continue a valid croak or if any croak remains incomplete at the end."
+  },
+  "approaches": [
+    {
+      "id": "stage-counting",
+      "name": "Stage Counting",
+      "pattern": "State Machine",
+      "summary": "Track how many frogs are waiting at each stage of \"croak\", reusing a frog after k and recording the maximum number simultaneously active. Time: Time is O(n) because each of the n characters causes one constant-time stage update. Space: Space is O(1) because only a fixed number of stage counters and totals are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Treat each character as advancing one frog by exactly one stage.",
+        "For every letter after c, require an available frog at the preceding stage; otherwise the sequence is invalid.",
+        "Count a frog as active when it starts at c and available again when it reaches k.",
+        "The largest active count is the minimum required, provided no unfinished croaks remain."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The required word has a fixed character order.",
+          "Several valid sequences may overlap.",
+          "The answer depends on peak simultaneous progress."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Practices a related string reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-number-of-frogs-croaking/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. The normal description endpoint was inaccessible; the indexed official LeetCode problem page was reviewed instead. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

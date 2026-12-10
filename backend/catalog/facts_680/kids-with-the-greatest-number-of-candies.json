@@ -1,0 +1,68 @@
+{
+  "slug": "kids-with-the-greatest-number-of-candies",
+  "spec": {
+    "title": "Kids With the Greatest Number of Candies",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1431,
+    "taskFacts": [
+      "For each child, report whether giving that child every extra candy would make their amount at least the current maximum. Multiple children may tie."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/kids-with-the-greatest-number-of-candies/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == candies.length",
+      "2 <= n <= 100",
+      "1 <= candies[i] <= 100",
+      "1 <= extraCandies <= 50"
+    ],
+    "examples": [
+      {
+        "input": "candies = [2,3,5,1,3], extraCandies = 3",
+        "output": "[true,true,true,false,true]",
+        "explanation": null
+      },
+      {
+        "input": "candies = [4,2,1,1,2], extraCandies = 1",
+        "output": "[true,false,false,false,false]",
+        "explanation": null
+      },
+      {
+        "input": "candies = [12,1,12], extraCandies = 10",
+        "output": "[true,false,true]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def kidsWithCandies(self, candies: List[int], extraCandies: int) -> List[bool]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<Boolean> kidsWithCandies(int[] candies, int extraCandies) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var kidsWithCandies = function(candies, extraCandies) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<bool> kidsWithCandies(vector<int>& candies, int extraCandies) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/kids-with-the-greatest-number-of-candies/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

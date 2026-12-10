@@ -1,0 +1,102 @@
+{
+  "slug": "product-of-the-last-k-numbers",
+  "spec": {
+    "title": "Product of the Last K Numbers",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1352,
+    "descriptionSourceUrl": "https://leetcode.com/problems/product-of-the-last-k-numbers/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": "Optional follow-up: make both add and getProduct run in O(1) time rather than O(k).",
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= num <= 100",
+      "1 <= k <= 4 * 10^4",
+      "At most 4 * 10^4 total add and getProduct calls are made.",
+      "Every relevant contiguous product fits a 32-bit integer."
+    ],
+    "examples": [
+      {
+        "input": "[\"ProductOfNumbers\",\"add\",\"add\",\"add\",\"add\",\"add\",\"getProduct\",\"getProduct\",\"getProduct\",\"add\",\"getProduct\"], [[],[3],[0],[2],[5],[4],[2],[3],[4],[8],[2]]",
+        "output": "[null,null,null,null,null,null,20,40,0,null,32]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "class ProductOfNumbers:\n    def __init__(self):\n        pass\n\n    def add(self, num: int) -> None:\n        pass\n\n    def getProduct(self, k: int) -> int:\n        pass",
+      "java": "class ProductOfNumbers {\n    public ProductOfNumbers() {\n    }\n\n    public void add(int num) {\n    }\n\n    public int getProduct(int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var ProductOfNumbers = function() {\n};\n\nProductOfNumbers.prototype.add = function(num) {\n};\n\nProductOfNumbers.prototype.getProduct = function(k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass ProductOfNumbers {\npublic:\n    ProductOfNumbers() {\n    }\n\n    void add(int num) {\n    }\n\n    int getProduct(int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Maintain a number stream and return the product of its most recent k values.",
+    "description": "Design a stream object with add(num) and getProduct(k), where add appends a value and getProduct returns the product of the latest k values. Values satisfy 0 <= num <= 100, while 1 <= k <= 4 * 10^4. Every query has at least k preceding values. At most 4 * 10^4 total method calls occur, and every relevant contiguous product fits in a signed 32-bit integer. As an optional follow-up, support both operations in O(1) time instead of spending O(k) time per query."
+  },
+  "approaches": [
+    {
+      "id": "prefix-products-since-zero",
+      "name": "Prefix Products Since the Last Zero",
+      "pattern": "Prefix product",
+      "summary": "Store prefix products only for values after the latest zero, then answer a query by division unless its range crosses that zero, in which case the product is zero. Time: Each add and getProduct operation takes O(1) time because it performs only constant-time list access and arithmetic. Space: The object uses O(n) space for prefix products, where n is the number of values added since the latest zero.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A zero makes every product containing it equal to zero.",
+        "After a zero, keep cumulative products beginning with a sentinel product of 1.",
+        "If k reaches beyond the stored nonzero suffix, return zero.",
+        "Otherwise, divide the current prefix product by the prefix product from k values earlier."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Queries always target a suffix of the stream.",
+          "Products of nonzero ranges can be recovered from prefix products.",
+          "Zero breaks division-based prefix products into independent segments."
+        ]
+      }
+    },
+    {
+      "id": "store-values-and-scan",
+      "name": "Store Values and Scan",
+      "pattern": "Direct simulation",
+      "summary": "Append every value and compute each query by multiplying the final k stored values. Time: Each add takes O(1) time, while getProduct takes O(k) time because it scans the latest k values. Space: The object uses O(n) space to store all n added values.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Keep the stream values in their original order.",
+        "For a query, identify the suffix containing exactly k values.",
+        "Multiply those values to obtain the requested product."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The query directly describes a recent suffix.",
+          "The total number of calls is bounded.",
+          "A straightforward scan provides a simple baseline."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "lru-cache",
+        "title": "LRU Cache",
+        "difficulty": "Medium",
+        "reason": "Practices a related design reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/product-of-the-last-k-numbers/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

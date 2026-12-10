@@ -1,0 +1,57 @@
+{
+  "slug": "design-a-stack-with-increment-operation",
+  "spec": {
+    "title": "Design a Stack With Increment Operation",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1381,
+    "taskFacts": [
+      "Implement a bounded stack with push, pop returning -1 when empty, and increment(k,val), which adds val to the bottom min(k,size) elements."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/design-a-stack-with-increment-operation/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= maxSize, x, k <= 1000",
+      "0 <= val <= 100",
+      "At most 1000 calls are made to each operation."
+    ],
+    "examples": [
+      {
+        "input": "[\"CustomStack\",\"push\",\"push\",\"pop\",\"push\",\"push\",\"push\",\"increment\",\"increment\",\"pop\",\"pop\",\"pop\",\"pop\"], [[3],[1],[2],[],[2],[3],[4],[5,100],[2,100],[],[],[],[]]",
+        "output": "[null,null,null,2,null,null,null,null,null,103,202,201,-1]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "class CustomStack:\n    def __init__(self, maxSize: int):\n        pass\n\n    def push(self, x: int) -> None:\n        pass\n\n    def pop(self) -> int:\n        pass\n\n    def increment(self, k: int, val: int) -> None:\n        pass",
+      "java": "class CustomStack {\n    public CustomStack(int maxSize) {\n    }\n\n    public void push(int x) {\n    }\n\n    public int pop() {\n        throw new UnsupportedOperationException();\n    }\n\n    public void increment(int k, int val) {\n    }\n}",
+      "javascript": "var CustomStack = function(maxSize) {\n};\n\nCustomStack.prototype.push = function(x) {\n};\n\nCustomStack.prototype.pop = function() {\n};\n\nCustomStack.prototype.increment = function(k, val) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass CustomStack {\npublic:\n    CustomStack(int maxSize) {\n    }\n\n    void push(int x) {\n    }\n\n    int pop() {\n        throw runtime_error(\"not implemented\");\n    }\n\n    void increment(int k, int val) {\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "lru-cache",
+        "title": "LRU Cache",
+        "difficulty": "Medium",
+        "reason": "Practices a related design reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/design-a-stack-with-increment-operation/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

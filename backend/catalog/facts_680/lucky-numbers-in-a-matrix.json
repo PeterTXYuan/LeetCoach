@@ -1,0 +1,69 @@
+{
+  "slug": "lucky-numbers-in-a-matrix",
+  "spec": {
+    "title": "Lucky Numbers in a Matrix",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1380,
+    "taskFacts": [
+      "Return all distinct matrix values that are the minimum in their row and the maximum in their column, in any order."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/lucky-numbers-in-a-matrix/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "m == matrix.length",
+      "n == matrix[i].length",
+      "1 <= m, n <= 50",
+      "1 <= matrix[i][j] <= 10^5",
+      "All matrix values are distinct."
+    ],
+    "examples": [
+      {
+        "input": "matrix = [[3,7,8],[9,11,13],[15,16,17]]",
+        "output": "[15]",
+        "explanation": null
+      },
+      {
+        "input": "matrix = [[1,10,4,2],[9,3,8,7],[15,16,17,12]]",
+        "output": "[12]",
+        "explanation": null
+      },
+      {
+        "input": "matrix = [[7,8],[1,2]]",
+        "output": "[7]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def luckyNumbers(self, matrix: List[List[int]]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<Integer> luckyNumbers(int[][] matrix) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var luckyNumbers = function(matrix) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> luckyNumbers(vector<vector<int>>& matrix) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related array reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/lucky-numbers-in-a-matrix/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally."
+  }
+}

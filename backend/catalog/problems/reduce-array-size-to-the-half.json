@@ -1,0 +1,105 @@
+{
+  "slug": "reduce-array-size-to-the-half",
+  "spec": {
+    "title": "Reduce Array Size to The Half",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1338,
+    "descriptionSourceUrl": "https://leetcode.com/problems/reduce-array-size-to-the-half/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-09T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= arr.length <= 10^5",
+      "arr.length is even.",
+      "1 <= arr[i] <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "arr = [3,3,3,3,5,5,5,2,2,7]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "arr = [7,7,7,7,7,7]",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def minSetSize(self, arr: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minSetSize(int[] arr) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var minSetSize = function(arr) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minSetSize(vector<int>& arr) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the minimum number of distinct values to remove so that at least half of the array disappears.",
+    "description": "Given an even-length integer array `arr`, return the smallest number of distinct values whose complete removal deletes at least `arr.length / 2` elements. The array length is between 2 and 100,000, and every value is between 1 and 100,000."
+  },
+  "approaches": [
+    {
+      "id": "frequency-buckets",
+      "name": "Frequency Buckets",
+      "pattern": "Counting / Greedy",
+      "summary": "Count each value’s occurrences, group values by frequency, and greedily remove the most frequent values until at least half of the elements are deleted. Time: Time complexity is O(n) because counting frequencies and scanning buckets each process at most O(n) entries. Space: Space complexity is O(n) for the frequency counts and buckets.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Removing a value always removes every occurrence of that value.",
+        "To minimize the number of chosen values, prefer values that remove the most elements.",
+        "Track how many elements have been removed and stop upon reaching half the array."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Removing one distinct value has a benefit equal to its frequency.",
+          "The goal asks for the fewest choices to reach a target.",
+          "Frequencies cannot exceed the array length."
+        ]
+      }
+    },
+    {
+      "id": "sorted-frequencies",
+      "name": "Sorted Frequencies",
+      "pattern": "Counting / Sorting / Greedy",
+      "summary": "Count the occurrences of every distinct value, sort those frequencies from largest to smallest, and take frequencies until their sum reaches half the array size. Time: Time complexity is O(n + k log k), where k is the number of distinct values, because frequencies are counted and then sorted. Space: Space complexity is O(k) for storing the frequencies of the k distinct values.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Replace each distinct value with the number of elements its removal would delete.",
+        "Larger frequencies make more progress with a single selected value.",
+        "Add frequencies from largest to smallest until their total reaches the required half."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Only occurrence counts matter, not value order.",
+          "Each selected value has a fixed removal size.",
+          "The objective is a minimum number of selections for a required total."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "jump-game",
+        "title": "Jump Game",
+        "difficulty": "Medium",
+        "reason": "Practices a related greedy reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-09T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/reduce-array-size-to-the-half/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page individually reviewed for factual requirements. Task prose and explanations are original restatements; no solution text was copied and no redistribution license is claimed. Entry points were reconstructed from the documented interface and syntax-checked locally. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}
