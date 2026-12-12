@@ -16,8 +16,8 @@ from pathlib import Path
 from app.catalog_import import CatalogImportError, _reviewed_provenance, load_catalog
 
 
-MODEL = "gpt-5.6-sol"
-EFFORT = "medium"
+MODEL = os.environ.get("LEETCOACH_EDITORIAL_MODEL", "gpt-5.6-sol")
+EFFORT = os.environ.get("LEETCOACH_EDITORIAL_EFFORT", "medium")
 LANGUAGES = {"python", "java", "javascript", "cpp"}
 FACT_FIELDS = (
     "title", "difficulty", "leetcodeNumber", "descriptionSourceUrl",

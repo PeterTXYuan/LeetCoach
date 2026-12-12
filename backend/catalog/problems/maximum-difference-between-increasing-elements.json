@@ -1,0 +1,90 @@
+{
+  "slug": "maximum-difference-between-increasing-elements",
+  "spec": {
+    "title": "Maximum Difference Between Increasing Elements",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2016,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-difference-between-increasing-elements/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == nums.length",
+      "2 <= n <= 1000",
+      "1 <= nums[i] <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "nums = [7,1,5,4]",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "nums = [9,4,3,2]",
+        "output": "-1",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,5,2,10]",
+        "output": "9",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maximumDifference(self, nums: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maximumDifference(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maximumDifference = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maximumDifference(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the greatest increase between an earlier and a later element in the array.",
+    "description": "Given an array nums of length 2 to 1000 whose values are between 1 and 10^9, find the largest nums[j] - nums[i] over pairs with i < j and nums[i] < nums[j]; return -1 if no such pair exists."
+  },
+  "approaches": [
+    {
+      "id": "prefix-minimum",
+      "name": "Track the smallest earlier value",
+      "pattern": "Single pass",
+      "summary": "Scan from left to right, using the smallest value seen so far to find the best valid increase ending at each position. Time: The scan examines each element once, so the time complexity is O(n). Space: Only the running minimum and best difference are stored, so the extra space is O(1).",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A pair is valid only when its first element comes earlier and is strictly smaller.",
+        "For a fixed later value, the smallest earlier value gives the largest possible difference.",
+        "Keep track of that smallest value as you scan, and update the best difference when the current value is larger.",
+        "If no valid pair was found, return -1."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The pair must follow the array’s left-to-right order.",
+          "The goal is to maximize a difference between two elements.",
+          "If no earlier element is strictly smaller, the answer is -1."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "best-time-to-buy-and-sell-stock",
+        "title": "Best Time to Buy and Sell Stock",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-difference-between-increasing-elements/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

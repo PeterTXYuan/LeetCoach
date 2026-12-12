@@ -1,0 +1,83 @@
+{
+  "slug": "first-letter-to-appear-twice",
+  "spec": {
+    "title": "First Letter to Appear Twice",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2351,
+    "descriptionSourceUrl": "https://leetcode.com/problems/first-letter-to-appear-twice/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= s.length <= 100",
+      "s contains lowercase English letters",
+      "At least one letter is repeated"
+    ],
+    "examples": [
+      {
+        "input": "s = \"abccbaacz\"",
+        "output": "\"c\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"abcdd\"",
+        "output": "\"d\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def repeatedCharacter(self, s: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public char repeatedCharacter(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var repeatedCharacter = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    char repeatedCharacter(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the letter whose second occurrence comes earliest in the string.",
+    "description": "Given a string s of 2 to 100 lowercase English letters, return the lowercase letter whose second occurrence appears first when scanning from left to right. At least one letter is repeated."
+  },
+  "approaches": [
+    {
+      "id": "seen-set-scan",
+      "name": "Scan with a set",
+      "pattern": "Hash set",
+      "summary": "Scan left to right, keeping track of letters already seen; return the first letter encountered again. Time: O(n), since each character is checked once, where n is the string length. Space: O(1), since the set can contain at most 26 lowercase English letters.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Read the string from left to right.",
+        "For each letter, check whether it has appeared before.",
+        "Return the first letter that has appeared before; the repeated-letter guarantee ensures one exists."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for the first repeated occurrence while scanning in order.",
+          "The alphabet is limited to lowercase English letters."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "contains-duplicate",
+        "title": "Contains Duplicate",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/first-letter-to-appear-twice/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

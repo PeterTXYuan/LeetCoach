@@ -1,0 +1,90 @@
+{
+  "slug": "check-if-one-string-swap-can-make-strings-equal",
+  "spec": {
+    "title": "Check if One String Swap Can Make Strings Equal",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1790,
+    "descriptionSourceUrl": "https://leetcode.com/problems/check-if-one-string-swap-can-make-strings-equal/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s1.length, s2.length <= 100",
+      "s1.length == s2.length",
+      "s1 and s2 contain lowercase English letters"
+    ],
+    "examples": [
+      {
+        "input": "s1 = \"bank\", s2 = \"kanb\"",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "s1 = \"attack\", s2 = \"defend\"",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "s1 = \"kelb\", s2 = \"kelb\"",
+        "output": "true",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def areAlmostEqual(self, s1: str, s2: str) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean areAlmostEqual(String s1, String s2) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var areAlmostEqual = function(s1, s2) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool areAlmostEqual(string s1, string s2) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether two equal-length strings can be made equal with at most one swap within either string.",
+    "description": "Given two strings of equal length from 1 to 100, containing lowercase English letters, return whether swapping two positions in either string can make them equal; the two positions may be the same."
+  },
+  "approaches": [
+    {
+      "id": "compare-mismatched-positions",
+      "name": "Compare Mismatched Positions",
+      "pattern": "String comparison",
+      "summary": "Scan both strings and record the positions where their characters differ. They are already equal if there are no mismatches; otherwise, one swap can fix them only when there are exactly two mismatches whose characters cross-match. Time: O(n), because each position is checked once. Space: O(1), because only a fixed number of mismatch positions are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "First compare the strings position by position and note where their characters differ.",
+        "If there are no differing positions, no swap is needed.",
+        "If there are exactly two, check whether swapping those characters in either string makes both positions agree.",
+        "Any other number or arrangement of mismatches cannot be fixed with one swap."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The strings must match everywhere except at positions that one swap can repair.",
+          "The task permits zero swaps as well as one swap.",
+          "A swap changes characters at only two positions."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/check-if-one-string-swap-can-make-strings-equal/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

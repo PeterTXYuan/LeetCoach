@@ -1,0 +1,85 @@
+{
+  "slug": "shuffle-string",
+  "spec": {
+    "title": "Shuffle String",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1528,
+    "descriptionSourceUrl": "https://leetcode.com/problems/shuffle-string/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "s.length == indices.length == n",
+      "1 <= n <= 100",
+      "s contains lowercase English letters",
+      "0 <= indices[i] < n",
+      "indices contains distinct values"
+    ],
+    "examples": [
+      {
+        "input": "s = \"codeleet\", indices = [4,5,6,7,0,2,1,3]",
+        "output": "\"leetcode\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"abc\", indices = [0,1,2]",
+        "output": "\"abc\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def restoreString(self, s: str, indices: List[int]) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String restoreString(String s, int[] indices) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var restoreString = function(s, indices) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string restoreString(string s, vector<int>& indices) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Rearrange the string by moving each character to its assigned index.",
+    "description": "Given a lowercase English string s of length n, rearrange it so the character originally at index i appears at result index indices[i]. The indices array has length n, contains distinct values, and each value is in [0, n); 1 ≤ n ≤ 100."
+  },
+  "approaches": [
+    {
+      "id": "direct-placement",
+      "name": "Direct placement",
+      "pattern": "Index mapping",
+      "summary": "Create a result of length n and place each character at the destination specified by its corresponding index. Time: Time is O(n) because each character is processed once. Space: Space is O(n) for the result string.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Each character has a specified destination position.",
+        "The distinct indices ensure every destination is used once.",
+        "Place each character at its destination to form the rearranged string."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each input position maps directly to an output position.",
+          "The indices form a permutation, so no two characters share a destination."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "shuffle-the-array",
+        "title": "Shuffle the Array",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/shuffle-string/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

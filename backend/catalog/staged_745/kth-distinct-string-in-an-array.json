@@ -1,0 +1,90 @@
+{
+  "slug": "kth-distinct-string-in-an-array",
+  "spec": {
+    "title": "Kth Distinct String in an Array",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2053,
+    "descriptionSourceUrl": "https://leetcode.com/problems/kth-distinct-string-in-an-array/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= k <= arr.length <= 1000",
+      "1 <= arr[i].length <= 5",
+      "arr[i] contains lowercase English letters"
+    ],
+    "examples": [
+      {
+        "input": "arr = [\"d\",\"b\",\"c\",\"b\",\"c\",\"a\"], k = 2",
+        "output": "\"a\"",
+        "explanation": null
+      },
+      {
+        "input": "arr = [\"aaa\",\"aa\",\"a\"], k = 1",
+        "output": "\"aaa\"",
+        "explanation": null
+      },
+      {
+        "input": "arr = [\"a\",\"b\",\"a\"], k = 3",
+        "output": "\"\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def kthDistinct(self, arr: List[str], k: int) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String kthDistinct(String[] arr, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var kthDistinct = function(arr, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string kthDistinct(vector<string>& arr, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the kth string that occurs exactly once, preserving the array’s order.",
+    "description": "Return the kth string that appears exactly once in the array, counting candidates in input order. Return an empty string if fewer than k strings appear exactly once. Constraints: 1 ≤ k ≤ arr.length ≤ 1000; each string has length 1–5 and contains only lowercase English letters."
+  },
+  "approaches": [
+    {
+      "id": "count-then-scan",
+      "name": "Count occurrences, then scan",
+      "pattern": "Frequency counting",
+      "summary": "Count how often each string appears, then scan the array in order and count only strings whose frequency is one. Time: O(n) average time, where n is the number of strings, since counting and scanning each take one pass and string lengths are bounded by five. Space: O(n) space in the worst case for storing frequencies of distinct strings.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A string qualifies only if its total frequency is one.",
+        "Count each string’s frequency across the whole array.",
+        "Scan in input order, counting qualifying strings until reaching k.",
+        "If the scan ends first, return an empty string."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for items that occur exactly once overall.",
+          "The kth qualifying item must follow the original input order.",
+          "The result has a specified fallback when too few items qualify."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "first-unique-character-in-a-string",
+        "title": "First Unique Character in a String",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/kth-distinct-string-in-an-array/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

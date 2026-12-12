@@ -1,0 +1,84 @@
+{
+  "slug": "convert-the-temperature",
+  "spec": {
+    "title": "Convert the Temperature",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2469,
+    "descriptionSourceUrl": "https://leetcode.com/problems/convert-the-temperature/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= celsius <= 1000",
+      "celsius is nonnegative and rounded to two decimal places",
+      "Kelvin = celsius + 273.15; Fahrenheit = celsius * 1.8 + 32"
+    ],
+    "examples": [
+      {
+        "input": "celsius = 36.50",
+        "output": "[309.65000,97.70000]",
+        "explanation": null
+      },
+      {
+        "input": "celsius = 122.11",
+        "output": "[395.26000,251.79800]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def convertTemperature(self, celsius: float) -> List[float]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public double[] convertTemperature(double celsius) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var convertTemperature = function(celsius) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<double> convertTemperature(double celsius) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Convert the given Celsius temperature to Kelvin and Fahrenheit, then return both values in that order.",
+    "description": "Given a Celsius temperature celsius where 0 <= celsius <= 1000 and celsius is nonnegative and rounded to two decimal places, compute Kelvin as celsius + 273.15 and Fahrenheit as celsius * 1.8 + 32. Return the results in [Kelvin, Fahrenheit] order; absolute error up to 10^-5 is accepted."
+  },
+  "approaches": [
+    {
+      "id": "direct-formulas",
+      "name": "Apply the Conversion Formulas",
+      "pattern": "Direct computation",
+      "summary": "Apply each conversion formula to the Celsius value and return the two results in the required order. Time: O(1), since the method performs a fixed number of arithmetic operations. Space: O(1), since it uses only a fixed number of values for the results.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Read the Celsius value.",
+        "Add 273.15 to get Kelvin.",
+        "Multiply by 1.8 and add 32 to get Fahrenheit.",
+        "Return Kelvin followed by Fahrenheit."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task gives direct formulas for both requested conversions.",
+          "The output has a fixed size and a specified order."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "add-two-integers",
+        "title": "Add Two Integers",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/convert-the-temperature/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

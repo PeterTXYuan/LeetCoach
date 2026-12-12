@@ -1,0 +1,90 @@
+{
+  "slug": "number-of-strings-that-appear-as-substrings-in-word",
+  "spec": {
+    "title": "Number of Strings That Appear as Substrings in Word",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1967,
+    "descriptionSourceUrl": "https://leetcode.com/problems/number-of-strings-that-appear-as-substrings-in-word/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= patterns.length <= 100",
+      "1 <= patterns[i].length <= 100",
+      "1 <= word.length <= 100",
+      "patterns[i] and word contain lowercase English letters"
+    ],
+    "examples": [
+      {
+        "input": "patterns = [\"a\",\"abc\",\"bc\",\"d\"], word = \"abc\"",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "patterns = [\"a\",\"b\",\"c\"], word = \"aaaaabbbbb\"",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "patterns = [\"a\",\"a\",\"a\"], word = \"ab\"",
+        "output": "3",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def numOfStrings(self, patterns: List[str], word: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int numOfStrings(String[] patterns, String word) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var numOfStrings = function(patterns, word) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int numOfStrings(vector<string>& patterns, string word) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count how many entries in patterns occur contiguously within word, counting duplicate entries separately.",
+    "description": "Given patterns and word, count every entry of patterns that appears as a contiguous substring of word. Each matching entry contributes one to the count, including duplicate entries. There are 1 to 100 patterns, each pattern and word has length 1 to 100, and all strings contain lowercase English letters."
+  },
+  "approaches": [
+    {
+      "id": "check-each-pattern",
+      "name": "Check Each Pattern",
+      "pattern": "Substring search",
+      "summary": "Check each entry independently with a substring search, adding to the count whenever it occurs in word. Time: O(P × W × L), where P is the number of patterns, W is the word length, and L is the maximum pattern length; a straightforward search may compare up to W × L characters per pattern. Space: O(1) extra space, since the checks and count use only a fixed amount of additional storage.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Treat each list entry as a separate item to count.",
+        "For each entry, check whether its letters appear consecutively in word.",
+        "Increase the result once for each matching entry."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks whether each given string occurs inside one larger string.",
+          "It specifies contiguous substrings, so the letters must be adjacent and in order.",
+          "Entries are counted individually, even when their contents repeat."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "find-the-index-of-the-first-occurrence-in-a-string",
+        "title": "Find the Index of the First Occurrence in a String",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/number-of-strings-that-appear-as-substrings-in-word/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

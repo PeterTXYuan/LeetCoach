@@ -1,0 +1,82 @@
+{
+  "slug": "three-consecutive-odds",
+  "spec": {
+    "title": "Three Consecutive Odds",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1550,
+    "descriptionSourceUrl": "https://leetcode.com/problems/three-consecutive-odds/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= arr.length <= 1000",
+      "1 <= arr[i] <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "arr = [2,6,4,1]",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "arr = [1,2,34,3,4,5,7,23,12]",
+        "output": "true",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def threeConsecutiveOdds(self, arr: List[int]) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean threeConsecutiveOdds(int[] arr) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var threeConsecutiveOdds = function(arr) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool threeConsecutiveOdds(vector<int>& arr) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether the array has three adjacent odd values.",
+    "description": "Return true if arr contains three consecutive values that are all odd, and false otherwise. The array has between 1 and 1000 values, each between 1 and 1000."
+  },
+  "approaches": [
+    {
+      "id": "scan-consecutive-odds",
+      "name": "Scan consecutive values",
+      "pattern": "Linear scan",
+      "summary": "Scan the array while counting consecutive odd values, and return true as soon as the count reaches three. Time: Time is O(n) because each array value is checked at most once. Space: Space is O(1) because only a running count is needed.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Only adjacent values can form a qualifying group.",
+        "An even value breaks any run of consecutive odd values.",
+        "Return true once a run reaches length three; if the scan ends first, return false."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks whether any three neighboring values satisfy a condition.",
+          "A single even value interrupts a sequence of odd values."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "maximize-the-confusion-of-an-exam",
+        "title": "Maximize the Confusion of an Exam",
+        "difficulty": "Medium",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/three-consecutive-odds/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "slug": "minimum-moves-to-convert-string",
+  "spec": {
+    "title": "Minimum Moves to Convert String",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2027,
+    "taskFacts": [
+      "A move changes any three consecutive characters to O. Count the minimum moves needed to turn every X in the string into O."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-moves-to-convert-string/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "3 <= s.length <= 1000",
+      "s[i] is 'X' or 'O'"
+    ],
+    "examples": [
+      {
+        "input": "s = \"XXX\"",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "s = \"XXOX\"",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "s = \"OOOO\"",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def minimumMoves(self, s: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minimumMoves(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var minimumMoves = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minimumMoves(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "minimum-number-of-frogs-croaking",
+        "title": "Minimum Number of Frogs Croaking",
+        "difficulty": "Medium",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-moves-to-convert-string/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

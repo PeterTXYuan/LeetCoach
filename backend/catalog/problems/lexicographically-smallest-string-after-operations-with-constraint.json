@@ -1,0 +1,89 @@
+{
+  "slug": "lexicographically-smallest-string-after-operations-with-constraint",
+  "spec": {
+    "title": "Lexicographically Smallest String After Operations With Constraint",
+    "difficulty": "Medium",
+    "leetcodeNumber": 3106,
+    "descriptionSourceUrl": "https://leetcode.com/problems/lexicographically-smallest-string-after-operations-with-constraint/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 100",
+      "0 <= k <= 2000",
+      "s contains lowercase English letters"
+    ],
+    "examples": [
+      {
+        "input": "s = \"zbbz\", k = 3",
+        "output": "\"aaaz\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"xaxcd\", k = 4",
+        "output": "\"aawcd\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"lol\", k = 0",
+        "output": "\"lol\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def getSmallestString(self, s: str, k: int) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String getSmallestString(String s, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var getSmallestString = function(s, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string getSmallestString(string s, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Change the lowercase string into the lexicographically smallest possible string within a limited total cyclic-change cost.",
+    "description": "Given a lowercase English string s and a budget k, change its characters so the resulting string is lexicographically smallest. The cost to change a character is its cyclic alphabet distance from its original character, and the sum of all character costs must be at most k. Constraints: 1 <= s.length <= 100 and 0 <= k <= 2000."
+  },
+  "approaches": [
+    {
+      "id": "greedy-left-to-right",
+      "name": "Greedy from left to right",
+      "pattern": "Greedy",
+      "summary": "Process characters from left to right, changing each to the smallest reachable letter the remaining budget allows. Time: O(n) time, where n is the string length, because each character is processed once. Space: O(n) space to store the resulting string.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Earlier characters decide lexicographic order before later ones, so spend the budget on the leftmost character first.",
+        "For each character, find the smallest letter reachable within the remaining budget using cyclic alphabet distance.",
+        "Use that change, reduce the remaining budget by its cost, and continue through the string."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The goal is to minimize the string lexicographically, so earlier positions matter more.",
+          "Each character has a cost, and all costs share one total budget.",
+          "The alphabet is cyclic, so distance can wrap from one end to the other."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "smallest-string-with-a-given-numeric-value",
+        "title": "Smallest String With A Given Numeric Value",
+        "difficulty": "Medium",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/lexicographically-smallest-string-after-operations-with-constraint/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

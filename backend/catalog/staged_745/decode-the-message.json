@@ -1,0 +1,85 @@
+{
+  "slug": "decode-the-message",
+  "spec": {
+    "title": "Decode the Message",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2325,
+    "descriptionSourceUrl": "https://leetcode.com/problems/decode-the-message/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "26 <= key.length <= 2000",
+      "key contains lowercase English letters and spaces and includes each letter at least once",
+      "1 <= message.length <= 2000",
+      "message contains lowercase English letters and spaces"
+    ],
+    "examples": [
+      {
+        "input": "key = \"the quick brown fox jumps over the lazy dog\", message = \"vkbs bs t suepuv\"",
+        "output": "\"this is a secret\"",
+        "explanation": null
+      },
+      {
+        "input": "key = \"eljuxhpwnyrdgtqkviszcfmabo\", message = \"zwx hnfx lqantp mnoeius ycgk vcnjrdb\"",
+        "output": "\"the five boxing wizards jump quickly\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def decodeMessage(self, key: str, message: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String decodeMessage(String key, String message) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var decodeMessage = function(key, message) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string decodeMessage(string key, string message) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Decode a message by mapping the key’s distinct letters to the alphabet in order of first appearance.",
+    "description": "The key contains lowercase English letters and spaces, has length 26 to 2000, and includes every lowercase letter at least once. Assign consecutive alphabet letters to the distinct key letters in order of their first appearance. Decode the message by replacing each lowercase letter with its assigned letter and preserving spaces. The message contains lowercase English letters and spaces and has length 1 to 2000."
+  },
+  "approaches": [
+    {
+      "id": "first-appearance-mapping",
+      "name": "Build the substitution mapping",
+      "pattern": "Mapping",
+      "summary": "Scan the key once, assigning each previously unseen letter the next alphabet letter, then use that mapping to decode the message while copying spaces unchanged. Time: O(key.length + message.length), because each character in the key and message is processed once. Space: O(1) auxiliary space, because the mapping has only 26 entries; the returned decoded message is not counted.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Track which key letters have already appeared.",
+        "For each new letter, assign the next letter in the alphabet.",
+        "Scan the message and replace each letter using the mapping.",
+        "Copy spaces directly into the decoded message."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The key defines substitutions by the order letters first appear.",
+          "Spaces must remain in the same positions in the decoded message."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "goal-parser-interpretation",
+        "title": "Goal Parser Interpretation",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/decode-the-message/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "slug": "maximum-number-of-words-found-in-sentences",
+  "spec": {
+    "title": "Maximum Number of Words Found in Sentences",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2114,
+    "taskFacts": [
+      "Each sentence consists of words separated by one space with no surrounding spaces. Return the largest word count among the sentences."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-number-of-words-found-in-sentences/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= sentences.length <= 100",
+      "1 <= sentences[i].length <= 100",
+      "sentences[i] contains only lowercase English letters and spaces, without leading or trailing spaces",
+      "Words are separated by a single space"
+    ],
+    "examples": [
+      {
+        "input": "sentences = [\"alice and bob love leetcode\",\"i think so too\",\"this is great thanks very much\"]",
+        "output": "6",
+        "explanation": null
+      },
+      {
+        "input": "sentences = [\"please wait\",\"continue to fight\",\"continue to win\"]",
+        "output": "3",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def mostWordsFound(self, sentences: List[str]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int mostWordsFound(String[] sentences) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var mostWordsFound = function(sentences) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int mostWordsFound(vector<string>& sentences) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "length-of-last-word",
+        "title": "Length of Last Word",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-number-of-words-found-in-sentences/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

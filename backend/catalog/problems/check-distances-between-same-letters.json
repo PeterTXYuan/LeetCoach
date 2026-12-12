@@ -1,0 +1,108 @@
+{
+  "slug": "check-distances-between-same-letters",
+  "spec": {
+    "title": "Check Distances Between Same Letters",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2399,
+    "descriptionSourceUrl": "https://leetcode.com/problems/check-distances-between-same-letters/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= s.length <= 52",
+      "s contains lowercase English letters, each appearing exactly twice",
+      "distance.length == 26",
+      "0 <= distance[i] <= 50"
+    ],
+    "examples": [
+      {
+        "input": "s = \"abaccb\", distance = [1,3,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "s = \"aa\", distance = [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def checkDistances(self, s: str, distance: List[int]) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean checkDistances(String s, int[] distance) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var checkDistances = function(s, distance) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool checkDistances(string s, vector<int>& distance) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Check whether each letter’s two occurrences have the required number of characters between them.",
+    "description": "The string contains lowercase English letters, and every letter present occurs exactly twice. For each present letter, count the characters strictly between its two occurrences and compare that count with its entry in distance, where a maps to index 0 and z to index 25. Ignore entries for letters absent from the string. Constraints: 2 <= s.length <= 52; each present lowercase letter occurs exactly twice; distance.length == 26; 0 <= distance[i] <= 50."
+  },
+  "approaches": [
+    {
+      "id": "track-first-occurrences",
+      "name": "Track first occurrences",
+      "pattern": "Single pass with position tracking",
+      "summary": "Scan the string once, saving each letter’s first index; at its second occurrence, compare the gap with that letter’s distance entry. Time: O(n + 26) time, since the string is scanned once and the fixed alphabet may be checked. Space: O(26) space for the stored positions of letters.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The two occurrences determine the required gap directly from their indices.",
+        "Remember the first index seen for each letter.",
+        "When the letter appears again, subtract the indices and exclude the two occurrences.",
+        "Compare the gap with its distance entry; any mismatch means the answer is false."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each relevant character appears exactly twice.",
+          "The condition depends on the number of characters between a pair.",
+          "Letters absent from the string have no condition to check."
+        ]
+      }
+    },
+    {
+      "id": "check-each-letter",
+      "name": "Check each letter",
+      "pattern": "Fixed-alphabet search",
+      "summary": "For each lowercase letter, locate its two positions in the string and compare the number of characters between them with its required distance. Time: O(26n) time, since each of the 26 letters may require scanning the string. Space: O(1) extra space, since only a fixed number of indices need to be tracked at a time.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "The alphabet has a fixed size of 26 letters.",
+        "Search for each letter’s occurrences in the string.",
+        "Skip letters with no occurrences and compare the gap for each present letter.",
+        "Return false if any gap differs from its required entry."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The alphabet size is fixed and small.",
+          "Each present letter forms one pair to check.",
+          "Absent letters should not affect the result."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "first-unique-character-in-a-string",
+        "title": "First Unique Character in a String",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/check-distances-between-same-letters/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "slug": "find-the-highest-altitude",
+  "spec": {
+    "title": "Find the Highest Altitude",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1732,
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-the-highest-altitude/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == gain.length",
+      "1 <= n <= 100",
+      "-100 <= gain[i] <= 100"
+    ],
+    "examples": [
+      {
+        "input": "gain = [-5,1,5,0,-7]",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "gain = [-4,-3,-2,-1,4,3,2]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def largestAltitude(self, gain: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int largestAltitude(int[] gain) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var largestAltitude = function(gain) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int largestAltitude(vector<int>& gain) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the greatest altitude reached while following the sequence of gains from zero.",
+    "description": "Start at altitude 0. Each value in `gain` changes the altitude at the next point; return the highest altitude reached, including the starting point. The array length is between 1 and 100, and each gain is between -100 and 100."
+  },
+  "approaches": [
+    {
+      "id": "running-prefix-maximum",
+      "name": "Track the running altitude",
+      "pattern": "Prefix sum",
+      "summary": "Add each gain to the current altitude and keep track of the greatest altitude seen, starting with 0. Time: O(n) time, because each gain is processed once. Space: O(1) extra space, because only the current and highest altitudes are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Begin at altitude 0 and treat it as the highest altitude so far.",
+        "Apply each gain to get the next altitude.",
+        "After each change, update the highest altitude if needed.",
+        "Return the highest altitude recorded."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The values describe changes between consecutive points.",
+          "The answer depends on the highest cumulative value, with the initial value included."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "running-sum-of-1d-array",
+        "title": "Running Sum of 1d Array",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-the-highest-altitude/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

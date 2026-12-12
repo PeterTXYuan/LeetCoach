@@ -1,0 +1,82 @@
+{
+  "slug": "count-elements-with-strictly-smaller-and-greater-elements",
+  "spec": {
+    "title": "Count Elements With Strictly Smaller and Greater Elements",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2148,
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-elements-with-strictly-smaller-and-greater-elements/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 100",
+      "-10^5 <= nums[i] <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "nums = [11,7,2,15]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "nums = [-3,3,3,90]",
+        "output": "2",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def countElements(self, nums: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int countElements(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var countElements = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int countElements(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count the array positions whose values fall strictly between the array’s minimum and maximum.",
+    "description": "Given an integer array `nums`, count positions whose value has at least one strictly smaller value and at least one strictly larger value somewhere in the array. Equal values at different positions count separately. Constraints: `1 <= nums.length <= 100` and `-10^5 <= nums[i] <= 10^5`."
+  },
+  "approaches": [
+    {
+      "id": "count-between-extremes",
+      "name": "Compare with the minimum and maximum",
+      "pattern": "Array scan",
+      "summary": "Find the array’s minimum and maximum, then count each position whose value is strictly between them. Time: O(n) time, because the array is scanned once to find the extremes and once to count qualifying positions. Space: O(1) extra space, because only the minimum, maximum, and count are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A value qualifies only when something in the array is strictly below it and something is strictly above it.",
+        "The smallest and largest array values determine whether both conditions can hold.",
+        "Count each position strictly between those two extremes; equal values at different positions are counted separately."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks whether each value has both a smaller and a larger value anywhere in the same array.",
+          "Strict comparisons make the array’s minimum and maximum useful boundaries."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "find-target-indices-after-sorting-array",
+        "title": "Find Target Indices After Sorting Array",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-elements-with-strictly-smaller-and-greater-elements/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

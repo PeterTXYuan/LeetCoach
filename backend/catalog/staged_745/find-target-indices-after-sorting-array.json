@@ -1,0 +1,107 @@
+{
+  "slug": "find-target-indices-after-sorting-array",
+  "spec": {
+    "title": "Find Target Indices After Sorting Array",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2089,
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-target-indices-after-sorting-array/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 100",
+      "1 <= nums[i], target <= 100"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,2,5,2,3], target = 2",
+        "output": "[1,2]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,2,5,2,3], target = 3",
+        "output": "[3]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,2,5,2,3], target = 5",
+        "output": "[4]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def targetIndices(self, nums: List[int], target: int) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<Integer> targetIndices(int[] nums, int target) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var targetIndices = function(nums, target) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> targetIndices(vector<int>& nums, int target) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Sort the array and return every index whose value is the target.",
+    "description": "Sort `nums` in nondecreasing order, then return all indices containing `target` in increasing order. The array has between 1 and 100 elements, and each value and `target` is between 1 and 100."
+  },
+  "approaches": [
+    {
+      "id": "sort-and-scan",
+      "name": "Sort and scan",
+      "pattern": "Sorting",
+      "summary": "Sort the values, then scan the sorted array and collect each index whose value equals `target`. Time: Sorting takes O(n log n), and scanning takes O(n). Space: The sorted array and collected indices use O(n) space.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "First put the values in nondecreasing order.",
+        "Check each position in the sorted array.",
+        "Collect the positions whose values match `target`; scanning from left to right keeps them increasing."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for positions after sorting.",
+          "The requested indices must be returned in increasing order."
+        ]
+      }
+    },
+    {
+      "id": "count-and-locate",
+      "name": "Count values and locate the target",
+      "pattern": "Counting",
+      "summary": "Count each value, then use the counts of smaller values and of `target` to determine the target's positions in sorted order. Time: Counting and producing the indices take O(n + 100) time because values range from 1 to 100. Space: The frequency table and returned indices use O(100 + k) space, where k is the number of matches.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Count how often each value occurs.",
+        "Add the counts of values smaller than `target` to find its first sorted position.",
+        "Use the target's count to return its consecutive positions."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The value range is small and bounded.",
+          "Equal values occupy consecutive positions after sorting."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "find-first-and-last-position-of-element-in-sorted-array",
+        "title": "Find First and Last Position of Element in Sorted Array",
+        "difficulty": "Medium",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-target-indices-after-sorting-array/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

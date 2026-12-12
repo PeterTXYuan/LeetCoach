@@ -1,0 +1,86 @@
+{
+  "slug": "time-needed-to-buy-tickets",
+  "spec": {
+    "title": "Time Needed to Buy Tickets",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2073,
+    "descriptionSourceUrl": "https://leetcode.com/problems/time-needed-to-buy-tickets/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == tickets.length",
+      "1 <= n <= 100",
+      "1 <= tickets[i] <= 100",
+      "0 <= k < n"
+    ],
+    "examples": [
+      {
+        "input": "tickets = [2,3,2], k = 2",
+        "output": "6",
+        "explanation": null
+      },
+      {
+        "input": "tickets = [5,1,1,1], k = 0",
+        "output": "8",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def timeRequiredToBuy(self, tickets: List[int], k: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int timeRequiredToBuy(int[] tickets, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var timeRequiredToBuy = function(tickets, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int timeRequiredToBuy(vector<int>& tickets, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find how many seconds pass before the person at index k buys all their tickets.",
+    "description": "People buy one ticket per second from the front of the line and return to the back if they still need tickets. Return the time when the original person at zero-based index k finishes. Constraints: n == tickets.length, 1 <= n <= 100, 1 <= tickets[i] <= 100, and 0 <= k < n."
+  },
+  "approaches": [
+    {
+      "id": "count-rounds",
+      "name": "Count Each Person’s Turns",
+      "pattern": "Direct counting",
+      "summary": "Count each person’s purchases up to the target’s final turn, then add those purchases. Time: O(n) time, because each person is counted once. Space: O(1) extra space, because only a running total is needed.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The person at index k needs tickets[k] turns to finish.",
+        "People at or before k can buy on every one of those turns.",
+        "People after k miss the target’s final turn, so they can buy at most tickets[k] - 1 times.",
+        "Add each person’s purchases, capped by how many tickets they need."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The line order determines who gets a turn before the target finishes.",
+          "Each person’s purchases stop when they have enough tickets.",
+          "The target’s final turn gives a natural cutoff for counting everyone else."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "dota2-senate",
+        "title": "Dota2 Senate",
+        "difficulty": "Medium",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/time-needed-to-buy-tickets/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

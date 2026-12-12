@@ -1,0 +1,63 @@
+{
+  "slug": "decode-the-message",
+  "spec": {
+    "title": "Decode the Message",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2325,
+    "taskFacts": [
+      "Build a substitution mapping from each letter's first appearance in key to consecutive alphabet letters. Decode message using that mapping while preserving spaces."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/decode-the-message/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "26 <= key.length <= 2000",
+      "key contains lowercase English letters and spaces and includes each letter at least once",
+      "1 <= message.length <= 2000",
+      "message contains lowercase English letters and spaces"
+    ],
+    "examples": [
+      {
+        "input": "key = \"the quick brown fox jumps over the lazy dog\", message = \"vkbs bs t suepuv\"",
+        "output": "\"this is a secret\"",
+        "explanation": null
+      },
+      {
+        "input": "key = \"eljuxhpwnyrdgtqkviszcfmabo\", message = \"zwx hnfx lqantp mnoeius ycgk vcnjrdb\"",
+        "output": "\"the five boxing wizards jump quickly\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def decodeMessage(self, key: str, message: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String decodeMessage(String key, String message) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var decodeMessage = function(key, message) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string decodeMessage(string key, string message) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "goal-parser-interpretation",
+        "title": "Goal Parser Interpretation",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/decode-the-message/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

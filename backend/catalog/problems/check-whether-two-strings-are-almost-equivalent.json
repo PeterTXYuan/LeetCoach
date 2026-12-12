@@ -1,0 +1,89 @@
+{
+  "slug": "check-whether-two-strings-are-almost-equivalent",
+  "spec": {
+    "title": "Check Whether Two Strings are Almost Equivalent",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2068,
+    "descriptionSourceUrl": "https://leetcode.com/problems/check-whether-two-strings-are-almost-equivalent/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == word1.length == word2.length",
+      "1 <= n <= 100",
+      "word1 and word2 contain lowercase English letters"
+    ],
+    "examples": [
+      {
+        "input": "word1 = \"aaaa\", word2 = \"bccb\"",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "word1 = \"abcdeef\", word2 = \"abaaacc\"",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "word1 = \"cccddabba\", word2 = \"babababab\"",
+        "output": "true",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def checkAlmostEquivalent(self, word1: str, word2: str) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean checkAlmostEquivalent(String word1, String word2) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var checkAlmostEquivalent = function(word1, word2) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool checkAlmostEquivalent(string word1, string word2) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether two equal-length lowercase strings have nearly matching letter counts.",
+    "description": "Given two equal-length strings of lowercase English letters, return whether the counts of every letter differ by at most three."
+  },
+  "approaches": [
+    {
+      "id": "compare-letter-frequencies",
+      "name": "Compare letter frequencies",
+      "pattern": "Frequency counting",
+      "summary": "Count each letter in both strings, then check whether every pair of counts differs by at most three. Time: O(n + 26) time: count the letters in both strings and compare the 26 letter counts. Space: O(26) space for the two arrays of letter counts.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Each letter must satisfy the rule independently.",
+        "Record how often each letter appears in each string.",
+        "Compare the two counts for every lowercase letter.",
+        "Return false if any difference exceeds three; otherwise return true."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task compares how often each letter appears, regardless of its position.",
+          "The strings have equal length, and the rule applies to every lowercase letter."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/check-whether-two-strings-are-almost-equivalent/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

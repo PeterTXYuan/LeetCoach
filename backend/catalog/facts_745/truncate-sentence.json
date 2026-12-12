@@ -1,0 +1,67 @@
+{
+  "slug": "truncate-sentence",
+  "spec": {
+    "title": "Truncate Sentence",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1816,
+    "taskFacts": [
+      "Return only the first k words of the single-space-separated sentence s, with no extra spaces."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/truncate-sentence/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 500",
+      "1 <= k <= number of words in s",
+      "s contains English letters and single separating spaces, without surrounding spaces"
+    ],
+    "examples": [
+      {
+        "input": "s = \"Hello how are you Contestant\", k = 4",
+        "output": "\"Hello how are you\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"What is the solution to this problem\", k = 4",
+        "output": "\"What is the solution\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"chopper is not a tanuki\", k = 5",
+        "output": "\"chopper is not a tanuki\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def truncateSentence(self, s: str, k: int) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String truncateSentence(String s, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var truncateSentence = function(s, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string truncateSentence(string s, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "length-of-last-word",
+        "title": "Length of Last Word",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/truncate-sentence/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

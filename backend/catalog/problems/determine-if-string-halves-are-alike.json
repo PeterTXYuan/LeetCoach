@@ -1,0 +1,84 @@
+{
+  "slug": "determine-if-string-halves-are-alike",
+  "spec": {
+    "title": "Determine if String Halves Are Alike",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1704,
+    "descriptionSourceUrl": "https://leetcode.com/problems/determine-if-string-halves-are-alike/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= s.length <= 1000",
+      "s.length is even",
+      "s contains uppercase and lowercase English letters"
+    ],
+    "examples": [
+      {
+        "input": "s = \"book\"",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "s = \"textbook\"",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def halvesAreAlike(self, s: str) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean halvesAreAlike(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var halvesAreAlike = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool halvesAreAlike(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Check whether the two equal halves of an even-length string contain the same number of vowels.",
+    "description": "Given a string of 2 to 1000 uppercase and lowercase English letters with even length, split it into two equal halves and compare their counts of uppercase or lowercase vowels."
+  },
+  "approaches": [
+    {
+      "id": "count-vowels-per-half",
+      "name": "Count Vowels in Each Half",
+      "pattern": "String traversal",
+      "summary": "Scan the string and count vowels separately in the first and second halves, then compare the counts. Time: O(n) time, where n is the string length, because each character is checked once. Space: O(1) extra space, because only two counters are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Use the even length to find where the second half begins.",
+        "Check each character for an uppercase or lowercase vowel.",
+        "Keep a separate count for each half and compare the counts."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The string is split into equal parts using its midpoint.",
+          "The decision depends only on whether two totals match.",
+          "Uppercase and lowercase vowels both count."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-palindrome",
+        "title": "Valid Palindrome",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/determine-if-string-halves-are-alike/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

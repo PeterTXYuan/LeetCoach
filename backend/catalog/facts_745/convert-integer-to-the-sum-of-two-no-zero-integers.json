@@ -1,0 +1,60 @@
+{
+  "slug": "convert-integer-to-the-sum-of-two-no-zero-integers",
+  "spec": {
+    "title": "Convert Integer to the Sum of Two No-Zero Integers",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1317,
+    "taskFacts": [
+      "Return any two positive integers summing to n whose decimal representations contain no zero digit. A valid pair is guaranteed."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/convert-integer-to-the-sum-of-two-no-zero-integers/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= n <= 10^4"
+    ],
+    "examples": [
+      {
+        "input": "n = 2",
+        "output": "[1,1]",
+        "explanation": null
+      },
+      {
+        "input": "n = 11",
+        "output": "[2,9]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def getNoZeroIntegers(self, n: int) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] getNoZeroIntegers(int n) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var getNoZeroIntegers = function(n) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> getNoZeroIntegers(int n) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "add-two-integers",
+        "title": "Add Two Integers",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/convert-integer-to-the-sum-of-two-no-zero-integers/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

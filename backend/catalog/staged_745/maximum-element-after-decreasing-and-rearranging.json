@@ -1,0 +1,88 @@
+{
+  "slug": "maximum-element-after-decreasing-and-rearranging",
+  "spec": {
+    "title": "Maximum Element After Decreasing and Rearranging",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1846,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-element-after-decreasing-and-rearranging/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= arr.length <= 10^5",
+      "1 <= arr[i] <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "arr = [2,2,1,2,1]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "arr = [100,1,1000]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "arr = [1,2,3,4,5]",
+        "output": "5",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maximumElementAfterDecrementingAndRearranging(self, arr: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maximumElementAfterDecrementingAndRearranging(int[] arr) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maximumElementAfterDecrementingAndRearranging = function(arr) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maximumElementAfterDecrementingAndRearranging(vector<int>& arr) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Rearrange and optionally decrease the positive values to maximize the largest value.",
+    "description": "Reorder the positive array elements and optionally decrease them so the first value is 1 and every pair of adjacent values differs by at most 1; maximize the largest resulting value."
+  },
+  "approaches": [
+    {
+      "id": "frequency-greedy",
+      "name": "Count values and build the reachable maximum",
+      "pattern": "Frequency counting, greedy",
+      "summary": "Count each value, grouping all values greater than the array length together, then scan the counts to find the largest value the sequence can reach. Time: O(n) time to count the elements and scan the n possible buckets. Space: O(n) extra space for the frequency buckets.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The sequence must start at 1, so values below 1 cannot help; here, every input value is already positive.",
+        "A sequence of length n cannot have a valid maximum above n, so group all larger values into one bucket.",
+        "Scan the buckets in increasing order, using each available value to extend the largest reachable sequence value without exceeding the current bucket."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The values may be reordered, so their original positions do not constrain the answer.",
+          "Decreasing values is allowed, while the adjacent-difference rule limits how quickly the sequence can grow.",
+          "The maximum possible answer is bounded by the number of elements, even though input values can be much larger."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "sort-an-array",
+        "title": "Sort an Array",
+        "difficulty": "Medium",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-element-after-decreasing-and-rearranging/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

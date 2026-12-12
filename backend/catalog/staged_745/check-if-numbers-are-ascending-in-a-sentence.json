@@ -1,0 +1,114 @@
+{
+  "slug": "check-if-numbers-are-ascending-in-a-sentence",
+  "spec": {
+    "title": "Check if Numbers Are Ascending in a Sentence",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2042,
+    "descriptionSourceUrl": "https://leetcode.com/problems/check-if-numbers-are-ascending-in-a-sentence/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "3 <= s.length <= 200",
+      "s has lowercase English letters, spaces, and digits.",
+      "2 <= token count <= 100",
+      "Tokens have one separating space and no outer spaces.",
+      "At least two integer tokens occur; each is positive, less than 100, and has no leading zero."
+    ],
+    "examples": [
+      {
+        "input": "s = \"1 box has 3 blue 4 red 6 green and 12 yellow marbles\"",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "s = \"hello world 5 x 5\"",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "s = \"sunset is at 7 51 pm overnight lows will be in the low 50 and 60 s\"",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def areNumbersAscending(self, s: str) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean areNumbersAscending(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var areNumbersAscending = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool areNumbersAscending(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether the positive integer tokens in a sentence increase strictly from left to right.",
+    "description": "The sentence has lowercase word tokens and positive integer tokens separated by single spaces, with no spaces at either end. It contains at least two integer tokens, each less than 100 and without leading zeros. Return whether those integers increase strictly from left to right."
+  },
+  "approaches": [
+    {
+      "id": "scan-tokens",
+      "name": "Scan tokens and compare integers",
+      "pattern": "Linear scan",
+      "summary": "Scan each space-separated token, parse integer tokens, and compare each with the previous integer. Time: O(n) time, where n is the sentence length, because each character is scanned once. Space: O(1) extra space because only the current and previous integers need to be stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Move through the sentence one token at a time.",
+        "Recognize integer tokens by their digit characters.",
+        "Compare each integer with the preceding integer.",
+        "Return false if an integer is not larger; otherwise return true after the scan."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The sentence mixes word tokens with numeric tokens.",
+          "Only the order of the numeric tokens matters.",
+          "The required comparison is strict between neighboring numbers."
+        ]
+      }
+    },
+    {
+      "id": "split-and-filter",
+      "name": "Split tokens and filter integers",
+      "pattern": "Parsing and filtering",
+      "summary": "Split the sentence into tokens, keep the integer tokens, and check that each is greater than the one before it. Time: O(n) time, where n is the sentence length, because splitting and checking the tokens scan the input. Space: O(n) extra space because the split creates a collection of tokens.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Separate the sentence at its single spaces.",
+        "Keep only tokens made of digits.",
+        "Check each kept number against the previous one.",
+        "Return false on any failed comparison, or true if all comparisons pass."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Single spaces make the tokens easy to separate.",
+          "Words can be ignored once numeric tokens are identified.",
+          "A left-to-right check can stop at the first violation."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "sorting-the-sentence",
+        "title": "Sorting the Sentence",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/check-if-numbers-are-ascending-in-a-sentence/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "slug": "add-strings",
+  "spec": {
+    "title": "Add Strings",
+    "difficulty": "Easy",
+    "leetcodeNumber": 415,
+    "descriptionSourceUrl": "https://leetcode.com/problems/add-strings/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= num1.length, num2.length <= 10^4",
+      "num1 and num2 contain decimal digits",
+      "Neither has leading zeros except the number zero"
+    ],
+    "examples": [
+      {
+        "input": "num1 = \"11\", num2 = \"123\"",
+        "output": "\"134\"",
+        "explanation": null
+      },
+      {
+        "input": "num1 = \"456\", num2 = \"77\"",
+        "output": "\"533\"",
+        "explanation": null
+      },
+      {
+        "input": "num1 = \"0\", num2 = \"0\"",
+        "output": "\"0\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def addStrings(self, num1: str, num2: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String addStrings(String num1, String num2) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var addStrings = function(num1, num2) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string addStrings(string num1, string num2) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Add two nonnegative decimal integers given as strings and return their sum as a string.",
+    "description": "Given two strings of decimal digits representing nonnegative integers, return their sum as a string. Each string has length from 1 to 10^4, and has no leading zeros unless it represents zero. Do not convert either complete input to an integer or use a big-integer library."
+  },
+  "approaches": [
+    {
+      "id": "digit-by-digit-carry",
+      "name": "Add digits with carry",
+      "pattern": "String arithmetic",
+      "summary": "Add corresponding digits from right to left, carrying any tens into the next position, then assemble the result as a string. Time: O(max(n, m)) time because each input digit is processed at most once. Space: O(max(n, m)) space for the result, which can contain one extra digit.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Start with the rightmost digit of each string and a carry of zero.",
+        "Add the available digits and carry, then record the ones digit and keep the tens digit as the next carry.",
+        "Continue until both strings and the carry are exhausted.",
+        "Read the recorded digits in reverse order to form the sum string."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The numbers are given as digit strings and may be too long to convert directly.",
+          "Decimal addition uses a carry from one digit position to the next.",
+          "The result is required as a string."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "add-two-numbers",
+        "title": "Add Two Numbers",
+        "difficulty": "Medium",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/add-strings/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

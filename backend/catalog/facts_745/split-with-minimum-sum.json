@@ -1,0 +1,61 @@
+{
+  "slug": "split-with-minimum-sum",
+  "spec": {
+    "title": "Split With Minimum Sum",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2578,
+    "taskFacts": [
+      "Distribute all digits of num between two nonnegative integers, optionally with leading zeros and reordered digits. Minimize their sum."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/split-with-minimum-sum/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "10 <= num <= 10^9",
+      "num has no leading zero"
+    ],
+    "examples": [
+      {
+        "input": "num = 4325",
+        "output": "59",
+        "explanation": null
+      },
+      {
+        "input": "num = 687",
+        "output": "75",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def splitNum(self, num: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int splitNum(int num) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var splitNum = function(num) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int splitNum(int num) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "minimum-sum-of-four-digit-number-after-splitting-digits",
+        "title": "Minimum Sum of Four Digit Number After Splitting Digits",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/split-with-minimum-sum/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

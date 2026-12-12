@@ -1,0 +1,86 @@
+{
+  "slug": "intersection-of-multiple-arrays",
+  "spec": {
+    "title": "Intersection of Multiple Arrays",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2248,
+    "descriptionSourceUrl": "https://leetcode.com/problems/intersection-of-multiple-arrays/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 1000",
+      "1 <= sum(nums[i].length) <= 1000",
+      "1 <= nums[i][j] <= 1000",
+      "Each nums[i] contains distinct values"
+    ],
+    "examples": [
+      {
+        "input": "nums = [[3,1,2,4,5],[1,2,3,4],[3,4,5,6]]",
+        "output": "[3,4]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [[1,2,3],[4,5,6]]",
+        "output": "[]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def intersection(self, nums: List[List[int]]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<Integer> intersection(int[][] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var intersection = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> intersection(vector<vector<int>>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the values shared by every row and return them in ascending order.",
+    "description": "Given a nonempty array of up to 1,000 rows, where each row contains distinct integers from 1 to 1,000 and the rows contain 1 to 1,000 values in total, return the values that occur in every row, sorted in ascending order."
+  },
+  "approaches": [
+    {
+      "id": "frequency-count",
+      "name": "Count values across rows",
+      "pattern": "Frequency counting",
+      "summary": "Count each value once per row, then collect the values whose counts equal the number of rows by scanning the value range in ascending order. Time: O(S + M), where S is the total number of values and M is the value range, because each input value is counted once and the range is scanned once. Space: O(M) for the frequency array, where M is the value range; this excludes the returned list.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Each row has distinct values, so each value can contribute at most one count per row.",
+        "Count how many rows contain each value.",
+        "Keep values whose counts match the number of rows.",
+        "Scan values in increasing order to produce the required ordering."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The result contains values present in every row.",
+          "Values are distinct within each row, so per-row counts work directly.",
+          "The values have a small bounded range, and the answer must be sorted."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "intersection-of-two-arrays",
+        "title": "Intersection of Two Arrays",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/intersection-of-multiple-arrays/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

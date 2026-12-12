@@ -1,0 +1,66 @@
+{
+  "slug": "largest-3-same-digit-number-in-string",
+  "spec": {
+    "title": "Largest 3-Same-Digit Number in String",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2264,
+    "taskFacts": [
+      "Among contiguous three-character parts of num made of one repeated digit, return the numerically largest as a three-character string, or an empty string if none. Keep leading zeros."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/largest-3-same-digit-number-in-string/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "3 <= num.length <= 1000",
+      "num contains decimal digits"
+    ],
+    "examples": [
+      {
+        "input": "num = \"6777133339\"",
+        "output": "\"777\"",
+        "explanation": null
+      },
+      {
+        "input": "num = \"2300019\"",
+        "output": "\"000\"",
+        "explanation": null
+      },
+      {
+        "input": "num = \"42352338\"",
+        "output": "\"\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def largestGoodInteger(self, num: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String largestGoodInteger(String num) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var largestGoodInteger = function(num) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string largestGoodInteger(string num) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "largest-odd-number-in-string",
+        "title": "Largest Odd Number in String",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/largest-3-same-digit-number-in-string/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

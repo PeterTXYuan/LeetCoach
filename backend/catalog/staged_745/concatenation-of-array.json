@@ -1,0 +1,83 @@
+{
+  "slug": "concatenation-of-array",
+  "spec": {
+    "title": "Concatenation of Array",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1929,
+    "descriptionSourceUrl": "https://leetcode.com/problems/concatenation-of-array/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == nums.length",
+      "1 <= n <= 1000",
+      "1 <= nums[i] <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,2,1]",
+        "output": "[1,2,1,1,2,1]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,3,2,1]",
+        "output": "[1,3,2,1,1,3,2,1]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def getConcatenation(self, nums: List[int]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] getConcatenation(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var getConcatenation = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> getConcatenation(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Create a new array containing the input array twice in its original order.",
+    "description": "Given an array `nums` of length `n`, return a new array formed by `nums` followed by another copy of `nums`. The constraints are `n == nums.length`, `1 <= n <= 1000`, and `1 <= nums[i] <= 1000`."
+  },
+  "approaches": [
+    {
+      "id": "copy-twice",
+      "name": "Copy into a doubled array",
+      "pattern": "Array construction",
+      "summary": "Allocate an array of length `2n`, then copy each value into its original position and the position `n` places later. Time: O(n), because each of the n input values is copied twice. Space: O(n), because the returned array stores 2n values.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The result must contain all input values in order, followed by the same values again.",
+        "Its length is twice the input length.",
+        "For each input index, place its value at that index and at the corresponding index in the second half."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for a new array made from two copies of one array.",
+          "The required order is preserved in both copies."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "build-array-from-permutation",
+        "title": "Build Array from Permutation",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/concatenation-of-array/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "slug": "maximize-the-confusion-of-an-exam",
+  "spec": {
+    "title": "Maximize the Confusion of an Exam",
+    "difficulty": "Medium",
+    "leetcodeNumber": 2024,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximize-the-confusion-of-an-exam/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == answerKey.length",
+      "1 <= n <= 5 * 10^4",
+      "answerKey[i] is 'T' or 'F'",
+      "1 <= k <= n"
+    ],
+    "examples": [
+      {
+        "input": "answerKey = \"TTFF\", k = 2",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "answerKey = \"TFFT\", k = 1",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "answerKey = \"TTFTTFTT\", k = 1",
+        "output": "5",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxConsecutiveAnswers(self, answerKey: str, k: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxConsecutiveAnswers(String answerKey, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maxConsecutiveAnswers = function(answerKey, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxConsecutiveAnswers(string answerKey, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the longest contiguous run of identical answers possible after changing at most k characters.",
+    "description": "Given an answer key containing only T and F, change at most k characters and return the maximum length of a contiguous run containing one answer value."
+  },
+  "approaches": [
+    {
+      "id": "sliding-window-for-each-answer",
+      "name": "Sliding window for each answer",
+      "pattern": "Sliding Window",
+      "summary": "Check each answer value as the target and find the longest window containing at most k characters of the other value. Time: O(n) time because each of the two scans moves its window boundaries forward at most n times. Space: O(1) extra space because each scan uses only a few counters and indices.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A valid segment can become all T or all F.",
+        "For a chosen target, the segment is feasible when the number of other answers inside it is at most k.",
+        "Expand a window while it stays feasible, and shrink it when it needs too many changes.",
+        "Repeat for the other target and keep the longer feasible segment."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The goal is the longest contiguous segment.",
+          "Only up to k positions may differ from the chosen answer value.",
+          "There are just two possible answer values."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "longest-repeating-character-replacement",
+        "title": "Longest Repeating Character Replacement",
+        "difficulty": "Medium",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximize-the-confusion-of-an-exam/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

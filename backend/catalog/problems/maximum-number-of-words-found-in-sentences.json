@@ -1,0 +1,85 @@
+{
+  "slug": "maximum-number-of-words-found-in-sentences",
+  "spec": {
+    "title": "Maximum Number of Words Found in Sentences",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2114,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-number-of-words-found-in-sentences/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= sentences.length <= 100",
+      "1 <= sentences[i].length <= 100",
+      "sentences[i] contains only lowercase English letters and spaces, without leading or trailing spaces",
+      "Words are separated by a single space"
+    ],
+    "examples": [
+      {
+        "input": "sentences = [\"alice and bob love leetcode\",\"i think so too\",\"this is great thanks very much\"]",
+        "output": "6",
+        "explanation": null
+      },
+      {
+        "input": "sentences = [\"please wait\",\"continue to fight\",\"continue to win\"]",
+        "output": "3",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def mostWordsFound(self, sentences: List[str]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int mostWordsFound(String[] sentences) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var mostWordsFound = function(sentences) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int mostWordsFound(vector<string>& sentences) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the greatest number of words in any sentence.",
+    "description": "Each sentence contains lowercase English letters and spaces, with words separated by one space and no leading or trailing spaces. There are 1 to 100 sentences, each 1 to 100 characters long. Return the largest word count."
+  },
+  "approaches": [
+    {
+      "id": "count-spaces",
+      "name": "Count spaces in each sentence",
+      "pattern": "String scan",
+      "summary": "Count the spaces in each sentence and add one to get its word count, then keep the largest count. Time: O(T), where T is the total number of characters, because every sentence is scanned once. Space: O(1), because only counters are needed.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A sentence with no spaces has one word.",
+        "Each space separates two words, so the word count is one more than the number of spaces.",
+        "Count each sentence's words and track the largest count."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Words are separated by exactly one space.",
+          "The task asks for the maximum count across several sentences.",
+          "No sentence has spaces at its beginning or end."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "length-of-last-word",
+        "title": "Length of Last Word",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-number-of-words-found-in-sentences/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

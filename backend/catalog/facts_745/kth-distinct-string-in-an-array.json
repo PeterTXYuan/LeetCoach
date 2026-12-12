@@ -1,0 +1,67 @@
+{
+  "slug": "kth-distinct-string-in-an-array",
+  "spec": {
+    "title": "Kth Distinct String in an Array",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2053,
+    "taskFacts": [
+      "In input order, find the kth string that appears exactly once overall; return an empty string if fewer than k exist."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/kth-distinct-string-in-an-array/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= k <= arr.length <= 1000",
+      "1 <= arr[i].length <= 5",
+      "arr[i] contains lowercase English letters"
+    ],
+    "examples": [
+      {
+        "input": "arr = [\"d\",\"b\",\"c\",\"b\",\"c\",\"a\"], k = 2",
+        "output": "\"a\"",
+        "explanation": null
+      },
+      {
+        "input": "arr = [\"aaa\",\"aa\",\"a\"], k = 1",
+        "output": "\"aaa\"",
+        "explanation": null
+      },
+      {
+        "input": "arr = [\"a\",\"b\",\"a\"], k = 3",
+        "output": "\"\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def kthDistinct(self, arr: List[str], k: int) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String kthDistinct(String[] arr, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var kthDistinct = function(arr, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string kthDistinct(vector<string>& arr, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "first-unique-character-in-a-string",
+        "title": "First Unique Character in a String",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/kth-distinct-string-in-an-array/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

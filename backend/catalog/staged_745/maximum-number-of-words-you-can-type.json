@@ -1,0 +1,90 @@
+{
+  "slug": "maximum-number-of-words-you-can-type",
+  "spec": {
+    "title": "Maximum Number of Words You Can Type",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1935,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-number-of-words-you-can-type/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= text.length <= 10^4",
+      "0 <= brokenLetters.length <= 26",
+      "text contains lowercase words separated by one space without surrounding spaces",
+      "brokenLetters contains distinct lowercase English letters"
+    ],
+    "examples": [
+      {
+        "input": "text = \"hello world\", brokenLetters = \"ad\"",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "text = \"leet code\", brokenLetters = \"lt\"",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "text = \"leet code\", brokenLetters = \"e\"",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def canBeTypedWords(self, text: str, brokenLetters: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int canBeTypedWords(String text, String brokenLetters) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var canBeTypedWords = function(text, brokenLetters) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int canBeTypedWords(string text, string brokenLetters) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count how many words in the text can be typed using the unbroken letters.",
+    "description": "Words are separated by one space. Count each word that contains none of the distinct lowercase letters in brokenLetters."
+  },
+  "approaches": [
+    {
+      "id": "scan-words-and-check-letters",
+      "name": "Scan each word",
+      "pattern": "String scanning",
+      "summary": "Check each word for any broken letter and count the words with none. Time: O(n + b), where n is the text length and b is the number of broken letters, to record the broken letters and scan the text. Space: O(1) auxiliary space because the set of possible broken letters is limited to 26 lowercase English letters.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Record which letters are broken.",
+        "Scan the text one word at a time.",
+        "Mark a word untypable if any of its letters is broken.",
+        "Count the words that remain typable."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for a count of words meeting a character-based condition.",
+          "A word qualifies only if none of its letters belong to a small fixed set."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "counting-words-with-a-given-prefix",
+        "title": "Counting Words With a Given Prefix",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-number-of-words-you-can-type/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

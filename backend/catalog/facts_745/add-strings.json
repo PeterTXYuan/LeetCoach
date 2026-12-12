@@ -1,0 +1,67 @@
+{
+  "slug": "add-strings",
+  "spec": {
+    "title": "Add Strings",
+    "difficulty": "Easy",
+    "leetcodeNumber": 415,
+    "taskFacts": [
+      "Add two nonnegative decimal integers represented as strings and return their sum as a string. Do not convert the complete inputs to integers or use a big-integer library."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/add-strings/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= num1.length, num2.length <= 10^4",
+      "num1 and num2 contain decimal digits",
+      "Neither has leading zeros except the number zero"
+    ],
+    "examples": [
+      {
+        "input": "num1 = \"11\", num2 = \"123\"",
+        "output": "\"134\"",
+        "explanation": null
+      },
+      {
+        "input": "num1 = \"456\", num2 = \"77\"",
+        "output": "\"533\"",
+        "explanation": null
+      },
+      {
+        "input": "num1 = \"0\", num2 = \"0\"",
+        "output": "\"0\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def addStrings(self, num1: str, num2: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String addStrings(String num1, String num2) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var addStrings = function(num1, num2) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string addStrings(string num1, string num2) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "add-binary",
+        "title": "Add Binary",
+        "difficulty": "Medium",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/add-strings/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

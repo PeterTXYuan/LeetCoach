@@ -1,0 +1,107 @@
+{
+  "slug": "two-out-of-three",
+  "spec": {
+    "title": "Two Out of Three",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2032,
+    "descriptionSourceUrl": "https://leetcode.com/problems/two-out-of-three/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums1.length, nums2.length, nums3.length <= 100",
+      "1 <= nums1[i], nums2[j], nums3[k] <= 100"
+    ],
+    "examples": [
+      {
+        "input": "nums1 = [1,1,3,2], nums2 = [2,3], nums3 = [3]",
+        "output": "[3,2]",
+        "explanation": null
+      },
+      {
+        "input": "nums1 = [3,1], nums2 = [2,3], nums3 = [1,2]",
+        "output": "[2,3,1]",
+        "explanation": null
+      },
+      {
+        "input": "nums1 = [1,2,2], nums2 = [4,3,3], nums3 = [5]",
+        "output": "[]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def twoOutOfThree(self, nums1: List[int], nums2: List[int], nums3: List[int]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<Integer> twoOutOfThree(int[] nums1, int[] nums2, int[] nums3) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var twoOutOfThree = function(nums1, nums2, nums3) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> twoOutOfThree(vector<int>& nums1, vector<int>& nums2, vector<int>& nums3) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find every distinct integer that appears in at least two of the three arrays.",
+    "description": "Given three nonempty arrays of integers, return each distinct value that appears in at least two arrays. The output order does not matter. Each array has between 1 and 100 elements, and every value is between 1 and 100, inclusive."
+  },
+  "approaches": [
+    {
+      "id": "count-array-presence",
+      "name": "Count presence across arrays",
+      "pattern": "Set counting",
+      "summary": "Convert each array to a set, count how many sets contain each value, and return the values counted at least twice. Time: O(n1 + n2 + n3), because each input element is processed a constant number of times. Space: O(U), for the sets and counts of the U distinct values across the arrays.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Duplicates within one array should count only once for that array.",
+        "Track whether each value occurs in each array, rather than counting every occurrence.",
+        "Keep values present in at least two arrays; their output order is unrestricted."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The result asks for distinct values, so repeated occurrences within an array should not add extra credit.",
+          "Membership across three separate collections determines whether a value qualifies."
+        ]
+      }
+    },
+    {
+      "id": "mark-array-presence",
+      "name": "Mark presence by value",
+      "pattern": "Bounded-value tracking",
+      "summary": "Use a small presence counter for the allowed value range, mark each value once per array, then collect values marked in at least two arrays. Time: O(n1 + n2 + n3 + 100), to mark input values and scan the allowed value range. Space: O(100), for tracking presence across the bounded range of possible values.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "The value constraints give a fixed range from 1 through 100.",
+        "For each array, mark a value only once so duplicates do not inflate its count.",
+        "Scan the range and collect values marked in two or more arrays."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "All values lie in a small, fixed range.",
+          "The task depends on presence in multiple arrays, not the number of duplicate occurrences."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "intersection-of-two-arrays",
+        "title": "Intersection of Two Arrays",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/two-out-of-three/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "slug": "number-of-different-integers-in-a-string",
+  "spec": {
+    "title": "Number of Different Integers in a String",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1805,
+    "taskFacts": [
+      "Treat every maximal run of digits in word as an integer. Count distinct values, ignoring leading zeros in those runs."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/number-of-different-integers-in-a-string/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= word.length <= 1000",
+      "word contains lowercase letters and digits"
+    ],
+    "examples": [
+      {
+        "input": "word = \"a123bc34d8ef34\"",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "word = \"leet1234code234\"",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "word = \"a1b01c001\"",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def numDifferentIntegers(self, word: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int numDifferentIntegers(String word) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var numDifferentIntegers = function(word) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int numDifferentIntegers(string word) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "sequential-digits",
+        "title": "Sequential Digits",
+        "difficulty": "Medium",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/number-of-different-integers-in-a-string/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

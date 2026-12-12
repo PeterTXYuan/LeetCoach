@@ -1,0 +1,89 @@
+{
+  "slug": "count-number-of-maximum-bitwise-or-subsets",
+  "spec": {
+    "title": "Count Number of Maximum Bitwise-OR Subsets",
+    "difficulty": "Medium",
+    "leetcodeNumber": 2044,
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-number-of-maximum-bitwise-or-subsets/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 16",
+      "1 <= nums[i] <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "nums = [3,1]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "nums = [2,2,2]",
+        "output": "7",
+        "explanation": null
+      },
+      {
+        "input": "nums = [3,2,1,5]",
+        "output": "6",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def countMaxOrSubsets(self, nums: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int countMaxOrSubsets(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var countMaxOrSubsets = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int countMaxOrSubsets(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count the nonempty subsets whose bitwise OR is as large as possible.",
+    "description": "Given an array nums with 1 to 16 positive integers, each at most 100,000, count the nonempty subsets that achieve the largest possible bitwise OR. Subsets containing different indices count as distinct, even when those values are equal."
+  },
+  "approaches": [
+    {
+      "id": "enumerate-subsets",
+      "name": "Enumerate Subsets with DFS",
+      "pattern": "Backtracking",
+      "summary": "Compute the OR of all values, then use include-or-skip DFS to count subsets whose OR matches it. Time: O(2^n), because DFS visits each subset once and updates its OR in constant time. Space: O(n) for the recursion stack, which can reach one call per array element.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The OR of all values gives the largest OR any subset can achieve.",
+        "Consider each index once, choosing whether to include its value.",
+        "At each complete choice, count the subset if its OR equals the largest OR.",
+        "Each index choice defines a distinct subset, including when values repeat."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The input has at most 16 elements, so considering all subsets is practical.",
+          "The goal asks for a count of subsets matching an attainable maximum.",
+          "Repeated values still represent distinct choices when they come from different indices."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "subsets",
+        "title": "Subsets",
+        "difficulty": "Medium",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-number-of-maximum-bitwise-or-subsets/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "slug": "counting-words-with-a-given-prefix",
+  "spec": {
+    "title": "Counting Words With a Given Prefix",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2185,
+    "taskFacts": [
+      "Return the count of words whose first characters match pref."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/counting-words-with-a-given-prefix/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= words.length <= 100",
+      "1 <= words[i].length, pref.length <= 100",
+      "words[i] and pref contain lowercase English letters"
+    ],
+    "examples": [
+      {
+        "input": "words = [\"pay\",\"attention\",\"practice\",\"attend\"], pref = \"at\"",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "words = [\"leetcode\",\"win\",\"loops\",\"success\"], pref = \"code\"",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def prefixCount(self, words: List[str], pref: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int prefixCount(String[] words, String pref) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var prefixCount = function(words, pref) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int prefixCount(vector<string>& words, string pref) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "number-of-strings-that-appear-as-substrings-in-word",
+        "title": "Number of Strings That Appear as Substrings in Word",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/counting-words-with-a-given-prefix/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

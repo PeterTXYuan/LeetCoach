@@ -1,0 +1,62 @@
+{
+  "slug": "convert-the-temperature",
+  "spec": {
+    "title": "Convert the Temperature",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2469,
+    "taskFacts": [
+      "Convert a Celsius temperature to Kelvin and Fahrenheit and return those values in that order; absolute error up to 10^-5 is accepted."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/convert-the-temperature/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= celsius <= 1000",
+      "celsius is nonnegative and rounded to two decimal places",
+      "Kelvin = celsius + 273.15; Fahrenheit = celsius * 1.8 + 32"
+    ],
+    "examples": [
+      {
+        "input": "celsius = 36.50",
+        "output": "[309.65000,97.70000]",
+        "explanation": null
+      },
+      {
+        "input": "celsius = 122.11",
+        "output": "[395.26000,251.79800]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def convertTemperature(self, celsius: float) -> List[float]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public double[] convertTemperature(double celsius) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var convertTemperature = function(celsius) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<double> convertTemperature(double celsius) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "add-two-integers",
+        "title": "Add Two Integers",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/convert-the-temperature/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

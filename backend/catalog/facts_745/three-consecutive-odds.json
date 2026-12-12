@@ -1,0 +1,61 @@
+{
+  "slug": "three-consecutive-odds",
+  "spec": {
+    "title": "Three Consecutive Odds",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1550,
+    "taskFacts": [
+      "Return whether arr contains any three adjacent values that are all odd."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/three-consecutive-odds/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= arr.length <= 1000",
+      "1 <= arr[i] <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "arr = [2,6,4,1]",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "arr = [1,2,34,3,4,5,7,23,12]",
+        "output": "true",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def threeConsecutiveOdds(self, arr: List[int]) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean threeConsecutiveOdds(int[] arr) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var threeConsecutiveOdds = function(arr) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool threeConsecutiveOdds(vector<int>& arr) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "longest-consecutive-sequence",
+        "title": "Longest Consecutive Sequence",
+        "difficulty": "Medium",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/three-consecutive-odds/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

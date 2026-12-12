@@ -1,0 +1,66 @@
+{
+  "slug": "sign-of-the-product-of-an-array",
+  "spec": {
+    "title": "Sign of the Product of an Array",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1822,
+    "taskFacts": [
+      "Return 1, -1, or 0 according to whether the product of all nums values is positive, negative, or zero."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/sign-of-the-product-of-an-array/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 1000",
+      "-100 <= nums[i] <= 100"
+    ],
+    "examples": [
+      {
+        "input": "nums = [-1,-2,-3,-4,3,2,1]",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,5,0,2,-3]",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "nums = [-1,1,-1,1,-1]",
+        "output": "-1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def arraySign(self, nums: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int arraySign(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var arraySign = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int arraySign(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/sign-of-the-product-of-an-array/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

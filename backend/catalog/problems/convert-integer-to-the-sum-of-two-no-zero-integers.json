@@ -1,0 +1,81 @@
+{
+  "slug": "convert-integer-to-the-sum-of-two-no-zero-integers",
+  "spec": {
+    "title": "Convert Integer to the Sum of Two No-Zero Integers",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1317,
+    "descriptionSourceUrl": "https://leetcode.com/problems/convert-integer-to-the-sum-of-two-no-zero-integers/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= n <= 10^4"
+    ],
+    "examples": [
+      {
+        "input": "n = 2",
+        "output": "[1,1]",
+        "explanation": null
+      },
+      {
+        "input": "n = 11",
+        "output": "[2,9]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def getNoZeroIntegers(self, n: int) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] getNoZeroIntegers(int n) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var getNoZeroIntegers = function(n) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> getNoZeroIntegers(int n) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find two positive integers whose sum is n and whose decimal digits are all nonzero.",
+    "description": "Return any pair of positive integers that sums to n, with no zero digit in either decimal representation. A valid pair is guaranteed, and 2 ≤ n ≤ 10⁴."
+  },
+  "approaches": [
+    {
+      "id": "check-candidate-pairs",
+      "name": "Check candidate pairs",
+      "pattern": "Brute force",
+      "summary": "Try positive integers in increasing order and check whether each one and its complement have only nonzero digits; return the first valid pair. Time: O(n log n), because up to n candidates may each require checking O(log n) digits. Space: O(1), because digit checks use a fixed number of integer variables.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Start with a positive candidate a and set the other number to n − a.",
+        "Check that both numbers are positive and contain no zero digit.",
+        "Return the pair as soon as both checks pass; the guarantee ensures one will be found."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task allows any valid pair, so the first one found is sufficient.",
+          "The input bound is small enough to check candidate pairs directly."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "add-two-integers",
+        "title": "Add Two Integers",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/convert-integer-to-the-sum-of-two-no-zero-integers/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

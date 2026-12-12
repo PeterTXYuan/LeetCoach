@@ -1,0 +1,62 @@
+{
+  "slug": "find-the-highest-altitude",
+  "spec": {
+    "title": "Find the Highest Altitude",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1732,
+    "taskFacts": [
+      "Start at altitude zero. Each gain[i] changes the altitude at the next point; return the highest altitude including the starting point."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-the-highest-altitude/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == gain.length",
+      "1 <= n <= 100",
+      "-100 <= gain[i] <= 100"
+    ],
+    "examples": [
+      {
+        "input": "gain = [-5,1,5,0,-7]",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "gain = [-4,-3,-2,-1,4,3,2]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def largestAltitude(self, gain: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int largestAltitude(int[] gain) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var largestAltitude = function(gain) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int largestAltitude(vector<int>& gain) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "running-sum-of-1d-array",
+        "title": "Running Sum of 1d Array",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-the-highest-altitude/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

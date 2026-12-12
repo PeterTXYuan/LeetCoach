@@ -1,0 +1,108 @@
+{
+  "slug": "truncate-sentence",
+  "spec": {
+    "title": "Truncate Sentence",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1816,
+    "descriptionSourceUrl": "https://leetcode.com/problems/truncate-sentence/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 500",
+      "1 <= k <= number of words in s",
+      "s contains English letters and single separating spaces, without surrounding spaces"
+    ],
+    "examples": [
+      {
+        "input": "s = \"Hello how are you Contestant\", k = 4",
+        "output": "\"Hello how are you\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"What is the solution to this problem\", k = 4",
+        "output": "\"What is the solution\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"chopper is not a tanuki\", k = 5",
+        "output": "\"chopper is not a tanuki\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def truncateSentence(self, s: str, k: int) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String truncateSentence(String s, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var truncateSentence = function(s, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string truncateSentence(string s, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Return the first k words of a sentence, joined by single spaces.",
+    "description": "Given a sentence s with English-letter words separated by single spaces and no surrounding spaces, return only its first k words with no extra spaces. The sentence has length 1 to 500, and k is between 1 and the number of words in s, inclusive."
+  },
+  "approaches": [
+    {
+      "id": "scan-to-kth-word",
+      "name": "Scan to the kth word",
+      "pattern": "String scanning",
+      "summary": "Find the end of the kth word and return the prefix ending there. Time: O(n) time, where n is the sentence length scanned to find the boundary. Space: O(n) space for the returned string; the scan itself uses O(1) extra space.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Start at the beginning of the sentence.",
+        "Count word starts as you scan through the characters.",
+        "Stop at the end of the kth word and return the prefix through that position."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The words already have exactly one space between them.",
+          "The result is a prefix ending at a word boundary."
+        ]
+      }
+    },
+    {
+      "id": "split-and-join",
+      "name": "Split and join words",
+      "pattern": "String processing",
+      "summary": "Split the sentence into words, keep the first k, and join them with single spaces. Time: O(n) time to split and join the sentence, where n is its length. Space: O(n) space for the word list and the returned string.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Split the sentence at its spaces to get its words.",
+        "Take the first k words.",
+        "Join those words with single spaces to form the result."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The input is a sentence with a known word separator.",
+          "The requested result consists of the first k complete words."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "length-of-last-word",
+        "title": "Length of Last Word",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/truncate-sentence/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "slug": "count-substrings-that-differ-by-one-character",
+  "spec": {
+    "title": "Count Substrings That Differ by One Character",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1638,
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-substrings-that-differ-by-one-character/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length, t.length <= 100",
+      "s and t contain lowercase English letters"
+    ],
+    "examples": [
+      {
+        "input": "s = \"aba\", t = \"baba\"",
+        "output": "6",
+        "explanation": null
+      },
+      {
+        "input": "s = \"ab\", t = \"bb\"",
+        "output": "3",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def countSubstrings(self, s: str, t: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int countSubstrings(String s, String t) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var countSubstrings = function(s, t) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int countSubstrings(string s, string t) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count pairs of equal-length substrings from two strings that differ at exactly one position.",
+    "description": "Given lowercase strings s and t, count pairs of nonempty substrings of equal length, one from each string, that differ at exactly one character. Count pairs from different start positions separately. Both string lengths are between 1 and 100."
+  },
+  "approaches": [
+    {
+      "id": "diagonal-mismatch-gaps",
+      "name": "Scan aligned diagonals",
+      "pattern": "Diagonal scan",
+      "summary": "For every alignment of s and t, count each mismatch using the matching gaps before and after it on that diagonal. Time: O(|s|·|t|), because every pair of character positions is visited once across all diagonals. Space: O(1), because each diagonal needs only a constant number of positions and counters.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A substring pair aligns characters along one diagonal of the two-string comparison grid.",
+        "Every valid pair contains one mismatch, so use that mismatch to identify the pair.",
+        "The nearest mismatches on either side bound how far the pair can extend while keeping exactly one difference.",
+        "Multiply the choices to extend left and right, then add that contribution for each mismatch."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The two substrings must have equal length, so their characters stay aligned.",
+          "Exactly one differing position makes each mismatch a natural way to count pairs.",
+          "Different start positions represent different pairs, even when substring contents match."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "palindromic-substrings",
+        "title": "Palindromic Substrings",
+        "difficulty": "Medium",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-substrings-that-differ-by-one-character/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

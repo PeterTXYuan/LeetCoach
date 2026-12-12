@@ -1,0 +1,68 @@
+{
+  "slug": "maximize-the-confusion-of-an-exam",
+  "spec": {
+    "title": "Maximize the Confusion of an Exam",
+    "difficulty": "Medium",
+    "leetcodeNumber": 2024,
+    "taskFacts": [
+      "The answer key is a string of T and F. Change at most k characters, then return the longest contiguous run of one answer value."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximize-the-confusion-of-an-exam/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == answerKey.length",
+      "1 <= n <= 5 * 10^4",
+      "answerKey[i] is 'T' or 'F'",
+      "1 <= k <= n"
+    ],
+    "examples": [
+      {
+        "input": "answerKey = \"TTFF\", k = 2",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "answerKey = \"TFFT\", k = 1",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "answerKey = \"TTFTTFTT\", k = 1",
+        "output": "5",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maxConsecutiveAnswers(self, answerKey: str, k: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxConsecutiveAnswers(String answerKey, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maxConsecutiveAnswers = function(answerKey, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxConsecutiveAnswers(string answerKey, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "longest-repeating-character-replacement",
+        "title": "Longest Repeating Character Replacement",
+        "difficulty": "Medium",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximize-the-confusion-of-an-exam/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

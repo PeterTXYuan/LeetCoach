@@ -1,0 +1,87 @@
+{
+  "slug": "sign-of-the-product-of-an-array",
+  "spec": {
+    "title": "Sign of the Product of an Array",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1822,
+    "descriptionSourceUrl": "https://leetcode.com/problems/sign-of-the-product-of-an-array/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 1000",
+      "-100 <= nums[i] <= 100"
+    ],
+    "examples": [
+      {
+        "input": "nums = [-1,-2,-3,-4,3,2,1]",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,5,0,2,-3]",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "nums = [-1,1,-1,1,-1]",
+        "output": "-1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def arraySign(self, nums: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int arraySign(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var arraySign = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int arraySign(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether the product of all array values is positive, negative, or zero.",
+    "description": "Return 1 if the product of all values in nums is positive, -1 if it is negative, or 0 if it is zero."
+  },
+  "approaches": [
+    {
+      "id": "track-product-sign",
+      "name": "Track the product sign",
+      "pattern": "Sign tracking",
+      "summary": "Scan the values and track whether their signs make the total product positive, negative, or zero. Time: O(n) time, since each array value is examined once. Space: O(1) extra space, since only a fixed amount of state is needed.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A zero anywhere makes the whole product zero.",
+        "Each negative value flips the product's sign.",
+        "If there is no zero, the sign depends on whether the number of negative values is even or odd."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks only for the product's sign, not its magnitude.",
+          "A single zero determines the result, while negative factors change the sign in pairs."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "product-of-array-except-self",
+        "title": "Product of Array Except Self",
+        "difficulty": "Medium",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/sign-of-the-product-of-an-array/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

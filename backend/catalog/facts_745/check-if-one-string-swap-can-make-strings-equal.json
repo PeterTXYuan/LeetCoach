@@ -1,0 +1,67 @@
+{
+  "slug": "check-if-one-string-swap-can-make-strings-equal",
+  "spec": {
+    "title": "Check if One String Swap Can Make Strings Equal",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1790,
+    "taskFacts": [
+      "Determine whether two equal-length strings can become equal after at most one swap of two positions within either one string. The positions may be the same."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/check-if-one-string-swap-can-make-strings-equal/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s1.length, s2.length <= 100",
+      "s1.length == s2.length",
+      "s1 and s2 contain lowercase English letters"
+    ],
+    "examples": [
+      {
+        "input": "s1 = \"bank\", s2 = \"kanb\"",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "s1 = \"attack\", s2 = \"defend\"",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "s1 = \"kelb\", s2 = \"kelb\"",
+        "output": "true",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def areAlmostEqual(self, s1: str, s2: str) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean areAlmostEqual(String s1, String s2) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var areAlmostEqual = function(s1, s2) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool areAlmostEqual(string s1, string s2) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/check-if-one-string-swap-can-make-strings-equal/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

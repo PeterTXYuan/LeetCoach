@@ -1,0 +1,87 @@
+{
+  "slug": "sum-of-unique-elements",
+  "spec": {
+    "title": "Sum of Unique Elements",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1748,
+    "descriptionSourceUrl": "https://leetcode.com/problems/sum-of-unique-elements/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 100",
+      "1 <= nums[i] <= 100"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,2,3,2]",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,1,1,1,1]",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,2,3,4,5]",
+        "output": "15",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def sumOfUnique(self, nums: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int sumOfUnique(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var sumOfUnique = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int sumOfUnique(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the sum of values that appear exactly once in the array.",
+    "description": "Given an integer array nums with 1 to 100 elements, where each value is between 1 and 100 inclusive, add a value only when its total frequency in nums is exactly one and return the sum."
+  },
+  "approaches": [
+    {
+      "id": "frequency-counting",
+      "name": "Frequency counting",
+      "pattern": "Counting",
+      "summary": "Count each value’s occurrences, then add the values whose count is exactly one. Time: O(n + 100) time: count the n values, then scan the bounded value range. Space: O(100) space for frequency counts over the fixed value range.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Determine how many times each value occurs.",
+        "Check the count for each value.",
+        "Add only values with a count of one."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Eligibility depends on a value’s total frequency.",
+          "The value range is small and bounded."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "find-lucky-integer-in-an-array",
+        "title": "Find Lucky Integer in an Array",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/sum-of-unique-elements/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

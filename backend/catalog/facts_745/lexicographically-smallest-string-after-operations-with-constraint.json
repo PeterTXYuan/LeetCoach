@@ -1,0 +1,67 @@
+{
+  "slug": "lexicographically-smallest-string-after-operations-with-constraint",
+  "spec": {
+    "title": "Lexicographically Smallest String After Operations With Constraint",
+    "difficulty": "Medium",
+    "leetcodeNumber": 3106,
+    "taskFacts": [
+      "Change lowercase letters to minimize the resulting string lexicographically while the sum of cyclic alphabet distances from the original characters is at most k."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/lexicographically-smallest-string-after-operations-with-constraint/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 100",
+      "0 <= k <= 2000",
+      "s contains lowercase English letters"
+    ],
+    "examples": [
+      {
+        "input": "s = \"zbbz\", k = 3",
+        "output": "\"aaaz\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"xaxcd\", k = 4",
+        "output": "\"aawcd\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"lol\", k = 0",
+        "output": "\"lol\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def getSmallestString(self, s: str, k: int) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String getSmallestString(String s, int k) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var getSmallestString = function(s, k) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string getSmallestString(string s, int k) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "smallest-string-with-a-given-numeric-value",
+        "title": "Smallest String With A Given Numeric Value",
+        "difficulty": "Medium",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/lexicographically-smallest-string-after-operations-with-constraint/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

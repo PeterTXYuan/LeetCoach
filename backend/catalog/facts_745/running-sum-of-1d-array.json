@@ -1,0 +1,66 @@
+{
+  "slug": "running-sum-of-1d-array",
+  "spec": {
+    "title": "Running Sum of 1d Array",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1480,
+    "taskFacts": [
+      "Return an array whose value at index i is the sum of nums from index 0 through i."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/running-sum-of-1d-array/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 1000",
+      "-10^6 <= nums[i] <= 10^6"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,2,3,4]",
+        "output": "[1,3,6,10]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,1,1,1,1]",
+        "output": "[1,2,3,4,5]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [3,1,2,10,1]",
+        "output": "[3,4,6,16,17]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def runningSum(self, nums: List[int]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] runningSum(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var runningSum = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> runningSum(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "range-sum-query-immutable",
+        "title": "Range Sum Query - Immutable",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/running-sum-of-1d-array/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

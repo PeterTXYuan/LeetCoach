@@ -1,0 +1,66 @@
+{
+  "slug": "goal-parser-interpretation",
+  "spec": {
+    "title": "Goal Parser Interpretation",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1678,
+    "taskFacts": [
+      "Read command as a sequence of G, (), or (al) tokens; replace these with G, o, or al and concatenate."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/goal-parser-interpretation/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= command.length <= 100",
+      "command consists only of tokens G, (), and (al)"
+    ],
+    "examples": [
+      {
+        "input": "command = \"G()(al)\"",
+        "output": "\"Goal\"",
+        "explanation": null
+      },
+      {
+        "input": "command = \"G()()()()(al)\"",
+        "output": "\"Gooooal\"",
+        "explanation": null
+      },
+      {
+        "input": "command = \"(al)G(al)()()G\"",
+        "output": "\"alGalooG\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def interpret(self, command: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String interpret(String command) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var interpret = function(command) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string interpret(string command) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "decode-the-message",
+        "title": "Decode the Message",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/goal-parser-interpretation/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

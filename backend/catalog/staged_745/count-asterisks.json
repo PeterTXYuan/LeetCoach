@@ -1,0 +1,89 @@
+{
+  "slug": "count-asterisks",
+  "spec": {
+    "title": "Count Asterisks",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2315,
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-asterisks/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 1000",
+      "s contains lowercase letters, |, and *",
+      "s contains an even number of vertical bars"
+    ],
+    "examples": [
+      {
+        "input": "s = \"l|*e*et|c**o|*de|\"",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "s = \"iamprogrammer\"",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "s = \"yo|uar|e**|b|e***au|tifu|l\"",
+        "output": "5",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def countAsterisks(self, s: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int countAsterisks(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var countAsterisks = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int countAsterisks(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count the asterisks in a string that lie outside all paired vertical bars.",
+    "description": "Given a string of length 1 to 1000 containing lowercase letters, vertical bars, and asterisks, pair the bars in their appearance order and count the asterisks that do not lie between the bars of any pair. The string contains an even number of vertical bars."
+  },
+  "approaches": [
+    {
+      "id": "count-outside-pairs",
+      "name": "Track whether a bar pair is open",
+      "pattern": "Linear scan",
+      "summary": "Scan the string while tracking whether the current position is between a pair of bars, and count asterisks only when it is outside. Time: O(n) time, because each character is examined once. Space: O(1) extra space, because only a few counters and a state flag are needed.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A pair of bars marks a region whose asterisks should not count.",
+        "Every bar switches whether the current position is inside or outside such a region.",
+        "Count an asterisk only when the current position is outside a paired region."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The bars are paired in their appearance order.",
+          "Only asterisks outside those pairs contribute to the count.",
+          "The even number of bars ensures every bar belongs to a pair."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-parentheses",
+        "title": "Valid Parentheses",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-asterisks/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

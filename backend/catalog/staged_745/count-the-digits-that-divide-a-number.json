@@ -1,0 +1,88 @@
+{
+  "slug": "count-the-digits-that-divide-a-number",
+  "spec": {
+    "title": "Count the Digits That Divide a Number",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2520,
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-the-digits-that-divide-a-number/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= num <= 10^9",
+      "num contains no zero digit"
+    ],
+    "examples": [
+      {
+        "input": "num = 7",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "num = 121",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "num = 1248",
+        "output": "4",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def countDigits(self, num: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int countDigits(int num) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var countDigits = function(num) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int countDigits(int num) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count how many digits in a positive number divide the number evenly.",
+    "description": "Given an integer num from 1 to 10^9 with no zero digits, count each digit occurrence whose value divides num evenly. Repeated digits count separately."
+  },
+  "approaches": [
+    {
+      "id": "digit-by-digit",
+      "name": "Check Each Digit",
+      "pattern": "Digit Processing",
+      "summary": "Examine the number's digits one at a time and count each digit that divides the original number evenly. Time: O(log num), because the algorithm checks each digit once. Space: O(1), because it uses only a fixed number of variables.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Keep the original number available for divisibility checks.",
+        "Take one digit at a time from the number.",
+        "Count the digit if it divides the original number evenly.",
+        "Continue until every digit has been checked."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks about individual digits of a number.",
+          "Each digit can be checked independently against the whole number."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "find-numbers-with-even-number-of-digits",
+        "title": "Find Numbers with Even Number of Digits",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-the-digits-that-divide-a-number/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

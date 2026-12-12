@@ -1,0 +1,88 @@
+{
+  "slug": "goal-parser-interpretation",
+  "spec": {
+    "title": "Goal Parser Interpretation",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1678,
+    "descriptionSourceUrl": "https://leetcode.com/problems/goal-parser-interpretation/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= command.length <= 100",
+      "command consists only of tokens G, (), and (al)"
+    ],
+    "examples": [
+      {
+        "input": "command = \"G()(al)\"",
+        "output": "\"Goal\"",
+        "explanation": null
+      },
+      {
+        "input": "command = \"G()()()()(al)\"",
+        "output": "\"Gooooal\"",
+        "explanation": null
+      },
+      {
+        "input": "command = \"(al)G(al)()()G\"",
+        "output": "\"alGalooG\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def interpret(self, command: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String interpret(String command) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var interpret = function(command) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string interpret(string command) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Interpret each command token as its specified output and concatenate the results.",
+    "description": "The command contains only the tokens `G`, `()`, and `(al)`, and has length from 1 to 100. Interpret them as `G`, `o`, and `al`, respectively, then concatenate the results in order."
+  },
+  "approaches": [
+    {
+      "id": "single-pass-token-scan",
+      "name": "Single-pass token scan",
+      "pattern": "Parsing",
+      "summary": "Scan the command from left to right, recognize each token, and append its corresponding output. Time: O(n) time, where n is the command length, because each character is examined once. Space: O(n) space for the concatenated output, which can grow with the command length.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The command is made from three known tokens.",
+        "Each token has a fixed output: `G`, `o`, or `al`.",
+        "Read tokens in order and join their outputs without adding separators."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The input is a sequence of known tokens.",
+          "Each token maps independently to a fixed string.",
+          "The required result preserves token order."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "decode-the-message",
+        "title": "Decode the Message",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/goal-parser-interpretation/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

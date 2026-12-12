@@ -1,0 +1,84 @@
+{
+  "slug": "min-max-game",
+  "spec": {
+    "title": "Min Max Game",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2293,
+    "descriptionSourceUrl": "https://leetcode.com/problems/min-max-game/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 1024",
+      "nums.length is a power of two",
+      "1 <= nums[i] <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,3,5,2,4,8,2,2]",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "nums = [3]",
+        "output": "3",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def minMaxGame(self, nums: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minMaxGame(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var minMaxGame = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minMaxGame(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Repeatedly combine adjacent values using alternating minimum and maximum rules until one value remains.",
+    "description": "Given an array whose length is a power of two, repeatedly combine each adjacent pair. For each result position, use the minimum when its index is even and the maximum when its index is odd. Continue until one value remains, then return it. Constraints: 1 <= nums.length <= 1024, nums.length is a power of two, and 1 <= nums[i] <= 10^9."
+  },
+  "approaches": [
+    {
+      "id": "iterative-level-reduction",
+      "name": "Iterative level reduction",
+      "pattern": "Simulation",
+      "summary": "Build a new array from adjacent pairs at each level, choosing minimum or maximum according to each result index, until only one value remains. Time: O(n) time because the number of pair comparisons across all levels is less than n. Space: O(n) extra space because the arrays used for successive levels together hold fewer than n values.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Each round reduces the array to half its length.",
+        "At each round, the result position determines whether its pair uses a minimum or maximum.",
+        "Repeat the same rule until a single value is left."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The array length is a power of two, so repeated halving ends at one value.",
+          "Each round applies a local rule to adjacent pairs.",
+          "The operation alternates by result position within every round."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "reduce-array-size-to-the-half",
+        "title": "Reduce Array Size to The Half",
+        "difficulty": "Medium",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/min-max-game/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "slug": "reverse-prefix-of-word",
+  "spec": {
+    "title": "Reverse Prefix of Word",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2000,
+    "taskFacts": [
+      "Find the first occurrence of ch in word. Reverse the prefix ending there, including ch; return word unchanged if ch is absent."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/reverse-prefix-of-word/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= word.length <= 250",
+      "word contains lowercase English letters",
+      "ch is a lowercase English letter"
+    ],
+    "examples": [
+      {
+        "input": "word = \"abcdefd\", ch = \"d\"",
+        "output": "\"dcbaefd\"",
+        "explanation": null
+      },
+      {
+        "input": "word = \"xyxzxe\", ch = \"z\"",
+        "output": "\"zxyxxe\"",
+        "explanation": null
+      },
+      {
+        "input": "word = \"abcd\", ch = \"z\"",
+        "output": "\"abcd\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def reversePrefix(self, word: str, ch: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String reversePrefix(String word, char ch) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var reversePrefix = function(word, ch) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string reversePrefix(string word, char ch) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "reverse-words-in-a-string-iii",
+        "title": "Reverse Words in a String III",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/reverse-prefix-of-word/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

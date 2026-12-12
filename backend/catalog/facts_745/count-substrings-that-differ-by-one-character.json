@@ -1,0 +1,61 @@
+{
+  "slug": "count-substrings-that-differ-by-one-character",
+  "spec": {
+    "title": "Count Substrings That Differ by One Character",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1638,
+    "taskFacts": [
+      "Count pairs of equal-length nonempty substrings, one from s and one from t, that disagree at exactly one position. Different start positions count separately."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-substrings-that-differ-by-one-character/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length, t.length <= 100",
+      "s and t contain lowercase English letters"
+    ],
+    "examples": [
+      {
+        "input": "s = \"aba\", t = \"baba\"",
+        "output": "6",
+        "explanation": null
+      },
+      {
+        "input": "s = \"ab\", t = \"bb\"",
+        "output": "3",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def countSubstrings(self, s: str, t: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int countSubstrings(String s, String t) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var countSubstrings = function(s, t) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int countSubstrings(string s, string t) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "palindromic-substrings",
+        "title": "Palindromic Substrings",
+        "difficulty": "Medium",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-substrings-that-differ-by-one-character/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

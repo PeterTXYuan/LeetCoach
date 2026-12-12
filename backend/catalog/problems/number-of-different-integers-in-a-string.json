@@ -1,0 +1,88 @@
+{
+  "slug": "number-of-different-integers-in-a-string",
+  "spec": {
+    "title": "Number of Different Integers in a String",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1805,
+    "descriptionSourceUrl": "https://leetcode.com/problems/number-of-different-integers-in-a-string/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= word.length <= 1000",
+      "word contains lowercase letters and digits"
+    ],
+    "examples": [
+      {
+        "input": "word = \"a123bc34d8ef34\"",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "word = \"leet1234code234\"",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "word = \"a1b01c001\"",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def numDifferentIntegers(self, word: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int numDifferentIntegers(String word) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var numDifferentIntegers = function(word) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int numDifferentIntegers(string word) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count the distinct integer values represented by digit runs in a string.",
+    "description": "Treat each maximal run of digits in `word` as an integer, ignoring any leading zeros when comparing values, and return the number of distinct values. `word` has length from 1 to 1000 and contains only lowercase letters and digits."
+  },
+  "approaches": [
+    {
+      "id": "normalize-digit-runs",
+      "name": "Normalize digit runs",
+      "pattern": "String scanning and set",
+      "summary": "Scan the string for maximal digit runs, remove leading zeros from each run while keeping one zero if the run contains only zeros, and count the distinct normalized runs. Time: O(n) time because each character is scanned and processed at most once. Space: O(n) space because the set can store normalized runs whose total length is at most n.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A number starts where a digit appears and ends just before the next letter or the end of the string.",
+        "Leading zeros do not change a number's value, so normalize each complete run before comparing it.",
+        "Store normalized runs in a set and count the distinct entries."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task defines values using maximal digit runs separated by letters.",
+          "Leading zeros must be ignored when deciding whether two values are equal.",
+          "The answer asks for distinct values, so repeated normalized runs count once."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "check-if-numbers-are-ascending-in-a-sentence",
+        "title": "Check if Numbers Are Ascending in a Sentence",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/number-of-different-integers-in-a-string/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

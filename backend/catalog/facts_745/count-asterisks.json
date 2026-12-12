@@ -1,0 +1,67 @@
+{
+  "slug": "count-asterisks",
+  "spec": {
+    "title": "Count Asterisks",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2315,
+    "taskFacts": [
+      "Pair vertical bars in their appearance order, and count asterisks not lying between the bars of any pair."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-asterisks/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 1000",
+      "s contains lowercase letters, |, and *",
+      "s contains an even number of vertical bars"
+    ],
+    "examples": [
+      {
+        "input": "s = \"l|*e*et|c**o|*de|\"",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "s = \"iamprogrammer\"",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "s = \"yo|uar|e**|b|e***au|tifu|l\"",
+        "output": "5",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def countAsterisks(self, s: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int countAsterisks(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var countAsterisks = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int countAsterisks(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-parentheses",
+        "title": "Valid Parentheses",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-asterisks/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

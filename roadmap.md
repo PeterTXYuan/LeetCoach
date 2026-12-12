@@ -45,8 +45,16 @@ Database
 
 AI
 - Current: deterministic offline MockLLMProvider or live GroqLLMProvider for Hints, Starter Code, and Full Solution
-- Offline Full Solution fixtures cover the original seven approaches across three problems; Groq can use the 485-problem catalog and 760 canonical approaches after the reviewed JSON import
+- Offline Full Solution fixtures cover the original seven approaches across three problems; Groq can use the 745-problem catalog and 1,126 canonical approaches after the reviewed JSON import
 - Future providers may include OpenAI, Gemini, or OpenRouter
+
+---
+
+## Approved Catalog Import: 745 Problems (December 12, 2026 Pacific)
+
+The 680→745 batch used two phases: Sol orchestrated factual preparation and checkpointed Luna/High editorial generation, then an independent Sol review corrected staged copies without rerunning Luna. The 65 reviewed problems comprise 56 Easy and 9 Medium; this easy-heavy sample does not establish a quality or cost advantage over previous Sol batches. Future batches should select randomly from eligible, interview-relevant problems without a fixed difficulty quota or deliberate preference for straightforward ones.
+
+The importer validated 705 approved JSON files and applied 65 creates with zero updates or child deletions. The backed-up local database now contains 745 real problems, 1,126 real canonical approaches, 2,980 real language templates, and two preserved synthetic problem rows. Every pre-existing row and child record matched the pre-import snapshot; a repeat import reported all 705 JSON records unchanged. The 65 new records' 260 submission shells passed local syntax/compilation checks, but exact current LeetCode editor stubs were not accessible for every language, and no live Policy 9 Full Solution correctness result is claimed. See `backend/catalog_745_finalization_report.md` for source-confidence limits and verification results.
 
 ---
 

@@ -1,0 +1,90 @@
+{
+  "slug": "reverse-prefix-of-word",
+  "spec": {
+    "title": "Reverse Prefix of Word",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2000,
+    "descriptionSourceUrl": "https://leetcode.com/problems/reverse-prefix-of-word/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= word.length <= 250",
+      "word contains lowercase English letters",
+      "ch is a lowercase English letter"
+    ],
+    "examples": [
+      {
+        "input": "word = \"abcdefd\", ch = \"d\"",
+        "output": "\"dcbaefd\"",
+        "explanation": null
+      },
+      {
+        "input": "word = \"xyxzxe\", ch = \"z\"",
+        "output": "\"zxyxxe\"",
+        "explanation": null
+      },
+      {
+        "input": "word = \"abcd\", ch = \"z\"",
+        "output": "\"abcd\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def reversePrefix(self, word: str, ch: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String reversePrefix(String word, char ch) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var reversePrefix = function(word, ch) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string reversePrefix(string word, char ch) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Reverse the part of the word from its start through the first occurrence of a given letter.",
+    "description": "Given a word of 1 to 250 lowercase English letters and a lowercase English letter ch, find the first occurrence of ch and reverse the prefix ending at that position, including ch. If ch does not occur, return the word unchanged."
+  },
+  "approaches": [
+    {
+      "id": "scan-and-reverse-prefix",
+      "name": "Find and reverse the prefix",
+      "pattern": "String scan and prefix reversal",
+      "summary": "Scan for the first matching letter, then reverse the prefix through that position and keep the remaining suffix in place. Time: O(n) time to find the letter and form the result, where n is the word length. Space: O(n) extra space for the resulting string.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Scan from left to right so the first match is identified.",
+        "If there is no match, return the original word.",
+        "Reverse the portion through the match, including the matching letter.",
+        "Keep the part after the match in its original order."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task specifies the first occurrence of a character.",
+          "Only a prefix changes; the rest of the word stays in order.",
+          "The absent-character case leaves the input unchanged."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "reverse-words-in-a-string-iii",
+        "title": "Reverse Words in a String III",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/reverse-prefix-of-word/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

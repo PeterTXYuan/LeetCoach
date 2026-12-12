@@ -1,0 +1,106 @@
+{
+  "slug": "sorting-the-sentence",
+  "spec": {
+    "title": "Sorting the Sentence",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1859,
+    "descriptionSourceUrl": "https://leetcode.com/problems/sorting-the-sentence/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= s.length <= 200",
+      "s contains uppercase and lowercase letters, spaces, and digits 1 through 9",
+      "1 <= number of words <= 9",
+      "Words have single separating spaces and no surrounding spaces"
+    ],
+    "examples": [
+      {
+        "input": "s = \"is2 sentence4 This1 a3\"",
+        "output": "\"This is a sentence\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"Myself2 Me1 I4 and3\"",
+        "output": "\"Me Myself and I\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def sortSentence(self, s: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String sortSentence(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var sortSentence = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string sortSentence(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Restore a sentence’s word order using the position attached to each word.",
+    "description": "Given a string of space-separated words, where each word ends with its original one-based position, return the words in their original order with those final digits removed. The string has length 2–200, contains uppercase and lowercase letters, spaces, and digits 1–9, and has 1–9 words separated by single spaces with no surrounding spaces."
+  },
+  "approaches": [
+    {
+      "id": "position-slots",
+      "name": "Place words by position",
+      "pattern": "Indexed placement",
+      "summary": "Read each word and place it in a slot matching its trailing position, then join the slots with spaces. Time: O(n) time, where n is the string length, because parsing and assembling each character takes linear time. Space: O(n) space for the word slots and assembled result.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Each word carries its destination as its final digit.",
+        "Separate the position from the letters in each word.",
+        "Arrange the words by their positions and join them with spaces."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Every word includes a numeric position.",
+          "The task asks to restore order from those positions.",
+          "There are at most nine words, matching the available position digits."
+        ]
+      }
+    },
+    {
+      "id": "sort-by-position",
+      "name": "Sort words by position",
+      "pattern": "Sorting",
+      "summary": "Parse the words, sort them by their trailing positions, remove the position digits, and join them with spaces. Time: O(n + w log w) time, where n is the string length and w is the number of words, for parsing and sorting. Space: O(n) space to store the parsed words and assembled result.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "The trailing digit tells where each word belongs.",
+        "Extract each word’s position so it can be compared.",
+        "Sort by position, remove the digits, and join the words."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each word has an explicit ordering key.",
+          "The desired output is the original sentence order.",
+          "The position digits are included in the input and must be removed from the result."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "check-if-numbers-are-ascending-in-a-sentence",
+        "title": "Check if Numbers Are Ascending in a Sentence",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/sorting-the-sentence/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

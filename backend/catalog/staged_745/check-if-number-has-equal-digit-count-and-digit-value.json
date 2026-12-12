@@ -1,0 +1,83 @@
+{
+  "slug": "check-if-number-has-equal-digit-count-and-digit-value",
+  "spec": {
+    "title": "Check if Number Has Equal Digit Count and Digit Value",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2283,
+    "descriptionSourceUrl": "https://leetcode.com/problems/check-if-number-has-equal-digit-count-and-digit-value/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == num.length",
+      "1 <= n <= 10",
+      "num consists of digits"
+    ],
+    "examples": [
+      {
+        "input": "num = \"1210\"",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "num = \"030\"",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def digitCount(self, num: str) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean digitCount(String num) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var digitCount = function(num) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool digitCount(string num) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether each digit in the string equals the number of times its index appears as a digit value.",
+    "description": "Given a digit string num of length n, check every index i: the digit at position i must appear exactly int(num[i]) times in the entire string. Return true only if this holds for every index. Constraints: n == num.length, 1 <= n <= 10, and num contains only digits."
+  },
+  "approaches": [
+    {
+      "id": "count-digit-frequencies",
+      "name": "Count Digit Frequencies",
+      "pattern": "Frequency counting",
+      "summary": "Count how often each digit from 0 to 9 occurs, then compare each position’s digit value with the frequency of that position. Time: O(n), because counting and checking each position each take one pass through the string. Space: O(1), because the frequency table always has ten entries, regardless of n.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The value at each position tells how many times that position should appear as a digit in the whole string.",
+        "Count the occurrences of every possible digit.",
+        "Check each position against the count for its index; any mismatch means the condition fails."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each position specifies a count that must match the whole input.",
+          "The task compares digit frequencies with values stored in the string."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "find-lucky-integer-in-an-array",
+        "title": "Find Lucky Integer in an Array",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/check-if-number-has-equal-digit-count-and-digit-value/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

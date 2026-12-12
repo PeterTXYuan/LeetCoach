@@ -1,0 +1,89 @@
+{
+  "slug": "number-of-valid-words-in-a-sentence",
+  "spec": {
+    "title": "Number of Valid Words in a Sentence",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2047,
+    "descriptionSourceUrl": "https://leetcode.com/problems/number-of-valid-words-in-a-sentence/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= sentence.length <= 1000",
+      "sentence contains lowercase letters, digits, spaces, hyphens, !, . and ,",
+      "There is at least one token"
+    ],
+    "examples": [
+      {
+        "input": "sentence = \"cat and  dog\"",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "sentence = \"!this  1-s b8d!\"",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "sentence = \"alice and  bob are playing stone-game10\"",
+        "output": "5",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def countValidWords(self, sentence: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int countValidWords(String sentence) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var countValidWords = function(sentence) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int countValidWords(string sentence) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count the space-separated tokens in a sentence that satisfy the valid-word rules.",
+    "description": "Split the sentence at spaces and count each nonempty token that contains no digits, has at most one hyphen surrounded by lowercase letters, and has at most one punctuation mark from !., appearing only at the token’s end."
+  },
+  "approaches": [
+    {
+      "id": "single-pass-token-validation",
+      "name": "Single-pass token validation",
+      "pattern": "String scanning",
+      "summary": "Scan the sentence once, checking each token’s characters and counting it when all validity rules hold. Time: O(n), because each character is examined once. Space: O(1), because validation needs only a few counters and flags.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Treat spaces as token boundaries and ignore empty tokens.",
+        "For each token, reject it if it contains a digit.",
+        "Check that any hyphen is unique and between lowercase letters.",
+        "Check that any punctuation is unique and occurs at the end, then count valid tokens."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for a count of tokens that meet several local rules.",
+          "Spaces define tokens, while each rule can be checked by inspecting its characters."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "check-if-numbers-are-ascending-in-a-sentence",
+        "title": "Check if Numbers Are Ascending in a Sentence",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/number-of-valid-words-in-a-sentence/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

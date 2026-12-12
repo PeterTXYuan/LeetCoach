@@ -1,0 +1,82 @@
+{
+  "slug": "split-with-minimum-sum",
+  "spec": {
+    "title": "Split With Minimum Sum",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2578,
+    "descriptionSourceUrl": "https://leetcode.com/problems/split-with-minimum-sum/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "10 <= num <= 10^9",
+      "num has no leading zero"
+    ],
+    "examples": [
+      {
+        "input": "num = 4325",
+        "output": "59",
+        "explanation": null
+      },
+      {
+        "input": "num = 687",
+        "output": "75",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def splitNum(self, num: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int splitNum(int num) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var splitNum = function(num) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int splitNum(int num) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Rearrange every digit of the given number into two nonnegative integers whose sum is as small as possible.",
+    "description": "Use all digits of `num` exactly once across two nonnegative integers. You may reorder the digits and include leading zeros; minimize the sum of the two integers."
+  },
+  "approaches": [
+    {
+      "id": "sort-and-distribute",
+      "name": "Sort and distribute digits",
+      "pattern": "Greedy",
+      "summary": "Sort the digits from smallest to largest, then alternate them between the two integers to keep the largest place values small. Time: Sorting d digits takes O(d log d) time; distributing them takes O(d). Space: Storing the d digits takes O(d) space.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The value of a digit depends on its place, so digits in larger place values matter more.",
+        "To keep the sum low, use the smallest digits in the largest place values.",
+        "Sort the digits and alternate them between the two numbers, then add the numbers."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The digits may be reordered and split between two numbers.",
+          "The goal is to minimize a sum affected by place values."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "minimum-sum-of-four-digit-number-after-splitting-digits",
+        "title": "Minimum Sum of Four Digit Number After Splitting Digits",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/split-with-minimum-sum/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

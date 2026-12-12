@@ -1,0 +1,63 @@
+{
+  "slug": "check-distances-between-same-letters",
+  "spec": {
+    "title": "Check Distances Between Same Letters",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2399,
+    "taskFacts": [
+      "Every letter in s occurs exactly twice. Check whether the characters between its two occurrences equal that letter's entry in distance; ignore entries for absent letters."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/check-distances-between-same-letters/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= s.length <= 52",
+      "s contains lowercase English letters, each appearing exactly twice",
+      "distance.length == 26",
+      "0 <= distance[i] <= 50"
+    ],
+    "examples": [
+      {
+        "input": "s = \"abaccb\", distance = [1,3,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "s = \"aa\", distance = [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def checkDistances(self, s: str, distance: List[int]) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean checkDistances(String s, int[] distance) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var checkDistances = function(s, distance) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool checkDistances(string s, vector<int>& distance) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "first-unique-character-in-a-string",
+        "title": "First Unique Character in a String",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/check-distances-between-same-letters/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

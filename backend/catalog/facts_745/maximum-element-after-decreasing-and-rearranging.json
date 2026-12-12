@@ -1,0 +1,66 @@
+{
+  "slug": "maximum-element-after-decreasing-and-rearranging",
+  "spec": {
+    "title": "Maximum Element After Decreasing and Rearranging",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1846,
+    "taskFacts": [
+      "Reorder positive arr elements and optionally decrease them so the first value is 1 and adjacent values differ by at most 1. Maximize the largest resulting value."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-element-after-decreasing-and-rearranging/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= arr.length <= 10^5",
+      "1 <= arr[i] <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "arr = [2,2,1,2,1]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "arr = [100,1,1000]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "arr = [1,2,3,4,5]",
+        "output": "5",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maximumElementAfterDecrementingAndRearranging(self, arr: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maximumElementAfterDecrementingAndRearranging(int[] arr) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maximumElementAfterDecrementingAndRearranging = function(arr) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maximumElementAfterDecrementingAndRearranging(vector<int>& arr) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "sort-an-array",
+        "title": "Sort an Array",
+        "difficulty": "Medium",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-element-after-decreasing-and-rearranging/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

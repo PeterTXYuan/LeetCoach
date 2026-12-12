@@ -1,0 +1,62 @@
+{
+  "slug": "determine-if-string-halves-are-alike",
+  "spec": {
+    "title": "Determine if String Halves Are Alike",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1704,
+    "taskFacts": [
+      "Split the even-length string into equal halves. Compare the number of uppercase or lowercase vowels in the two halves."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/determine-if-string-halves-are-alike/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= s.length <= 1000",
+      "s.length is even",
+      "s contains uppercase and lowercase English letters"
+    ],
+    "examples": [
+      {
+        "input": "s = \"book\"",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "s = \"textbook\"",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def halvesAreAlike(self, s: str) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean halvesAreAlike(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var halvesAreAlike = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool halvesAreAlike(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-palindrome",
+        "title": "Valid Palindrome",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/determine-if-string-halves-are-alike/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

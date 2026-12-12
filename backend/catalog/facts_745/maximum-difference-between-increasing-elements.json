@@ -1,0 +1,67 @@
+{
+  "slug": "maximum-difference-between-increasing-elements",
+  "spec": {
+    "title": "Maximum Difference Between Increasing Elements",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2016,
+    "taskFacts": [
+      "Find the largest nums[j] - nums[i] among pairs with i < j and nums[i] < nums[j]; return -1 when no such pair exists."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-difference-between-increasing-elements/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == nums.length",
+      "2 <= n <= 1000",
+      "1 <= nums[i] <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "nums = [7,1,5,4]",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "nums = [9,4,3,2]",
+        "output": "-1",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,5,2,10]",
+        "output": "9",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def maximumDifference(self, nums: List[int]) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maximumDifference(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var maximumDifference = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maximumDifference(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "best-time-to-buy-and-sell-stock",
+        "title": "Best Time to Buy and Sell Stock",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-difference-between-increasing-elements/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

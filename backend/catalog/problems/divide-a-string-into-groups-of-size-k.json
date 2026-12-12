@@ -1,0 +1,86 @@
+{
+  "slug": "divide-a-string-into-groups-of-size-k",
+  "spec": {
+    "title": "Divide a String Into Groups of Size k",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2138,
+    "descriptionSourceUrl": "https://leetcode.com/problems/divide-a-string-into-groups-of-size-k/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 100",
+      "s contains lowercase English letters",
+      "1 <= k <= 100",
+      "fill is a lowercase English letter"
+    ],
+    "examples": [
+      {
+        "input": "s = \"abcdefghi\", k = 3, fill = \"x\"",
+        "output": "[\"abc\",\"def\",\"ghi\"]",
+        "explanation": null
+      },
+      {
+        "input": "s = \"abcdefghij\", k = 3, fill = \"x\"",
+        "output": "[\"abc\",\"def\",\"ghi\",\"jxx\"]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def divideString(self, s: str, k: int, fill: str) -> List[str]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String[] divideString(String s, int k, char fill) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var divideString = function(s, k, fill) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<string> divideString(string s, int k, char fill) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Split the string into ordered groups of size k, padding the final group when needed.",
+    "description": "Partition s from left to right into groups of k characters and return them in order. If the final group has fewer than k characters, append fill characters until its length is k; otherwise, do not pad any group."
+  },
+  "approaches": [
+    {
+      "id": "sequential-chunking",
+      "name": "Sequential Chunking",
+      "pattern": "String processing",
+      "summary": "Take consecutive chunks of up to k characters and pad the last chunk if it is short. Time: O(n), where n is the length of s, because each character is processed once. Space: O(n) for the returned groups, which contain the original characters and any required padding.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Start at the beginning of s and take the next k characters.",
+        "Continue until all characters have been included in groups.",
+        "If the last group is short, append enough copies of fill to make its length k.",
+        "Return the groups in the order they were formed."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task preserves the original left-to-right order.",
+          "Only the final group may be shorter than the fixed group size.",
+          "A fill character is supplied specifically for padding."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "partition-labels",
+        "title": "Partition Labels",
+        "difficulty": "Medium",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/divide-a-string-into-groups-of-size-k/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

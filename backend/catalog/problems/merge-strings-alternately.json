@@ -1,0 +1,87 @@
+{
+  "slug": "merge-strings-alternately",
+  "spec": {
+    "title": "Merge Strings Alternately",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1768,
+    "descriptionSourceUrl": "https://leetcode.com/problems/merge-strings-alternately/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= word1.length, word2.length <= 100",
+      "word1 and word2 contain lowercase English letters"
+    ],
+    "examples": [
+      {
+        "input": "word1 = \"abc\", word2 = \"pqr\"",
+        "output": "\"apbqcr\"",
+        "explanation": null
+      },
+      {
+        "input": "word1 = \"ab\", word2 = \"pqrs\"",
+        "output": "\"apbqrs\"",
+        "explanation": null
+      },
+      {
+        "input": "word1 = \"abcd\", word2 = \"pq\"",
+        "output": "\"apbqcd\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def mergeAlternately(self, word1: str, word2: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String mergeAlternately(String word1, String word2) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var mergeAlternately = function(word1, word2) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string mergeAlternately(string word1, string word2) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Combine two lowercase strings by alternating their characters, starting with the first string, and keep any remaining characters.",
+    "description": "Given two strings of lowercase English letters, build a string by taking one character from word1, then one from word2, repeating from the beginning. If either string has leftover characters after the other ends, append that remaining suffix. Each string has length from 1 to 100."
+  },
+  "approaches": [
+    {
+      "id": "two-pointer-merge",
+      "name": "Two-Pointer Merge",
+      "pattern": "Two pointers",
+      "summary": "Advance through both strings together, adding one character from each in turn, then append whichever string has characters left. Time: O(m + n), since each character from the two strings is processed once. Space: O(m + n) for the combined output string.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Track the next unused position in each string.",
+        "While both strings still have characters, add one from word1 and then one from word2.",
+        "Append the unconsumed suffix of either string to finish the result."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks to interleave items from two sequences in a fixed order.",
+          "One sequence may be longer, so the remaining suffix must be preserved."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "merge-sorted-array",
+        "title": "Merge Sorted Array",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/merge-strings-alternately/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

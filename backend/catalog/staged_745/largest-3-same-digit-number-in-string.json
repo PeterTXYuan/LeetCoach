@@ -1,0 +1,89 @@
+{
+  "slug": "largest-3-same-digit-number-in-string",
+  "spec": {
+    "title": "Largest 3-Same-Digit Number in String",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2264,
+    "descriptionSourceUrl": "https://leetcode.com/problems/largest-3-same-digit-number-in-string/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "3 <= num.length <= 1000",
+      "num contains decimal digits"
+    ],
+    "examples": [
+      {
+        "input": "num = \"6777133339\"",
+        "output": "\"777\"",
+        "explanation": null
+      },
+      {
+        "input": "num = \"2300019\"",
+        "output": "\"000\"",
+        "explanation": null
+      },
+      {
+        "input": "num = \"42352338\"",
+        "output": "\"\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def largestGoodInteger(self, num: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String largestGoodInteger(String num) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var largestGoodInteger = function(num) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string largestGoodInteger(string num) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the largest repeated-digit three-character substring of a digit string.",
+    "description": "Return the numerically largest contiguous substring of length three whose characters are all the same, preserving all three characters, including leading zeros. Return an empty string if no such substring exists. The input has length from 3 through 1000 and contains only decimal digits."
+  },
+  "approaches": [
+    {
+      "id": "scan-three-character-windows",
+      "name": "Scan three-character windows",
+      "pattern": "fixed-size sliding window",
+      "summary": "Check each contiguous three-character window and keep the largest one whose digits all match. Time: O(n) time because each length-three window is checked once. Space: O(1) extra space because only the current window and best result are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A valid answer must be three neighboring characters.",
+        "Check each possible starting position and test whether all three digits match.",
+        "Keep the largest valid candidate, comparing equal-length digit strings numerically.",
+        "If no candidate matched, return an empty string; otherwise preserve the chosen three characters."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks about contiguous parts of one fixed length.",
+          "Each candidate can be validated by comparing a few adjacent characters.",
+          "All candidates have equal length, so their digit-string order matches numeric order while retaining leading zeros."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "largest-odd-number-in-string",
+        "title": "Largest Odd Number in String",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/largest-3-same-digit-number-in-string/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

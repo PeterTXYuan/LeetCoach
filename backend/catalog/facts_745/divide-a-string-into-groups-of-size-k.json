@@ -1,0 +1,63 @@
+{
+  "slug": "divide-a-string-into-groups-of-size-k",
+  "spec": {
+    "title": "Divide a String Into Groups of Size k",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2138,
+    "taskFacts": [
+      "Split s from left to right into groups of k characters. Pad only the final short group with fill and return the groups in order."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/divide-a-string-into-groups-of-size-k/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 100",
+      "s contains lowercase English letters",
+      "1 <= k <= 100",
+      "fill is a lowercase English letter"
+    ],
+    "examples": [
+      {
+        "input": "s = \"abcdefghi\", k = 3, fill = \"x\"",
+        "output": "[\"abc\",\"def\",\"ghi\"]",
+        "explanation": null
+      },
+      {
+        "input": "s = \"abcdefghij\", k = 3, fill = \"x\"",
+        "output": "[\"abc\",\"def\",\"ghi\",\"jxx\"]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def divideString(self, s: str, k: int, fill: str) -> List[str]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String[] divideString(String s, int k, char fill) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var divideString = function(s, k, fill) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<string> divideString(string s, int k, char fill) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "partition-labels",
+        "title": "Partition Labels",
+        "difficulty": "Medium",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/divide-a-string-into-groups-of-size-k/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

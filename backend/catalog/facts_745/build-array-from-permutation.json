@@ -1,0 +1,63 @@
+{
+  "slug": "build-array-from-permutation",
+  "spec": {
+    "title": "Build Array from Permutation",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1920,
+    "taskFacts": [
+      "Given a permutation of zero through n-1, return ans where ans[i] equals nums[nums[i]]."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/build-array-from-permutation/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 1000",
+      "0 <= nums[i] < nums.length",
+      "nums values are distinct",
+      "Optional follow-up: use O(1) extra space"
+    ],
+    "examples": [
+      {
+        "input": "nums = [0,2,1,5,3,4]",
+        "output": "[0,1,2,4,5,3]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [5,0,1,2,3,4]",
+        "output": "[4,5,0,1,2,3]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def buildArray(self, nums: List[int]) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] buildArray(int[] nums) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var buildArray = function(nums) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> buildArray(vector<int>& nums) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "shuffle-the-array",
+        "title": "Shuffle the Array",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/build-array-from-permutation/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

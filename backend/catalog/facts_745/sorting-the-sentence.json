@@ -1,0 +1,63 @@
+{
+  "slug": "sorting-the-sentence",
+  "spec": {
+    "title": "Sorting the Sentence",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1859,
+    "taskFacts": [
+      "Each space-separated word ends with its original one-based position. Restore word order and remove those final digits."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/sorting-the-sentence/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= s.length <= 200",
+      "s contains uppercase and lowercase letters, spaces, and digits 1 through 9",
+      "1 <= number of words <= 9",
+      "Words have single separating spaces and no surrounding spaces"
+    ],
+    "examples": [
+      {
+        "input": "s = \"is2 sentence4 This1 a3\"",
+        "output": "\"This is a sentence\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"Myself2 Me1 I4 and3\"",
+        "output": "\"Me Myself and I\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def sortSentence(self, s: str) -> str:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String sortSentence(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var sortSentence = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string sortSentence(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "check-if-numbers-are-ascending-in-a-sentence",
+        "title": "Check if Numbers Are Ascending in a Sentence",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/sorting-the-sentence/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

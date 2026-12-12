@@ -1,0 +1,61 @@
+{
+  "slug": "find-the-difference-of-two-arrays",
+  "spec": {
+    "title": "Find the Difference of Two Arrays",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2215,
+    "taskFacts": [
+      "Return two lists: distinct values found only in nums1, then distinct values found only in nums2. Either list may have any order."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-the-difference-of-two-arrays/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums1.length, nums2.length <= 1000",
+      "-1000 <= nums1[i], nums2[i] <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "nums1 = [1,2,3], nums2 = [2,4,6]",
+        "output": "[[1,3],[4,6]]",
+        "explanation": null
+      },
+      {
+        "input": "nums1 = [1,2,3,3], nums2 = [1,1,2,2]",
+        "output": "[[3],[]]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def findDifference(self, nums1: List[int], nums2: List[int]) -> List[List[int]]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<List<Integer>> findDifference(int[] nums1, int[] nums2) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var findDifference = function(nums1, nums2) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> findDifference(vector<int>& nums1, vector<int>& nums2) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "intersection-of-two-arrays",
+        "title": "Intersection of Two Arrays",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-the-difference-of-two-arrays/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

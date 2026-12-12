@@ -1,0 +1,83 @@
+{
+  "slug": "minimum-sum-of-four-digit-number-after-splitting-digits",
+  "spec": {
+    "title": "Minimum Sum of Four Digit Number After Splitting Digits",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2160,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-sum-of-four-digit-number-after-splitting-digits/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1000 <= num <= 9999"
+    ],
+    "examples": [
+      {
+        "input": "num = 2932",
+        "output": "52",
+        "explanation": null
+      },
+      {
+        "input": "num = 4009",
+        "output": "13",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def minimumSum(self, num: int) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minimumSum(int num) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var minimumSum = function(num) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minimumSum(int num) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Split the four digits of num into two numbers with the smallest possible sum.",
+    "description": "Use each of num’s four digits exactly once to form two nonnegative integers. Leading zeros are allowed. Return the minimum possible sum."
+  },
+  "approaches": [
+    {
+      "id": "sort-and-pair",
+      "name": "Sort digits and pair by place value",
+      "pattern": "Greedy",
+      "summary": "Sort the four digits, then place the two smallest in the tens positions and the other two in the ones positions; their order within each pair does not affect the sum. Time: O(1), because extracting and sorting a fixed four digits takes constant time. Space: O(1), because storing the four digits requires constant space.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The sum depends on which digits occupy tens places and which occupy ones places.",
+        "A digit in a tens place adds ten times as much as the same digit in a ones place.",
+        "Assign the two smallest digits to tens places, and use the remaining digits in ones places.",
+        "Add the resulting two numbers; leading zeros are valid."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each input digit must be used exactly once.",
+          "The objective is to minimize a sum built from digits in different place values.",
+          "Leading zeros are explicitly permitted."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "split-with-minimum-sum",
+        "title": "Split With Minimum Sum",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-sum-of-four-digit-number-after-splitting-digits/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

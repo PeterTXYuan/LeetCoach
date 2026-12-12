@@ -1,0 +1,66 @@
+{
+  "slug": "find-target-indices-after-sorting-array",
+  "spec": {
+    "title": "Find Target Indices After Sorting Array",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2089,
+    "taskFacts": [
+      "Sort nums in nondecreasing order and return all resulting indices containing target, in increasing order."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-target-indices-after-sorting-array/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 100",
+      "1 <= nums[i], target <= 100"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,2,5,2,3], target = 2",
+        "output": "[1,2]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,2,5,2,3], target = 3",
+        "output": "[3]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,2,5,2,3], target = 5",
+        "output": "[4]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def targetIndices(self, nums: List[int], target: int) -> List[int]:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<Integer> targetIndices(int[] nums, int target) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var targetIndices = function(nums, target) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> targetIndices(vector<int>& nums, int target) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "find-first-and-last-position-of-element-in-sorted-array",
+        "title": "Find First and Last Position of Element in Sorted Array",
+        "difficulty": "Medium",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-target-indices-after-sorting-array/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

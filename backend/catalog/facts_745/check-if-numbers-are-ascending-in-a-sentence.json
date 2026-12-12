@@ -1,0 +1,69 @@
+{
+  "slug": "check-if-numbers-are-ascending-in-a-sentence",
+  "spec": {
+    "title": "Check if Numbers Are Ascending in a Sentence",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2042,
+    "taskFacts": [
+      "A sentence contains lowercase word tokens and positive integer tokens separated by single spaces. Return whether the integer tokens increase strictly from left to right."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/check-if-numbers-are-ascending-in-a-sentence/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "3 <= s.length <= 200",
+      "s has lowercase English letters, spaces, and digits.",
+      "2 <= token count <= 100",
+      "Tokens have one separating space and no outer spaces.",
+      "At least two integer tokens occur; each is positive, less than 100, and has no leading zero."
+    ],
+    "examples": [
+      {
+        "input": "s = \"1 box has 3 blue 4 red 6 green and 12 yellow marbles\"",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "s = \"hello world 5 x 5\"",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "s = \"sunset is at 7 51 pm overnight lows will be in the low 50 and 60 s\"",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def areNumbersAscending(self, s: str) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean areNumbersAscending(String s) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var areNumbersAscending = function(s) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool areNumbersAscending(string s) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-palindrome",
+        "title": "Valid Palindrome",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/check-if-numbers-are-ascending-in-a-sentence/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

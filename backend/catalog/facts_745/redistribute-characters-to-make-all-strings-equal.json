@@ -1,0 +1,62 @@
+{
+  "slug": "redistribute-characters-to-make-all-strings-equal",
+  "spec": {
+    "title": "Redistribute Characters to Make All Strings Equal",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1897,
+    "taskFacts": [
+      "Move individual characters between words and insert them anywhere. Return whether some sequence of moves makes all strings equal."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/redistribute-characters-to-make-all-strings-equal/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= words.length <= 100",
+      "1 <= words[i].length <= 100",
+      "words[i] contains lowercase English letters"
+    ],
+    "examples": [
+      {
+        "input": "words = [\"abc\",\"aabc\",\"bc\"]",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "words = [\"ab\",\"a\"]",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def makeEqual(self, words: List[str]) -> bool:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean makeEqual(String[] words) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var makeEqual = function(words) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool makeEqual(vector<string>& words) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/redistribute-characters-to-make-all-strings-equal/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed."
+  }
+}

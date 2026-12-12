@@ -1,0 +1,83 @@
+{
+  "slug": "minimum-number-of-operations-to-convert-time",
+  "spec": {
+    "title": "Minimum Number of Operations to Convert Time",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2224,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-number-of-operations-to-convert-time/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-11T20:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "current and correct are HH:MM 24-hour times",
+      "current <= correct"
+    ],
+    "examples": [
+      {
+        "input": "current = \"02:30\", correct = \"04:35\"",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "current = \"11:00\", correct = \"11:01\"",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from typing import List, Optional\n\nclass Solution:\n    def convertTime(self, current: str, correct: str) -> int:\n        pass",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int convertTime(String current, String correct) {\n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "var convertTime = function(current, correct) {\n};",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int convertTime(string current, string correct) {\n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the fewest allowed minute additions needed to move from the current time to the correct time.",
+    "description": "Given current and correct times in HH:MM 24-hour format, where current is no later than correct, add 1, 5, 15, or 60 minutes per operation to reach correct. Return the minimum number of operations."
+  },
+  "approaches": [
+    {
+      "id": "greedy-largest-increments",
+      "name": "Greedy increments",
+      "pattern": "Greedy",
+      "summary": "Convert both times to minutes, then repeatedly use as many 60-minute increments as possible, followed by 15-, 5-, and 1-minute increments. Time: O(1), since the four increment sizes require a fixed number of arithmetic steps. Space: O(1), since only a few numeric variables are needed.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Convert each HH:MM time into minutes since midnight.",
+        "Subtract the current time from the correct time to get the gap.",
+        "For each allowed increment from largest to smallest, count how many fit and keep the remainder.",
+        "Add the counts to get the fewest operations."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The permitted increments are fixed and each larger increment is a multiple of the next smaller one.",
+          "The task asks for a minimum count while only moving forward between ordered times."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "coin-change",
+        "title": "Coin Change",
+        "difficulty": "Medium",
+        "reason": "Practices a related reasoning pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual source review",
+    "reviewedAt": "2026-12-11T20:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-number-of-operations-to-convert-time/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page manually checked. Task prose is an original restatement; no LeetCode redistribution license is claimed. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}
