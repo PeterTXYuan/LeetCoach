@@ -1,0 +1,65 @@
+{
+  "slug": "maximum-genetic-difference-query",
+  "spec": {
+    "title": "Maximum Genetic Difference Query",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1938,
+    "taskFacts": [
+      "For each tree-node and value query, maximize their bitwise XOR over node IDs on the queried node's path to the root. The root has parent -1; include both endpoints of that path."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-genetic-difference-query/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= parents.length <= 10^5",
+      "0 <= parents[i] <= parents.length - 1 for every node i that is not the root.",
+      "parents[root] == -1",
+      "1 <= queries.length <= 3 * 10^4",
+      "0 <= nodei <= parents.length - 1",
+      "0 <= vali <= 2 * 10^5"
+    ],
+    "examples": [
+      {
+        "input": "parents = [-1,0,1,1], queries = [[0,2],[3,2],[2,5]]",
+        "output": "[2,3,7]",
+        "explanation": null
+      },
+      {
+        "input": "parents = [3,7,-1,2,0,7,0,2], queries = [[4,6],[1,15],[0,5]]",
+        "output": "[6,14,7]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def maxGeneticDifference(self, parents: List[int], queries: List[List[int]]) -> List[int]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] maxGeneticDifference(int[] parents, int[][] queries) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} parents\n * @param {number[][]} queries\n * @return {number[]}\n */\nvar maxGeneticDifference = function(parents, queries) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> maxGeneticDifference(vector<int>& parents, vector<vector<int>>& queries) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [
+      {
+        "slug": "maximum-xor-of-two-numbers-in-an-array",
+        "title": "Maximum XOR of Two Numbers in an Array",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-genetic-difference-query/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

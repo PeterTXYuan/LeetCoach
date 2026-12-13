@@ -1,0 +1,66 @@
+{
+  "slug": "positions-of-large-groups",
+  "spec": {
+    "title": "Positions of Large Groups",
+    "difficulty": "Easy",
+    "leetcodeNumber": 830,
+    "taskFacts": [
+      "Find every maximal run of at least three equal adjacent characters in s. Return inclusive [start,end] indices in increasing start order."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/positions-of-large-groups/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 1000",
+      "s contains lowercase English letters only."
+    ],
+    "examples": [
+      {
+        "input": "s = \"abbxxxxzzy\"",
+        "output": "[[3,6]]",
+        "explanation": null
+      },
+      {
+        "input": "s = \"abc\"",
+        "output": "[]",
+        "explanation": null
+      },
+      {
+        "input": "s = \"abcdddeeeeaabbbcd\"",
+        "output": "[[3,5],[6,9],[12,14]]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def largeGroupPositions(self, s: str) -> List[List[int]]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<List<Integer>> largeGroupPositions(String s) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} s\n * @return {number[][]}\n */\nvar largeGroupPositions = function(s) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> largeGroupPositions(string s) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": [
+      {
+        "slug": "string-compression",
+        "title": "String Compression",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ]
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/positions-of-large-groups/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

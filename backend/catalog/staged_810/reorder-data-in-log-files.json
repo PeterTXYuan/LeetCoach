@@ -1,0 +1,85 @@
+{
+  "slug": "reorder-data-in-log-files",
+  "spec": {
+    "title": "Reorder Data in Log Files",
+    "difficulty": "Medium",
+    "leetcodeNumber": 937,
+    "descriptionSourceUrl": "https://leetcode.com/problems/reorder-data-in-log-files/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= logs.length <= 100",
+      "3 <= logs[i].length <= 100",
+      "All the tokens of logs[i] are separated by a single space.",
+      "logs[i] is guaranteed to have an identifier and at least one word after the identifier."
+    ],
+    "examples": [
+      {
+        "input": "logs = [\"dig1 8 1 5 1\",\"let1 art can\",\"dig2 3 6\",\"let2 own kit dig\",\"let3 art zero\"]",
+        "output": "[\"let1 art can\",\"let3 art zero\",\"let2 own kit dig\",\"dig1 8 1 5 1\",\"dig2 3 6\"]",
+        "explanation": null
+      },
+      {
+        "input": "logs = [\"a1 9 2 3 1\",\"g1 act car\",\"zo4 4 7\",\"ab1 off key dog\",\"a8 act zoo\"]",
+        "output": "[\"g1 act car\",\"a8 act zoo\",\"ab1 off key dog\",\"a1 9 2 3 1\",\"zo4 4 7\"]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def reorderLogFiles(self, logs: List[str]) -> List[str]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String[] reorderLogFiles(String[] logs) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string[]} logs\n * @return {string[]}\n */\nvar reorderLogFiles = function(logs) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<string> reorderLogFiles(vector<string>& logs) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Rearrange the logs so letter logs come first in the required order while digit logs keep their original order.",
+    "description": "Each log has an identifier followed by at least one content word, with tokens separated by single spaces. Content words are all letters or all digits. Put letter logs before digit logs, sorting them by content and then identifier when contents match. Keep digit logs in their original relative order. There are 1–100 logs, and each log is 3–100 characters long."
+  },
+  "approaches": [
+    {
+      "id": "stable-sort-by-log-type",
+      "name": "Stable sort with a custom comparator",
+      "pattern": "Sorting",
+      "summary": "Stable-sort letter logs before digit logs by content and then identifier, leaving digit logs in input order; alternatively separate digit logs before sorting letters. Time: Sorting takes O(n log n) comparisons, and each comparison may inspect up to L characters, for O(n log n · L) time. Space: The sort and reordered collection use O(n) additional space; comparing log text may also use up to O(L) temporary space.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Separate each log into its identifier and content using the first space.",
+        "Determine whether each log is a letter log or a digit log from its content.",
+        "Sort letter logs by content and identifier; use a stable sort or separate the digit logs so their original order is preserved."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The output groups two categories, but gives each category a different ordering rule.",
+          "One category must retain its original relative order.",
+          "A secondary key resolves ties in the first category’s sort."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "largest-number",
+        "title": "Largest Number",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/reorder-data-in-log-files/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

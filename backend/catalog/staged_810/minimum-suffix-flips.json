@@ -1,0 +1,89 @@
+{
+  "slug": "minimum-suffix-flips",
+  "spec": {
+    "title": "Minimum Suffix Flips",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1529,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-suffix-flips/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == target.length",
+      "1 <= n <= 10^5",
+      "target[i] is either '0' or '1'."
+    ],
+    "examples": [
+      {
+        "input": "target = \"10111\"",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "target = \"101\"",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "target = \"00000\"",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def minFlips(self, target: str) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minFlips(String target) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} target\n * @return {number}\n */\nvar minFlips = function(target) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minFlips(string target) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the fewest suffix flips needed to turn an all-zero binary string into the target.",
+    "description": "Given a binary target string of length n, where 1 ≤ n ≤ 10^5, start with an n-character string of zeros. In one move, choose an index and flip every bit from that index through the end. Return the minimum number of moves needed to match the target."
+  },
+  "approaches": [
+    {
+      "id": "count-target-transitions",
+      "name": "Count transitions",
+      "pattern": "Greedy",
+      "summary": "Scan the target from left to right, treating the bit before it as 0, and count each change in bit value. Time: O(n) time because each target character is checked once. Space: O(1) extra space because the scan keeps only the previous bit and a counter.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The starting string is all zeros, so the first target bit determines whether a flip is needed at index 0.",
+        "A flip can start at any index, so each later change in the target requires a new flip at that index.",
+        "Count the initial change from zero, if any, and every change between neighboring target bits."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each move affects a suffix beginning at one chosen index.",
+          "The target’s neighboring bit changes mark where the required flip state changes.",
+          "The initial string provides a known bit value before the target starts."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": [
+      {
+        "slug": "minimum-number-of-k-consecutive-bit-flips",
+        "title": "Minimum Number of K Consecutive Bit Flips",
+        "difficulty": "Hard",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ]
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-suffix-flips/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

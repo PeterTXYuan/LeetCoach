@@ -1,0 +1,87 @@
+{
+  "slug": "maximum-genetic-difference-query",
+  "spec": {
+    "title": "Maximum Genetic Difference Query",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1938,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-genetic-difference-query/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= parents.length <= 10^5",
+      "0 <= parents[i] <= parents.length - 1 for every node i that is not the root.",
+      "parents[root] == -1",
+      "1 <= queries.length <= 3 * 10^4",
+      "0 <= nodei <= parents.length - 1",
+      "0 <= vali <= 2 * 10^5"
+    ],
+    "examples": [
+      {
+        "input": "parents = [-1,0,1,1], queries = [[0,2],[3,2],[2,5]]",
+        "output": "[2,3,7]",
+        "explanation": null
+      },
+      {
+        "input": "parents = [3,7,-1,2,0,7,0,2], queries = [[4,6],[1,15],[0,5]]",
+        "output": "[6,14,7]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def maxGeneticDifference(self, parents: List[int], queries: List[List[int]]) -> List[int]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] maxGeneticDifference(int[] parents, int[][] queries) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} parents\n * @param {number[][]} queries\n * @return {number[]}\n */\nvar maxGeneticDifference = function(parents, queries) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> maxGeneticDifference(vector<int>& parents, vector<vector<int>>& queries) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Answer each query with the largest XOR between its value and a node ID on the queried node’s path to the root.",
+    "description": "For every query, consider the queried node and every ancestor up to and including the root, and return the maximum XOR of their node IDs with the query value. The root’s parent is -1."
+  },
+  "approaches": [
+    {
+      "id": "dfs-with-bitwise-trie",
+      "name": "DFS with a bitwise trie",
+      "pattern": "Tree traversal and trie",
+      "summary": "Traverse the tree while a bitwise trie stores exactly the node IDs on the current root-to-node path; answer each query greedily, then remove the node ID when backtracking. Time: O((n + q)B), where B is the number of bits needed for node IDs and query values, because each node and query performs at most B trie operations. Space: O(nB + q + h), for trie nodes, stored queries and answers, stored queries and answers, and an explicit DFS event stack of height h; avoid recursion at depth 100,000.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A query only depends on the path from its node to the root, so answer it when that node is visited.",
+        "For a fixed value, a larger XOR is preferred by its most significant differing bit.",
+        "Use iterative DFS enter/exit events: insert a node ID before its queries, and remove it on exit, so the trie contains exactly the current root-to-node path."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each query is tied to a node and asks about that node’s ancestor path.",
+          "The objective is to maximize a bitwise XOR.",
+          "The tree and query counts make checking every ancestor separately costly."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "maximum-xor-of-two-numbers-in-an-array",
+        "title": "Maximum XOR of Two Numbers in an Array",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-genetic-difference-query/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

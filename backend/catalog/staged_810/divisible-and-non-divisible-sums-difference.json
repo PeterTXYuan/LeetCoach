@@ -1,0 +1,80 @@
+{
+  "slug": "divisible-and-non-divisible-sums-difference",
+  "spec": {
+    "title": "Divisible and Non-divisible Sums Difference",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2894,
+    "descriptionSourceUrl": "https://leetcode.com/problems/divisible-and-non-divisible-sums-difference/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n, m <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "n = 10, m = 3",
+        "output": "19",
+        "explanation": null
+      },
+      {
+        "input": "n = 5, m = 6",
+        "output": "15",
+        "explanation": null
+      },
+      {
+        "input": "n = 5, m = 1",
+        "output": "-15",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def differenceOfSums(self, n: int, m: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int differenceOfSums(int n, int m) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} n\n * @param {number} m\n * @return {number}\n */\nvar differenceOfSums = function(n, m) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int differenceOfSums(int n, int m) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Compute the sum of integers from 1 through n that are not divisible by m, minus the sum of those that are.",
+    "description": "Consider every integer from 1 through n. Subtract the sum of the integers divisible by m from the sum of the integers not divisible by m. The inputs satisfy 1 <= n, m <= 1000."
+  },
+  "approaches": [
+    {
+      "id": "arithmetic-series",
+      "name": "Arithmetic series",
+      "pattern": "Math",
+      "summary": "Use the total sum from 1 through n and subtract twice the sum of the multiples of m in that range. Time: O(1), because the result is computed with a fixed number of arithmetic operations. Space: O(1), because only a fixed number of scalar values are needed.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The sum of all integers from 1 through n is n(n + 1) / 2.",
+        "There are floor(n / m) positive multiples of m in the range.",
+        "Those multiples sum to m times the sum of the integers from 1 through floor(n / m).",
+        "Subtract their sum twice from the total, since they are included in the total but excluded from the desired sum and also subtracted."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task divides a consecutive integer range into two groups.",
+          "It asks for the difference between sums, and the divisible values form an arithmetic sequence."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/divisible-and-non-divisible-sums-difference/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

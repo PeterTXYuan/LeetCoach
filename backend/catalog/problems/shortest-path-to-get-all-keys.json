@@ -1,0 +1,95 @@
+{
+  "slug": "shortest-path-to-get-all-keys",
+  "spec": {
+    "title": "Shortest Path to Get All Keys",
+    "difficulty": "Hard",
+    "leetcodeNumber": 864,
+    "descriptionSourceUrl": "https://leetcode.com/problems/shortest-path-to-get-all-keys/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "m == grid.length",
+      "n == grid[i].length",
+      "1 <= m, n <= 30",
+      "grid[i][j] is either an English letter, '.', '#', or '@'.",
+      "There is exactly one '@' in the grid.",
+      "The number of keys in the grid is in the range [1, 6].",
+      "Each key in the grid is unique.",
+      "Each key in the grid has a matching lock."
+    ],
+    "examples": [
+      {
+        "input": "grid = [\"@.a..\",\"###.#\",\"b.A.B\"]",
+        "output": "8",
+        "explanation": null
+      },
+      {
+        "input": "grid = [\"@..aA\",\"..B#.\",\"....b\"]",
+        "output": "6",
+        "explanation": null
+      },
+      {
+        "input": "grid = [\"@Aa\"]",
+        "output": "-1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def shortestPathAllKeys(self, grid: List[str]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int shortestPathAllKeys(String[] grid) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string[]} grid\n * @return {number}\n */\nvar shortestPathAllKeys = function(grid) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int shortestPathAllKeys(vector<string>& grid) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the fewest four-direction moves needed to collect every key, or return -1 if it cannot be done.",
+    "description": "Given an m by n grid, start at its single @ cell and move one cell at a time in one of the four cardinal directions. Walls (#) block movement. Collect every lowercase key; an uppercase lock can be entered only after collecting its matching lowercase key. Return the minimum number of moves, or -1 if collecting all keys is impossible. Each cell contains an English letter, ., #, or @; 1 ≤ m, n ≤ 30; there are 1 to 6 unique keys, and each key has a matching lock."
+  },
+  "approaches": [
+    {
+      "id": "bfs-position-key-mask",
+      "name": "BFS over position and collected keys",
+      "pattern": "Breadth-first search",
+      "summary": "Run BFS on states that record the current cell and the set of keys collected, so the first state with all keys gives the fewest moves. Time: O(mn · 2^k), because there are at most mn · 2^k position-and-key states to visit, where k is the number of keys. Space: O(mn · 2^k), for the visited states and BFS queue.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A route's options depend on both its location and which keys it has collected.",
+        "Represent the collected keys as a set so states with different keys remain distinct even at the same cell.",
+        "Explore reachable states in increasing move count; the first state holding every key is optimal.",
+        "If BFS ends without such a state, collection is impossible."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for the fewest moves in an unweighted grid.",
+          "Locks make future movement depend on items collected along the route.",
+          "There are at most six keys, so the set of collected keys has few possible combinations."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "keys-and-rooms",
+        "title": "Keys and Rooms",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/shortest-path-to-get-all-keys/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

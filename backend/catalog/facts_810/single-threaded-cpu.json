@@ -1,0 +1,62 @@
+{
+  "slug": "single-threaded-cpu",
+  "spec": {
+    "title": "Single-Threaded CPU",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1834,
+    "taskFacts": [
+      "Process tasks on one CPU without preemption. At each idle moment choose the available task with shortest processing time, breaking ties by original index; if none is available, wait for the next arrival. Return execution order."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/single-threaded-cpu/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "tasks.length == n",
+      "1 <= n <= 10^5",
+      "1 <= enqueueTimei, processingTimei <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "tasks = [[1,2],[2,4],[3,2],[4,1]]",
+        "output": "[0,2,3,1]",
+        "explanation": null
+      },
+      {
+        "input": "tasks = [[7,10],[7,12],[7,5],[7,4],[7,2]]",
+        "output": "[4,3,2,0,1]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def getOrder(self, tasks: List[List[int]]) -> List[int]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] getOrder(int[][] tasks) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[][]} tasks\n * @return {number[]}\n */\nvar getOrder = function(tasks) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> getOrder(vector<vector<int>>& tasks) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "task-scheduler",
+        "title": "Task Scheduler",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/single-threaded-cpu/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

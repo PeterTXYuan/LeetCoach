@@ -1,0 +1,55 @@
+{
+  "slug": "shortest-distance-to-a-character",
+  "spec": {
+    "title": "Shortest Distance to a Character",
+    "difficulty": "Easy",
+    "leetcodeNumber": 821,
+    "taskFacts": [
+      "For each position of s, report the absolute index distance to the closest occurrence of character c, which is guaranteed to appear."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/shortest-distance-to-a-character/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 10^4",
+      "s[i] and c are lowercase English letters.",
+      "It is guaranteed that c occurs at least once in s."
+    ],
+    "examples": [
+      {
+        "input": "s = \"loveleetcode\", c = \"e\"",
+        "output": "[3,2,1,0,1,0,0,1,2,2,1,0]",
+        "explanation": null
+      },
+      {
+        "input": "s = \"aaab\", c = \"b\"",
+        "output": "[3,2,1,0]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def shortestToChar(self, s: str, c: str) -> List[int]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] shortestToChar(String s, char c) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} s\n * @param {character} c\n * @return {number[]}\n */\nvar shortestToChar = function(s, c) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> shortestToChar(string s, char c) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/shortest-distance-to-a-character/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "slug": "find-the-safest-path-in-a-grid",
+  "spec": {
+    "title": "Find the Safest Path in a Grid",
+    "difficulty": "Medium",
+    "leetcodeNumber": 2812,
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-the-safest-path-in-a-grid/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= grid.length == n <= 400",
+      "grid[i].length == n",
+      "grid[i][j] is either 0 or 1.",
+      "There is at least one thief in the grid."
+    ],
+    "examples": [
+      {
+        "input": "grid = [[1,0,0],[0,0,0],[0,0,1]]",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[0,0,1],[0,0,0],[0,0,0]]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[0,0,0,1],[0,0,0,0],[0,0,0,0],[1,0,0,0]]",
+        "output": "2",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def maximumSafenessFactor(self, grid: List[List[int]]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maximumSafenessFactor(List<List<Integer>> grid) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[][]} grid\n * @return {number}\n */\nvar maximumSafenessFactor = function(grid) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maximumSafenessFactor(vector<vector<int>>& grid) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find a top-left to bottom-right path that maximizes its minimum distance to any thief.",
+    "description": "Given an n × n grid with 1 ≤ n ≤ 400, where each cell is 0 or 1 and at least one cell contains a thief (1), move from the top-left cell to the bottom-right cell using only orthogonal steps. Thief cells may be visited. A path’s safeness is the minimum Manhattan distance from any visited cell to any thief; return the greatest safeness achievable."
+  },
+  "approaches": [
+    {
+      "id": "max-heap-bottleneck-path",
+      "name": "Maximum bottleneck path",
+      "pattern": "BFS + maximum-priority search",
+      "summary": "Compute each cell’s Manhattan distance to its nearest thief with multi-source BFS, then use a maximum-priority search to find a path whose minimum cell distance is as large as possible. Time: O(n² log n), since BFS visits each cell once and the priority search may process each cell with heap operations. Space: O(n²) for the distance grid, search state, and heap.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A path’s safeness depends on its least safe visited cell, so each cell can be assigned the distance to its nearest thief.",
+        "Start a BFS from every thief at once to compute those distances for all cells.",
+        "Search from the start, preferring paths with a larger minimum distance so far; the best value reaching the destination is the answer."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The score of a path is determined by its weakest cell.",
+          "Manhattan distance and orthogonal movement point to grid distance propagation.",
+          "The goal is to maximize a minimum value along a path."
+        ]
+      }
+    },
+    {
+      "id": "binary-search-safeness",
+      "name": "Binary search the safeness",
+      "pattern": "Multi-source BFS + binary search + reachability",
+      "summary": "Compute each cell’s nearest-thief distance, then binary search a safeness threshold and check whether the destination is reachable using cells at or above it. Time: O(n² log n), since each binary-search step checks reachability across the grid and there are O(log n) thresholds. Space: O(n²) for cell distances and the reachability search state.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Compute the nearest-thief distance for every cell with a BFS started from all thieves.",
+        "For a proposed safeness value, allow only cells whose distance meets that value.",
+        "Check whether orthogonal movement through allowed cells connects the two corners, then search for the greatest feasible value."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "A candidate minimum safety value can be checked as a yes-or-no reachability question.",
+          "If one threshold is feasible, every lower threshold is feasible too.",
+          "The path objective is a maximum over a minimum cell value."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": [
+      {
+        "slug": "swim-in-rising-water",
+        "title": "Swim in Rising Water",
+        "difficulty": "Hard",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ]
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-the-safest-path-in-a-grid/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

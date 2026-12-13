@@ -1,0 +1,75 @@
+{
+  "slug": "minimum-distance-to-type-a-word-using-two-fingers",
+  "spec": {
+    "title": "Minimum Distance to Type a Word Using Two Fingers",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1320,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-distance-to-type-a-word-using-two-fingers/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= word.length <= 300",
+      "word consists of uppercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "word = \"CAKE\"",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "word = \"HAPPY\"",
+        "output": "6",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def minimumDistance(self, word: str) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minimumDistance(String word) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} word\n * @return {number}\n */\nvar minimumDistance = function(word) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minimumDistance(string word) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the least total finger movement needed to type the uppercase word.",
+    "description": "Type the given uppercase word using two fingers on a six-column keyboard, with A at row 0, column 0 and Z at row 4, column 1. Moving a finger costs the Manhattan distance between its keys, and the initial finger positions are free. Return the minimum total movement. Constraints: 2 <= word.length <= 300; word contains only uppercase English letters."
+  },
+  "approaches": [
+    {
+      "id": "rolling-dynamic-programming",
+      "name": "Rolling Dynamic Programming",
+      "pattern": "Dynamic Programming",
+      "summary": "Track the minimum cost for each possible position of the finger not on the most recently typed letter, then update those costs for each next letter. Time: O(n × 26) time, since each letter considers all 26 possible positions of the other finger. Space: O(26) space, using one array of costs for the possible positions of the other finger.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "After typing a letter, one finger is at that letter; track where the other finger could be.",
+        "For the next letter, either move the finger already at the previous letter or move the other finger.",
+        "Keep the cheaper cost for each resulting position, and take the minimum after the word is typed."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The goal is to minimize the sum of movement costs across a sequence of letters.",
+          "Either of two interchangeable fingers can type each next letter."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-distance-to-type-a-word-using-two-fingers/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

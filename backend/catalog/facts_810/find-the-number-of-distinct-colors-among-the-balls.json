@@ -1,0 +1,64 @@
+{
+  "slug": "find-the-number-of-distinct-colors-among-the-balls",
+  "spec": {
+    "title": "Find the Number of Distinct Colors Among the Balls",
+    "difficulty": "Medium",
+    "leetcodeNumber": 3160,
+    "taskFacts": [
+      "Balls 0 through limit start uncolored. Each query assigns or replaces one ball's color; report the number of distinct colors currently used after every query."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-the-number-of-distinct-colors-among-the-balls/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= limit <= 10^9",
+      "1 <= n == queries.length <= 10^5",
+      "queries[i].length == 2",
+      "0 <= queries[i][0] <= limit",
+      "1 <= queries[i][1] <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "limit = 4, queries = [[1,4],[2,5],[1,3],[3,4]]",
+        "output": "[1,2,2,3]",
+        "explanation": null
+      },
+      {
+        "input": "limit = 4, queries = [[0,1],[1,2],[2,2],[3,4],[4,5]]",
+        "output": "[1,2,2,3,4]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def queryResults(self, limit: int, queries: List[List[int]]) -> List[int]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] queryResults(int limit, int[][] queries) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} limit\n * @param {number[][]} queries\n * @return {number[]}\n */\nvar queryResults = function(limit, queries) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> queryResults(int limit, vector<vector<int>>& queries) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [
+      {
+        "slug": "unique-number-of-occurrences",
+        "title": "Unique Number of Occurrences",
+        "difficulty": "Easy",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-the-number-of-distinct-colors-among-the-balls/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "slug": "shortest-path-to-get-all-keys",
+  "spec": {
+    "title": "Shortest Path to Get All Keys",
+    "difficulty": "Hard",
+    "leetcodeNumber": 864,
+    "taskFacts": [
+      "Find the fewest four-direction moves from @ to collect every lowercase key in the grid. Walls block movement; a lock can be entered only after collecting its matching key. Return -1 when collection is impossible."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/shortest-path-to-get-all-keys/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "m == grid.length",
+      "n == grid[i].length",
+      "1 <= m, n <= 30",
+      "grid[i][j] is either an English letter, '.', '#', or '@'.",
+      "There is exactly one '@' in the grid.",
+      "The number of keys in the grid is in the range [1, 6].",
+      "Each key in the grid is unique.",
+      "Each key in the grid has a matching lock."
+    ],
+    "examples": [
+      {
+        "input": "grid = [\"@.a..\",\"###.#\",\"b.A.B\"]",
+        "output": "8",
+        "explanation": null
+      },
+      {
+        "input": "grid = [\"@..aA\",\"..B#.\",\"....b\"]",
+        "output": "6",
+        "explanation": null
+      },
+      {
+        "input": "grid = [\"@Aa\"]",
+        "output": "-1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def shortestPathAllKeys(self, grid: List[str]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int shortestPathAllKeys(String[] grid) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string[]} grid\n * @return {number}\n */\nvar shortestPathAllKeys = function(grid) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int shortestPathAllKeys(vector<string>& grid) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [
+      {
+        "slug": "keys-and-rooms",
+        "title": "Keys and Rooms",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/shortest-path-to-get-all-keys/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

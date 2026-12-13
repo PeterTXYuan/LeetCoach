@@ -1,0 +1,68 @@
+{
+  "slug": "checking-existence-of-edge-length-limited-paths",
+  "spec": {
+    "title": "Checking Existence of Edge Length Limited Paths",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1697,
+    "taskFacts": [
+      "For each query (p,q,limit), determine whether the undirected graph contains a path from p to q using only edges whose weights are strictly less than limit. Multiple edges are allowed."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/checking-existence-of-edge-length-limited-paths/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= n <= 10^5",
+      "1 <= edgeList.length, queries.length <= 10^5",
+      "edgeList[i].length == 3",
+      "queries[j].length == 3",
+      "0 <= ui, vi, pj, qj <= n - 1",
+      "ui != vi",
+      "pj != qj",
+      "1 <= disi, limitj <= 10^9",
+      "There may be multiple edges between two nodes."
+    ],
+    "examples": [
+      {
+        "input": "n = 3, edgeList = [[0,1,2],[1,2,4],[2,0,8],[1,0,16]], queries = [[0,1,2],[0,2,5]]",
+        "output": "[false,true]",
+        "explanation": null
+      },
+      {
+        "input": "n = 5, edgeList = [[0,1,10],[1,2,5],[2,3,9],[3,4,13]], queries = [[0,4,14],[1,4,13]]",
+        "output": "[true,false]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def distanceLimitedPathsExist(self, n: int, edgeList: List[List[int]], queries: List[List[int]]) -> List[bool]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean[] distanceLimitedPathsExist(int n, int[][] edgeList, int[][] queries) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} n\n * @param {number[][]} edgeList\n * @param {number[][]} queries\n * @return {boolean[]}\n */\nvar distanceLimitedPathsExist = function(n, edgeList, queries) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<bool> distanceLimitedPathsExist(int n, vector<vector<int>>& edgeList, vector<vector<int>>& queries) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [
+      {
+        "slug": "redundant-connection",
+        "title": "Redundant Connection",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/checking-existence-of-edge-length-limited-paths/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

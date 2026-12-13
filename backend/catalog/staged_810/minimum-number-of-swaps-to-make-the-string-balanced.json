@@ -1,0 +1,91 @@
+{
+  "slug": "minimum-number-of-swaps-to-make-the-string-balanced",
+  "spec": {
+    "title": "Minimum Number of Swaps to Make the String Balanced",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1963,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-number-of-swaps-to-make-the-string-balanced/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == s.length",
+      "2 <= n <= 10^6",
+      "n is even.",
+      "s[i] is either '[' or ']'.",
+      "The number of opening brackets '[' equals n / 2, and the number of closing brackets ']' equals n / 2."
+    ],
+    "examples": [
+      {
+        "input": "s = \"][][\"",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "s = \"]]][[[\"",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "s = \"[]\"",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def minSwaps(self, s: str) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minSwaps(String s) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} s\n * @return {number}\n */\nvar minSwaps = function(s) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minSwaps(string s) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the fewest swaps of any two positions needed to make the bracket string balanced.",
+    "description": "Given an even-length string s of length n, where each character is '[' or ']' and each bracket appears n / 2 times, return the minimum number of moves needed to make the sequence balanced. Each move may swap any two positions."
+  },
+  "approaches": [
+    {
+      "id": "maximum-prefix-deficit",
+      "name": "Maximum Prefix Deficit",
+      "pattern": "Greedy counting",
+      "summary": "Scan the string and track the greatest number of closing brackets by which any prefix exceeds its opening brackets; the answer is half that deficit, rounded up. Time: O(n) time because each character is scanned once. Space: O(1) extra space because only counters are needed.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A balanced sequence cannot have more closing brackets than opening brackets in any prefix.",
+        "Track the largest prefix deficit of closing brackets.",
+        "One swap can fix up to two units of deficit, so round half the maximum deficit up."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The string has equal counts of opening and closing brackets.",
+          "A balanced sequence must be valid at every prefix.",
+          "A move can swap any two positions, so one swap can repair two unmatched closings."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "valid-parentheses",
+        "title": "Valid Parentheses",
+        "difficulty": "Easy",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-number-of-swaps-to-make-the-string-balanced/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

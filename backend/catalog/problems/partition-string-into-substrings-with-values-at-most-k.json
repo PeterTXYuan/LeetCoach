@@ -1,0 +1,84 @@
+{
+  "slug": "partition-string-into-substrings-with-values-at-most-k",
+  "spec": {
+    "title": "Partition String Into Substrings With Values at Most K",
+    "difficulty": "Medium",
+    "leetcodeNumber": 2522,
+    "descriptionSourceUrl": "https://leetcode.com/problems/partition-string-into-substrings-with-values-at-most-k/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 10^5",
+      "s[i] is a digit from '1' to '9'.",
+      "1 <= k <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "s = \"165462\", k = 60",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "s = \"238182\", k = 5",
+        "output": "-1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def minimumPartition(self, s: str, k: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minimumPartition(String s, int k) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} s\n * @param {number} k\n * @return {number}\n */\nvar minimumPartition = function(s, k) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minimumPartition(string s, int k) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Split the digit string into the fewest valid parts, or report that no valid split exists.",
+    "description": "Partition the digit string into consecutive, nonempty substrings, each interpreted as an integer no greater than k. Return the minimum number of parts, or -1 if no valid partition exists. Every digit is from '1' through '9'."
+  },
+  "approaches": [
+    {
+      "id": "greedy-longest-prefix",
+      "name": "Greedy longest prefix",
+      "pattern": "Greedy",
+      "summary": "At each position, take the longest prefix whose value is at most k, then continue from the next digit; if even one digit exceeds k, return -1. Time: O(n), because each digit is processed once as the next part is extended. Space: O(1), because only the current value and part count are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Start a part at the first unprocessed digit.",
+        "Extend it while its value stays at most k, and count the part when it can no longer grow.",
+        "Continue at the next digit; if a single digit exceeds k, no partition is possible."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Parts must cover the string in order without gaps or overlaps.",
+          "Each part is checked independently against the same numeric limit.",
+          "The goal is to minimize the number of parts."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": [
+      {
+        "slug": "split-array-largest-sum",
+        "title": "Split Array Largest Sum",
+        "difficulty": "Hard",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ]
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/partition-string-into-substrings-with-values-at-most-k/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

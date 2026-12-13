@@ -45,10 +45,16 @@ Database
 
 AI
 - Current: deterministic offline MockLLMProvider or live GroqLLMProvider for Hints, Starter Code, and Full Solution
-- Offline Full Solution fixtures cover the original seven approaches across three problems; Groq can use the 745-problem catalog and 1,126 canonical approaches after the reviewed JSON import
+- Offline Full Solution fixtures cover the original seven approaches across three problems; Groq can use the 810-problem catalog and 1,195 canonical approaches after the reviewed JSON import
 - Future providers may include OpenAI, Gemini, or OpenRouter
 
 ---
+
+## Approved Catalog Import: 810 Problems (December 13, 2026 Pacific)
+
+The 745→810 batch selected 65 eligible public problems with a reproducible shuffled pool and no difficulty quota (12 Easy, 32 Medium, 21 Hard). Luna/High generated all 65 drafts on the first attempt. Independent Sol review approved 52/65 on the first pass and corrected 13 staged records. Raw drafts and checkpoints remain historical evidence. Best-effort interface review and 260 submission-shell syntax/compilation checks do not establish exact official editor parity or runtime Full Solution correctness.
+
+The importer validated 770 approved JSON files and applied 65 creates, zero updates, and zero child deletions to a backed-up local SQLite database. It now contains 810 real problems, 1,195 real canonical approaches, 3,240 real language templates, and two preserved synthetic rows. Every pre-existing row and child record matched the pre-import snapshot; repeat plan and apply reported 770 unchanged JSON records. See `backend/catalog_810_review_ledger.md` and `backend/catalog_810_finalization_report.md` for corrections, verification, and limits.
 
 ## Approved Catalog Import: 745 Problems (December 12, 2026 Pacific)
 

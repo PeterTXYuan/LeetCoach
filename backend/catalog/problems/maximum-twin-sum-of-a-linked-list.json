@@ -1,0 +1,107 @@
+{
+  "slug": "maximum-twin-sum-of-a-linked-list",
+  "spec": {
+    "title": "Maximum Twin Sum of a Linked List",
+    "difficulty": "Medium",
+    "leetcodeNumber": 2130,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-twin-sum-of-a-linked-list/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "The number of nodes in the list is an even integer in the range [2, 10^5].",
+      "1 <= Node.val <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "head = [5,4,2,1]",
+        "output": "6",
+        "explanation": null
+      },
+      {
+        "input": "head = [4,2,2,3]",
+        "output": "7",
+        "explanation": null
+      },
+      {
+        "input": "head = [1,100000]",
+        "output": "100001",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\n# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\nclass Solution:\n    def pairSum(self, head: Optional[ListNode]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\n/**\n * Definition for singly-linked list.\n * public class ListNode {\n *     int val;\n *     ListNode next;\n *     ListNode() {}\n *     ListNode(int val) { this.val = val; }\n *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }\n * }\n */\nclass Solution {\n    public int pairSum(ListNode head) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * Definition for singly-linked list.\n * function ListNode(val, next) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.next = (next===undefined ? null : next)\n * }\n */\n/**\n * @param {ListNode} head\n * @return {number}\n */\nvar pairSum = function(head) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n/**\n * Definition for singly-linked list.\n * struct ListNode {\n *     int val;\n *     ListNode *next;\n *     ListNode() : val(0), next(nullptr) {}\n *     ListNode(int x) : val(x), next(nullptr) {}\n *     ListNode(int x, ListNode *next) : val(x), next(next) {}\n * };\n */\nclass Solution {\npublic:\n    int pairSum(ListNode* head) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the largest sum among pairs of nodes mirrored across the middle of an even-length linked list.",
+    "description": "Given an even-length linked list with 2 to 100,000 nodes and node values from 1 to 100,000, pair each node at index i with the node at index n − 1 − i. Return the largest sum among these pairs."
+  },
+  "approaches": [
+    {
+      "id": "reverse-second-half",
+      "name": "Reverse the Second Half",
+      "pattern": "Linked list, in-place reversal",
+      "summary": "Find the middle, reverse the second half, then compare corresponding nodes from both halves and keep the largest sum. Time: O(n) time because finding the middle, reversing the half, and comparing pairs each take linear time. Space: O(1) extra space because the second half is reversed in place.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Each node in the first half has exactly one partner in the second half.",
+        "The partner order runs backward, so reverse the second half to align the pairs.",
+        "Compare aligned nodes and track the largest sum."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The list length is even, so it divides into equal halves.",
+          "Pairs are defined by mirrored positions from opposite ends."
+        ]
+      }
+    },
+    {
+      "id": "store-values",
+      "name": "Store Values in an Array",
+      "pattern": "Linked list, auxiliary array",
+      "summary": "Copy the node values into an array, then sum values at mirrored indices and retain the maximum. Time: O(n) time because the list is traversed to store values and each pair is checked once. Space: O(n) extra space because the array stores all node values.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Record the node values in their original order.",
+        "Use opposite ends of the array to identify each mirrored pair.",
+        "Track the largest sum across the pairs."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The list has no direct access to nodes by index.",
+          "The pairing rule refers to positions counted from both ends."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "reorder-list",
+        "title": "Reorder List",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-twin-sum-of-a-linked-list/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

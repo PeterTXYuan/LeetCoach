@@ -1,0 +1,90 @@
+{
+  "slug": "closest-subsequence-sum",
+  "spec": {
+    "title": "Closest Subsequence Sum",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1755,
+    "descriptionSourceUrl": "https://leetcode.com/problems/closest-subsequence-sum/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 40",
+      "-10^7 <= nums[i] <= 10^7",
+      "-10^9 <= goal <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "nums = [5,-7,3,5], goal = 6",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "nums = [7,-9,15,-2], goal = -5",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,2,3], goal = -7",
+        "output": "7",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def minAbsDifference(self, nums: List[int], goal: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minAbsDifference(int[] nums, int goal) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @param {number} goal\n * @return {number}\n */\nvar minAbsDifference = function(nums, goal) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minAbsDifference(vector<int>& nums, int goal) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Choose a subsequence whose sum is as close as possible to the goal and return that minimum difference.",
+    "description": "You may choose any subsequence, including the empty one. Return the smallest absolute difference between its element sum and goal. There are 1 to 40 numbers, each from -10^7 to 10^7, and goal is from -10^9 to 10^9."
+  },
+  "approaches": [
+    {
+      "id": "meet-in-the-middle",
+      "name": "Meet in the middle",
+      "pattern": "Meet in the middle",
+      "summary": "Split the numbers into two halves, list each half’s possible sums, then pair sums from opposite halves to get as close to goal as possible. Time: Time is O(2^(n/2) log 2^(n/2)) because each half has 2^(n/2) subset sums and sorted sums are searched for each sum from the other half. Space: Space is O(2^(n/2)) to store the subset sums of the two halves.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A subsequence sum is formed by choosing each number or leaving it out.",
+        "Splitting the numbers in half keeps the number of possible sums manageable.",
+        "For each sum from one half, find the other-half sum closest to the remaining amount needed to reach goal.",
+        "The empty subsequence contributes a sum of zero, so it is included among the possibilities."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The input has up to 40 numbers, too many for checking every subset directly.",
+          "The goal is to get a sum near a target, and values may be negative.",
+          "Choosing no elements is allowed, so zero is a possible sum."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "partition-equal-subset-sum",
+        "title": "Partition Equal Subset Sum",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/closest-subsequence-sum/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

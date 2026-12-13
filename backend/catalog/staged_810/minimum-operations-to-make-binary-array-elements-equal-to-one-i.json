@@ -1,0 +1,83 @@
+{
+  "slug": "minimum-operations-to-make-binary-array-elements-equal-to-one-i",
+  "spec": {
+    "title": "Minimum Operations to Make Binary Array Elements Equal to One I",
+    "difficulty": "Medium",
+    "leetcodeNumber": 3191,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-operations-to-make-binary-array-elements-equal-to-one-i/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "3 <= nums.length <= 10^5",
+      "0 <= nums[i] <= 1"
+    ],
+    "examples": [
+      {
+        "input": "nums = [0,1,1,1,0,0]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "nums = [0,1,1,1]",
+        "output": "-1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def minOperations(self, nums: List[int]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minOperations(int[] nums) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @return {number}\n */\nvar minOperations = function(nums) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minOperations(vector<int>& nums) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the fewest flips of three consecutive bits needed to make the entire binary array one, or report that it cannot be done.",
+    "description": "Given a binary array with 3 ≤ nums.length ≤ 10^5 and each nums[i] equal to 0 or 1, repeatedly flip exactly three neighboring bits. Return the minimum number of flips that makes every bit 1, or -1 if it is impossible."
+  },
+  "approaches": [
+    {
+      "id": "forced-left-to-right-greedy",
+      "name": "Forced left-to-right greedy",
+      "pattern": "Greedy",
+      "summary": "Scan from left to right; whenever a bit is 0, flip it and the next two bits, since no later flip can change that bit. Time: O(n), because each position is processed once. Space: O(1) extra space, because the scan uses only a counter and indices.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A flip changes only three consecutive positions.",
+        "Once earlier positions are settled, only a flip starting at the current position can change the current bit.",
+        "If fewer than three positions remain and the current bit is 0, it cannot be fixed; otherwise count the forced flip and continue."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each operation affects a fixed-size consecutive segment.",
+          "Earlier positions cannot be changed by flips that start farther to the right.",
+          "The goal is to minimize operations while meeting a left-to-right constraint."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": [
+      {
+        "slug": "minimum-number-of-k-consecutive-bit-flips",
+        "title": "Minimum Number of K Consecutive Bit Flips",
+        "difficulty": "Hard",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ]
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-operations-to-make-binary-array-elements-equal-to-one-i/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

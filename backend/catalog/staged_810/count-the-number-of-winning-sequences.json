@@ -1,0 +1,84 @@
+{
+  "slug": "count-the-number-of-winning-sequences",
+  "spec": {
+    "title": "Count The Number of Winning Sequences",
+    "difficulty": "Hard",
+    "leetcodeNumber": 3320,
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-the-number-of-winning-sequences/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-13T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 1000",
+      "s[i] is one of 'F', 'W', or 'E'."
+    ],
+    "examples": [
+      {
+        "input": "s = \"FFF\"",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "s = \"FWEFW\"",
+        "output": "18",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def countWinningSequences(self, s: str) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int countWinningSequences(String s) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} s\n * @return {number}\n */\nvar countWinningSequences = function(s) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int countWinningSequences(string s) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count Bob’s legal move sequences that outscore Alice’s sequence.",
+    "description": "Alice’s sequence has length 1 to 1000 and contains only F, W, and E. Bob chooses F, W, or E at each position and cannot repeat a move on consecutive rounds. Water beats Fire, Earth beats Water, and Fire beats Earth; the winning player earns one point, while a tie awards neither player a point. Count Bob’s sequences whose total score exceeds Alice’s, modulo 10^9 + 7."
+  },
+  "approaches": [
+    {
+      "id": "dynamic-programming-by-score-and-last-move",
+      "name": "Dynamic programming by score difference and last move",
+      "pattern": "Dynamic programming",
+      "summary": "Track how many ways reach each score difference after each position, grouped by Bob’s most recent move. Extend each state with any different next move, then sum states whose final difference is positive. Time: O(n²), since there are O(n) positions, O(n) possible score differences, and a constant number of moves to try per state. Space: O(n), since rolling state arrays store three last-move choices across O(n) possible score differences.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Represent each round’s contribution as Bob’s points minus Alice’s points.",
+        "Keep counts by current score difference and Bob’s last move so consecutive repeats can be excluded.",
+        "Advance one position at a time, adding the round’s contribution for each allowed next move.",
+        "After all positions, sum the counts with a positive score difference and take the result modulo 10^9 + 7."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "A total score comparison can be tracked through a running difference.",
+          "A restriction on consecutive choices calls for remembering the previous choice.",
+          "The number of possible score differences grows only linearly with sequence length."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "predict-the-winner",
+        "title": "Predict the Winner",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-13T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-the-number-of-winning-sequences/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

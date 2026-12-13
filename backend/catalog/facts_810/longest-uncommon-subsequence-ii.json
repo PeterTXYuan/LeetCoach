@@ -1,0 +1,62 @@
+{
+  "slug": "longest-uncommon-subsequence-ii",
+  "spec": {
+    "title": "Longest Uncommon Subsequence II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 522,
+    "taskFacts": [
+      "An uncommon subsequence belongs to one given string but is not a subsequence of any other string. Return the greatest possible length, or -1 if none exists."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/longest-uncommon-subsequence-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= strs.length <= 50",
+      "1 <= strs[i].length <= 10",
+      "strs[i] consists of lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "strs = [\"aba\",\"cdc\",\"eae\"]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "strs = [\"aaa\",\"aaa\",\"aa\"]",
+        "output": "-1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def findLUSlength(self, strs: List[str]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int findLUSlength(String[] strs) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string[]} strs\n * @return {number}\n */\nvar findLUSlength = function(strs) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int findLUSlength(vector<string>& strs) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": [
+      {
+        "slug": "distinct-subsequences",
+        "title": "Distinct Subsequences",
+        "difficulty": "Hard",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ]
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/longest-uncommon-subsequence-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

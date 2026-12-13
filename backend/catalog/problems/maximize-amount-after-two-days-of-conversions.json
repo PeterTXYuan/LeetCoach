@@ -1,0 +1,100 @@
+{
+  "slug": "maximize-amount-after-two-days-of-conversions",
+  "spec": {
+    "title": "Maximize Amount After Two Days of Conversions",
+    "difficulty": "Medium",
+    "leetcodeNumber": 3387,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximize-amount-after-two-days-of-conversions/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= initialCurrency.length <= 3",
+      "initialCurrency consists only of uppercase English letters.",
+      "1 <= n == pairs1.length <= 10",
+      "1 <= m == pairs2.length <= 10",
+      "pairs1[i] == [startCurrencyi, targetCurrencyi]",
+      "pairs2[i] == [startCurrencyi, targetCurrencyi]",
+      "1 <= startCurrencyi.length, targetCurrencyi.length <= 3",
+      "startCurrencyi and targetCurrencyi consist only of uppercase English letters.",
+      "rates1.length == n",
+      "rates2.length == m",
+      "1.0 <= rates1[i], rates2[i] <= 10.0",
+      "The input is generated such that there are no contradictions or cycles in the conversion graphs for either day.",
+      "The input is generated such that the output is at most 5 * 10^10."
+    ],
+    "examples": [
+      {
+        "input": "initialCurrency = \"EUR\", pairs1 = [[\"EUR\",\"USD\"],[\"USD\",\"JPY\"]], rates1 = [2.0,3.0], pairs2 = [[\"JPY\",\"USD\"],[\"USD\",\"CHF\"],[\"CHF\",\"EUR\"]], rates2 = [4.0,5.0,6.0]",
+        "output": "720.00000",
+        "explanation": null
+      },
+      {
+        "input": "initialCurrency = \"NGN\", pairs1 = [[\"NGN\",\"EUR\"]] , rates1 = [9.0] , pairs2 = [[\"NGN\",\"EUR\"]] , rates2 = [6.0]",
+        "output": "1.50000",
+        "explanation": null
+      },
+      {
+        "input": "initialCurrency = \"USD\", pairs1 = [[\"USD\",\"EUR\"]], rates1 = [1.0], pairs2 = [[\"EUR\",\"JPY\"]], rates2 = [10.0]",
+        "output": "1.00000",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def maxAmount(self, initialCurrency: str, pairs1: List[List[str]], rates1: List[float], pairs2: List[List[str]], rates2: List[float]) -> float:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public double maxAmount(String initialCurrency, List<List<String>> pairs1, double[] rates1, List<List<String>> pairs2, double[] rates2) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} initialCurrency\n * @param {string[][]} pairs1\n * @param {number[]} rates1\n * @param {string[][]} pairs2\n * @param {number[]} rates2\n * @return {number}\n */\nvar maxAmount = function(initialCurrency, pairs1, rates1, pairs2, rates2) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    double maxAmount(string initialCurrency, vector<vector<string>>& pairs1, vector<double>& rates1, vector<vector<string>>& pairs2, vector<double>& rates2) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the largest amount of the starting currency obtainable after converting on day one and then day two.",
+    "description": "Start with 1.0 of the initial currency. Make zero or more conversions using day-one rates, followed by zero or more conversions using day-two rates. Every listed conversion can also be reversed at its reciprocal rate. Return the maximum final amount of the initial currency."
+  },
+  "approaches": [
+    {
+      "id": "weighted-graph-traversal",
+      "name": "Weighted graph traversal",
+      "pattern": "Graph traversal",
+      "summary": "For each day, build a graph with reciprocal edges and traverse from the initial currency to find each reachable currency’s conversion factor. Combine day one’s factor with the reciprocal of day two’s outward factor, and take the maximum across currencies reachable on both days, including the initial currency. Time: O(n + m), since each day’s graph edges and currencies are visited at most once. Space: O(n + m) for the two adjacency lists and traversal maps.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Represent each listed conversion as a directed edge and its reciprocal as a reverse edge.",
+        "From the initial currency, find the conversion factor to every reachable currency for each day.",
+        "A currency reached on both days can be converted on day one and then returned to the initial currency on day two.",
+        "Compare these products, including the option to make no conversions, and keep the largest."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Conversions work in both directions, with the reverse rate given by a reciprocal.",
+          "The two days use separate sets of rates and must be applied in order.",
+          "The task asks for the best product of conversion rates along a route."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "evaluate-division",
+        "title": "Evaluate Division",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximize-amount-after-two-days-of-conversions/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "slug": "positions-of-large-groups",
+  "spec": {
+    "title": "Positions of Large Groups",
+    "difficulty": "Easy",
+    "leetcodeNumber": 830,
+    "descriptionSourceUrl": "https://leetcode.com/problems/positions-of-large-groups/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 1000",
+      "s contains lowercase English letters only."
+    ],
+    "examples": [
+      {
+        "input": "s = \"abbxxxxzzy\"",
+        "output": "[[3,6]]",
+        "explanation": null
+      },
+      {
+        "input": "s = \"abc\"",
+        "output": "[]",
+        "explanation": null
+      },
+      {
+        "input": "s = \"abcdddeeeeaabbbcd\"",
+        "output": "[[3,5],[6,9],[12,14]]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def largeGroupPositions(self, s: str) -> List[List[int]]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<List<Integer>> largeGroupPositions(String s) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} s\n * @return {number[][]}\n */\nvar largeGroupPositions = function(s) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> largeGroupPositions(string s) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the inclusive index ranges of all maximal runs of at least three equal adjacent characters in a string.",
+    "description": "Given a string s of 1 to 1000 lowercase English letters, return the inclusive [start, end] indices of every maximal run of at least three equal adjacent characters, ordered by increasing start index."
+  },
+  "approaches": [
+    {
+      "id": "scan-runs",
+      "name": "Scan Maximal Runs",
+      "pattern": "Linear scan",
+      "summary": "Scan each maximal run of equal adjacent characters once and record its inclusive range when its length is at least three. Time: O(n) time because each character is examined a constant number of times. Space: O(1) auxiliary space, excluding the O(k) space for k returned ranges.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Start at the first character and find how far its matching run continues.",
+        "Check the run length; record its start and end if it is at least three.",
+        "Continue scanning from the next character after that run."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for consecutive equal characters, so each run can be handled as a unit.",
+          "The word “maximal” means a run ends only when the character changes or the string ends."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": [
+      {
+        "slug": "string-compression",
+        "title": "String Compression",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ]
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/positions-of-large-groups/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

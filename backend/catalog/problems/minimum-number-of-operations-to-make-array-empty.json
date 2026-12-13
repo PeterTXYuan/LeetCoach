@@ -1,0 +1,84 @@
+{
+  "slug": "minimum-number-of-operations-to-make-array-empty",
+  "spec": {
+    "title": "Minimum Number of Operations to Make Array Empty",
+    "difficulty": "Medium",
+    "leetcodeNumber": 2870,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-number-of-operations-to-make-array-empty/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= nums.length <= 10^5",
+      "1 <= nums[i] <= 10^6"
+    ],
+    "examples": [
+      {
+        "input": "nums = [2,3,3,2,2,4,2,3,4]",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "nums = [2,1,2,2,3,3]",
+        "output": "-1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def minOperations(self, nums: List[int]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minOperations(int[] nums) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @return {number}\n */\nvar minOperations = function(nums) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minOperations(vector<int>& nums) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the fewest moves needed to remove all values from the array, or return -1 if that is impossible.",
+    "description": "In one move, remove either two or three equal-valued elements. Return the minimum number of moves needed to empty nums, or -1 if some value cannot be fully removed. Constraints: 2 <= nums.length <= 10^5 and 1 <= nums[i] <= 10^6."
+  },
+  "approaches": [
+    {
+      "id": "count-value-frequencies",
+      "name": "Count Value Frequencies",
+      "pattern": "Frequency counting",
+      "summary": "Count each value and determine the minimum moves for each frequency independently. Time: O(n) time, because the array is scanned once to count values and each distinct value is processed once. Space: O(k) space, where k is the number of distinct values stored in the frequency map.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Count how many times each value appears.",
+        "If any value appears only once, it cannot be removed in groups of two or three, so return -1.",
+        "For every other frequency, use the fewest groups of two or three; this takes ceil(frequency / 3) moves.",
+        "Add those moves across all values and return the total."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Moves remove a fixed number of equal values at a time.",
+          "Each value can be considered separately because a move cannot mix values.",
+          "The goal asks for the minimum number of moves, with failure when a frequency cannot be partitioned."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "minimum-rounds-to-complete-all-tasks",
+        "title": "Minimum Rounds to Complete All Tasks",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-number-of-operations-to-make-array-empty/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

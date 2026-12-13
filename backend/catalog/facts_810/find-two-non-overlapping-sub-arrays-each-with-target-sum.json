@@ -1,0 +1,67 @@
+{
+  "slug": "find-two-non-overlapping-sub-arrays-each-with-target-sum",
+  "spec": {
+    "title": "Find Two Non-overlapping Sub-arrays Each With Target Sum",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1477,
+    "taskFacts": [
+      "Choose two nonoverlapping contiguous subarrays, each summing to target. Minimize the sum of their lengths; return -1 if such a pair does not exist."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-two-non-overlapping-sub-arrays-each-with-target-sum/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= arr.length <= 10^5",
+      "1 <= arr[i] <= 1000",
+      "1 <= target <= 10^8"
+    ],
+    "examples": [
+      {
+        "input": "arr = [3,2,2,4,3], target = 3",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "arr = [7,3,4,7], target = 7",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "arr = [4,3,2,6,2,3,4], target = 6",
+        "output": "-1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def minSumOfLengths(self, arr: List[int], target: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minSumOfLengths(int[] arr, int target) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} arr\n * @param {number} target\n * @return {number}\n */\nvar minSumOfLengths = function(arr, target) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minSumOfLengths(vector<int>& arr, int target) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "minimum-operations-to-reduce-x-to-zero",
+        "title": "Minimum Operations to Reduce X to Zero",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-two-non-overlapping-sub-arrays-each-with-target-sum/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

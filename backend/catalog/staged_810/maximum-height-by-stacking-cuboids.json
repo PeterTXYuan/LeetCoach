@@ -1,0 +1,90 @@
+{
+  "slug": "maximum-height-by-stacking-cuboids",
+  "spec": {
+    "title": "Maximum Height by Stacking Cuboids",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1691,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-height-by-stacking-cuboids/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == cuboids.length",
+      "1 <= n <= 100",
+      "1 <= widthi, lengthi, heighti <= 100"
+    ],
+    "examples": [
+      {
+        "input": "cuboids = [[50,45,20],[95,37,53],[45,23,12]]",
+        "output": "190",
+        "explanation": null
+      },
+      {
+        "input": "cuboids = [[38,25,45],[76,35,3]]",
+        "output": "76",
+        "explanation": null
+      },
+      {
+        "input": "cuboids = [[7,11,17],[7,17,11],[11,7,17],[11,17,7],[17,7,11],[17,11,7]]",
+        "output": "102",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def maxHeight(self, cuboids: List[List[int]]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxHeight(int[][] cuboids) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[][]} cuboids\n * @return {number}\n */\nvar maxHeight = function(cuboids) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxHeight(vector<vector<int>>& cuboids) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Choose and orient cuboids to build a valid stack with the greatest total height.",
+    "description": "You may rotate any cuboid and choose any subset. Stack them so each cuboid fits within the one below it in width, length, and height, and maximize the sum of their heights."
+  },
+  "approaches": [
+    {
+      "id": "sorted-dimensions-dynamic-programming",
+      "name": "Normalize dimensions and use dynamic programming",
+      "pattern": "Sorting and dynamic programming",
+      "summary": "Sort each cuboid’s three dimensions, then use dynamic programming over the sorted cuboids to find the greatest stack height ending at each one. Time: Time is O(n²) after sorting, because each cuboid is checked against every earlier cuboid. Space: Space is O(n) for the dynamic programming values.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Since cuboids can rotate, sort each cuboid’s dimensions so every orientation has one consistent representation.",
+        "Sort the cuboids by their normalized dimensions.",
+        "For each cuboid, consider placing it above any earlier cuboid that is at least as large in all three dimensions.",
+        "Keep the greatest height ending at each cuboid, then take the greatest value."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Rotations make the three dimensions interchangeable before comparing cuboids.",
+          "A stack is built from pairwise fit conditions in all three dimensions.",
+          "The objective is a maximum total, and any subset may be used."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "russian-doll-envelopes",
+        "title": "Russian Doll Envelopes",
+        "difficulty": "Hard",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-height-by-stacking-cuboids/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

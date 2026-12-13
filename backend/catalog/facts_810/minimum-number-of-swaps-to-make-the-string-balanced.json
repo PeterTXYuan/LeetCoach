@@ -1,0 +1,69 @@
+{
+  "slug": "minimum-number-of-swaps-to-make-the-string-balanced",
+  "spec": {
+    "title": "Minimum Number of Swaps to Make the String Balanced",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1963,
+    "taskFacts": [
+      "The bracket string has equal counts of '[' and ']'. Swap any two positions per move and return the fewest moves required for a balanced bracket sequence."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-number-of-swaps-to-make-the-string-balanced/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == s.length",
+      "2 <= n <= 10^6",
+      "n is even.",
+      "s[i] is either '[' or ']'.",
+      "The number of opening brackets '[' equals n / 2, and the number of closing brackets ']' equals n / 2."
+    ],
+    "examples": [
+      {
+        "input": "s = \"][][\"",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "s = \"]]][[[\"",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "s = \"[]\"",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def minSwaps(self, s: str) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minSwaps(String s) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} s\n * @return {number}\n */\nvar minSwaps = function(s) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minSwaps(string s) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [
+      {
+        "slug": "valid-parentheses",
+        "title": "Valid Parentheses",
+        "difficulty": "Easy",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-number-of-swaps-to-make-the-string-balanced/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

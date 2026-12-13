@@ -1,0 +1,67 @@
+{
+  "slug": "maximum-height-by-stacking-cuboids",
+  "spec": {
+    "title": "Maximum Height by Stacking Cuboids",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1691,
+    "taskFacts": [
+      "Rotate any of the cuboids, choose a subset, and stack them so each upper cuboid fits within the width, length, and height of the one below. Maximize total stack height."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-height-by-stacking-cuboids/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == cuboids.length",
+      "1 <= n <= 100",
+      "1 <= widthi, lengthi, heighti <= 100"
+    ],
+    "examples": [
+      {
+        "input": "cuboids = [[50,45,20],[95,37,53],[45,23,12]]",
+        "output": "190",
+        "explanation": null
+      },
+      {
+        "input": "cuboids = [[38,25,45],[76,35,3]]",
+        "output": "76",
+        "explanation": null
+      },
+      {
+        "input": "cuboids = [[7,11,17],[7,17,11],[11,7,17],[11,17,7],[17,7,11],[17,11,7]]",
+        "output": "102",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def maxHeight(self, cuboids: List[List[int]]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxHeight(int[][] cuboids) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[][]} cuboids\n * @return {number}\n */\nvar maxHeight = function(cuboids) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxHeight(vector<vector<int>>& cuboids) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "russian-doll-envelopes",
+        "title": "Russian Doll Envelopes",
+        "difficulty": "Hard",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-height-by-stacking-cuboids/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

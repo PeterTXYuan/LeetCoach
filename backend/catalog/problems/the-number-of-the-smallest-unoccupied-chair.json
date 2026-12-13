@@ -1,0 +1,88 @@
+{
+  "slug": "the-number-of-the-smallest-unoccupied-chair",
+  "spec": {
+    "title": "The Number of the Smallest Unoccupied Chair",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1942,
+    "descriptionSourceUrl": "https://leetcode.com/problems/the-number-of-the-smallest-unoccupied-chair/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == times.length",
+      "2 <= n <= 10^4",
+      "times[i].length == 2",
+      "1 <= arrivali < leavingi <= 10^5",
+      "0 <= targetFriend <= n - 1",
+      "Each arrivali time is distinct."
+    ],
+    "examples": [
+      {
+        "input": "times = [[1,4],[2,3],[4,6]], targetFriend = 1",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "times = [[3,10],[1,5],[2,6]], targetFriend = 0",
+        "output": "2",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def smallestChair(self, times: List[List[int]], targetFriend: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int smallestChair(int[][] times, int targetFriend) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[][]} times\n * @param {number} targetFriend\n * @return {number}\n */\nvar smallestChair = function(times, targetFriend) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int smallestChair(vector<vector<int>>& times, int targetFriend) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Assign each friend the lowest-numbered chair available when they arrive, then return the target friend’s chair.",
+    "description": "There are 2 ≤ n ≤ 10⁴ friends, with times[i] = [arrivali, leavingi], where 1 ≤ arrivali < leavingi ≤ 10⁵ and arrival times are distinct. For each arrival, assign the lowest-numbered chair not occupied by another friend. A chair becomes vacant immediately when its friend leaves, including when a departure and arrival happen at the same time. The targetFriend index is between 0 and n − 1; return the chair assigned to that friend."
+  },
+  "approaches": [
+    {
+      "id": "event-sweep-with-min-heaps",
+      "name": "Process arrivals with two min-heaps",
+      "pattern": "Sorting, Min-Heap",
+      "summary": "Process friends in arrival order, using one min-heap for vacant chair numbers and another for occupied chairs ordered by departure time. Time: O(n log n), because sorting arrivals and performing heap operations take O(log n) per friend. Space: O(n), because the heaps and sorted arrival order can each contain up to n friends or chairs.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Handle friends in increasing arrival time so each assignment sees the current chair availability.",
+        "Before each arrival, release every chair whose friend leaves at or before that arrival time.",
+        "Assign the smallest vacant chair, or the next new chair if none are vacant.",
+        "When the arriving friend is targetFriend, return the chair assigned to them."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task repeatedly asks for the smallest available numbered resource.",
+          "Departures change availability over time, including at the same time as an arrival.",
+          "Arrivals have distinct times, so they can be processed in a clear chronological order."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "task-scheduler",
+        "title": "Task Scheduler",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/the-number-of-the-smallest-unoccupied-chair/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "slug": "erect-the-fence",
+  "spec": {
+    "title": "Erect the Fence",
+    "difficulty": "Hard",
+    "leetcodeNumber": 587,
+    "taskFacts": [
+      "Enclose all distinct tree coordinates with a minimum-perimeter fence and return every tree exactly on its boundary, including collinear boundary trees; output order does not matter."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/erect-the-fence/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= trees.length <= 3000",
+      "trees[i].length == 2",
+      "0 <= xi, yi <= 100",
+      "All the given positions are unique."
+    ],
+    "examples": [
+      {
+        "input": "trees = [[1,1],[2,2],[2,0],[2,4],[3,3],[4,2]]",
+        "output": "[[1,1],[2,0],[4,2],[3,3],[2,4]]",
+        "explanation": null
+      },
+      {
+        "input": "trees = [[1,2],[2,2],[4,2]]",
+        "output": "[[4,2],[2,2],[1,2]]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def outerTrees(self, trees: List[List[int]]) -> List[List[int]]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[][] outerTrees(int[][] trees) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[][]} trees\n * @return {number[][]}\n */\nvar outerTrees = function(trees) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> outerTrees(vector<vector<int>>& trees) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "max-points-on-a-line",
+        "title": "Max Points on a Line",
+        "difficulty": "Hard",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/erect-the-fence/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

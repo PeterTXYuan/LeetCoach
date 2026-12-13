@@ -1,0 +1,61 @@
+{
+  "slug": "minimum-operations-to-make-binary-array-elements-equal-to-one-i",
+  "spec": {
+    "title": "Minimum Operations to Make Binary Array Elements Equal to One I",
+    "difficulty": "Medium",
+    "leetcodeNumber": 3191,
+    "taskFacts": [
+      "Repeatedly flip exactly three neighboring bits in the binary array. Find the minimum flips to make every bit one, or -1 if impossible."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-operations-to-make-binary-array-elements-equal-to-one-i/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "3 <= nums.length <= 10^5",
+      "0 <= nums[i] <= 1"
+    ],
+    "examples": [
+      {
+        "input": "nums = [0,1,1,1,0,0]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "nums = [0,1,1,1]",
+        "output": "-1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def minOperations(self, nums: List[int]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minOperations(int[] nums) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @return {number}\n */\nvar minOperations = function(nums) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minOperations(vector<int>& nums) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": [
+      {
+        "slug": "minimum-number-of-k-consecutive-bit-flips",
+        "title": "Minimum Number of K Consecutive Bit Flips",
+        "difficulty": "Hard",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ]
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-operations-to-make-binary-array-elements-equal-to-one-i/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "slug": "select-cells-in-grid-with-maximum-score",
+  "spec": {
+    "title": "Select Cells in Grid With Maximum Score",
+    "difficulty": "Hard",
+    "leetcodeNumber": 3276,
+    "descriptionSourceUrl": "https://leetcode.com/problems/select-cells-in-grid-with-maximum-score/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= grid.length, grid[i].length <= 10",
+      "1 <= grid[i][j] <= 100"
+    ],
+    "examples": [
+      {
+        "input": "grid = [[1,2,3],[4,3,2],[1,1,1]]",
+        "output": "8",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[8,7,6],[8,3,2]]",
+        "output": "15",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def maxScore(self, grid: List[List[int]]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxScore(List<List<Integer>> grid) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[][]} grid\n * @return {number}\n */\nvar maxScore = function(grid) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxScore(vector<vector<int>>& grid) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Choose cells with distinct rows and distinct values to maximize their total.",
+    "description": "Select at least one positive-valued cell from the grid. No two selected cells may share a row or have the same value. Return the maximum possible sum of the selected values."
+  },
+  "approaches": [
+    {
+      "id": "row-mask-dynamic-programming",
+      "name": "Dynamic Programming by Used Rows",
+      "pattern": "Bitmask dynamic programming",
+      "summary": "Process each distinct value once, tracking which rows are used, and assign that value to at most one eligible unused row. Time: O(mn + U·m·2^m), where m and n are the grid dimensions and U is the number of distinct values; this groups cells by value and checks each row-mask state for each value. Space: O(mn + 2^m), for the value-to-row groups and the dynamic programming states.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A selected value can appear only once, and each selected row can contribute only one cell.",
+        "Group the rows that contain each value so each value can be considered as one choice.",
+        "Track used rows with a bitmask; for each value, either skip it or assign it to one available row.",
+        "Take the best score from a nonempty row mask, since at least one cell must be selected."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each chosen item must satisfy two separate uniqueness rules.",
+          "The number of rows is small enough to represent row choices with a bitmask."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "maximum-students-taking-exam",
+        "title": "Maximum Students Taking Exam",
+        "difficulty": "Hard",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/select-cells-in-grid-with-maximum-score/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

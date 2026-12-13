@@ -1,0 +1,84 @@
+{
+  "slug": "longest-uncommon-subsequence-ii",
+  "spec": {
+    "title": "Longest Uncommon Subsequence II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 522,
+    "descriptionSourceUrl": "https://leetcode.com/problems/longest-uncommon-subsequence-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= strs.length <= 50",
+      "1 <= strs[i].length <= 10",
+      "strs[i] consists of lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "strs = [\"aba\",\"cdc\",\"eae\"]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "strs = [\"aaa\",\"aaa\",\"aa\"]",
+        "output": "-1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def findLUSlength(self, strs: List[str]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int findLUSlength(String[] strs) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string[]} strs\n * @return {number}\n */\nvar findLUSlength = function(strs) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int findLUSlength(vector<string>& strs) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the longest string that is a subsequence of exactly one string in the input.",
+    "description": "An uncommon subsequence belongs to one given string but is not a subsequence of any other string. Return the greatest possible length, or -1 if none exists. There are 2 to 50 strings, each 1 to 10 characters long, and each contains only lowercase English letters."
+  },
+  "approaches": [
+    {
+      "id": "check-candidates",
+      "name": "Check each string as a candidate",
+      "pattern": "Enumeration",
+      "summary": "For each input string, check whether it is a subsequence of any other string; track the greatest length among candidates that are not subsequences of any other string, or return -1 if none qualifies. Time: O(n²L), where n is the number of strings and L is their maximum length, because each candidate is checked against every other string. Space: O(1) extra space, since the checks use only a few pointers.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A string is valid only if no other input string contains it as a subsequence.",
+        "Check each string against all the others, skipping its own position.",
+        "Keep the greatest length among strings with no match; if none qualifies, return -1."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The answer must come from one of the given strings.",
+          "A candidate is disqualified if even one other string contains it as a subsequence.",
+          "The required result is the greatest valid length, with -1 when there is no valid candidate."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": [
+      {
+        "slug": "distinct-subsequences",
+        "title": "Distinct Subsequences",
+        "difficulty": "Hard",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ]
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/longest-uncommon-subsequence-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

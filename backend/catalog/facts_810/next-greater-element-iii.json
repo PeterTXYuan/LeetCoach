@@ -1,0 +1,60 @@
+{
+  "slug": "next-greater-element-iii",
+  "spec": {
+    "title": "Next Greater Element III",
+    "difficulty": "Medium",
+    "leetcodeNumber": 556,
+    "taskFacts": [
+      "Find the smallest 32-bit signed integer larger than n that uses exactly n's digits; return -1 if no such value fits."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/next-greater-element-iii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 2^31 - 1"
+    ],
+    "examples": [
+      {
+        "input": "n = 12",
+        "output": "21",
+        "explanation": null
+      },
+      {
+        "input": "n = 21",
+        "output": "-1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def nextGreaterElement(self, n: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int nextGreaterElement(int n) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} n\n * @return {number}\n */\nvar nextGreaterElement = function(n) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int nextGreaterElement(int n) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "next-permutation",
+        "title": "Next Permutation",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/next-greater-element-iii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

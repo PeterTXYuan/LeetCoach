@@ -1,0 +1,84 @@
+{
+  "slug": "single-threaded-cpu",
+  "spec": {
+    "title": "Single-Threaded CPU",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1834,
+    "descriptionSourceUrl": "https://leetcode.com/problems/single-threaded-cpu/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "tasks.length == n",
+      "1 <= n <= 10^5",
+      "1 <= enqueueTimei, processingTimei <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "tasks = [[1,2],[2,4],[3,2],[4,1]]",
+        "output": "[0,2,3,1]",
+        "explanation": null
+      },
+      {
+        "input": "tasks = [[7,10],[7,12],[7,5],[7,4],[7,2]]",
+        "output": "[4,3,2,0,1]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def getOrder(self, tasks: List[List[int]]) -> List[int]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] getOrder(int[][] tasks) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[][]} tasks\n * @return {number[]}\n */\nvar getOrder = function(tasks) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> getOrder(vector<vector<int>>& tasks) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine the order in which a single CPU processes all tasks under arrival-time and shortest-job rules.",
+    "description": "Process tasks on one CPU without preemption. Whenever the CPU is idle, choose an arrived task with the shortest processing time; break ties by original index. If no task has arrived, wait for the next arrival. Return the execution order."
+  },
+  "approaches": [
+    {
+      "id": "arrival-sort-min-heap",
+      "name": "Sort arrivals and use a min-heap",
+      "pattern": "Simulation with sorting and a priority queue",
+      "summary": "Sort tasks by enqueue time, then keep available tasks in a min-heap ordered by processing time and original index. Simulate execution, advancing time when the heap is empty. Time: O(n log n), because sorting and each task’s heap insertion and removal take logarithmic time. Space: O(n), for the sorted tasks and the heap of available tasks. Use a 64-bit simulation clock in Java/C++ because accumulated processing time can exceed 32-bit range.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Tasks become eligible only after their enqueue time.",
+        "Among eligible tasks, processing time determines the next choice, with original index breaking ties.",
+        "After a task finishes, add newly arrived tasks; if none are available, advance to the next arrival."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The CPU chooses among tasks that have already arrived.",
+          "The shortest processing time decides each choice, with a specified tie-breaker.",
+          "The CPU may need to wait when no task is available."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "task-scheduler",
+        "title": "Task Scheduler",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/single-threaded-cpu/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

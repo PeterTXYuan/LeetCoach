@@ -1,0 +1,68 @@
+{
+  "slug": "check-if-a-string-is-an-acronym-of-words",
+  "spec": {
+    "title": "Check if a String Is an Acronym of Words",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2828,
+    "taskFacts": [
+      "Check whether s is exactly the string formed by concatenating the first character of every word in order."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/check-if-a-string-is-an-acronym-of-words/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= words.length <= 100",
+      "1 <= words[i].length <= 10",
+      "1 <= s.length <= 100",
+      "words[i] and s consist of lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "words = [\"alice\",\"bob\",\"charlie\"], s = \"abc\"",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "words = [\"an\",\"apple\"], s = \"a\"",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "words = [\"never\",\"gonna\",\"give\",\"up\",\"on\",\"you\"], s = \"ngguoy\"",
+        "output": "true",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def isAcronym(self, words: List[str], s: str) -> bool:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean isAcronym(List<String> words, String s) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string[]} words\n * @param {string} s\n * @return {boolean}\n */\nvar isAcronym = function(words, s) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool isAcronym(vector<string>& words, string s) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "check-if-two-string-arrays-are-equivalent",
+        "title": "Check If Two String Arrays are Equivalent",
+        "difficulty": "Easy",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/check-if-a-string-is-an-acronym-of-words/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

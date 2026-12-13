@@ -1,0 +1,67 @@
+{
+  "slug": "closest-subsequence-sum",
+  "spec": {
+    "title": "Closest Subsequence Sum",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1755,
+    "taskFacts": [
+      "Choose any subsequence, including the empty one, whose element sum is as close to goal as possible. Return the minimum absolute difference."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/closest-subsequence-sum/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 40",
+      "-10^7 <= nums[i] <= 10^7",
+      "-10^9 <= goal <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "nums = [5,-7,3,5], goal = 6",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "nums = [7,-9,15,-2], goal = -5",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,2,3], goal = -7",
+        "output": "7",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def minAbsDifference(self, nums: List[int], goal: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minAbsDifference(int[] nums, int goal) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @param {number} goal\n * @return {number}\n */\nvar minAbsDifference = function(nums, goal) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minAbsDifference(vector<int>& nums, int goal) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [
+      {
+        "slug": "partition-equal-subset-sum",
+        "title": "Partition Equal Subset Sum",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/closest-subsequence-sum/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

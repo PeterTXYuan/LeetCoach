@@ -1,0 +1,77 @@
+{
+  "slug": "maximize-the-topmost-element-after-k-moves",
+  "spec": {
+    "title": "Maximize the Topmost Element After K Moves",
+    "difficulty": "Medium",
+    "leetcodeNumber": 2202,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximize-the-topmost-element-after-k-moves/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 10^5",
+      "0 <= nums[i], k <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "nums = [5,2,2,4,0,6], k = 4",
+        "output": "5",
+        "explanation": null
+      },
+      {
+        "input": "nums = [2], k = 1",
+        "output": "-1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def maximumTop(self, nums: List[int], k: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maximumTop(int[] nums, int k) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @param {number} k\n * @return {number}\n */\nvar maximumTop = function(nums, k) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maximumTop(vector<int>& nums, int k) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Maximize the value at the top of a pile after exactly k moves, or return -1 if the pile must be empty.",
+    "description": "Start with nums as a pile. In each move, either remove the top value or restore a previously removed value to the top. After exactly k moves, return the greatest possible top value, or -1 if no nonempty pile is possible."
+  },
+  "approaches": [
+    {
+      "id": "prefix-candidates",
+      "name": "Check reachable top values",
+      "pattern": "Bounded scan",
+      "summary": "Handle a one-element pile by exact-move parity; otherwise compare values removable in the first k-1 moves with the value exposed after k removals, when it exists. Time: O(min(n, k + 1)) time, because only the first k removable values and at most one newly exposed value need checking. Space: O(1) extra space, because the scan keeps only the best candidate.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "If k is zero, the original top remains the only possible top.",
+        "If the pile has one item, an odd positive number of moves leaves it empty; an even number restores the original item.",
+        "For a longer pile, any of the first min(k-1, n) items can be removed and restored on the last move; if k < n, removing k items instead exposes index k.",
+        "If none of these choices leaves a nonempty pile, return -1."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The number of moves is exact, so a candidate may need a removal and a later restoration.",
+          "Only values near the original top can become reachable within k moves.",
+          "The result can be impossible when the pile has one item and the required move removes it."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximize-the-topmost-element-after-k-moves/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "slug": "minimum-cost-to-make-array-equal",
+  "spec": {
+    "title": "Minimum Cost to Make Array Equal",
+    "difficulty": "Hard",
+    "leetcodeNumber": 2448,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-cost-to-make-array-equal/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == nums.length == cost.length",
+      "1 <= n <= 10^5",
+      "1 <= nums[i], cost[i] <= 10^6",
+      "Test cases are generated in a way that the output doesn't exceed 2^53-1"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,3,5,2], cost = [2,3,1,14]",
+        "output": "8",
+        "explanation": null
+      },
+      {
+        "input": "nums = [2,2,2,2,2], cost = [4,2,8,1,3]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def minCost(self, nums: List[int], cost: List[int]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public long minCost(int[] nums, int[] cost) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @param {number[]} cost\n * @return {number}\n */\nvar minCost = function(nums, cost) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    long long minCost(vector<int>& nums, vector<int>& cost) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the least cost to make every array value equal by changing values one unit at a time.",
+    "description": "Each nums[i] can be increased or decreased by one at a cost of cost[i] per unit; return the minimum total cost to make all values equal. The arrays have equal length n, with 1 ≤ n ≤ 10^5 and 1 ≤ nums[i], cost[i] ≤ 10^6. The result is guaranteed not to exceed 2^53 − 1."
+  },
+  "approaches": [
+    {
+      "id": "weighted-median",
+      "name": "Weighted Median",
+      "pattern": "Weighted median",
+      "summary": "Sort the values with their costs and choose a weighted median as the common target, since targets on either side cannot reduce the total cost. Time: O(n log n) time, caused by sorting the value-cost pairs. Space: O(n) extra space to store the sorted value-cost pairs.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "For a fixed target, each value contributes its distance from the target multiplied by its per-unit cost.",
+        "Moving the target across a value changes the total cost according to the costs on either side.",
+        "A target where at least half the total cost lies on each side minimizes the total."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Every value can move in either direction, with a cost per unit.",
+          "The objective is a sum of weighted absolute distances to one shared target.",
+          "The target is chosen from an ordered range of values, not necessarily by an ordinary average."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "minimum-moves-to-equal-array-elements-ii",
+        "title": "Minimum Moves to Equal Array Elements II",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-cost-to-make-array-equal/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

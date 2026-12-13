@@ -1,0 +1,67 @@
+{
+  "slug": "minimize-deviation-in-array",
+  "spec": {
+    "title": "Minimize Deviation in Array",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1675,
+    "taskFacts": [
+      "An even value may be halved and an odd value may be doubled, repeatedly. Minimize the difference between the largest and smallest resulting array values."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimize-deviation-in-array/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == nums.length",
+      "2 <= n <= 5 * 10^4",
+      "1 <= nums[i] <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,2,3,4]",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "nums = [4,1,5,20,3]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "nums = [2,10,8]",
+        "output": "3",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def minimumDeviation(self, nums: List[int]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minimumDeviation(int[] nums) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @return {number}\n */\nvar minimumDeviation = function(nums) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minimumDeviation(vector<int>& nums) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "smallest-range-covering-elements-from-k-lists",
+        "title": "Smallest Range Covering Elements from K Lists",
+        "difficulty": "Hard",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimize-deviation-in-array/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

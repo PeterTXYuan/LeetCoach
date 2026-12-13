@@ -1,0 +1,107 @@
+{
+  "slug": "find-positive-integer-solution-for-a-given-equation",
+  "spec": {
+    "title": "Find Positive Integer Solution for a Given Equation",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1237,
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-positive-integer-solution-for-a-given-equation/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= function_id <= 9",
+      "1 <= z <= 100",
+      "It is guaranteed that the solutions of f(x, y) == z will be in the range 1 <= x, y <= 1000.",
+      "It is also guaranteed that f(x, y) will fit in 32 bit signed integer if 1 <= x, y <= 1000."
+    ],
+    "examples": [
+      {
+        "input": "function_id = 1, z = 5",
+        "output": "[[1,4],[2,3],[3,2],[4,1]]",
+        "explanation": null
+      },
+      {
+        "input": "function_id = 2, z = 5",
+        "output": "[[1,5],[5,1]]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\n\"\"\"\n   This is the custom function interface.\n   You should not implement it, or speculate about its implementation\n   class CustomFunction:\n       # Returns f(x, y) for any given positive integers x and y.\n       # Note that f(x, y) is increasing with respect to both x and y.\n       # i.e. f(x, y) < f(x + 1, y), f(x, y) < f(x, y + 1)\n       def f(self, x, y):\n  \n\"\"\"\n\nclass Solution:\n    def findSolution(self, customfunction: 'CustomFunction', z: int) -> List[List[int]]:\n        pass\n",
+      "java": "import java.util.*;\n\n/*\n * // This is the custom function interface.\n * // You should not implement it, or speculate about its implementation\n * class CustomFunction {\n *     // Returns f(x, y) for any given positive integers x and y.\n *     // Note that f(x, y) is increasing with respect to both x and y.\n *     // i.e. f(x, y) < f(x + 1, y), f(x, y) < f(x, y + 1)\n *     public int f(int x, int y);\n * };\n */\n\nclass Solution {\n    public List<List<Integer>> findSolution(CustomFunction customfunction, int z) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * // This is the CustomFunction's API interface.\n * // You should not implement it, or speculate about its implementation\n * function CustomFunction() {\n *     @param {integer, integer} x, y\n *     @return {integer}\n *     this.f = function(x, y) {\n *         ...\n *     };\n * };\n */\n\n/**\n * @param {CustomFunction} customfunction\n * @param {integer} z\n * @return {integer[][]}\n */\nvar findSolution = function(customfunction, z) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n/*\n * // This is the custom function interface.\n * // You should not implement it, or speculate about its implementation\n * class CustomFunction {\n * public:\n *     // Returns f(x, y) for any given positive integers x and y.\n *     // Note that f(x, y) is increasing with respect to both x and y.\n *     // i.e. f(x, y) < f(x + 1, y), f(x, y) < f(x, y + 1)\n *     int f(int x, int y);\n * };\n */\n\nclass Solution {\npublic:\n    vector<vector<int>> findSolution(CustomFunction& customfunction, int z) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find every positive integer pair within the given bounds whose function value equals the target.",
+    "description": "Use the supplied CustomFunction interface to find all pairs (x, y) with f(x, y) = z, where 1 ≤ x, y ≤ 1000. The hidden function strictly increases when either argument increases. Return the pairs in any order, and do not implement the function. The function_id is between 1 and 9, z is between 1 and 100, every solution is within the stated bounds, and function values within those bounds fit in a signed 32-bit integer."
+  },
+  "approaches": [
+    {
+      "id": "staircase-search",
+      "name": "Staircase Search",
+      "pattern": "Monotonicity",
+      "summary": "Start at the smallest x and largest y, then move one pointer at a time according to whether the current value is too small or too large. Time: O(1000), because each comparison moves x up or y down, each at most 1000 times. Space: O(1) auxiliary space, excluding the output pairs.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Compare f(x, y) with z at the current pair.",
+        "If the value is too small, increase x because increasing either argument raises the function value.",
+        "If the value is too large, decrease y for the same reason.",
+        "Record an equal pair, then increase x and decrease y; strict increase in both arguments means neither coordinate can occur in another equal pair."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The function strictly increases in each argument.",
+          "The task asks for all pairs matching a target value.",
+          "Both arguments have a small, fixed upper bound."
+        ]
+      }
+    },
+    {
+      "id": "exhaustive-search",
+      "name": "Exhaustive Search",
+      "pattern": "Brute Force",
+      "summary": "Check every positive pair in the allowed range and keep the pairs whose function value equals the target. Time: O(1000²), because the method evaluates the function for every pair in the 1000 by 1000 range. Space: O(1) auxiliary space, excluding the output pairs.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Enumerate each allowed x value.",
+        "For each x, enumerate every allowed y value.",
+        "Evaluate the supplied function and keep the pair when its value equals z."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The search domain is explicitly bounded.",
+          "The task requires returning every matching pair.",
+          "The supplied function can be evaluated at candidate pairs."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "two-sum-ii-input-array-is-sorted",
+        "title": "Two Sum II - Input Array Is Sorted",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-positive-integer-solution-for-a-given-equation/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -26,9 +26,10 @@ class CatalogPilot680Tests(DatabaseTestCase):
         staged_paths = sorted(STAGED_680.glob("*.json"))
         self.assertEqual(len(staged_paths), 65)
         approved = load_catalog(APPROVED_CATALOG)
-        self.assertEqual(len(approved["problems"]), 705)
+        self.assertEqual(len(approved["problems"]), 770)
         new_slugs = {path.stem for path in staged_paths}
         later_slugs = {path.stem for path in (BACKEND_DIR / "catalog" / "staged_745").glob("*.json")}
+        later_slugs |= {path.stem for path in (BACKEND_DIR / "catalog" / "staged_810").glob("*.json")}
         original_575 = {
             section: {slug: value for slug, value in records.items()
                       if slug not in new_slugs and slug not in later_slugs}

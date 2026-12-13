@@ -1,0 +1,61 @@
+{
+  "slug": "find-the-minimum-cost-array-permutation",
+  "spec": {
+    "title": "Find the Minimum Cost Array Permutation",
+    "difficulty": "Hard",
+    "leetcodeNumber": 3149,
+    "taskFacts": [
+      "Permute indices 0 through n-1 to minimize the cyclic sum |perm[i]-nums[perm[(i+1)%n]]|. Among minimum-score permutations, return the lexicographically smallest."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-the-minimum-cost-array-permutation/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= n == nums.length <= 14",
+      "nums is a permutation of [0, 1, 2, ..., n - 1]."
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,0,2]",
+        "output": "[0,1,2]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [0,2,1]",
+        "output": "[0,2,1]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def findPermutation(self, nums: List[int]) -> List[int]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] findPermutation(int[] nums) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @return {number[]}\n */\nvar findPermutation = function(nums) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> findPermutation(vector<int>& nums) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "minimum-cost-to-connect-two-groups-of-points",
+        "title": "Minimum Cost to Connect Two Groups of Points",
+        "difficulty": "Hard",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-the-minimum-cost-array-permutation/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

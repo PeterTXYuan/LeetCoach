@@ -1,0 +1,85 @@
+{
+  "slug": "take-gifts-from-the-richest-pile",
+  "spec": {
+    "title": "Take Gifts From the Richest Pile",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2558,
+    "descriptionSourceUrl": "https://leetcode.com/problems/take-gifts-from-the-richest-pile/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= gifts.length <= 10^3",
+      "1 <= gifts[i] <= 10^9",
+      "1 <= k <= 10^3"
+    ],
+    "examples": [
+      {
+        "input": "gifts = [25,64,9,4,100], k = 4",
+        "output": "29",
+        "explanation": null
+      },
+      {
+        "input": "gifts = [1,1,1,1], k = 4",
+        "output": "4",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def pickGifts(self, gifts: List[int], k: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public long pickGifts(int[] gifts, int k) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} gifts\n * @param {number} k\n * @return {number}\n */\nvar pickGifts = function(gifts, k) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    long long pickGifts(vector<int>& gifts, int k) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "After k operations on the largest pile, return the total number of gifts left.",
+    "description": "For each of k seconds, choose a pile with the greatest gift count and replace its count with the floor of its square root. Return the sum of all pile counts after the operations."
+  },
+  "approaches": [
+    {
+      "id": "max-heap",
+      "name": "Max heap",
+      "pattern": "Greedy",
+      "summary": "Keep the pile counts in a max heap, repeatedly reduce the largest pile, then sum the remaining counts. Time: Building the heap and performing k extract-and-insert operations takes O(n + k log n) time, where n is the number of piles. Space: The heap stores all n piles, so it uses O(n) additional space.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The next operation must use a pile whose count is currently greatest.",
+        "A max heap makes the greatest count available at each step.",
+        "Replace that count with its floored square root and put it back for the next operation.",
+        "After k operations, add up the counts in all piles."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each operation chooses the current largest value.",
+          "The choice is repeated after each value changes.",
+          "The result depends on the final total across all values."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": [
+      {
+        "slug": "remove-stones-to-minimize-the-total",
+        "title": "Remove Stones to Minimize the Total",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ]
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/take-gifts-from-the-richest-pile/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

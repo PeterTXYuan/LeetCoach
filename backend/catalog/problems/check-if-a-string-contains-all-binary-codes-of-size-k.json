@@ -1,0 +1,90 @@
+{
+  "slug": "check-if-a-string-contains-all-binary-codes-of-size-k",
+  "spec": {
+    "title": "Check If a String Contains All Binary Codes of Size K",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1461,
+    "descriptionSourceUrl": "https://leetcode.com/problems/check-if-a-string-contains-all-binary-codes-of-size-k/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 5 * 10^5",
+      "s[i] is either '0' or '1'.",
+      "1 <= k <= 20"
+    ],
+    "examples": [
+      {
+        "input": "s = \"00110110\", k = 2",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "s = \"0110\", k = 1",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "s = \"0110\", k = 2",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def hasAllCodes(self, s: str, k: int) -> bool:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean hasAllCodes(String s, int k) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} s\n * @param {number} k\n * @return {boolean}\n */\nvar hasAllCodes = function(s, k) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool hasAllCodes(string s, int k) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether every binary string of length k occurs contiguously in s.",
+    "description": "Return true if every possible binary string of length k appears as a contiguous substring of s; otherwise return false. The string s has length from 1 to 500,000, each character is '0' or '1', and k is from 1 to 20."
+  },
+  "approaches": [
+    {
+      "id": "rolling-window-bitmask",
+      "name": "Rolling window with bitmask tracking",
+      "pattern": "Sliding window",
+      "summary": "Encode each length-k window as an integer, track which codes have appeared, and check whether all 2^k codes were found. Time: O(n + 2^k), where n is the length of s: initialize tracking for 2^k codes and scan the string once. Space: O(2^k) for tracking which binary codes have appeared.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "There are 2^k possible binary strings of length k.",
+        "If s has fewer than 2^k length-k windows, it cannot contain every code.",
+        "Represent each window by its binary value and record each value only once.",
+        "Return true when all codes have been recorded; otherwise return false."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks whether all possible fixed-length strings occur.",
+          "The alphabet is binary, so each window has a compact numeric representation.",
+          "Repeated contiguous windows do not add new codes."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "repeated-dna-sequences",
+        "title": "Repeated DNA Sequences",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/check-if-a-string-contains-all-binary-codes-of-size-k/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

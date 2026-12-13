@@ -1,0 +1,86 @@
+{
+  "slug": "erect-the-fence",
+  "spec": {
+    "title": "Erect the Fence",
+    "difficulty": "Hard",
+    "leetcodeNumber": 587,
+    "descriptionSourceUrl": "https://leetcode.com/problems/erect-the-fence/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= trees.length <= 3000",
+      "trees[i].length == 2",
+      "0 <= xi, yi <= 100",
+      "All the given positions are unique."
+    ],
+    "examples": [
+      {
+        "input": "trees = [[1,1],[2,2],[2,0],[2,4],[3,3],[4,2]]",
+        "output": "[[1,1],[2,0],[4,2],[3,3],[2,4]]",
+        "explanation": null
+      },
+      {
+        "input": "trees = [[1,2],[2,2],[4,2]]",
+        "output": "[[4,2],[2,2],[1,2]]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def outerTrees(self, trees: List[List[int]]) -> List[List[int]]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[][] outerTrees(int[][] trees) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[][]} trees\n * @return {number[][]}\n */\nvar outerTrees = function(trees) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> outerTrees(vector<vector<int>>& trees) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the minimum-perimeter fence enclosing all trees and return every tree on its boundary.",
+    "description": "Given 1 to 3000 trees at unique integer coordinates, enclose them with a minimum-perimeter fence and return every tree exactly on the fence boundary, including trees along straight boundary edges. Each position has two coordinates, and both coordinates are between 0 and 100 inclusive. The output order does not matter."
+  },
+  "approaches": [
+    {
+      "id": "monotonic-chain",
+      "name": "Monotonic Chain Convex Hull",
+      "pattern": "Geometry",
+      "summary": "Sort the coordinates and build the lower and upper hulls while retaining collinear points along their edges; combine the hulls and remove repeated vertices. Time: Sorting takes O(n log n) time, and building both hulls takes O(n) time. Space: The sorted coordinates and hulls use O(n) additional space.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The minimum-perimeter fence follows the convex hull of the tree coordinates.",
+        "Sorting by coordinates lets you build the hull's lower and upper boundaries in order.",
+        "Keep points that are collinear with a hull edge so boundary trees are not lost.",
+        "Combine both boundaries and remove repeated vertices to get the fence trees."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for the smallest enclosing fence around points.",
+          "Every point on straight boundary edges must be included.",
+          "The order of returned boundary points is unrestricted."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "max-points-on-a-line",
+        "title": "Max Points on a Line",
+        "difficulty": "Hard",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/erect-the-fence/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "slug": "magic-squares-in-grid",
+  "spec": {
+    "title": "Magic Squares In Grid",
+    "difficulty": "Medium",
+    "leetcodeNumber": 840,
+    "descriptionSourceUrl": "https://leetcode.com/problems/magic-squares-in-grid/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "row == grid.length",
+      "col == grid[i].length",
+      "1 <= row, col <= 10",
+      "0 <= grid[i][j] <= 15"
+    ],
+    "examples": [
+      {
+        "input": "grid = [[4,3,8,4],[9,5,1,9],[2,7,6,2]]",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[8]]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def numMagicSquaresInside(self, grid: List[List[int]]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int numMagicSquaresInside(int[][] grid) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[][]} grid\n * @return {number}\n */\nvar numMagicSquaresInside = function(grid) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int numMagicSquaresInside(vector<vector<int>>& grid) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count the 3-by-3 subgrids that are magic squares.",
+    "description": "Given a rectangular grid with 1 to 10 rows and 1 to 10 columns, where each cell is from 0 through 15, count the 3-by-3 subgrids that contain each digit from 1 through 9 exactly once and have equal sums across all three rows, all three columns, and both diagonals."
+  },
+  "approaches": [
+    {
+      "id": "check-each-subgrid",
+      "name": "Check Every 3-by-3 Subgrid",
+      "pattern": "Brute force",
+      "summary": "Examine each possible 3-by-3 subgrid and count it if its digits and all required sums satisfy the magic-square rules. Time: O(RC) time, where R and C are the grid dimensions, because there are at most (R−2)(C−2) candidates and checking each takes constant time. Space: O(1) extra space, since checking one candidate requires only a fixed amount of state.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A valid subgrid must fit entirely inside the grid.",
+        "Its nine cells must be exactly the digits 1 through 9, each used once.",
+        "Its three row sums, three column sums, and two diagonal sums must all match.",
+        "Count each candidate that meets both conditions."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The target is a fixed-size 3-by-3 region.",
+          "Each candidate must satisfy a small, fixed set of digit and sum rules.",
+          "The grid dimensions are small, so checking every candidate is practical."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-sudoku",
+        "title": "Valid Sudoku",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/magic-squares-in-grid/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

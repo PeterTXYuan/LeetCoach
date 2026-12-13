@@ -1,0 +1,91 @@
+{
+  "slug": "checking-existence-of-edge-length-limited-paths",
+  "spec": {
+    "title": "Checking Existence of Edge Length Limited Paths",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1697,
+    "descriptionSourceUrl": "https://leetcode.com/problems/checking-existence-of-edge-length-limited-paths/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= n <= 10^5",
+      "1 <= edgeList.length, queries.length <= 10^5",
+      "edgeList[i].length == 3",
+      "queries[j].length == 3",
+      "0 <= ui, vi, pj, qj <= n - 1",
+      "ui != vi",
+      "pj != qj",
+      "1 <= disi, limitj <= 10^9",
+      "There may be multiple edges between two nodes."
+    ],
+    "examples": [
+      {
+        "input": "n = 3, edgeList = [[0,1,2],[1,2,4],[2,0,8],[1,0,16]], queries = [[0,1,2],[0,2,5]]",
+        "output": "[false,true]",
+        "explanation": null
+      },
+      {
+        "input": "n = 5, edgeList = [[0,1,10],[1,2,5],[2,3,9],[3,4,13]], queries = [[0,4,14],[1,4,13]]",
+        "output": "[true,false]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def distanceLimitedPathsExist(self, n: int, edgeList: List[List[int]], queries: List[List[int]]) -> List[bool]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean[] distanceLimitedPathsExist(int n, int[][] edgeList, int[][] queries) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} n\n * @param {number[][]} edgeList\n * @param {number[][]} queries\n * @return {boolean[]}\n */\nvar distanceLimitedPathsExist = function(n, edgeList, queries) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<bool> distanceLimitedPathsExist(int n, vector<vector<int>>& edgeList, vector<vector<int>>& queries) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "For each query, decide whether two vertices are connected using only edges lighter than its limit.",
+    "description": "Given an undirected graph and queries of the form (p, q, limit), determine for each query whether there is a path from p to q using only edges with weights strictly less than limit. Multiple edges between two vertices are allowed."
+  },
+  "approaches": [
+    {
+      "id": "offline-sorting-dsu",
+      "name": "Offline sorting with disjoint sets",
+      "pattern": "Offline queries, sorting, union-find",
+      "summary": "Sort edges and queries by weight, then add edges lighter than each query’s limit to a disjoint-set structure and check whether its two vertices are connected. Time: O((m + q) log(m + q) + (m + q) α(n)) because edges and queries are sorted, then each edge and query uses a near-constant amortized disjoint-set operation. Space: O(n + m + q) for the disjoint-set structure and the sorted edge and query data.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A query only depends on edges whose weights fall below its limit.",
+        "Process queries in increasing limit order so each edge needs to be added only once.",
+        "Before answering a query, add every edge with weight strictly below its limit.",
+        "Connectivity after these additions answers whether a valid path exists."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each query changes which edges are eligible based on a weight threshold.",
+          "The graph is undirected and asks only whether a path exists.",
+          "Many queries share the same graph, so edges can be processed incrementally."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "redundant-connection",
+        "title": "Redundant Connection",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/checking-existence-of-edge-length-limited-paths/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

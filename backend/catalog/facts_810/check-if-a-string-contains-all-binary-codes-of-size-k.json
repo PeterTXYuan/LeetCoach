@@ -1,0 +1,67 @@
+{
+  "slug": "check-if-a-string-contains-all-binary-codes-of-size-k",
+  "spec": {
+    "title": "Check If a String Contains All Binary Codes of Size K",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1461,
+    "taskFacts": [
+      "Check whether every possible binary string of length k appears as a contiguous substring of s."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/check-if-a-string-contains-all-binary-codes-of-size-k/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 5 * 10^5",
+      "s[i] is either '0' or '1'.",
+      "1 <= k <= 20"
+    ],
+    "examples": [
+      {
+        "input": "s = \"00110110\", k = 2",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "s = \"0110\", k = 1",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "s = \"0110\", k = 2",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def hasAllCodes(self, s: str, k: int) -> bool:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean hasAllCodes(String s, int k) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} s\n * @param {number} k\n * @return {boolean}\n */\nvar hasAllCodes = function(s, k) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool hasAllCodes(string s, int k) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "repeated-dna-sequences",
+        "title": "Repeated DNA Sequences",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/check-if-a-string-contains-all-binary-codes-of-size-k/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "slug": "kth-smallest-number-in-multiplication-table",
+  "spec": {
+    "title": "Kth Smallest Number in Multiplication Table",
+    "difficulty": "Hard",
+    "leetcodeNumber": 668,
+    "descriptionSourceUrl": "https://leetcode.com/problems/kth-smallest-number-in-multiplication-table/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= m, n <= 3 * 10^4",
+      "1 <= k <= m * n"
+    ],
+    "examples": [
+      {
+        "input": "m = 3, n = 3, k = 5",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "m = 2, n = 3, k = 6",
+        "output": "6",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def findKthNumber(self, m: int, n: int, k: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int findKthNumber(int m, int n, int k) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} m\n * @param {number} n\n * @param {number} k\n * @return {number}\n */\nvar findKthNumber = function(m, n, k) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int findKthNumber(int m, int n, int k) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the kth smallest value in an m-by-n multiplication table, counting repeated values separately.",
+    "description": "The table has entry i × j at each 1-based position (i, j). Return its kth smallest entry, with duplicates counted; 1 ≤ m, n ≤ 30,000 and 1 ≤ k ≤ m × n."
+  },
+  "approaches": [
+    {
+      "id": "binary-search-value",
+      "name": "Binary Search the Value",
+      "pattern": "Binary search",
+      "summary": "Binary search for the smallest value whose count of table entries at or below it is at least k. Time: O(min(m, n) × log(mn)): each binary-search check counts entries by scanning the shorter table dimension. Space: O(1): the count uses only a fixed number of variables.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The count of entries at or below a value never decreases as that value grows.",
+        "For a candidate x, count each row's entries no larger than x, capping the count at the row's length.",
+        "Binary search for the first candidate whose count reaches k, scanning the shorter dimension by using the table's symmetry."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for a ranked value from a large, implicitly defined table.",
+          "Counting duplicates means the rank depends on how many entries are at most a candidate value.",
+          "The table's multiplication structure makes those counts possible without listing every entry."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "kth-smallest-element-in-a-sorted-matrix",
+        "title": "Kth Smallest Element in a Sorted Matrix",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/kth-smallest-number-in-multiplication-table/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

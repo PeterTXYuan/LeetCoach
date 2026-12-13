@@ -1,0 +1,89 @@
+{
+  "slug": "maximum-number-of-vowels-in-a-substring-of-given-length",
+  "spec": {
+    "title": "Maximum Number of Vowels in a Substring of Given Length",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1456,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-number-of-vowels-in-a-substring-of-given-length/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 10^5",
+      "s consists of lowercase English letters.",
+      "1 <= k <= s.length"
+    ],
+    "examples": [
+      {
+        "input": "s = \"abciiidef\", k = 3",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "s = \"aeiou\", k = 2",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "s = \"leetcode\", k = 3",
+        "output": "2",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def maxVowels(self, s: str, k: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxVowels(String s, int k) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} s\n * @param {number} k\n * @return {number}\n */\nvar maxVowels = function(s, k) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxVowels(string s, int k) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the greatest number of lowercase vowels in any length-k substring of s.",
+    "description": "Given a string s of lowercase English letters and an integer k, return the maximum count of vowels (a, e, i, o, or u) among all contiguous substrings of s of length k. The constraints are 1 <= s.length <= 10^5 and 1 <= k <= s.length."
+  },
+  "approaches": [
+    {
+      "id": "sliding-window",
+      "name": "Sliding Window",
+      "pattern": "Sliding Window",
+      "summary": "Count vowels in the first length-k substring, then update that count as the window moves one character at a time. Time: O(n), because each character enters and leaves the window at most once. Space: O(1), because the method uses only a fixed number of counters regardless of string length.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The first window contains exactly k characters, so count its vowels.",
+        "When the window shifts, one character leaves and one enters; adjust the count for those two characters.",
+        "Track the greatest vowel count seen across all windows and return it."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks about every contiguous substring of a fixed length.",
+          "Neighboring windows overlap in all but one character.",
+          "Only the number of vowels in each window matters."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "maximum-average-subarray-i",
+        "title": "Maximum Average Subarray I",
+        "difficulty": "Easy",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-number-of-vowels-in-a-substring-of-given-length/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

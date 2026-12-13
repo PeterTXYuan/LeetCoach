@@ -1,0 +1,62 @@
+{
+  "slug": "number-of-beautiful-pairs",
+  "spec": {
+    "title": "Number of Beautiful Pairs",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2748,
+    "taskFacts": [
+      "Count index pairs i<j for which the first decimal digit of nums[i] and last decimal digit of nums[j] are coprime."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/number-of-beautiful-pairs/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= nums.length <= 100",
+      "1 <= nums[i] <= 9999",
+      "nums[i] % 10 != 0"
+    ],
+    "examples": [
+      {
+        "input": "nums = [2,5,1,4]",
+        "output": "5",
+        "explanation": null
+      },
+      {
+        "input": "nums = [11,21,12]",
+        "output": "2",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def countBeautifulPairs(self, nums: List[int]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int countBeautifulPairs(int[] nums) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @return {number}\n */\nvar countBeautifulPairs = function(nums) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int countBeautifulPairs(vector<int>& nums) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "find-greatest-common-divisor-of-array",
+        "title": "Find Greatest Common Divisor of Array",
+        "difficulty": "Easy",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/number-of-beautiful-pairs/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

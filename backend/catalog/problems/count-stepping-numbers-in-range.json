@@ -1,0 +1,86 @@
+{
+  "slug": "count-stepping-numbers-in-range",
+  "spec": {
+    "title": "Count Stepping Numbers in Range",
+    "difficulty": "Hard",
+    "leetcodeNumber": 2801,
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-stepping-numbers-in-range/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= int(low) <= int(high) < 10^100",
+      "1 <= low.length, high.length <= 100",
+      "low and high consist of only digits.",
+      "low and high don't have any leading zeros."
+    ],
+    "examples": [
+      {
+        "input": "low = \"1\", high = \"11\"",
+        "output": "10",
+        "explanation": null
+      },
+      {
+        "input": "low = \"90\", high = \"101\"",
+        "output": "2",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def countSteppingNumbers(self, low: str, high: str) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int countSteppingNumbers(String low, String high) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} low\n * @param {string} high\n * @return {number}\n */\nvar countSteppingNumbers = function(low, high) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int countSteppingNumbers(string low, string high) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count the integers in an inclusive range whose adjacent decimal digits differ by exactly one.",
+    "description": "Given positive decimal strings low and high, count integers in the inclusive range [low, high] whose neighboring digits differ by exactly one. The numbers have no leading zeros, and the result must be returned modulo 10^9+7. Both bounds have at most 100 digits."
+  },
+  "approaches": [
+    {
+      "id": "digit-dp-prefix-count",
+      "name": "Digit DP with Prefix Counts",
+      "pattern": "Digit dynamic programming",
+      "summary": "Count valid numbers up to each bound with digit DP, then subtract the count below low from the count up to high. Time: For each bound, the DP takes O(n·10·10·2·2) time for n digit positions, previous digits, tightness, and started status; the fixed state factors make this O(n). Space: Memoization uses O(n·10·10·2·2) space, including O(n) recursion stack space.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Count valid numbers up to a single bound rather than handling both range endpoints at once.",
+        "While choosing each digit, track the previous digit and whether the chosen prefix still matches the bound.",
+        "Reject a next digit unless it differs from the previous digit by exactly one, and avoid leading zeros.",
+        "Subtract the count below low from the count up to high, reducing the result modulo 10^9+7."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The bounds are long decimal strings, so numbers should be processed digit by digit.",
+          "A condition on neighboring digits depends on a small amount of prefix state.",
+          "An inclusive range count can be computed from two prefix counts."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "count-of-integers",
+        "title": "Count of Integers",
+        "difficulty": "Hard",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-stepping-numbers-in-range/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

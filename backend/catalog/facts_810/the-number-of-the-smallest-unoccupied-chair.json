@@ -1,0 +1,65 @@
+{
+  "slug": "the-number-of-the-smallest-unoccupied-chair",
+  "spec": {
+    "title": "The Number of the Smallest Unoccupied Chair",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1942,
+    "taskFacts": [
+      "Assign each arriving friend the lowest vacant numbered chair. A departure frees its chair immediately, including for arrivals at that time. Return the chair assigned to targetFriend."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/the-number-of-the-smallest-unoccupied-chair/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == times.length",
+      "2 <= n <= 10^4",
+      "times[i].length == 2",
+      "1 <= arrivali < leavingi <= 10^5",
+      "0 <= targetFriend <= n - 1",
+      "Each arrivali time is distinct."
+    ],
+    "examples": [
+      {
+        "input": "times = [[1,4],[2,3],[4,6]], targetFriend = 1",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "times = [[3,10],[1,5],[2,6]], targetFriend = 0",
+        "output": "2",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def smallestChair(self, times: List[List[int]], targetFriend: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int smallestChair(int[][] times, int targetFriend) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[][]} times\n * @param {number} targetFriend\n * @return {number}\n */\nvar smallestChair = function(times, targetFriend) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int smallestChair(vector<vector<int>>& times, int targetFriend) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "task-scheduler",
+        "title": "Task Scheduler",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/the-number-of-the-smallest-unoccupied-chair/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

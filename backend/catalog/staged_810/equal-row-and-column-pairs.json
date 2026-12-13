@@ -1,0 +1,83 @@
+{
+  "slug": "equal-row-and-column-pairs",
+  "spec": {
+    "title": "Equal Row and Column Pairs",
+    "difficulty": "Medium",
+    "leetcodeNumber": 2352,
+    "descriptionSourceUrl": "https://leetcode.com/problems/equal-row-and-column-pairs/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == grid.length == grid[i].length",
+      "1 <= n <= 200",
+      "1 <= grid[i][j] <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "grid = [[3,2,1],[1,7,6],[2,7,7]]",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[3,1,2,2],[1,4,4,5],[2,4,2,2],[2,4,2,2]]",
+        "output": "3",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def equalPairs(self, grid: List[List[int]]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int equalPairs(int[][] grid) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[][]} grid\n * @return {number}\n */\nvar equalPairs = function(grid) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int equalPairs(vector<vector<int>>& grid) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count the row and column index pairs whose values match in order.",
+    "description": "Given an n × n matrix, count pairs of indices (r, c) such that row r and column c contain the same values in the same order. The matrix has 1 ≤ n ≤ 200, and each value is between 1 and 10⁵ inclusive."
+  },
+  "approaches": [
+    {
+      "id": "row-frequency-map",
+      "name": "Count matching rows and columns",
+      "pattern": "Hashing",
+      "summary": "Store how often each row sequence occurs, then look up each column sequence and add its row frequency to the count. Time: O(n²) time because creating and looking up all row and column sequences processes n² values. Space: O(n²) space in the worst case to store up to n distinct row sequences.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A matching pair is determined by the complete ordered sequence of one row and one column.",
+        "Count how often each row sequence appears.",
+        "For each column, form its ordered sequence and add the number of matching rows."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task compares complete sequences in the same order.",
+          "Many row-column pairs can share the same sequence, so matches can be counted by frequency."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "transpose-matrix",
+        "title": "Transpose Matrix",
+        "difficulty": "Easy",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/equal-row-and-column-pairs/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

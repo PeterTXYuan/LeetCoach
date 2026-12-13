@@ -1,0 +1,61 @@
+{
+  "slug": "count-the-number-of-winning-sequences",
+  "spec": {
+    "title": "Count The Number of Winning Sequences",
+    "difficulty": "Hard",
+    "leetcodeNumber": 3320,
+    "taskFacts": [
+      "Alice's sequence uses F, W, and E. In each round, Water beats Fire, Earth beats Water, and Fire beats Earth; the winning player gets one point and ties award none. Count Bob sequences that score strictly more than Alice with no repeated consecutive Bob move, modulo 10^9+7."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-the-number-of-winning-sequences/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-13T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 1000",
+      "s[i] is one of 'F', 'W', or 'E'."
+    ],
+    "examples": [
+      {
+        "input": "s = \"FFF\"",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "s = \"FWEFW\"",
+        "output": "18",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def countWinningSequences(self, s: str) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int countWinningSequences(String s) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} s\n * @return {number}\n */\nvar countWinningSequences = function(s) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int countWinningSequences(string s) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [
+      {
+        "slug": "predict-the-winner",
+        "title": "Predict the Winner",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-13T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-the-number-of-winning-sequences/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

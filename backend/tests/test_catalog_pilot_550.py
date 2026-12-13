@@ -22,6 +22,7 @@ STAGED_550 = BACKEND_DIR / "catalog" / "staged_550"
 STAGED_615 = BACKEND_DIR / "catalog" / "staged_615"
 STAGED_680 = BACKEND_DIR / "catalog" / "staged_680"
 STAGED_745 = BACKEND_DIR / "catalog" / "staged_745"
+STAGED_810 = BACKEND_DIR / "catalog" / "staged_810"
 
 
 class CatalogPilot550Tests(DatabaseTestCase):
@@ -29,11 +30,12 @@ class CatalogPilot550Tests(DatabaseTestCase):
         staged_paths = sorted(STAGED_550.glob("*.json"))
         self.assertEqual(len(staged_paths), 65)
         approved = load_catalog(APPROVED_CATALOG)
-        self.assertEqual(len(approved["problems"]), 705)
+        self.assertEqual(len(approved["problems"]), 770)
         new_slugs = {path.stem for path in staged_paths}
         later_slugs = ({path.stem for path in STAGED_615.glob("*.json")}
                        | {path.stem for path in STAGED_680.glob("*.json")}
-                       | {path.stem for path in STAGED_745.glob("*.json")})
+                       | {path.stem for path in STAGED_745.glob("*.json")}
+                       | {path.stem for path in STAGED_810.glob("*.json")})
         original_445 = {
             section: {slug: value for slug, value in records.items()
                       if slug not in new_slugs and slug not in later_slugs}

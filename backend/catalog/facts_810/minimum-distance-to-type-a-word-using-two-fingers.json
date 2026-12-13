@@ -1,0 +1,61 @@
+{
+  "slug": "minimum-distance-to-type-a-word-using-two-fingers",
+  "spec": {
+    "title": "Minimum Distance to Type a Word Using Two Fingers",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1320,
+    "taskFacts": [
+      "Type uppercase word with two fingers on a six-column alphabet keyboard (A at row 0 column 0 through Z at row 4 column 1). Finger moves cost Manhattan distance; initial finger placement is free. Minimize total movement."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-distance-to-type-a-word-using-two-fingers/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= word.length <= 300",
+      "word consists of uppercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "word = \"CAKE\"",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "word = \"HAPPY\"",
+        "output": "6",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def minimumDistance(self, word: str) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minimumDistance(String word) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} word\n * @return {number}\n */\nvar minimumDistance = function(word) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minimumDistance(string word) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [
+      {
+        "slug": "edit-distance",
+        "title": "Edit Distance",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-distance-to-type-a-word-using-two-fingers/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

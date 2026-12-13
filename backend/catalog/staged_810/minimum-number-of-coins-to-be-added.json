@@ -1,0 +1,89 @@
+{
+  "slug": "minimum-number-of-coins-to-be-added",
+  "spec": {
+    "title": "Minimum Number of Coins to be Added",
+    "difficulty": "Medium",
+    "leetcodeNumber": 2952,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-number-of-coins-to-be-added/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= target <= 10^5",
+      "1 <= coins.length <= 10^5",
+      "1 <= coins[i] <= target"
+    ],
+    "examples": [
+      {
+        "input": "coins = [1,4,10], target = 19",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "coins = [1,4,10,5,7,19], target = 19",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "coins = [1,1,1], target = 20",
+        "output": "3",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def minimumAddedCoins(self, coins: List[int], target: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minimumAddedCoins(int[] coins, int target) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} coins\n * @param {number} target\n * @return {number}\n */\nvar minimumAddedCoins = function(coins, target) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minimumAddedCoins(vector<int>& coins, int target) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the fewest coins to add so every value from 1 through the target can be formed.",
+    "description": "You may add coins of any positive denomination. Minimize how many you add so every integer from 1 through target is representable as the sum of a subsequence of the coins. The target and each coin are between 1 and 100,000, and there is at least one coin."
+  },
+  "approaches": [
+    {
+      "id": "greedy-coverage",
+      "name": "Greedy coverage",
+      "pattern": "Greedy",
+      "summary": "Sort the coins and track the largest value up to which every amount is representable. Use the smallest missing value as an added coin whenever the next coin cannot extend that range. Time: O(n log n) time, dominated by sorting n coins. Space: O(1) auxiliary space beyond sorting, when the coins are sorted in place.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Start with no covered positive values; the first missing value is 1.",
+        "If the next coin is at most one more than the covered range, it extends coverage without a gap.",
+        "Otherwise, add a coin equal to the first missing value, which extends coverage as far as possible with one addition.",
+        "Stop once coverage reaches the target, counting each added coin."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The goal requires representing every value in a continuous range starting at 1.",
+          "A subsequence sum range can grow without gaps when the next coin is small enough."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": [
+      {
+        "slug": "patching-array",
+        "title": "Patching Array",
+        "difficulty": "Hard",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ]
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-number-of-coins-to-be-added/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

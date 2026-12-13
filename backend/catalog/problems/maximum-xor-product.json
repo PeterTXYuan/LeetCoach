@@ -1,0 +1,89 @@
+{
+  "slug": "maximum-xor-product",
+  "spec": {
+    "title": "Maximum Xor Product",
+    "difficulty": "Medium",
+    "leetcodeNumber": 2939,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-xor-product/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= a, b < 2^50",
+      "0 <= n <= 50"
+    ],
+    "examples": [
+      {
+        "input": "a = 12, b = 5, n = 4",
+        "output": "98",
+        "explanation": null
+      },
+      {
+        "input": "a = 6, b = 7 , n = 5",
+        "output": "930",
+        "explanation": null
+      },
+      {
+        "input": "a = 1, b = 6, n = 3",
+        "output": "12",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def maximumXorProduct(self, a: int, b: int, n: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maximumXorProduct(long a, long b, int n) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} a\n * @param {number} b\n * @param {number} n\n * @return {number}\n */\nvar maximumXorProduct = function(a, b, n) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maximumXorProduct(long long a, long long b, int n) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Choose an n-bit value x that maximizes the product of a XOR x and b XOR x, then return that maximum modulo 10^9 + 7.",
+    "description": "Choose an integer x with 0 <= x < 2^n. Return the maximum possible value of (a XOR x) * (b XOR x), applying the modulus only after maximizing the product. The inputs satisfy 0 <= a, b < 2^50 and 0 <= n <= 50."
+  },
+  "approaches": [
+    {
+      "id": "greedy-bit-balancing",
+      "name": "Greedy bit balancing",
+      "pattern": "Greedy",
+      "summary": "Build both XOR results from the highest eligible bit down: make equal input bits 1 in both results, and give each differing bit to the result that is currently smaller. Time: O(n), since each of the n eligible bit positions is processed once. Space: O(1) auxiliary space, using a constant number of values to build the two results.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Bits at positions n and above cannot be changed, so keep them as they are.",
+        "When a and b have the same bit below n, choose x's bit so both XOR results have a 1 there.",
+        "When their bits differ, exactly one XOR result gets that bit; assign it to the currently smaller result to keep the two values balanced.",
+        "Multiply the completed results, then take the modulus."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The same choice of x affects both values through XOR.",
+          "Each bit of x can be chosen independently, but the goal depends on balancing the resulting values.",
+          "The modulus applies to the final maximum, not to candidate products during optimization."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "maximum-xor-of-two-numbers-in-an-array",
+        "title": "Maximum XOR of Two Numbers in an Array",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-xor-product/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

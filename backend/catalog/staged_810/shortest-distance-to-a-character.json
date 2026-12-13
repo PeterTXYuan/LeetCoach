@@ -1,0 +1,96 @@
+{
+  "slug": "shortest-distance-to-a-character",
+  "spec": {
+    "title": "Shortest Distance to a Character",
+    "difficulty": "Easy",
+    "leetcodeNumber": 821,
+    "descriptionSourceUrl": "https://leetcode.com/problems/shortest-distance-to-a-character/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 10^4",
+      "s[i] and c are lowercase English letters.",
+      "It is guaranteed that c occurs at least once in s."
+    ],
+    "examples": [
+      {
+        "input": "s = \"loveleetcode\", c = \"e\"",
+        "output": "[3,2,1,0,1,0,0,1,2,2,1,0]",
+        "explanation": null
+      },
+      {
+        "input": "s = \"aaab\", c = \"b\"",
+        "output": "[3,2,1,0]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def shortestToChar(self, s: str, c: str) -> List[int]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] shortestToChar(String s, char c) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} s\n * @param {character} c\n * @return {number[]}\n */\nvar shortestToChar = function(s, c) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> shortestToChar(string s, char c) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the distance from every position in a string to the nearest occurrence of a given character.",
+    "description": "Given a string s and a lowercase English letter c, report for each position in s the absolute index distance to the closest occurrence of c. The string has between 1 and 10^4 characters, all characters are lowercase English letters, and c is guaranteed to occur at least once. For example, s = \"loveleetcode\" with c = \"e\" yields [3,2,1,0,1,0,0,1,2,2,1,0]; s = \"aaab\" with c = \"b\" yields [3,2,1,0]."
+  },
+  "approaches": [
+    {
+      "id": "two-direction-sweeps",
+      "name": "Two directional sweeps",
+      "pattern": "Greedy / linear scan",
+      "summary": "Sweep left to right and right to left, recording the distance to the most recently seen occurrence of c and keeping the smaller distance at each position. Time: O(n) time because each sweep visits every character once. Space: O(1) auxiliary space beyond the O(n) result array.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A position's closest occurrence can be on either side.",
+        "During a left-to-right scan, track the most recent c to find the closest occurrence on the left.",
+        "Scan from right to left and update each result with the closer occurrence on the right."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The answer is needed at every index.",
+          "Distance depends on the nearest matching character on either side."
+        ]
+      }
+    },
+    {
+      "id": "binary-search-occurrences",
+      "name": "Search the occurrence positions",
+      "pattern": "Preprocessing / binary search",
+      "summary": "Collect the indices where c occurs, then for each position use binary search to check the nearest occurrence on either side. Time: O(n log k) time because each of n positions searches the k occurrence indices. Space: O(k) auxiliary space to store the k occurrence indices, beyond the O(n) result array.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "List the indices where c appears in increasing order.",
+        "For each string position, find the first listed index that is not smaller than it.",
+        "Compare that occurrence with the preceding one, when present, and take the smaller distance."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Matching positions can be collected in sorted order.",
+          "For each index, only the nearest matching position on each side can matter."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/shortest-distance-to-a-character/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

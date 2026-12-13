@@ -1,0 +1,88 @@
+{
+  "slug": "stamping-the-grid",
+  "spec": {
+    "title": "Stamping the Grid",
+    "difficulty": "Hard",
+    "leetcodeNumber": 2132,
+    "descriptionSourceUrl": "https://leetcode.com/problems/stamping-the-grid/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "m == grid.length",
+      "n == grid[r].length",
+      "1 <= m, n <= 10^5",
+      "1 <= m * n <= 2 * 10^5",
+      "grid[r][c] is either 0 or 1.",
+      "1 <= stampHeight, stampWidth <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "grid = [[1,0,0,0],[1,0,0,0],[1,0,0,0],[1,0,0,0],[1,0,0,0]], stampHeight = 4, stampWidth = 3",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]], stampHeight = 2, stampWidth = 2",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def possibleToStamp(self, grid: List[List[int]], stampHeight: int, stampWidth: int) -> bool:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean possibleToStamp(int[][] grid, int stampHeight, int stampWidth) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[][]} grid\n * @param {number} stampHeight\n * @param {number} stampWidth\n * @return {boolean}\n */\nvar possibleToStamp = function(grid, stampHeight, stampWidth) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool possibleToStamp(vector<vector<int>>& grid, int stampHeight, int stampWidth) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether stamps can cover every empty cell in a binary grid.",
+    "description": "Given an m-by-n binary grid and stamp dimensions, determine whether any number of unrotated stamps can cover every empty cell. Each stamp must fit fully inside the grid and avoid occupied cells. Stamps may overlap. Grid entries are 0 or 1; 1 ≤ m, n, stampHeight, stampWidth ≤ 10⁵, and 1 ≤ m × n ≤ 2 × 10⁵."
+  },
+  "approaches": [
+    {
+      "id": "prefix-sum-difference-array",
+      "name": "Prefix sums and rectangle coverage",
+      "pattern": "2D prefix sum, 2D difference array",
+      "summary": "Use a 2D prefix sum to test each possible stamp placement, then a 2D difference array to count how many valid stamps cover each cell. Time: O(mn) time: each cell is processed a constant number of times after building the prefix sums. Space: O(mn) space for the prefix-sum and coverage arrays.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Build a 2D prefix sum so the number of occupied cells in any stamp-sized rectangle can be checked in constant time.",
+        "Consider every stamp-sized rectangle that fits fully in the grid; keep placements whose occupied-cell count is zero.",
+        "Mark the union of valid placements with a 2D difference array, then recover coverage counts.",
+        "Check that every empty cell has positive coverage; occupied cells do not need coverage."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "A rectangle must satisfy a condition based on the sum of its cells.",
+          "Many valid rectangles contribute coverage to cells, and overlaps are allowed.",
+          "The grid is large enough that repeated rectangle scans would be too slow."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "matrix-block-sum",
+        "title": "Matrix Block Sum",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/stamping-the-grid/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "slug": "find-number-of-ways-to-reach-the-k-th-stair",
+  "spec": {
+    "title": "Find Number of Ways to Reach the K-th Stair",
+    "difficulty": "Hard",
+    "leetcodeNumber": 3154,
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-number-of-ways-to-reach-the-k-th-stair/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= k <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "k = 0",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "k = 1",
+        "output": "4",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def waysToReachStair(self, k: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int waysToReachStair(int k) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} k\n * @return {number}\n */\nvar waysToReachStair = function(k) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int waysToReachStair(int k) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count the operation sequences that can reach stair k under the given move rules.",
+    "description": "Start on stair 1 with jump counter 0 and count every sequence that reaches stair k, even if it visits k earlier and later returns. An up move adds 2^jump to the stair and then increments jump. A down move subtracts 1, cannot start at stair 0, and cannot immediately follow another down move. The constraint is 0 <= k <= 10^9."
+  },
+  "approaches": [
+    {
+      "id": "count-up-and-down-gaps",
+      "name": "Count up moves and choose down-move gaps",
+      "pattern": "Combinatorics",
+      "summary": "Group sequences by their number of up moves, then count valid placements of the required down moves among the gaps around those up moves. Time: O(log²(k + 2)): there are O(log(k + 2)) feasible up counts, and each binomial coefficient takes O(log(k + 2)) work to compute. Space: O(1): only counters and the current binomial calculation are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "After u up moves, the stair is 2^u, so reaching k requires exactly 2^u - k down moves.",
+        "The down moves must occupy distinct gaps before, between, or after the up moves; there are u + 1 gaps.",
+        "For each u where the required down-move count is between 0 and u + 1, add the number of ways to choose those gaps.",
+        "Stop considering u once the required number of down moves exceeds the available gaps."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The up-move sizes double, so the final stair after a fixed number of up moves has a direct formula.",
+          "A rule against consecutive down moves suggests counting placements in separate gaps."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "climbing-stairs",
+        "title": "Climbing Stairs",
+        "difficulty": "Easy",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-number-of-ways-to-reach-the-k-th-stair/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

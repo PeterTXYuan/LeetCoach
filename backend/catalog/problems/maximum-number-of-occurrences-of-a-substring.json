@@ -1,0 +1,85 @@
+{
+  "slug": "maximum-number-of-occurrences-of-a-substring",
+  "spec": {
+    "title": "Maximum Number of Occurrences of a Substring",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1297,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-number-of-occurrences-of-a-substring/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 10^5",
+      "1 <= maxLetters <= 26",
+      "1 <= minSize <= maxSize <= min(26, s.length)",
+      "s consists of only lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "s = \"aababcaab\", maxLetters = 2, minSize = 3, maxSize = 4",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "s = \"aaaa\", maxLetters = 1, minSize = 3, maxSize = 3",
+        "output": "2",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def maxFreq(self, s: str, maxLetters: int, minSize: int, maxSize: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxFreq(String s, int maxLetters, int minSize, int maxSize) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} s\n * @param {number} maxLetters\n * @param {number} minSize\n * @param {number} maxSize\n * @return {number}\n */\nvar maxFreq = function(s, maxLetters, minSize, maxSize) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxFreq(string s, int maxLetters, int minSize, int maxSize) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the highest frequency of a substring that meets the given length and distinct-letter limits.",
+    "description": "Given a lowercase English string s and integers maxLetters, minSize, and maxSize, return the largest number of occurrences, counting overlaps, of any substring whose length is from minSize through maxSize and whose number of distinct letters is at most maxLetters. The string has length 1 to 10^5; maxLetters is 1 to 26; and 1 <= minSize <= maxSize <= min(26, s.length)."
+  },
+  "approaches": [
+    {
+      "id": "count-min-size-windows",
+      "name": "Count minimum-size windows",
+      "pattern": "Sliding window and frequency counting",
+      "summary": "Count every minSize window with at most maxLetters distinct letters, then return the greatest count; a qualifying longer substring cannot occur more often than its qualifying minSize prefix. Time: O(n × minSize), because each window key may take O(minSize) time to create and hash. Space: O(n × minSize) in the worst case, because the frequency map can store O(n) distinct keys of length minSize.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A longer qualifying substring contains a minSize prefix that also satisfies the distinct-letter limit.",
+        "Each occurrence of that longer substring maps to a different occurrence of its prefix, so its frequency cannot exceed the prefix frequency.",
+        "Slide across the string, count qualifying windows by their contents, and track the largest count. Overlapping windows are counted at separate start positions."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The question asks for the most frequent substring under both a length range and a distinct-character cap.",
+          "The minimum allowed length can bound the search, since each longer candidate contains a qualifying window of that length.",
+          "Occurrences are counted by position, so overlapping matches contribute separately."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "repeated-dna-sequences",
+        "title": "Repeated DNA Sequences",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-number-of-occurrences-of-a-substring/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

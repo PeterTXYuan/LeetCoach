@@ -1,0 +1,87 @@
+{
+  "slug": "paint-house-iii",
+  "spec": {
+    "title": "Paint House III",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1473,
+    "descriptionSourceUrl": "https://leetcode.com/problems/paint-house-iii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "m == houses.length == cost.length",
+      "n == cost[i].length",
+      "1 <= m <= 100",
+      "1 <= n <= 20",
+      "1 <= target <= m",
+      "0 <= houses[i] <= n",
+      "1 <= cost[i][j] <= 10^4"
+    ],
+    "examples": [
+      {
+        "input": "houses = [0,0,0,0,0], cost = [[1,10],[10,1],[10,1],[1,10],[5,1]], m = 5, n = 2, target = 3",
+        "output": "9",
+        "explanation": null
+      },
+      {
+        "input": "houses = [0,2,1,2,0], cost = [[1,10],[10,1],[10,1],[1,10],[5,1]], m = 5, n = 2, target = 3",
+        "output": "11",
+        "explanation": null
+      },
+      {
+        "input": "houses = [3,1,2,3], cost = [[1,1,1],[1,1,1],[1,1,1],[1,1,1]], m = 4, n = 3, target = 3",
+        "output": "-1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def minCost(self, houses: List[int], cost: List[List[int]], m: int, n: int, target: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minCost(int[] houses, int[][] cost, int m, int n, int target) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} houses\n * @param {number[][]} cost\n * @param {number} m\n * @param {number} n\n * @param {number} target\n * @return {number}\n */\nvar minCost = function(houses, cost, m, n, target) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minCost(vector<int>& houses, vector<vector<int>>& cost, int m, int n, int target) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Choose colors for the unpainted houses at minimum cost so the row has exactly the requested number of neighborhoods, or report -1 if that is impossible.",
+    "description": "Some houses have fixed colors and cannot be repainted; choose colors for the remaining houses, paying the given cost for each choice, so the completed row has exactly target maximal contiguous groups of the same color. Return the minimum total cost, or -1 if no coloring works. Constraints: m == houses.length == cost.length, n == cost[i].length, 1 <= m <= 100, 1 <= n <= 20, 1 <= target <= m, 0 <= houses[i] <= n, and 1 <= cost[i][j] <= 10^4."
+  },
+  "approaches": [
+    {
+      "id": "neighborhood-count-dp",
+      "name": "Dynamic programming by position, last color, and neighborhood count",
+      "pattern": "Dynamic Programming",
+      "summary": "Track the minimum cost after each house for every last color and neighborhood count, adding a neighborhood when the color changes and respecting fixed colors. Time: O(m * target * n^2), since each house, neighborhood count, and new color may consider all previous colors. Space: O(m * target * n), for the DP values across house positions, neighborhood counts, and colors.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A partial coloring needs its current cost, its last color, and how many neighborhoods it has formed.",
+        "At each house, use its fixed color if present; otherwise consider each possible color and add its painting cost.",
+        "Increase the neighborhood count only when the chosen color differs from the previous house, and discard counts above target.",
+        "Among states that reach the final house with exactly target neighborhoods, choose the least cost; if none exist, return -1."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The goal asks for an exact count of maximal contiguous groups.",
+          "Each house's choice affects both its cost and whether a new group begins.",
+          "Fixed choices and local costs must be balanced across the whole row."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/paint-house-iii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

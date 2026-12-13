@@ -1,0 +1,82 @@
+{
+  "slug": "next-greater-element-iii",
+  "spec": {
+    "title": "Next Greater Element III",
+    "difficulty": "Medium",
+    "leetcodeNumber": 556,
+    "descriptionSourceUrl": "https://leetcode.com/problems/next-greater-element-iii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 2^31 - 1"
+    ],
+    "examples": [
+      {
+        "input": "n = 12",
+        "output": "21",
+        "explanation": null
+      },
+      {
+        "input": "n = 21",
+        "output": "-1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def nextGreaterElement(self, n: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int nextGreaterElement(int n) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} n\n * @return {number}\n */\nvar nextGreaterElement = function(n) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int nextGreaterElement(int n) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the smallest larger 32-bit integer that uses exactly the digits of n.",
+    "description": "Given an integer n where 1 <= n <= 2^31 - 1, return the smallest 32-bit signed integer larger than n that uses exactly its digits, or -1 if no such integer fits."
+  },
+  "approaches": [
+    {
+      "id": "next-permutation",
+      "name": "Next permutation",
+      "pattern": "Next permutation",
+      "summary": "Rearrange the digits into their next lexicographic permutation, then return it if it fits in a 32-bit signed integer; otherwise return -1. Time: O(d), where d is the number of digits, because finding and rearranging the next permutation scans the digits a constant number of times. Space: O(d) space to store the digits while rearranging them.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A larger number with the same digits must use a later ordering of those digits.",
+        "To get the smallest such number, change the rightmost position that can increase, then make the remaining suffix as small as possible.",
+        "Check whether the resulting number fits in the 32-bit signed range; if no larger ordering exists or it does not fit, return -1."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The number must be larger while reusing exactly the same digits.",
+          "The task asks for the smallest valid arrangement after the current number.",
+          "A fixed integer range can rule out an otherwise valid digit arrangement."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "next-permutation",
+        "title": "Next Permutation",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/next-greater-element-iii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

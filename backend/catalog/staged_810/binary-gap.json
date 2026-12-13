@@ -1,0 +1,87 @@
+{
+  "slug": "binary-gap",
+  "spec": {
+    "title": "Binary Gap",
+    "difficulty": "Easy",
+    "leetcodeNumber": 868,
+    "descriptionSourceUrl": "https://leetcode.com/problems/binary-gap/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "n = 22",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "n = 8",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "n = 5",
+        "output": "2",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def binaryGap(self, n: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int binaryGap(int n) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} n\n * @return {number}\n */\nvar binaryGap = function(n) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int binaryGap(int n) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the greatest distance between consecutive set bits in a positive integer, returning zero when it has fewer than two set bits.",
+    "description": "Given a positive integer n with 1 <= n <= 10^9, return the largest gap in bit positions between any two consecutive set bits, or 0 if fewer than two bits are set."
+  },
+  "approaches": [
+    {
+      "id": "scan-bits",
+      "name": "Scan the bits",
+      "pattern": "Bit manipulation",
+      "summary": "Inspect the bits from least significant to most significant, track the position of the previous set bit, and keep the largest distance between consecutive set bits. Time: O(log n) time because each bit of n is inspected once. Space: O(1) extra space because only a few positions and the current maximum are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A gap is measured between neighboring set bits, so keep track of the most recent one.",
+        "As each set bit is encountered, its distance from the previous set bit is a candidate answer.",
+        "If fewer than two set bits appear, no gap is formed, so the result remains zero."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The input is a positive integer described through its binary representation.",
+          "The task asks for distances between consecutive set bits.",
+          "It specifies a default result when there are too few set bits to form a gap."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "number-complement",
+        "title": "Number Complement",
+        "difficulty": "Easy",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/binary-gap/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "slug": "create-binary-tree-from-descriptions",
+  "spec": {
+    "title": "Create Binary Tree From Descriptions",
+    "difficulty": "Medium",
+    "leetcodeNumber": 2196,
+    "descriptionSourceUrl": "https://leetcode.com/problems/create-binary-tree-from-descriptions/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-12T12:00:00+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= descriptions.length <= 10^4",
+      "descriptions[i].length == 3",
+      "1 <= parenti, childi <= 10^5",
+      "0 <= isLefti <= 1",
+      "The binary tree described by descriptions is valid."
+    ],
+    "examples": [
+      {
+        "input": "descriptions = [[20,15,1],[20,17,0],[50,20,1],[50,80,0],[80,19,1]]",
+        "output": "[50,20,80,15,17,19]",
+        "explanation": null
+      },
+      {
+        "input": "descriptions = [[1,2,1],[2,3,0],[3,4,1]]",
+        "output": "[1,2,null,null,3,4]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\n# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\nclass Solution:\n    def createBinaryTree(self, descriptions: List[List[int]]) -> Optional[TreeNode]:\n        pass\n",
+      "java": "import java.util.*;\n\n/**\n * Definition for a binary tree node.\n * public class TreeNode {\n *     int val;\n *     TreeNode left;\n *     TreeNode right;\n *     TreeNode() {}\n *     TreeNode(int val) { this.val = val; }\n *     TreeNode(int val, TreeNode left, TreeNode right) {\n *         this.val = val;\n *         this.left = left;\n *         this.right = right;\n *     }\n * }\n */\nclass Solution {\n    public TreeNode createBinaryTree(int[][] descriptions) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * Definition for a binary tree node.\n * function TreeNode(val, left, right) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.left = (left===undefined ? null : left)\n *     this.right = (right===undefined ? null : right)\n * }\n */\n/**\n * @param {number[][]} descriptions\n * @return {TreeNode}\n */\nvar createBinaryTree = function(descriptions) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n/**\n * Definition for a binary tree node.\n * struct TreeNode {\n *     int val;\n *     TreeNode *left;\n *     TreeNode *right;\n *     TreeNode() : val(0), left(nullptr), right(nullptr) {}\n *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}\n * };\n */\nclass Solution {\npublic:\n    TreeNode* createBinaryTree(vector<vector<int>>& descriptions) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Build the binary tree described by parent-child triples and return its root.",
+    "description": "Each description gives a parent value, a child value, and whether the child belongs on the left (1) or right (0). The descriptions define a valid binary tree with unique node values. Return the tree’s only node with no parent."
+  },
+  "approaches": [
+    {
+      "id": "map-nodes-and-find-root",
+      "name": "Map nodes and find the root",
+      "pattern": "Hash map and set",
+      "summary": "Create one node per value, connect each parent to its specified child, and return the value that never appears as a child. Time: O(n), because each of the n descriptions is processed a constant number of times. Space: O(n), for the node map and the set of child values.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A value may appear in several descriptions, so reuse the same node whenever that value appears.",
+        "For each triple, attach the child to the indicated side of its parent.",
+        "Track every value used as a child; the root is the node value absent from that collection.",
+        "Return the node for that root value."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Parent-child relationships are given directly as triples.",
+          "The root is characterized by having no parent.",
+          "Unique values let each tree node be identified by its value."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
+        "title": "Construct Binary Tree from Preorder and Inorder Traversal",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-12T12:00:00+00:00",
+    "sourceUrl": "https://leetcode.com/problems/create-binary-tree-from-descriptions/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}
