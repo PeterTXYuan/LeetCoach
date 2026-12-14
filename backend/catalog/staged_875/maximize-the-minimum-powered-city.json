@@ -1,0 +1,87 @@
+{
+  "slug": "maximize-the-minimum-powered-city",
+  "spec": {
+    "title": "Maximize the Minimum Powered City",
+    "difficulty": "Hard",
+    "leetcodeNumber": 2528,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximize-the-minimum-powered-city/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == stations.length",
+      "1 <= n <= 10^5",
+      "0 <= stations[i] <= 10^5",
+      "0 <= r <= n - 1",
+      "0 <= k <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "stations = [1,2,4,5,0], r = 1, k = 2",
+        "output": "5",
+        "explanation": null
+      },
+      {
+        "input": "stations = [4,4,4,4], r = 0, k = 3",
+        "output": "4",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def maxPower(self, stations: List[int], r: int, k: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public long maxPower(int[] stations, int r, int k) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} stations\n * @param {number} r\n * @param {number} k\n * @return {number}\n */\nvar maxPower = function(stations, r, k) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    long long maxPower(vector<int>& stations, int r, int k) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Choose up to k new stations to make the least-powered city as powerful as possible.",
+    "description": "Each station supplies every city within distance r. Add at most k stations at any cities, including multiple stations at one city; every added station has the same range. Maximize the minimum power across all cities. The answer may require 64-bit arithmetic."
+  },
+  "approaches": [
+    {
+      "id": "binary-search-greedy",
+      "name": "Binary Search with Greedy Feasibility",
+      "pattern": "Binary search",
+      "summary": "Binary search the minimum power and greedily add stations at the rightmost useful location whenever the current city falls short. Time: O(n log(S + k)), where each feasibility check scans n cities and S is the total number of existing stations. Space: O(n) for the initial power and difference arrays used to simulate added coverage.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "First compute each city's power from the stations already present.",
+        "Try a target minimum power and scan cities from left to right.",
+        "When a city is below the target, add the needed stations as far right as possible while still covering it.",
+        "Use the fewest additions needed at each step; if the total exceeds k, that target is not feasible."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The goal asks for the largest achievable minimum value.",
+          "A target minimum can be checked by a left-to-right greedy scan.",
+          "Each added station affects a continuous range of cities."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "magnetic-force-between-two-balls",
+        "title": "Magnetic Force Between Two Balls",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximize-the-minimum-powered-city/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

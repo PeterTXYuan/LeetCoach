@@ -1,0 +1,69 @@
+{
+  "slug": "equal-rational-numbers",
+  "spec": {
+    "title": "Equal Rational Numbers",
+    "difficulty": "Hard",
+    "leetcodeNumber": 972,
+    "taskFacts": [
+      "Decide whether two nonnegative decimal strings denote exactly the same rational value. Each may contain an integer part, optional decimal point and up to four nonrepeating digits, and optionally a parenthesized repeating block of one to four digits. Decimal expansions such as 0.9(9) and 1. are equal."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/equal-rational-numbers/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "Each part consists only of digits.",
+      "The <IntegerPart> does not have leading zeros (except for the zero itself).",
+      "1 <= <IntegerPart>.length <= 4",
+      "0 <= <NonRepeatingPart>.length <= 4",
+      "1 <= <RepeatingPart>.length <= 4"
+    ],
+    "examples": [
+      {
+        "input": "s = \"0.(52)\", t = \"0.5(25)\"",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "s = \"0.1666(6)\", t = \"0.166(66)\"",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "s = \"0.9(9)\", t = \"1.\"",
+        "output": "true",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def isRationalEqual(self, s: str, t: str) -> bool:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean isRationalEqual(String s, String t) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} s\n * @param {string} t\n * @return {boolean}\n */\nvar isRationalEqual = function(s, t) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool isRationalEqual(string s, string t) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [
+      {
+        "slug": "fraction-to-recurring-decimal",
+        "title": "Fraction to Recurring Decimal",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/equal-rational-numbers/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

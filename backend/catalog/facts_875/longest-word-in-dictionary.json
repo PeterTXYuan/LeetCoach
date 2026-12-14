@@ -1,0 +1,62 @@
+{
+  "slug": "longest-word-in-dictionary",
+  "spec": {
+    "title": "Longest Word in Dictionary",
+    "difficulty": "Medium",
+    "leetcodeNumber": 720,
+    "taskFacts": [
+      "Find the longest word in the given dictionary whose every nonempty prefix is also in the dictionary, so it can be built by appending one character at a time. Break ties by lexicographically smallest word; return an empty string if none qualifies."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/longest-word-in-dictionary/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= words.length <= 1000",
+      "1 <= words[i].length <= 30",
+      "words[i] consists of lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "words = [\"w\",\"wo\",\"wor\",\"worl\",\"world\"]",
+        "output": "\"world\"",
+        "explanation": null
+      },
+      {
+        "input": "words = [\"a\",\"banana\",\"app\",\"appl\",\"ap\",\"apply\",\"apple\"]",
+        "output": "\"apple\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def longestWord(self, words: List[str]) -> str:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String longestWord(String[] words) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string[]} words\n * @return {string}\n */\nvar longestWord = function(words) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string longestWord(vector<string>& words) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "word-break",
+        "title": "Word Break",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/longest-word-in-dictionary/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

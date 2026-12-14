@@ -1,0 +1,59 @@
+{
+  "slug": "minimum-sum-of-mountain-triplets-i",
+  "spec": {
+    "title": "Minimum Sum of Mountain Triplets I",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2908,
+    "taskFacts": [
+      "Choose indices i < j < k such that both nums[i] and nums[k] are strictly smaller than nums[j]. Return the smallest possible sum of those three values, or -1 if no mountain triplet exists."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-sum-of-mountain-triplets-i/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "3 <= nums.length <= 50",
+      "1 <= nums[i] <= 50"
+    ],
+    "examples": [
+      {
+        "input": "nums = [8,6,1,5,3]",
+        "output": "9",
+        "explanation": null
+      },
+      {
+        "input": "nums = [5,4,8,7,10,2]",
+        "output": "13",
+        "explanation": null
+      },
+      {
+        "input": "nums = [6,5,4,3,4,5]",
+        "output": "-1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def minimumSum(self, nums: List[int]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minimumSum(int[] nums) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @return {number}\n */\nvar minimumSum = function(nums) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minimumSum(vector<int>& nums) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-sum-of-mountain-triplets-i/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

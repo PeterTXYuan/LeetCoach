@@ -1,0 +1,63 @@
+{
+  "slug": "count-subarrays-with-median-k",
+  "spec": {
+    "title": "Count Subarrays With Median K",
+    "difficulty": "Hard",
+    "leetcodeNumber": 2488,
+    "taskFacts": [
+      "Count nonempty contiguous subarrays whose median is k, where median means the left middle element after sorting an even-length subarray. nums is a permutation of 1 through n, so k occurs exactly once."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-subarrays-with-median-k/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == nums.length",
+      "1 <= n <= 10^5",
+      "1 <= nums[i], k <= n",
+      "The integers in nums are distinct."
+    ],
+    "examples": [
+      {
+        "input": "nums = [3,2,1,4,5], k = 4",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "nums = [2,3,1], k = 3",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def countSubarrays(self, nums: List[int], k: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int countSubarrays(int[] nums, int k) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @param {number} k\n * @return {number}\n */\nvar countSubarrays = function(nums, k) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int countSubarrays(vector<int>& nums, int k) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [
+      {
+        "slug": "subarray-sum-equals-k",
+        "title": "Subarray Sum Equals K",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-subarrays-with-median-k/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

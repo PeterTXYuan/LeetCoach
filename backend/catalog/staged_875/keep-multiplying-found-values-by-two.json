@@ -1,0 +1,76 @@
+{
+  "slug": "keep-multiplying-found-values-by-two",
+  "spec": {
+    "title": "Keep Multiplying Found Values by Two",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2154,
+    "descriptionSourceUrl": "https://leetcode.com/problems/keep-multiplying-found-values-by-two/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 1000",
+      "1 <= nums[i], original <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "nums = [5,3,6,1,12], original = 3",
+        "output": "24",
+        "explanation": null
+      },
+      {
+        "input": "nums = [2,7,9], original = 4",
+        "output": "4",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def findFinalValue(self, nums: List[int], original: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int findFinalValue(int[] nums, int original) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @param {number} original\n * @return {number}\n */\nvar findFinalValue = function(nums, original) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int findFinalValue(vector<int>& nums, int original) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Keep doubling the starting value while it appears in the array, then return the first value that does not.",
+    "description": "Given an array nums and an original value, repeatedly double the current value whenever it occurs in nums, starting with original. Return the first current value absent from nums. Constraints: 1 <= nums.length <= 1000 and 1 <= nums[i], original <= 1000."
+  },
+  "approaches": [
+    {
+      "id": "hash-set-membership",
+      "name": "Hash Set Membership",
+      "pattern": "Hash Set",
+      "summary": "Store the array values in a hash set, then repeatedly double the current value while the set contains it. Time: Expected O(n + log 1000): building the set takes O(n), and each doubling adds one expected constant-time lookup; positive values are at most 1000 in the input. Space: O(n) space for storing the array values in the set.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The same value may need to be checked more than once as it changes.",
+        "Quick membership checks make each check efficient.",
+        "Continue only while the current value is present, then return it as soon as it is absent."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The process repeats based on whether the current value appears in the array.",
+          "Each successful check deterministically doubles the value.",
+          "The task asks for the first value that fails the membership condition."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/keep-multiplying-found-values-by-two/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

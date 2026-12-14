@@ -1,0 +1,83 @@
+{
+  "slug": "distribute-money-to-maximum-children",
+  "spec": {
+    "title": "Distribute Money to Maximum Children",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2591,
+    "descriptionSourceUrl": "https://leetcode.com/problems/distribute-money-to-maximum-children/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= money <= 200",
+      "2 <= children <= 30"
+    ],
+    "examples": [
+      {
+        "input": "money = 20, children = 3",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "money = 16, children = 2",
+        "output": "2",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def distMoney(self, money: int, children: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int distMoney(int money, int children) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} money\n * @param {number} children\n * @return {number}\n */\nvar distMoney = function(money, children) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int distMoney(int money, int children) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Distribute all the money legally while maximizing the number of children who receive exactly eight dollars.",
+    "description": "Given money dollars and children recipients, distribute all the money among exactly those children. Each child must receive at least one dollar, and no child may receive exactly four dollars. Return the largest possible number of children who receive exactly eight dollars, or -1 if no valid distribution exists. The constraints are 1 <= money <= 200 and 2 <= children <= 30."
+  },
+  "approaches": [
+    {
+      "id": "greedy-reserve-and-upgrade",
+      "name": "Greedy allocation",
+      "pattern": "Greedy",
+      "summary": "First reserve one dollar for every child, then use groups of seven extra dollars to make as many children as possible receive eight. Adjust the count when the remaining dollars would force a child to receive exactly four or when not every child can remain at exactly eight. Time: O(1) time because the method uses a fixed number of arithmetic operations. Space: O(1) space because it stores only a fixed number of values.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Reserve one dollar per child; if there is not enough money for that, no valid distribution exists.",
+        "Each child who receives exactly eight needs seven more dollars beyond the reserved dollar, so use those upgrades to maximize the count.",
+        "Check whether the leftover dollars can be distributed without making anyone receive exactly four, and adjust the count if needed."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Every child has a mandatory minimum share.",
+          "The target share requires a fixed additional amount per child.",
+          "One forbidden total makes the leftover distribution important."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "distribute-candies-to-people",
+        "title": "Distribute Candies to People",
+        "difficulty": "Easy",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/distribute-money-to-maximum-children/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "slug": "avoid-flood-in-the-city",
+  "spec": {
+    "title": "Avoid Flood in The City",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1488,
+    "taskFacts": [
+      "Process days in order. On a rain day for lake x, that lake becomes full and the answer entry must be -1; raining on an already full lake causes a flood. On a zero day choose exactly one lake to dry and record its number, even if it was already empty. Return any flood-free schedule, or [] when none exists."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/avoid-flood-in-the-city/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= rains.length <= 10^5",
+      "0 <= rains[i] <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "rains = [1,2,3,4]",
+        "output": "[-1,-1,-1,-1]",
+        "explanation": null
+      },
+      {
+        "input": "rains = [1,2,0,0,2,1]",
+        "output": "[-1,-1,2,1,-1,-1]",
+        "explanation": null
+      },
+      {
+        "input": "rains = [1,2,0,1,2]",
+        "output": "[]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def avoidFlood(self, rains: List[int]) -> List[int]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] avoidFlood(int[] rains) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} rains\n * @return {number[]}\n */\nvar avoidFlood = function(rains) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> avoidFlood(vector<int>& rains) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "task-scheduler",
+        "title": "Task Scheduler",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/avoid-flood-in-the-city/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

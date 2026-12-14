@@ -1,0 +1,78 @@
+{
+  "slug": "my-calendar-ii",
+  "spec": {
+    "title": "My Calendar II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 731,
+    "descriptionSourceUrl": "https://leetcode.com/problems/my-calendar-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= start < end <= 10^9",
+      "At most 1000 calls will be made to book."
+    ],
+    "examples": [
+      {
+        "input": "operations = [\"MyCalendarTwo\",\"book\",\"book\",\"book\",\"book\",\"book\",\"book\"], arguments = [[],[10,20],[50,60],[10,40],[5,15],[5,10],[25,55]]",
+        "output": "[null,true,true,true,false,true,true]",
+        "explanation": "The overlapping request [5,15) is rejected because it would triple-book part of the calendar; the other requests are accepted."
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass MyCalendarTwo:\n\n    def __init__(self):\n        pass\n\n    def book(self, startTime: int, endTime: int) -> bool:\n        \n\n\n# Your MyCalendarTwo object will be instantiated and called as such:\n# obj = MyCalendarTwo()\n# param_1 = obj.book(startTime,endTime)\n        pass\n",
+      "java": "import java.util.*;\n\nclass MyCalendarTwo {\n\n    public MyCalendarTwo() {\n        \n    }\n    \n    public boolean book(int startTime, int endTime) {\n        \n        throw new UnsupportedOperationException();\n    }\n}\n\n/**\n * Your MyCalendarTwo object will be instantiated and called as such:\n * MyCalendarTwo obj = new MyCalendarTwo();\n * boolean param_1 = obj.book(startTime,endTime);\n */",
+      "javascript": "\nvar MyCalendarTwo = function() {\n    \n};\n\n/** \n * @param {number} startTime \n * @param {number} endTime\n * @return {boolean}\n */\nMyCalendarTwo.prototype.book = function(startTime, endTime) {\n    \n};\n\n/** \n * Your MyCalendarTwo object will be instantiated and called as such:\n * var obj = new MyCalendarTwo()\n * var param_1 = obj.book(startTime,endTime)\n */\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass MyCalendarTwo {\npublic:\n    MyCalendarTwo() {\n        \n    }\n    \n    bool book(int startTime, int endTime) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};\n\n/**\n * Your MyCalendarTwo object will be instantiated and called as such:\n * MyCalendarTwo* obj = new MyCalendarTwo();\n * bool param_1 = obj->book(startTime,endTime);\n */"
+    },
+    "summary": "Design a calendar that accepts a booking only when it keeps every moment covered by at most two bookings.",
+    "description": "Implement MyCalendarTwo with a constructor and book(startTime, endTime). Each booking covers the half-open interval [startTime, endTime), where 0 <= startTime < endTime <= 10^9. Return true and store the booking if no moment would then belong to three bookings; otherwise return false and leave the calendar unchanged. There are at most 1000 calls to book."
+  },
+  "approaches": [
+    {
+      "id": "track-double-booked-intervals",
+      "name": "Track double-booked intervals",
+      "pattern": "Interval overlap tracking",
+      "summary": "Keep accepted bookings and the intervals already covered twice. Reject a request if it intersects any double-booked interval; otherwise record its overlaps with accepted bookings and store it. Time: Each booking takes O(n) time to scan the accepted bookings and double-booked intervals, which remain linear in number because triple coverage is never allowed. Space: The calendar uses O(n) space for accepted bookings and their pairwise overlap intervals.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A rejected booking must leave the calendar exactly as it was.",
+        "A new booking is invalid precisely when it intersects a time segment already covered twice.",
+        "If there is no such intersection, record the segments it overlaps with existing bookings, then store it.",
+        "The interval endpoints are half-open, so touching at an endpoint does not create a shared moment."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Bookings are intervals, and the rule limits how many may cover the same moment.",
+          "Each attempt must be accepted or rejected while preserving earlier accepted bookings."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "my-calendar-i",
+        "title": "My Calendar I",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/my-calendar-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

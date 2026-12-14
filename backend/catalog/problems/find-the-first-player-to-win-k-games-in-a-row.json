@@ -1,0 +1,87 @@
+{
+  "slug": "find-the-first-player-to-win-k-games-in-a-row",
+  "spec": {
+    "title": "Find The First Player to win K Games in a Row",
+    "difficulty": "Medium",
+    "leetcodeNumber": 3175,
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-the-first-player-to-win-k-games-in-a-row/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == skills.length",
+      "2 <= n <= 10^5",
+      "1 <= k <= 10^9",
+      "1 <= skills[i] <= 10^6",
+      "All integers in skills are unique."
+    ],
+    "examples": [
+      {
+        "input": "skills = [4,2,6,3,9], k = 2",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "skills = [2,5,4], k = 3",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def findWinningPlayer(self, skills: List[int], k: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int findWinningPlayer(int[] skills, int k) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} skills\n * @param {number} k\n * @return {number}\n */\nvar findWinningPlayer = function(skills, k) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int findWinningPlayer(vector<int>& skills, int k) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the original index of the first player to win k consecutive games.",
+    "description": "Players start in a queue in their original index order. The first two play; the higher-skill player stays at the front, and the loser moves to the back. Return the original index of the first player to win k games in a row, even when k is much larger than the number of players. There are 2 to 10^5 players, k is between 1 and 10^9, skills are between 1 and 10^6, and all skill values are unique."
+  },
+  "approaches": [
+    {
+      "id": "track-current-winner",
+      "name": "Track the current winner",
+      "pattern": "Linear scan",
+      "summary": "Scan the skills while tracking the current front player and their consecutive wins; if no one reaches k during the scan, the strongest player eventually wins. Time: O(n) time, because each player is compared at most once during the scan. Space: O(1) extra space, because only the current winner and win streak are tracked.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The front player keeps competing until someone with a higher skill appears.",
+        "A new front player starts a streak of one win; otherwise the current player's streak grows.",
+        "If the streak reaches k, return that player's original index.",
+        "If the scan ends first, the strongest player can keep winning, so return their index."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The queue repeatedly pits the front player against the next player.",
+          "A unique strongest player can eventually remain at the front indefinitely.",
+          "k can be much larger than the number of players, so repeated games need not be simulated."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "find-the-winner-of-an-array-game",
+        "title": "Find the Winner of an Array Game",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-the-first-player-to-win-k-games-in-a-row/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

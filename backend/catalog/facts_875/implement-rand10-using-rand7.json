@@ -1,0 +1,65 @@
+{
+  "slug": "implement-rand10-using-rand7",
+  "spec": {
+    "title": "Implement Rand10() Using Rand7()",
+    "difficulty": "Medium",
+    "leetcodeNumber": 470,
+    "taskFacts": [
+      "Implement rand10() so each integer 1 through 10 is equally likely, using calls only to the provided uniform rand7() API. Do not use another random API. The test parameter n is the number of judge invocations, not a rand10 argument; displayed example outputs are possible random draws, not exact expected sequences. Optional follow-ups ask about expected rand7 calls and reducing them."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/implement-rand10-using-rand7/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "n = 1",
+        "output": "[2]",
+        "explanation": null
+      },
+      {
+        "input": "n = 2",
+        "output": "[2,8]",
+        "explanation": null
+      },
+      {
+        "input": "n = 3",
+        "output": "[3,8,10]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\n# The rand7() API is already defined for you.\n# def rand7():\n# @return a random integer in the range 1 to 7\n\nclass Solution:\n    def rand10(self):\n        \"\"\"\n        :rtype: int\n        \"\"\"\n        pass\n",
+      "java": "import java.util.*;\n\n/**\n * The rand7() API is already defined in the parent class SolBase.\n * public int rand7();\n * @return a random integer in the range 1 to 7\n */\nclass Solution extends SolBase {\n    public int rand10() {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * The rand7() API is already defined for you.\n * var rand7 = function() {}\n * @return {number} a random integer in the range 1 to 7\n */\nvar rand10 = function() {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n// The rand7() API is already defined for you.\n// int rand7();\n// @return a random integer in the range 1 to 7\n\nclass Solution {\npublic:\n    int rand10() {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "random-pick-with-weight",
+        "title": "Random Pick with Weight",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/implement-rand10-using-rand7/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

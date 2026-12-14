@@ -1,0 +1,96 @@
+{
+  "slug": "minimum-space-wasted-from-packaging",
+  "spec": {
+    "title": "Minimum Space Wasted From Packaging",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1889,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-space-wasted-from-packaging/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == packages.length",
+      "m == boxes.length",
+      "1 <= n <= 10^5",
+      "1 <= m <= 10^5",
+      "1 <= packages[i] <= 10^5",
+      "1 <= boxes[j].length <= 10^5",
+      "1 <= boxes[j][k] <= 10^5",
+      "sum(boxes[j].length) <= 10^5",
+      "The elements in boxes[j] are distinct."
+    ],
+    "examples": [
+      {
+        "input": "packages = [2,3,5], boxes = [[4,8],[2,8]]",
+        "output": "6",
+        "explanation": null
+      },
+      {
+        "input": "packages = [2,3,5], boxes = [[1,4],[2,3],[3,4]]",
+        "output": "-1",
+        "explanation": null
+      },
+      {
+        "input": "packages = [3,5,8,10,11,12], boxes = [[12],[11,9],[10,5,14]]",
+        "output": "9",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def minWastedSpace(self, packages: List[int], boxes: List[List[int]]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minWastedSpace(int[] packages, int[][] boxes) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} packages\n * @param {number[][]} boxes\n * @return {number}\n */\nvar minWastedSpace = function(packages, boxes) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minWastedSpace(vector<int>& packages, vector<vector<int>>& boxes) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Choose one supplier and assign each package a sufficiently large box while minimizing total unused space.",
+    "description": "Each package must go in its own box, and the box size must be at least the package size. Choose a single supplier whose listed box sizes are available in unlimited quantity. Minimize the sum of box size minus package size over all packages; return -1 if no supplier can fit every package, otherwise return the minimum waste modulo 10^9 + 7. Constraints: n == packages.length; m == boxes.length; 1 <= n, m <= 10^5; 1 <= packages[i] <= 10^5; 1 <= boxes[j].length <= 10^5; 1 <= boxes[j][k] <= 10^5; sum(boxes[j].length) <= 10^5; sizes within each boxes[j] are distinct."
+  },
+  "approaches": [
+    {
+      "id": "sorted-prefix-sums",
+      "name": "Sort and use prefix sums",
+      "pattern": "Sorting and binary search",
+      "summary": "Sort the packages and build prefix sums. For each supplier, sort its box sizes and use binary search to find how many packages each size can fit, adding the waste for that consecutive package range. Time: O(n log n + Σ_j (k_j log k_j + k_j log n)), where k_j is the number of sizes for supplier j; this sorts packages and supplier sizes and binary-searches the package boundary for each size. Space: O(n + max_j k_j) additional space for package prefix sums and a sorted copy of one supplier's sizes at a time.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Sort packages so that packages a box can hold form a consecutive range.",
+        "Build prefix sums to get the total package size in any range quickly.",
+        "For each supplier, sort its sizes and use binary search to find the packages newly covered by each size.",
+        "Skip suppliers whose largest box is too small; keep the least waste among the others and return it modulo 10^9 + 7."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "A supplier must cover every package, so evaluate each supplier as a complete candidate.",
+          "Sorted box sizes divide sorted packages into consecutive groups.",
+          "Repeated range sums suggest prefix sums, and finding each group boundary suggests binary search."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "minimum-cost-to-make-array-equal",
+        "title": "Minimum Cost to Make Array Equal",
+        "difficulty": "Hard",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-space-wasted-from-packaging/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

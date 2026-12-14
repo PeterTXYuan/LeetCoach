@@ -1,0 +1,62 @@
+{
+  "slug": "allocate-mailboxes",
+  "spec": {
+    "title": "Allocate Mailboxes",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1478,
+    "taskFacts": [
+      "Place k mailboxes along a line so the sum, over houses, of distance to each house's closest mailbox is minimal. House coordinates are distinct, and the promised answer fits in a signed 32-bit integer."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/allocate-mailboxes/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= k <= houses.length <= 100",
+      "1 <= houses[i] <= 10^4",
+      "All the integers of houses are unique."
+    ],
+    "examples": [
+      {
+        "input": "houses = [1,4,8,10,20], k = 3",
+        "output": "5",
+        "explanation": null
+      },
+      {
+        "input": "houses = [2,3,5,12,18], k = 2",
+        "output": "9",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def minDistance(self, houses: List[int], k: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minDistance(int[] houses, int k) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} houses\n * @param {number} k\n * @return {number}\n */\nvar minDistance = function(houses, k) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minDistance(vector<int>& houses, int k) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "minimum-cost-to-make-array-equal",
+        "title": "Minimum Cost to Make Array Equal",
+        "difficulty": "Hard",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/allocate-mailboxes/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

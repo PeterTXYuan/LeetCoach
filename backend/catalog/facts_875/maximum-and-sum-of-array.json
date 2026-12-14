@@ -1,0 +1,63 @@
+{
+  "slug": "maximum-and-sum-of-array",
+  "spec": {
+    "title": "Maximum AND Sum of Array",
+    "difficulty": "Hard",
+    "leetcodeNumber": 2172,
+    "taskFacts": [
+      "Place every nums element into slots numbered 1 through numSlots, with at most two elements per slot. Maximize the sum of each value bitwise-AND its chosen slot number."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-and-sum-of-array/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == nums.length",
+      "1 <= numSlots <= 9",
+      "1 <= n <= 2 * numSlots",
+      "1 <= nums[i] <= 15"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,2,3,4,5,6], numSlots = 3",
+        "output": "9",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,3,10,4,7,1], numSlots = 9",
+        "output": "24",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def maximumANDSum(self, nums: List[int], numSlots: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maximumANDSum(int[] nums, int numSlots) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @param {number} numSlots\n * @return {number}\n */\nvar maximumANDSum = function(nums, numSlots) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maximumANDSum(vector<int>& nums, int numSlots) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "smallest-sufficient-team",
+        "title": "Smallest Sufficient Team",
+        "difficulty": "Hard",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-and-sum-of-array/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

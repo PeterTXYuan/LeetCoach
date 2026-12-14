@@ -1,0 +1,76 @@
+{
+  "slug": "happy-students",
+  "spec": {
+    "title": "Happy Students",
+    "difficulty": "Medium",
+    "leetcodeNumber": 2860,
+    "descriptionSourceUrl": "https://leetcode.com/problems/happy-students/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 10^5",
+      "0 <= nums[i] < nums.length"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,1]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "nums = [6,0,3,3,6,7,2,7]",
+        "output": "3",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def countWays(self, nums: List[int]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int countWays(List<Integer> nums) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @return {number}\n */\nvar countWays = function(nums) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int countWays(vector<int>& nums) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count the student groups whose size satisfies every member’s strict threshold.",
+    "description": "Given nums, count subsets where each chosen student has nums[i] less than the subset size, and each unchosen student has nums[i] greater than the subset size. The empty subset and the full set count when they satisfy these rules. Constraints: 1 <= nums.length <= 10^5 and 0 <= nums[i] < nums.length."
+  },
+  "approaches": [
+    {
+      "id": "sort-and-check-boundaries",
+      "name": "Sort and check group sizes",
+      "pattern": "Sorting",
+      "summary": "Sort the values and check each possible group size against the values on either side of its boundary. Time: O(n log n), because sorting the n values dominates the linear scan of possible group sizes. Space: O(n), because a sorted copy of the input is stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "For a group of size k, every chosen value must be less than k and every unchosen value must be greater than k.",
+        "After sorting, the chosen students must occupy the first k positions, so only the values immediately around that split need to be checked.",
+        "Include k = 0 and k = n, then count each group size whose two sides both satisfy the strict inequalities."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The rules depend on the size of the chosen subset.",
+          "Both sides of the subset split have strict threshold conditions.",
+          "The empty and full subsets are explicitly allowed."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/happy-students/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

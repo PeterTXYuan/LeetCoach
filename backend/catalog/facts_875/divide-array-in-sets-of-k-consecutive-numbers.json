@@ -1,0 +1,66 @@
+{
+  "slug": "divide-array-in-sets-of-k-consecutive-numbers",
+  "spec": {
+    "title": "Divide Array in Sets of K Consecutive Numbers",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1296,
+    "taskFacts": [
+      "Determine whether all elements, including duplicates, can be partitioned into groups of exactly k values that are consecutive integers. Return a Boolean; if the array length is not divisible by k, the partition is impossible."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/divide-array-in-sets-of-k-consecutive-numbers/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= k <= nums.length <= 10^5",
+      "1 <= nums[i] <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,2,3,3,4,4,5,6], k = 4",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "nums = [3,2,1,2,3,4,3,4,5,9,10,11], k = 3",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,2,3,4], k = 3",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def isPossibleDivide(self, nums: List[int], k: int) -> bool:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean isPossibleDivide(int[] nums, int k) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @param {number} k\n * @return {boolean}\n */\nvar isPossibleDivide = function(nums, k) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool isPossibleDivide(vector<int>& nums, int k) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "hand-of-straights",
+        "title": "Hand of Straights",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/divide-array-in-sets-of-k-consecutive-numbers/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

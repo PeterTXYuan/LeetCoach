@@ -1,0 +1,86 @@
+{
+  "slug": "find-the-k-sum-of-an-array",
+  "spec": {
+    "title": "Find the K-Sum of an Array",
+    "difficulty": "Hard",
+    "leetcodeNumber": 2386,
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-the-k-sum-of-an-array/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == nums.length",
+      "1 <= n <= 10^5",
+      "-10^9 <= nums[i] <= 10^9",
+      "1 <= k <= min(2000, 2^n)"
+    ],
+    "examples": [
+      {
+        "input": "nums = [2,4,-2], k = 5",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,-2,3,4,-10,12], k = 16",
+        "output": "10",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def kSum(self, nums: List[int], k: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public long kSum(int[] nums, int k) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @param {number} k\n * @return {number}\n */\nvar kSum = function(nums, k) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    long long kSum(vector<int>& nums, int k) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the kth largest sum among all subsequences of the array, counting the empty subsequence and repeated sums.",
+    "description": "Consider every subsequence of nums, including the empty subsequence with sum 0. Count sums separately when different subsequences produce the same value, and return the kth largest sum. The input has 1 to 100,000 integers, each between -1,000,000,000 and 1,000,000,000; k is between 1 and min(2,000, 2^n). The answer may require a 64-bit integer."
+  },
+  "approaches": [
+    {
+      "id": "heap-enumeration",
+      "name": "Best-first enumeration of sum losses",
+      "pattern": "Heap",
+      "summary": "Let base be the sum of positive nums values and sort all absolute values a. The kth largest subsequence sum is base minus the (k-1)th loss popped from a min heap: start with (a[0],0), and from (loss,i) push (loss+a[i+1],i+1) and (loss-a[i]+a[i+1],i+1) when the next index exists. These transitions enumerate subset losses with multiplicity. Time: O(n log n + k log k) for sorting and at most k heap pops. Space: O(n+k) for sorted values and heap; use 64-bit sums.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Take every positive value and no negative value to get the largest possible sum, base.",
+        "Changing an inclusion decision loses that value's absolute magnitude; sort those magnitudes.",
+        "Enumerate losses in increasing order with heap pairs (loss,index), expanding by either adding the next magnitude or replacing the current last magnitude with the next.",
+        "Treat base as rank one; after k-1 heap pops, subtract that loss from base, retaining equal losses from different choices."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for a rank among sums formed by choosing or skipping each element.",
+          "The rank k is small compared with the number of possible subsequences.",
+          "Negative values make the maximum sum a useful starting point."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "find-k-pairs-with-smallest-sums",
+        "title": "Find K Pairs with Smallest Sums",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-the-k-sum-of-an-array/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

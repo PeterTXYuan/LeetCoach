@@ -1,0 +1,54 @@
+{
+  "slug": "keep-multiplying-found-values-by-two",
+  "spec": {
+    "title": "Keep Multiplying Found Values by Two",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2154,
+    "taskFacts": [
+      "Starting from original, repeatedly double it while its current value occurs in nums. Return the first value absent from nums."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/keep-multiplying-found-values-by-two/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 1000",
+      "1 <= nums[i], original <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "nums = [5,3,6,1,12], original = 3",
+        "output": "24",
+        "explanation": null
+      },
+      {
+        "input": "nums = [2,7,9], original = 4",
+        "output": "4",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def findFinalValue(self, nums: List[int], original: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int findFinalValue(int[] nums, int original) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @param {number} original\n * @return {number}\n */\nvar findFinalValue = function(nums, original) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int findFinalValue(vector<int>& nums, int original) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/keep-multiplying-found-values-by-two/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

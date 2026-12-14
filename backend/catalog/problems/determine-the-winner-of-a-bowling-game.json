@@ -1,0 +1,87 @@
+{
+  "slug": "determine-the-winner-of-a-bowling-game",
+  "spec": {
+    "title": "Determine the Winner of a Bowling Game",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2660,
+    "descriptionSourceUrl": "https://leetcode.com/problems/determine-the-winner-of-a-bowling-game/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == player1.length == player2.length",
+      "1 <= n <= 1000",
+      "0 <= player1[i], player2[i] <= 10"
+    ],
+    "examples": [
+      {
+        "input": "player1 = [5,10,3,2], player2 = [6,5,7,3]",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "player1 = [3,5,7,6], player2 = [8,10,10,2]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "player1 = [2,3], player2 = [4,1]",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "player1 = [1,1,1,10,10,10,10], player2 = [10,10,10,10,1,1,1]",
+        "output": "2",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def isWinner(self, player1: List[int], player2: List[int]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int isWinner(int[] player1, int[] player2) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} player1\n * @param {number[]} player2\n * @return {number}\n */\nvar isWinner = function(player1, player2) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int isWinner(vector<int>& player1, vector<int>& player2) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Compare two bowlers’ totals after applying the recent-strike scoring rule.",
+    "description": "Given equal-length turn scores for two players, count a turn’s pins twice if that player scored 10 on either of their previous two turns; otherwise count them once. Return 1 if player 1’s total is higher, 2 if player 2’s total is higher, or 0 if the totals tie. The arrays have the same length n, where 1 ≤ n ≤ 1000, and each turn score is between 0 and 10 inclusive."
+  },
+  "approaches": [
+    {
+      "id": "single-pass-scoring",
+      "name": "Single-pass scoring",
+      "pattern": "Simulation",
+      "summary": "Scan both score arrays once, adding each turn’s score once or twice based on that player’s previous two turns, then compare the totals. Time: Time is O(n) because each turn is checked once for each player. Space: Space is O(1) because only the two running totals and recent-turn checks are needed.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Keep a running total for each player.",
+        "For each turn, check whether either of that player’s previous two scores was 10.",
+        "Add the current score once or twice according to that check.",
+        "Compare the final totals and return the corresponding result."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each score depends only on a short window of earlier turns.",
+          "The result comes from comparing two accumulated totals."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/determine-the-winner-of-a-bowling-game/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

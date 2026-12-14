@@ -1,0 +1,81 @@
+{
+  "slug": "minimize-string-length",
+  "spec": {
+    "title": "Minimize String Length",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2716,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimize-string-length/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 100",
+      "s contains only lowercase English letters"
+    ],
+    "examples": [
+      {
+        "input": "s = \"aaabc\"",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "s = \"cbbd\"",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "s = \"baadccab\"",
+        "output": "4",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def minimizedStringLength(self, s: str) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minimizedStringLength(String s) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} s\n * @return {number}\n */\nvar minimizedStringLength = function(s) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minimizedStringLength(string s) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the smallest length the string can reach by repeatedly removing a character that matches another character.",
+    "description": "Repeatedly choose a character in the lowercase string and delete the closest equal character to its left or right, if one exists. Return the smallest length reachable after any number of such operations."
+  },
+  "approaches": [
+    {
+      "id": "count-distinct-characters",
+      "name": "Count distinct characters",
+      "pattern": "Set",
+      "summary": "Add each character to a set and return the set's size. Time: O(n), because each of the n characters is checked once. Space: O(1), because the set can contain at most 26 lowercase English letters.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A character that appears more than once can be reduced until only one copy remains.",
+        "A character that appears just once cannot be removed.",
+        "Count how many different characters appear; that count is the smallest possible length."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for a minimum after repeated removals.",
+          "The operation only removes a character when another equal character exists.",
+          "The alphabet is limited to lowercase English letters."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimize-string-length/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

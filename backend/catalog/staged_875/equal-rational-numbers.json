@@ -1,0 +1,91 @@
+{
+  "slug": "equal-rational-numbers",
+  "spec": {
+    "title": "Equal Rational Numbers",
+    "difficulty": "Hard",
+    "leetcodeNumber": 972,
+    "descriptionSourceUrl": "https://leetcode.com/problems/equal-rational-numbers/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "Each part consists only of digits.",
+      "The <IntegerPart> does not have leading zeros (except for the zero itself).",
+      "1 <= <IntegerPart>.length <= 4",
+      "0 <= <NonRepeatingPart>.length <= 4",
+      "1 <= <RepeatingPart>.length <= 4"
+    ],
+    "examples": [
+      {
+        "input": "s = \"0.(52)\", t = \"0.5(25)\"",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "s = \"0.1666(6)\", t = \"0.166(66)\"",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "s = \"0.9(9)\", t = \"1.\"",
+        "output": "true",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def isRationalEqual(self, s: str, t: str) -> bool:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean isRationalEqual(String s, String t) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} s\n * @param {string} t\n * @return {boolean}\n */\nvar isRationalEqual = function(s, t) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool isRationalEqual(string s, string t) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether two bounded decimal strings represent the same rational number.",
+    "description": "Each string represents a nonnegative value with a 1–4 digit integer part, which has no leading zeros unless it is 0. It may have a decimal point followed by up to four nonrepeating digits, and may also have a parenthesized repeating block of 1–4 digits. The two strings are equal if they denote exactly the same rational value, even when their decimal spellings differ."
+  },
+  "approaches": [
+    {
+      "id": "exact-fraction",
+      "name": "Convert to exact fractions",
+      "pattern": "Exact arithmetic",
+      "summary": "Parse the integer, finite decimal, and optional repeating block into an exact numerator and denominator, then compare rational values by cross multiplication. Time: O(n) digit work for the bounded input strings. Space: O(1) auxiliary space for a fixed number of exact integers; use Python integers, Java BigInteger, JavaScript BigInt, or C++ __int128 because cross products can exceed signed 64-bit range.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Split each representation into its integer part, finite decimal digits, and optional repeating digits.",
+        "Convert the finite and repeating parts to one exact fraction using powers of ten and 10^r-1 for a repeat of length r.",
+        "Compare the two fractions by exact cross multiplication using a sufficiently wide integer type.",
+        "This also handles equivalent spellings such as 0.9(9) and 1. without a special floating-point rule."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Repeating decimal blocks have an exact fraction representation.",
+          "The task asks for exact equality, so integer arithmetic avoids rounding."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "fraction-to-recurring-decimal",
+        "title": "Fraction to Recurring Decimal",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/equal-rational-numbers/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

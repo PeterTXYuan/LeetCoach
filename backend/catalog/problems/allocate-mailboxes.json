@@ -1,0 +1,85 @@
+{
+  "slug": "allocate-mailboxes",
+  "spec": {
+    "title": "Allocate Mailboxes",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1478,
+    "descriptionSourceUrl": "https://leetcode.com/problems/allocate-mailboxes/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= k <= houses.length <= 100",
+      "1 <= houses[i] <= 10^4",
+      "All the integers of houses are unique."
+    ],
+    "examples": [
+      {
+        "input": "houses = [1,4,8,10,20], k = 3",
+        "output": "5",
+        "explanation": null
+      },
+      {
+        "input": "houses = [2,3,5,12,18], k = 2",
+        "output": "9",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def minDistance(self, houses: List[int], k: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minDistance(int[] houses, int k) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} houses\n * @param {number} k\n * @return {number}\n */\nvar minDistance = function(houses, k) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minDistance(vector<int>& houses, int k) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Choose locations for k mailboxes to minimize the total distance from each house to its closest mailbox.",
+    "description": "Given n houses at distinct integer coordinates, place k mailboxes along a line to minimize the sum of each house’s distance to its closest mailbox. The constraints are 1 ≤ k ≤ n ≤ 100 and 1 ≤ houses[i] ≤ 10⁴; the promised minimum fits in a signed 32-bit integer."
+  },
+  "approaches": [
+    {
+      "id": "interval-cost-dynamic-programming",
+      "name": "Interval-cost dynamic programming",
+      "pattern": "Dynamic programming",
+      "summary": "Sort the houses, compute the minimum cost of serving each contiguous interval with one mailbox, then use dynamic programming to divide the houses into k groups. Time: O(n² + kn²) time: prefix sums compute all interval costs in O(n²), and the DP checks O(n) splits for each of O(kn) states. Space: O(n² + kn) space: the interval cost table uses O(n²), and the DP table uses O(kn).",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Sort house coordinates so houses served together form a contiguous group.",
+        "For each interval, place one mailbox at a median house to minimize that group’s total distance; use prefix sums to calculate the cost efficiently.",
+        "Let the DP represent the minimum cost to serve a prefix of houses with a given number of mailboxes.",
+        "Try each possible final group boundary and combine its interval cost with the best solution for the preceding houses."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Houses and mailboxes lie on a line, so a median minimizes total distance within a group.",
+          "Each mailbox can serve a consecutive range of sorted houses.",
+          "The limit of 100 houses makes trying group boundaries practical."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "minimum-cost-to-make-array-equal",
+        "title": "Minimum Cost to Make Array Equal",
+        "difficulty": "Hard",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/allocate-mailboxes/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

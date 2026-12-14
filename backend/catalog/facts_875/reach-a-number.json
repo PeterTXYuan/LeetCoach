@@ -1,0 +1,61 @@
+{
+  "slug": "reach-a-number",
+  "spec": {
+    "title": "Reach a Number",
+    "difficulty": "Medium",
+    "leetcodeNumber": 754,
+    "taskFacts": [
+      "Start at zero on an infinite line. On move i, beginning with i=1, move exactly i units either left or right. Return the fewest moves needed to reach nonzero target, including negative targets."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/reach-a-number/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "-10^9 <= target <= 10^9",
+      "target != 0"
+    ],
+    "examples": [
+      {
+        "input": "target = 2",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "target = 3",
+        "output": "2",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def reachNumber(self, target: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int reachNumber(int target) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} target\n * @return {number}\n */\nvar reachNumber = function(target) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int reachNumber(int target) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "minimum-moves-to-reach-target-score",
+        "title": "Minimum Moves to Reach Target Score",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/reach-a-number/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

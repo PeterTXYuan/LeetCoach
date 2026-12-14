@@ -1,0 +1,89 @@
+{
+  "slug": "number-of-sets-of-k-non-overlapping-line-segments",
+  "spec": {
+    "title": "Number of Sets of K Non-Overlapping Line Segments",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1621,
+    "descriptionSourceUrl": "https://leetcode.com/problems/number-of-sets-of-k-non-overlapping-line-segments/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= n <= 1000",
+      "1 <= k <= n-1"
+    ],
+    "examples": [
+      {
+        "input": "n = 4, k = 2",
+        "output": "5",
+        "explanation": null
+      },
+      {
+        "input": "n = 3, k = 1",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "n = 30, k = 7",
+        "output": "796297179",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def numberOfSets(self, n: int, k: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int numberOfSets(int n, int k) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} n\n * @param {number} k\n * @return {number}\n */\nvar numberOfSets = function(n, k) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int numberOfSets(int n, int k) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count the ways to choose exactly k valid segments on n ordered integer points.",
+    "description": "Choose exactly k positive-length segments with integral endpoints from points 0 through n-1. Their interiors must not overlap, though segments may share endpoints and points may remain uncovered; return the count modulo 10^9+7."
+  },
+  "approaches": [
+    {
+      "id": "binomial-endpoint-count",
+      "name": "Count shifted endpoints",
+      "pattern": "Combinatorics",
+      "summary": "Shift each segment’s endpoints by its position in the sorted sequence so all 2k values become strictly increasing; the number of choices is then C(n+k-1, 2k). Evaluate this binomial coefficient using factorials and modular inverse factorials. Time: O(n + k) time to precompute factorials and inverse factorials through n+k-1. Space: O(n + k) space for the factorial and inverse factorial tables.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Sort the chosen segments from left to right and list their endpoints in order.",
+        "Consecutive segments may share a point, so their endpoints are not always strictly increasing.",
+        "Shift the endpoints of each segment by the number of earlier segments to make the whole list strictly increasing.",
+        "Count the resulting endpoint selections with a binomial coefficient and reduce modulo 10^9+7."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Segments are ordered along a line and may touch at endpoints.",
+          "The task asks for a count of choices with exactly k segments.",
+          "The point set is small enough for factorial precomputation."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "unique-paths",
+        "title": "Unique Paths",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/number-of-sets-of-k-non-overlapping-line-segments/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

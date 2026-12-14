@@ -1,0 +1,82 @@
+{
+  "slug": "elimination-game",
+  "spec": {
+    "title": "Elimination Game",
+    "difficulty": "Medium",
+    "leetcodeNumber": 390,
+    "descriptionSourceUrl": "https://leetcode.com/problems/elimination-game/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "n = 9",
+        "output": "6",
+        "explanation": null
+      },
+      {
+        "input": "n = 1",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def lastRemaining(self, n: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int lastRemaining(int n) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} n\n * @return {number}\n */\nvar lastRemaining = function(n) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int lastRemaining(int n) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the last number remaining after alternating elimination passes.",
+    "description": "Begin with the integers from 1 through n in order, where 1 ≤ n ≤ 10^9. Repeatedly remove the first remaining number and every other number, alternating passes from left to right and right to left, until one number remains. Return that number."
+  },
+  "approaches": [
+    {
+      "id": "iterative-survivor-tracking",
+      "name": "Iterative survivor tracking",
+      "pattern": "Simulation with state compression",
+      "summary": "Track the first remaining number, the gap between survivors, the number of survivors, and the pass direction; update these values each round instead of storing the sequence. Time: O(log n), because each pass removes about half of the remaining numbers. Space: O(1), because the method keeps only a fixed set of values.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "After each pass, the survivors are evenly spaced, so track their gap instead of listing them.",
+        "The count of survivors is roughly halved each round.",
+        "The first survivor moves forward when the pass starts from the left, or when a right-to-left pass has an odd count.",
+        "Double the gap and switch directions for the next pass; stop when one survivor remains."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each round removes every other item, so the sequence shrinks by about half.",
+          "The elimination direction alternates, while the survivors retain a regular spacing."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "k-th-symbol-in-grammar",
+        "title": "K-th Symbol in Grammar",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/elimination-game/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

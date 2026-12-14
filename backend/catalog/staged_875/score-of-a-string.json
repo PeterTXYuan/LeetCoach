@@ -1,0 +1,75 @@
+{
+  "slug": "score-of-a-string",
+  "spec": {
+    "title": "Score of a String",
+    "difficulty": "Easy",
+    "leetcodeNumber": 3110,
+    "descriptionSourceUrl": "https://leetcode.com/problems/score-of-a-string/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= s.length <= 100",
+      "s consists only of lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "s = \"hello\"",
+        "output": "13",
+        "explanation": null
+      },
+      {
+        "input": "s = \"zaz\"",
+        "output": "50",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def scoreOfString(self, s: str) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int scoreOfString(String s) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} s\n * @return {number}\n */\nvar scoreOfString = function(s) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int scoreOfString(string s) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Compute the sum of the absolute character-code differences between neighboring characters in a lowercase string.",
+    "description": "Given a string s of 2 to 100 lowercase English letters, add the absolute differences between the character codes of each neighboring pair and return the sum."
+  },
+  "approaches": [
+    {
+      "id": "adjacent-pair-scan",
+      "name": "Scan neighboring pairs",
+      "pattern": "Linear scan",
+      "summary": "Visit each neighboring pair once, add the absolute difference between their character codes, and return the total. Time: O(n) time because each neighboring pair is processed once. Space: O(1) extra space because only a running sum is needed.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The score is made from pairs of characters next to each other.",
+        "For each pair, find the absolute difference between their character codes.",
+        "Add each difference to a running total and return it after all pairs are processed."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for a sum over neighboring pairs.",
+          "Each pair contributes independently through an absolute difference."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/score-of-a-string/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

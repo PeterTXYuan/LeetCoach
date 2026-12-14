@@ -1,0 +1,86 @@
+{
+  "slug": "modify-the-matrix",
+  "spec": {
+    "title": "Modify the Matrix",
+    "difficulty": "Easy",
+    "leetcodeNumber": 3033,
+    "descriptionSourceUrl": "https://leetcode.com/problems/modify-the-matrix/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "m == matrix.length",
+      "n == matrix[i].length",
+      "2 <= m, n <= 50",
+      "-1 <= matrix[i][j] <= 100",
+      "The input is generated such that each column contains at least one non-negative integer."
+    ],
+    "examples": [
+      {
+        "input": "matrix = [[1,2,-1],[4,-1,6],[7,8,9]]",
+        "output": "[[1,2,9],[4,8,6],[7,8,9]]",
+        "explanation": null
+      },
+      {
+        "input": "matrix = [[3,-1],[5,2]]",
+        "output": "[[3,2],[5,2]]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def modifiedMatrix(self, matrix: List[List[int]]) -> List[List[int]]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[][] modifiedMatrix(int[][] matrix) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[][]} matrix\n * @return {number[][]}\n */\nvar modifiedMatrix = function(matrix) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> modifiedMatrix(vector<vector<int>>& matrix) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Replace each -1 in a matrix with the largest original value in its column, and return the result as a copy.",
+    "description": "Given an m-by-n matrix, return a copy where every -1 is replaced by the maximum original value in its column. Leave all other entries unchanged. Each column contains at least one nonnegative original value."
+  },
+  "approaches": [
+    {
+      "id": "column-maxima-then-copy",
+      "name": "Find column maxima, then build the copy",
+      "pattern": "Two-pass scan",
+      "summary": "First find each column’s maximum original value, then create a new matrix with each -1 replaced by its column’s maximum. Time: O(mn) time, since both passes examine every matrix entry. Space: O(mn) space for the returned copy and O(n) space for the column maxima.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A replacement depends on every original value in the same column.",
+        "Scan the original matrix to record the maximum for each column.",
+        "Build a new matrix, copying ordinary values and using the recorded maximum for each -1."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each changed value is determined by other values in its column.",
+          "The task asks for a copy, so the original values remain available during processing.",
+          "Every column is guaranteed to have a nonnegative value, so its maximum is defined."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "transpose-matrix",
+        "title": "Transpose Matrix",
+        "difficulty": "Easy",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/modify-the-matrix/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

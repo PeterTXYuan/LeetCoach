@@ -1,0 +1,91 @@
+{
+  "slug": "best-team-with-no-conflicts",
+  "spec": {
+    "title": "Best Team With No Conflicts",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1626,
+    "descriptionSourceUrl": "https://leetcode.com/problems/best-team-with-no-conflicts/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= scores.length, ages.length <= 1000",
+      "scores.length == ages.length",
+      "1 <= scores[i] <= 10^6",
+      "1 <= ages[i] <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "scores = [1,3,5,10,15], ages = [1,2,3,4,5]",
+        "output": "34",
+        "explanation": null
+      },
+      {
+        "input": "scores = [4,5,6,5], ages = [2,1,2,1]",
+        "output": "16",
+        "explanation": null
+      },
+      {
+        "input": "scores = [1,2,3,5], ages = [8,9,10,1]",
+        "output": "6",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def bestTeamScore(self, scores: List[int], ages: List[int]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int bestTeamScore(int[] scores, int[] ages) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} scores\n * @param {number[]} ages\n * @return {number}\n */\nvar bestTeamScore = function(scores, ages) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int bestTeamScore(vector<int>& scores, vector<int>& ages) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Choose a conflict-free subset of players with the greatest possible total score.",
+    "description": "Given equally sized scores and ages arrays, choose any subset of players to maximize the sum of their scores. A conflict occurs when a chosen younger player has a strictly higher score than a chosen older player; players of equal age never conflict. Constraints: 1 ≤ scores.length = ages.length ≤ 1000, 1 ≤ scores[i] ≤ 10^6, and 1 ≤ ages[i] ≤ 1000."
+  },
+  "approaches": [
+    {
+      "id": "age-sorted-dynamic-programming",
+      "name": "Age-Sorted Dynamic Programming",
+      "pattern": "Dynamic programming",
+      "summary": "Sort players by age and then score, and find the maximum-sum non-decreasing score subsequence. Time: Sorting takes O(n log n), and checking earlier players for each player takes O(n²) time. Space: The DP array stores one value per player, using O(n) extra space.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Order players by age, using score to order players with the same age.",
+        "A valid team can be arranged so scores do not decrease as ages increase.",
+        "For each player, find the best valid team ending with that player by extending a compatible earlier team.",
+        "Take the largest team score computed across all players."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The goal is to maximize a sum over a chosen subset.",
+          "Pairwise conflicts impose an ordering condition between age and score.",
+          "The player count is small enough for checking pairs."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": [
+      {
+        "slug": "russian-doll-envelopes",
+        "title": "Russian Doll Envelopes",
+        "difficulty": "Hard",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ]
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/best-team-with-no-conflicts/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

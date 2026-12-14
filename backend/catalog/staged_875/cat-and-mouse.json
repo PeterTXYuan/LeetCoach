@@ -1,0 +1,88 @@
+{
+  "slug": "cat-and-mouse",
+  "spec": {
+    "title": "Cat and Mouse",
+    "difficulty": "Hard",
+    "leetcodeNumber": 913,
+    "descriptionSourceUrl": "https://leetcode.com/problems/cat-and-mouse/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "3 <= graph.length <= 50",
+      "1 <= graph[i].length < graph.length",
+      "0 <= graph[i][j] < graph.length",
+      "graph[i][j] != i",
+      "graph[i] is unique.",
+      "The mouse and the cat can always move."
+    ],
+    "examples": [
+      {
+        "input": "graph = [[2,5],[3],[0,4,5],[1,4,5],[2,3],[0,2,3]]",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "graph = [[1,3],[0],[3],[0,2]]",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def catMouseGame(self, graph: List[List[int]]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int catMouseGame(int[][] graph) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[][]} graph\n * @return {number}\n */\nvar catMouseGame = function(graph) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int catMouseGame(vector<vector<int>>& graph) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine which player wins, or whether play draws, when both choose moves optimally in a cat-and-mouse graph game.",
+    "description": "The graph is undirected, has 3 to 50 nodes, and its adjacency lists contain unique neighbors with no self-loops; the mouse and cat always have a move. The mouse starts at node 1 and moves first, and the cat starts at node 2. They must alternate edge moves, and the cat cannot enter node 0. The mouse wins by reaching node 0; the cat wins by reaching the mouse’s node. If the same positions recur with the same player to move, the result is a draw. Return 1 for a mouse win, 2 for a cat win, or 0 for a draw under optimal play."
+  },
+  "approaches": [
+    {
+      "id": "retrograde-game-bfs",
+      "name": "Retrograde analysis with a queue",
+      "pattern": "Game theory, reverse state propagation",
+      "summary": "Model each pair of positions and the player to move as a state, then work backward from known wins to determine which player can force each state’s outcome. Time: O(n³), because up to O(n²) states each propagate outcomes across O(n) neighboring moves. Space: O(n² + E), for state outcomes, move counts, the queue, and the graph, where E is the number of edges.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Represent a state by mouse position, cat position, and player to move; cat positions and cat moves to node 0 are illegal.",
+        "Seed mouse-at-hole and mouse-cat-collision terminal outcomes, and count only legal outgoing moves for each nonterminal state.",
+        "Propagate outcomes backward: a player wins if any legal move leads to that player's win, and loses when every legal move leads to the opponent's win.",
+        "States not resolved by this reverse queue are draws; return the outcome for mouse=1, cat=2, mouse turn."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The same position and turn can recur, so ordinary forward simulation may loop.",
+          "Each state has a finite set of next moves, making it possible to reason backward from terminal outcomes.",
+          "The requested result assumes optimal choices by both players."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "can-i-win",
+        "title": "Can I Win",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/cat-and-mouse/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

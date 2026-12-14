@@ -1,0 +1,91 @@
+{
+  "slug": "sliding-puzzle",
+  "spec": {
+    "title": "Sliding Puzzle",
+    "difficulty": "Hard",
+    "leetcodeNumber": 773,
+    "descriptionSourceUrl": "https://leetcode.com/problems/sliding-puzzle/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "board.length == 2",
+      "board[i].length == 3",
+      "0 <= board[i][j] <= 5",
+      "Each value board[i][j] is unique."
+    ],
+    "examples": [
+      {
+        "input": "board = [[1,2,3],[4,0,5]]",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "board = [[1,2,3],[5,4,0]]",
+        "output": "-1",
+        "explanation": null
+      },
+      {
+        "input": "board = [[4,1,2],[5,0,3]]",
+        "output": "5",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def slidingPuzzle(self, board: List[List[int]]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int slidingPuzzle(int[][] board) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[][]} board\n * @return {number}\n */\nvar slidingPuzzle = function(board) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int slidingPuzzle(vector<vector<int>>& board) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the fewest legal moves that transform the board into the target arrangement, or report that it cannot be reached.",
+    "description": "The board has 2 rows and 3 columns and contains each tile from 0 through 5 exactly once. A move swaps the empty tile, 0, with a tile in an orthogonally adjacent cell. Return the minimum number of moves needed to reach [[1,2,3],[4,5,0]], or -1 if the target is unreachable."
+  },
+  "approaches": [
+    {
+      "id": "breadth-first-search",
+      "name": "Breadth-first search over board states",
+      "pattern": "Graph traversal",
+      "summary": "Treat each board arrangement as a state and use breadth-first search from the starting board, generating states by swapping 0 with each orthogonal neighbor; the first time the target is reached gives the minimum moves. Time: O(6!) time because there are at most 6! board arrangements and each has at most three moves to examine. Space: O(6!) space because the visited set and search queue can hold every board arrangement.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Represent each distinct board arrangement as one state.",
+        "From a state, locate 0 and list its orthogonally adjacent cells.",
+        "Explore the resulting states in increasing move count, marking each arrangement visited once.",
+        "Return the distance when the target is reached; if the search ends first, return -1."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for the minimum number of moves, so exploring states by distance can find the shortest solution.",
+          "Each move has a small set of legal next states, which forms an unweighted graph.",
+          "The board is small, so its arrangements can be searched directly."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "shortest-path-to-get-all-keys",
+        "title": "Shortest Path to Get All Keys",
+        "difficulty": "Hard",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/sliding-puzzle/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

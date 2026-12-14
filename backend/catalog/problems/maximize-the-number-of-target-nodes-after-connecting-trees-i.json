@@ -1,0 +1,92 @@
+{
+  "slug": "maximize-the-number-of-target-nodes-after-connecting-trees-i",
+  "spec": {
+    "title": "Maximize the Number of Target Nodes After Connecting Trees I",
+    "difficulty": "Medium",
+    "leetcodeNumber": 3372,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximize-the-number-of-target-nodes-after-connecting-trees-i/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= n, m <= 1000",
+      "edges1.length == n - 1",
+      "edges2.length == m - 1",
+      "edges1[i].length == edges2[i].length == 2",
+      "edges1[i] = [ai, bi]",
+      "0 <= ai, bi < n",
+      "edges2[i] = [ui, vi]",
+      "0 <= ui, vi < m",
+      "The input is generated such that edges1 and edges2 represent valid trees.",
+      "0 <= k <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "edges1 = [[0,1],[0,2],[2,3],[2,4]], edges2 = [[0,1],[0,2],[0,3],[2,7],[1,4],[4,5],[4,6]], k = 2",
+        "output": "[9,7,9,8,8]",
+        "explanation": null
+      },
+      {
+        "input": "edges1 = [[0,1],[0,2],[0,3],[0,4]], edges2 = [[0,1],[1,2],[2,3]], k = 1",
+        "output": "[6,3,3,3,3]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def maxTargetNodes(self, edges1: List[List[int]], edges2: List[List[int]], k: int) -> List[int]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] maxTargetNodes(int[][] edges1, int[][] edges2, int k) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[][]} edges1\n * @param {number[][]} edges2\n * @param {number} k\n * @return {number[]}\n */\nvar maxTargetNodes = function(edges1, edges2, k) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> maxTargetNodes(vector<vector<int>>& edges1, vector<vector<int>>& edges2, int k) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "For each node in the first tree, find the largest number of nodes within distance k after adding one edge to the second tree.",
+    "description": "Given two valid trees and an integer k, answer for every node in the first tree. Independently add one edge between any node of the first tree and any node of the second, then count joined-tree nodes at distance at most k from the queried node and maximize that count over edge choices. Remove the added edge before the next query. A node is at distance zero from itself."
+  },
+  "approaches": [
+    {
+      "id": "all-sources-bfs",
+      "name": "Count reachable nodes with BFS",
+      "pattern": "Repeated graph traversal",
+      "summary": "Run BFS from every node in each tree to count nodes within the relevant distance. For a first-tree node, add its count within k to the largest second-tree count within k - 1, since reaching the second tree costs one edge; when k is zero, that contribution is zero. Time: O(n² + m²) time, because BFS from each start visits its tree, whose traversal costs O(n) or O(m). Space: O(n + m) auxiliary space for the BFS queues and visited or distance data.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Separate the count in the first tree from the count contributed by the second tree.",
+        "The connecting edge uses one unit of distance, so the second-tree contribution must fit within k - 1.",
+        "Try each possible second-tree endpoint and keep the largest count within that remaining distance.",
+        "When k is zero, the connecting edge cannot bring any second-tree node within range."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The edge is chosen independently for each query, so the best second-tree contribution is the same for every first-tree node.",
+          "A single connecting edge adds one to every path that crosses between the trees.",
+          "Trees allow traversal from each start to count nodes by distance."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "time-needed-to-inform-all-employees",
+        "title": "Time Needed to Inform All Employees",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximize-the-number-of-target-nodes-after-connecting-trees-i/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

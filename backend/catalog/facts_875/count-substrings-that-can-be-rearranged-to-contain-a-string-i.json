@@ -1,0 +1,67 @@
+{
+  "slug": "count-substrings-that-can-be-rearranged-to-contain-a-string-i",
+  "spec": {
+    "title": "Count Substrings That Can Be Rearranged to Contain a String I",
+    "difficulty": "Medium",
+    "leetcodeNumber": 3297,
+    "taskFacts": [
+      "Count index-distinct contiguous substrings of word1 whose letters can be rearranged so word2 appears as a prefix. Equivalently, the substring must contain at least the required count of every letter of word2."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-substrings-that-can-be-rearranged-to-contain-a-string-i/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= word1.length <= 10^5",
+      "1 <= word2.length <= 10^4",
+      "word1 and word2 consist only of lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "word1 = \"bcca\", word2 = \"abc\"",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "word1 = \"abcabc\", word2 = \"abc\"",
+        "output": "10",
+        "explanation": null
+      },
+      {
+        "input": "word1 = \"abcabc\", word2 = \"aaabc\"",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def validSubstringCount(self, word1: str, word2: str) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public long validSubstringCount(String word1, String word2) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} word1\n * @param {string} word2\n * @return {number}\n */\nvar validSubstringCount = function(word1, word2) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    long long validSubstringCount(string word1, string word2) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "permutation-in-string",
+        "title": "Permutation in String",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-substrings-that-can-be-rearranged-to-contain-a-string-i/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

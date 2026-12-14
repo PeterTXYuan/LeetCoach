@@ -1,0 +1,64 @@
+{
+  "slug": "subdomain-visit-count",
+  "spec": {
+    "title": "Subdomain Visit Count",
+    "difficulty": "Medium",
+    "leetcodeNumber": 811,
+    "taskFacts": [
+      "Each input item gives a visit count and a dot-separated domain with two or three labels. A visit also counts for every suffix parent domain. Return the aggregate count-domain strings for every encountered full or parent domain in any order."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/subdomain-visit-count/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= cpdomain.length <= 100",
+      "1 <= cpdomain[i].length <= 100",
+      "cpdomain[i] follows either the \"repi d1i.d2i.d3i\" format or the \"repi d1i.d2i\" format.",
+      "repi is an integer in the range [1, 10^4].",
+      "d1i, d2i, and d3i consist of lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "cpdomains = [\"9001 discuss.leetcode.com\"]",
+        "output": "[\"9001 leetcode.com\",\"9001 discuss.leetcode.com\",\"9001 com\"]",
+        "explanation": null
+      },
+      {
+        "input": "cpdomains = [\"900 google.mail.com\", \"50 yahoo.com\", \"1 intel.mail.com\", \"5 wiki.org\"]",
+        "output": "[\"901 mail.com\",\"50 yahoo.com\",\"900 google.mail.com\",\"5 wiki.org\",\"5 org\",\"1 intel.mail.com\",\"951 com\"]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def subdomainVisits(self, cpdomains: List[str]) -> List[str]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<String> subdomainVisits(String[] cpdomains) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string[]} cpdomains\n * @return {string[]}\n */\nvar subdomainVisits = function(cpdomains) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<string> subdomainVisits(vector<string>& cpdomains) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "top-k-frequent-words",
+        "title": "Top K Frequent Words",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/subdomain-visit-count/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

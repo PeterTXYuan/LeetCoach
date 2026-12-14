@@ -1,0 +1,89 @@
+{
+  "slug": "maximum-repeating-substring",
+  "spec": {
+    "title": "Maximum Repeating Substring",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1668,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-repeating-substring/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= sequence.length <= 100",
+      "1 <= word.length <= 100",
+      "sequence and word contains only lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "sequence = \"ababc\", word = \"ab\"",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "sequence = \"ababc\", word = \"ba\"",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "sequence = \"ababc\", word = \"ac\"",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def maxRepeating(self, sequence: str, word: str) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxRepeating(String sequence, String word) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} sequence\n * @param {string} word\n * @return {number}\n */\nvar maxRepeating = function(sequence, word) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxRepeating(string sequence, string word) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the greatest number of consecutive copies of a word that appear as a substring of a sequence.",
+    "description": "Return the largest nonnegative integer k such that k consecutive copies of word occur as a substring of sequence; return 0 if word does not occur. sequence and word each have length from 1 to 100 and contain only lowercase English letters."
+  },
+  "approaches": [
+    {
+      "id": "scan-starts-and-count",
+      "name": "Scan each possible start",
+      "pattern": "String matching",
+      "summary": "Try each position in sequence as a starting point, count consecutive matching copies of word, and keep the largest count. Time: O(n²) time, where n is the sequence length, because each start can check up to n characters in blocks. Space: O(1) extra space, since the scan stores only counters and the current maximum.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A valid run can begin at any position in sequence.",
+        "At each position, compare the next word-sized block with word.",
+        "Count matching blocks until a comparison fails or the sequence ends.",
+        "Keep the greatest count; if none match, the result stays zero."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for the longest run of one fixed string repeated contiguously.",
+          "A missing occurrence has a defined result of zero."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "find-the-index-of-the-first-occurrence-in-a-string",
+        "title": "Find the Index of the First Occurrence in a String",
+        "difficulty": "Easy",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-repeating-substring/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

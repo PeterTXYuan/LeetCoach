@@ -1,0 +1,86 @@
+{
+  "slug": "find-the-k-th-character-in-string-game-ii",
+  "spec": {
+    "title": "Find the K-th Character in String Game II",
+    "difficulty": "Hard",
+    "leetcodeNumber": 3307,
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-the-k-th-character-in-string-game-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= k <= 10^14",
+      "1 <= operations.length <= 100",
+      "operations[i] is either 0 or 1.",
+      "The input is generated such that word has at least k characters after all operations."
+    ],
+    "examples": [
+      {
+        "input": "k = 5, operations = [0,0,0]",
+        "output": "\"a\"",
+        "explanation": null
+      },
+      {
+        "input": "k = 10, operations = [0,1,0,1]",
+        "output": "\"b\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def kthCharacter(self, k: int, operations: List[int]) -> str:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public char kthCharacter(long k, int[] operations) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} k\n * @param {number[]} operations\n * @return {character}\n */\nvar kthCharacter = function(k, operations) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    char kthCharacter(long long k, vector<int>& operations) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Track the character at position k after a sequence of string-doubling operations.",
+    "description": "Start with the word \"a\". Each operation appends a copy of the current word: type 0 leaves its characters unchanged, while type 1 advances each character by one letter, wrapping from z to a. Return the one-based kth character after all operations. The input guarantees the final word has at least k characters; 1 ≤ k ≤ 10^14, operations has 1 to 100 entries, and each entry is 0 or 1. The word may grow exponentially."
+  },
+  "approaches": [
+    {
+      "id": "reverse-position-tracking",
+      "name": "Trace the position backward",
+      "pattern": "Reverse simulation",
+      "summary": "Double a tracked length only until it first reaches k; later operations cannot affect position k because that position remains in the unchanged first half. Trace the relevant operations backward, mapping positions in appended halves to earlier positions and accumulating type-1 shifts. Time: O(operations.length). Space: O(1) extra space; the tracked length never exceeds 2k, so a 64-bit integer suffices.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Starting from length one, find the first operation after which the word has at least k characters; ignore later operations because k stays in their unchanged first halves.",
+        "Trace that prefix of operations backward. At each step, the previous word has half the current length.",
+        "If k is in the appended half, subtract that half-length and add one letter shift only for a type-1 operation.",
+        "Apply the accumulated shift modulo 26 to 'a'; tracked lengths are at most 2k and fit in 64-bit arithmetic."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The word doubles in length at every step, so building it is impractical.",
+          "A requested position can be mapped to an earlier, smaller word by considering which half contains it.",
+          "Letter changes accumulate as a small modular shift."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "k-th-symbol-in-grammar",
+        "title": "K-th Symbol in Grammar",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-the-k-th-character-in-string-game-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

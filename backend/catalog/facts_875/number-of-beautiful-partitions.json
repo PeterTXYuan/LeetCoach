@@ -1,0 +1,66 @@
+{
+  "slug": "number-of-beautiful-partitions",
+  "spec": {
+    "title": "Number of Beautiful Partitions",
+    "difficulty": "Hard",
+    "leetcodeNumber": 2478,
+    "taskFacts": [
+      "Partition the entire digit string into exactly k nonempty contiguous pieces of length at least minLength. Each piece must begin with a prime digit (2,3,5,7) and end with a nonprime digit. Count the partitions modulo 10^9+7."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/number-of-beautiful-partitions/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= k, minLength <= s.length <= 1000",
+      "s consists of the digits '1' to '9'."
+    ],
+    "examples": [
+      {
+        "input": "s = \"23542185131\", k = 3, minLength = 2",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "s = \"23542185131\", k = 3, minLength = 3",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "s = \"3312958\", k = 3, minLength = 1",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def beautifulPartitions(self, s: str, k: int, minLength: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int beautifulPartitions(String s, int k, int minLength) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} s\n * @param {number} k\n * @param {number} minLength\n * @return {number}\n */\nvar beautifulPartitions = function(s, k, minLength) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int beautifulPartitions(string s, int k, int minLength) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "palindrome-partitioning-ii",
+        "title": "Palindrome Partitioning II",
+        "difficulty": "Hard",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/number-of-beautiful-partitions/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

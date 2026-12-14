@@ -1,0 +1,90 @@
+{
+  "slug": "smallest-range-i",
+  "spec": {
+    "title": "Smallest Range I",
+    "difficulty": "Easy",
+    "leetcodeNumber": 908,
+    "descriptionSourceUrl": "https://leetcode.com/problems/smallest-range-i/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 10^4",
+      "0 <= nums[i] <= 10^4",
+      "0 <= k <= 10^4"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1], k = 0",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "nums = [0,10], k = 2",
+        "output": "6",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,3,6], k = 3",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def smallestRangeI(self, nums: List[int], k: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int smallestRangeI(int[] nums, int k) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @param {number} k\n * @return {number}\n */\nvar smallestRangeI = function(nums, k) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int smallestRangeI(vector<int>& nums, int k) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the smallest possible spread between the adjusted array’s maximum and minimum values.",
+    "description": "Each array element may independently be adjusted at most once by an integer from -k through k. Return the smallest achievable difference between the resulting maximum and minimum values."
+  },
+  "approaches": [
+    {
+      "id": "range-shrinkage",
+      "name": "Shrink the original range",
+      "pattern": "Range analysis",
+      "summary": "Find the original minimum and maximum, then subtract up to 2k from their difference; the smallest achievable spread cannot be less than zero. Time: O(n) time, because one pass finds the minimum and maximum. Space: O(1) extra space, because only the two extrema are tracked.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The original minimum and maximum determine the array’s spread.",
+        "The minimum can move up by at most k, while the maximum can move down by at most k.",
+        "These changes can shrink the spread by at most 2k.",
+        "A spread cannot be negative, so the answer is the larger of zero and the remaining spread."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The result depends on the difference between the largest and smallest values.",
+          "Each endpoint can move toward the other by the same bounded amount.",
+          "The task asks for the smallest possible spread, which cannot go below zero."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": [
+      {
+        "slug": "smallest-range-ii",
+        "title": "Smallest Range II",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ]
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/smallest-range-i/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

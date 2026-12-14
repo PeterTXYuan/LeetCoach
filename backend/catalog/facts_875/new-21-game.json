@@ -1,0 +1,66 @@
+{
+  "slug": "new-21-game",
+  "spec": {
+    "title": "New 21 Game",
+    "difficulty": "Medium",
+    "leetcodeNumber": 837,
+    "taskFacts": [
+      "Start at zero points. While below k, draw an independent uniformly random integer from 1 to maxPts and add it; stop as soon as the total reaches k. Return the probability the final total is at most n, within 1e-5 error. If k=0 no draw occurs."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/new-21-game/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= k <= n <= 10^4",
+      "1 <= maxPts <= 10^4"
+    ],
+    "examples": [
+      {
+        "input": "n = 10, k = 1, maxPts = 10",
+        "output": "1.00000",
+        "explanation": null
+      },
+      {
+        "input": "n = 6, k = 1, maxPts = 10",
+        "output": "0.60000",
+        "explanation": null
+      },
+      {
+        "input": "n = 21, k = 17, maxPts = 10",
+        "output": "0.73278",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def new21Game(self, n: int, k: int, maxPts: int) -> float:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public double new21Game(int n, int k, int maxPts) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} n\n * @param {number} k\n * @param {number} maxPts\n * @return {number}\n */\nvar new21Game = function(n, k, maxPts) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    double new21Game(int n, int k, int maxPts) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "knight-probability-in-chessboard",
+        "title": "Knight Probability in Chessboard",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/new-21-game/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

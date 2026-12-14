@@ -1,0 +1,85 @@
+{
+  "slug": "double-modular-exponentiation",
+  "spec": {
+    "title": "Double Modular Exponentiation",
+    "difficulty": "Medium",
+    "leetcodeNumber": 2961,
+    "descriptionSourceUrl": "https://leetcode.com/problems/double-modular-exponentiation/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= variables.length <= 100",
+      "variables[i] == [ai, bi, ci, mi]",
+      "1 <= ai, bi, ci, mi <= 10^3",
+      "0 <= target <= 10^3"
+    ],
+    "examples": [
+      {
+        "input": "variables = [[2,3,3,10],[3,3,3,1],[6,1,1,4]], target = 2",
+        "output": "[0,2]",
+        "explanation": null
+      },
+      {
+        "input": "variables = [[39,3,1000,1000]], target = 17",
+        "output": "[]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def getGoodIndices(self, variables: List[List[int]], target: int) -> List[int]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<Integer> getGoodIndices(int[][] variables, int target) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[][]} variables\n * @param {number} target\n * @return {number[]}\n */\nvar getGoodIndices = function(variables, target) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> getGoodIndices(vector<vector<int>>& variables, int target) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Evaluate each modular expression and return the indices whose result matches the target.",
+    "description": "For every [a, b, c, m] in variables, compute ((a^b mod 10)^c) mod m and return the indices where the result equals target; the indices may be in any order. Use modular exponentiation instead of forming large powers. Constraints: 1 ≤ variables.length ≤ 100; each entry is [ai, bi, ci, mi] with 1 ≤ ai, bi, ci, mi ≤ 10^3; 0 ≤ target ≤ 10^3."
+  },
+  "approaches": [
+    {
+      "id": "binary-modular-exponentiation",
+      "name": "Binary modular exponentiation",
+      "pattern": "Modular arithmetic",
+      "summary": "Compute each power with binary modular exponentiation, then keep the index if the final remainder equals target. Time: O(n(log b + log c)) time, where each of the n entries needs two modular exponentiations whose steps grow logarithmically with their exponents. Space: O(1) auxiliary space, since the iterative exponentiation stores only a fixed number of values besides the output.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "For each entry, first find a^b modulo 10.",
+        "Raise that remainder to c modulo m, reducing during exponentiation.",
+        "Compare the result with target and record the matching index."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The expression asks for powers followed by remainders.",
+          "The task warns that the powers can become too large to form directly.",
+          "Only the indices matching a given target are needed."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "powx-n",
+        "title": "Pow(x, n)",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/double-modular-exponentiation/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

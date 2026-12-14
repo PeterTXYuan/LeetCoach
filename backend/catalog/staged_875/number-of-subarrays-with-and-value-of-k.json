@@ -1,0 +1,81 @@
+{
+  "slug": "number-of-subarrays-with-and-value-of-k",
+  "spec": {
+    "title": "Number of Subarrays With AND Value of K",
+    "difficulty": "Hard",
+    "leetcodeNumber": 3209,
+    "descriptionSourceUrl": "https://leetcode.com/problems/number-of-subarrays-with-and-value-of-k/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 10^5",
+      "0 <= nums[i], k <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,1,1], k = 1",
+        "output": "6",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,1,2], k = 1",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,2,3], k = 2",
+        "output": "2",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def countSubarrays(self, nums: List[int], k: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public long countSubarrays(int[] nums, int k) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @param {number} k\n * @return {number}\n */\nvar countSubarrays = function(nums, k) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    long long countSubarrays(vector<int>& nums, int k) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count every nonempty contiguous subarray whose bitwise AND equals k.",
+    "description": "Return the number of nonempty contiguous subarrays whose elements’ bitwise AND is k. Subarrays with different start or end positions count separately, and the result may exceed the signed 32-bit range."
+  },
+  "approaches": [
+    {
+      "id": "compressed-and-counts",
+      "name": "Compressed AND Counts",
+      "pattern": "Bitwise AND",
+      "summary": "For each ending position, track the count of subarrays for each distinct AND value, extending the previous counts with the current number and adding the single-element subarray. Add the count for k at each position. Time: O(nB), because each element updates at most B distinct AND values, where B is the number of bits in the input values. Space: O(B), because at most B distinct AND values can be tracked for subarrays ending at the current position.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Group subarrays by their ending position so each is counted once.",
+        "When extending a subarray, its AND can only keep or clear bits.",
+        "Merge subarrays that now have the same AND value, and accumulate the count for k."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for a count of contiguous subarrays with an aggregate bitwise AND.",
+          "Extending a subarray can only clear bits, so there are few distinct AND values per ending position.",
+          "Different boundaries count as different subarrays, even when their values match."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/number-of-subarrays-with-and-value-of-k/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

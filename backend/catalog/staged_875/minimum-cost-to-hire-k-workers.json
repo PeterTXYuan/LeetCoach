@@ -1,0 +1,85 @@
+{
+  "slug": "minimum-cost-to-hire-k-workers",
+  "spec": {
+    "title": "Minimum Cost to Hire K Workers",
+    "difficulty": "Hard",
+    "leetcodeNumber": 857,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-cost-to-hire-k-workers/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == quality.length == wage.length",
+      "1 <= k <= n <= 10^4",
+      "1 <= quality[i], wage[i] <= 10^4"
+    ],
+    "examples": [
+      {
+        "input": "quality = [10,20,5], wage = [70,50,30], k = 2",
+        "output": "105.00000",
+        "explanation": null
+      },
+      {
+        "input": "quality = [3,1,10,10,1], wage = [4,8,2,2,7], k = 3",
+        "output": "30.66667",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def mincostToHireWorkers(self, quality: List[int], wage: List[int], k: int) -> float:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public double mincostToHireWorkers(int[] quality, int[] wage, int k) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} quality\n * @param {number[]} wage\n * @param {number} k\n * @return {number}\n */\nvar mincostToHireWorkers = function(quality, wage, k) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    double mincostToHireWorkers(vector<int>& quality, vector<int>& wage, int k) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Choose exactly k workers at a shared pay-to-quality ratio while meeting each worker’s minimum pay and minimizing total cost.",
+    "description": "Given arrays `quality` and `wage`, where `quality[i]` is a worker’s quality and `wage[i]` is their requested minimum pay, hire exactly `k` workers. Each hired worker must receive at least their requested minimum, and all hired workers must have the same pay-to-quality ratio. Return the minimum total pay; answers within 1e-5 of the optimum are accepted. Constraints: `n == quality.length == wage.length`, `1 <= k <= n <= 10^4`, and `1 <= quality[i], wage[i] <= 10^4`."
+  },
+  "approaches": [
+    {
+      "id": "ratio-sweep-quality-heap",
+      "name": "Ratio sweep with a quality heap",
+      "pattern": "Greedy + Heap",
+      "summary": "Sort workers by their minimum required pay-to-quality ratio. Treat each worker in turn as the highest ratio in a group, and keep the k smallest qualities among workers seen so far; their quality sum times that highest ratio gives the least cost for that group. Time: O(n log n), because sorting and maintaining the heap each take O(n log n) time overall. Space: O(n), to store and sort workers and maintain the heap.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "For any fixed shared ratio, a worker's pay is that ratio times their quality.",
+        "The group's ratio must be high enough to satisfy its most demanding worker, so consider workers in order of increasing required ratio.",
+        "For each possible highest ratio, the cheapest eligible group uses the k smallest qualities seen so far.",
+        "Compute the group's cost as its quality sum times the current ratio, and keep the least cost."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Every selected worker must share one ratio, while each has an individual minimum pay.",
+          "The objective combines a group's total quality with the largest required ratio in that group.",
+          "Exactly k choices makes keeping the cheapest eligible qualities useful."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "maximum-performance-of-a-team",
+        "title": "Maximum Performance of a Team",
+        "difficulty": "Hard",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-cost-to-hire-k-workers/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

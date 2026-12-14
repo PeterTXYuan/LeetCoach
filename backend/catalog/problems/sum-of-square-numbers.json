@@ -1,0 +1,83 @@
+{
+  "slug": "sum-of-square-numbers",
+  "spec": {
+    "title": "Sum of Square Numbers",
+    "difficulty": "Medium",
+    "leetcodeNumber": 633,
+    "descriptionSourceUrl": "https://leetcode.com/problems/sum-of-square-numbers/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= c <= 2^31 - 1"
+    ],
+    "examples": [
+      {
+        "input": "c = 5",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "c = 3",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def judgeSquareSum(self, c: int) -> bool:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean judgeSquareSum(int c) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} c\n * @return {boolean}\n */\nvar judgeSquareSum = function(c) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool judgeSquareSum(int c) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether the input can be written as the sum of two nonnegative integer squares.",
+    "description": "Given an integer c with 0 <= c <= 2^31 - 1, decide whether nonnegative integers a and b exist such that a² + b² = c; either value may be zero."
+  },
+  "approaches": [
+    {
+      "id": "two-pointer-search",
+      "name": "Two-pointer search",
+      "pattern": "Two pointers",
+      "summary": "Search for a matching pair of squares by moving the smaller or larger candidate according to whether their sum is below or above c. Time: O(√c) time, since each step moves one of the two candidates across the range from 0 to ⌊√c⌋. Space: O(1) extra space, because the search uses only a fixed number of integer variables.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Neither candidate can exceed ⌊√c⌋, since its square alone would otherwise be greater than c.",
+        "Start one candidate at zero and the other at ⌊√c⌋.",
+        "If their squared sum is too small, increase the smaller candidate; if it is too large, decrease the larger one.",
+        "Return true when the sum equals c, and false if the candidates pass each other."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks whether two values satisfy an exact sum condition.",
+          "Both values come from a bounded, ordered range of nonnegative integers.",
+          "The sum changes predictably as either candidate increases."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "find-positive-integer-solution-for-a-given-equation",
+        "title": "Find Positive Integer Solution for a Given Equation",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/sum-of-square-numbers/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

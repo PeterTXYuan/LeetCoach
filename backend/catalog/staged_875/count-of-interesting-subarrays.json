@@ -1,0 +1,86 @@
+{
+  "slug": "count-of-interesting-subarrays",
+  "spec": {
+    "title": "Count of Interesting Subarrays",
+    "difficulty": "Medium",
+    "leetcodeNumber": 2845,
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-of-interesting-subarrays/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 10^5",
+      "1 <= nums[i] <= 10^9",
+      "1 <= modulo <= 10^9",
+      "0 <= k < modulo"
+    ],
+    "examples": [
+      {
+        "input": "nums = [3,2,4], modulo = 2, k = 1",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "nums = [3,1,9,6], modulo = 3, k = 0",
+        "output": "2",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def countInterestingSubarrays(self, nums: List[int], modulo: int, k: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public long countInterestingSubarrays(List<Integer> nums, int modulo, int k) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @param {number} modulo\n * @param {number} k\n * @return {number}\n */\nvar countInterestingSubarrays = function(nums, modulo, k) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    long long countInterestingSubarrays(vector<int>& nums, int modulo, int k) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count the nonempty contiguous subarrays whose qualifying-element count has the required remainder modulo `modulo`.",
+    "description": "Given an integer array `nums` and integers `modulo` and `k`, count nonempty contiguous subarrays where `cnt`, the number of elements satisfying `nums[i] % modulo == k`, also satisfies `cnt % modulo == k`. The answer may exceed the 32-bit integer range. Constraints: `1 <= nums.length <= 10^5`, `1 <= nums[i] <= 10^9`, `1 <= modulo <= 10^9`, and `0 <= k < modulo`."
+  },
+  "approaches": [
+    {
+      "id": "prefix-residue-frequency",
+      "name": "Prefix residue frequencies",
+      "pattern": "Prefix sums and frequency map",
+      "summary": "Track qualifying elements with a prefix count and use a frequency map of its residues to count earlier prefixes that form a valid subarray. Time: O(n) time, because each array element requires a constant number of map operations. Space: O(n) space in the worst case for the frequencies of prefix residues.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Mark each element as qualifying when its remainder modulo `modulo` equals `k`.",
+        "A subarray's qualifying count is the difference between two prefix counts.",
+        "That difference is valid when its remainder modulo `modulo` equals `k`.",
+        "For each prefix, count earlier prefixes with the needed residue and accumulate the result in a wide integer type."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The condition depends on a count over a contiguous range.",
+          "A subarray count can be expressed as the difference of two prefix counts.",
+          "The required remainder makes prefix residues useful."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "subarray-sums-divisible-by-k",
+        "title": "Subarray Sums Divisible by K",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-of-interesting-subarrays/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

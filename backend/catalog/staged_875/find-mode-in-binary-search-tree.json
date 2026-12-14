@@ -1,0 +1,104 @@
+{
+  "slug": "find-mode-in-binary-search-tree",
+  "spec": {
+    "title": "Find Mode in Binary Search Tree",
+    "difficulty": "Easy",
+    "leetcodeNumber": 501,
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-mode-in-binary-search-tree/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "The number of nodes in the tree is in the range [1, 10^4].",
+      "-10^5 <= Node.val <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "root = [1,null,2,2]",
+        "output": "[2]",
+        "explanation": null
+      },
+      {
+        "input": "root = [0]",
+        "output": "[0]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\n# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\nclass Solution:\n    def findMode(self, root: Optional[TreeNode]) -> List[int]:\n        pass\n",
+      "java": "import java.util.*;\n\n/**\n * Definition for a binary tree node.\n * public class TreeNode {\n *     int val;\n *     TreeNode left;\n *     TreeNode right;\n *     TreeNode() {}\n *     TreeNode(int val) { this.val = val; }\n *     TreeNode(int val, TreeNode left, TreeNode right) {\n *         this.val = val;\n *         this.left = left;\n *         this.right = right;\n *     }\n * }\n */\nclass Solution {\n    public int[] findMode(TreeNode root) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * Definition for a binary tree node.\n * function TreeNode(val, left, right) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.left = (left===undefined ? null : left)\n *     this.right = (right===undefined ? null : right)\n * }\n */\n/**\n * @param {TreeNode} root\n * @return {number[]}\n */\nvar findMode = function(root) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n/**\n * Definition for a binary tree node.\n * struct TreeNode {\n *     int val;\n *     TreeNode *left;\n *     TreeNode *right;\n *     TreeNode() : val(0), left(nullptr), right(nullptr) {}\n *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}\n * };\n */\nclass Solution {\npublic:\n    vector<int> findMode(TreeNode* root) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Return every value that appears most often in a nonempty binary search tree.",
+    "description": "Return every value tied for the greatest frequency in a nonempty binary search tree. Equal values may appear on either side of a node, and output order does not matter. The tree can contain 10,000 nodes; an optional follow-up asks for no extra space beyond the traversal stack."
+  },
+  "approaches": [
+    {
+      "id": "inorder-run-counting",
+      "name": "Inorder Run Counting",
+      "pattern": "Tree Traversal",
+      "summary": "Traverse the BST iteratively in inorder and count consecutive equal-value runs, retaining all values tied for the greatest run length. Time: O(n), visiting each node once. Space: O(h + k), for an explicit stack of height h and k returned modes; iterative traversal avoids Python recursion failure on a skewed 10,000-node tree.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Use an explicit stack to traverse the BST in inorder, including a deeply skewed tree.",
+        "Sorted inorder values place equal keys next to one another, so count each run.",
+        "Replace the mode list when a run exceeds the best count, or append on a tie."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The BST property makes inorder values sorted.",
+          "The task asks for every value tied at the maximum frequency.",
+          "Duplicate keys are allowed, so repeated values must be counted."
+        ]
+      }
+    },
+    {
+      "id": "frequency-map",
+      "name": "Frequency Map",
+      "pattern": "Hash Map",
+      "summary": "Traverse the tree with an explicit stack, count each value in a map, then return the values tied for the maximum count. Time: O(n) expected for traversal and hash-map counts. Space: O(n) for counts and the explicit traversal stack in the worst case.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Visit every node using an explicit stack so a skewed tree does not exhaust the call stack.",
+        "Count each encountered value in a frequency map.",
+        "Find the highest count and return all values that have it."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The goal is to report values with maximum frequency.",
+          "A traversal can count occurrences while visiting each node once.",
+          "Tied maximum counts require returning multiple values."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "two-sum-iv-input-is-a-bst",
+        "title": "Two Sum IV - Input is a BST",
+        "difficulty": "Easy",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-mode-in-binary-search-tree/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

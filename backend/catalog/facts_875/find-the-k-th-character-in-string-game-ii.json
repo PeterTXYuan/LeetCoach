@@ -1,0 +1,63 @@
+{
+  "slug": "find-the-k-th-character-in-string-game-ii",
+  "spec": {
+    "title": "Find the K-th Character in String Game II",
+    "difficulty": "Hard",
+    "leetcodeNumber": 3307,
+    "taskFacts": [
+      "Start with word='a'. Each operation appends either an unchanged copy (type 0) or a copy with every character advanced by one letter modulo 26 (type 1). Return the one-based kth character after all operations. The final word may be exponentially large and k can reach 10^14."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-the-k-th-character-in-string-game-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= k <= 10^14",
+      "1 <= operations.length <= 100",
+      "operations[i] is either 0 or 1.",
+      "The input is generated such that word has at least k characters after all operations."
+    ],
+    "examples": [
+      {
+        "input": "k = 5, operations = [0,0,0]",
+        "output": "\"a\"",
+        "explanation": null
+      },
+      {
+        "input": "k = 10, operations = [0,1,0,1]",
+        "output": "\"b\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def kthCharacter(self, k: int, operations: List[int]) -> str:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public char kthCharacter(long k, int[] operations) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} k\n * @param {number[]} operations\n * @return {character}\n */\nvar kthCharacter = function(k, operations) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    char kthCharacter(long long k, vector<int>& operations) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [
+      {
+        "slug": "k-th-symbol-in-grammar",
+        "title": "K-th Symbol in Grammar",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-the-k-th-character-in-string-game-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

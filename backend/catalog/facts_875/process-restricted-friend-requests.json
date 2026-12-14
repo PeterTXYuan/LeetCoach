@@ -1,0 +1,73 @@
+{
+  "slug": "process-restricted-friend-requests",
+  "spec": {
+    "title": "Process Restricted Friend Requests",
+    "difficulty": "Hard",
+    "leetcodeNumber": 2076,
+    "taskFacts": [
+      "Start with n isolated people and process friendship requests in order. Accept a request exactly when joining its two connected friendship groups would not place either endpoint of any restricted pair in the same group; accepted requests persist. A request between people already connected still succeeds. Return each decision in order."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/process-restricted-friend-requests/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= n <= 1000",
+      "0 <= restrictions.length <= 1000",
+      "restrictions[i].length == 2",
+      "0 <= xi, yi <= n - 1",
+      "xi != yi",
+      "1 <= requests.length <= 1000",
+      "requests[j].length == 2",
+      "0 <= uj, vj <= n - 1",
+      "uj != vj"
+    ],
+    "examples": [
+      {
+        "input": "n = 3, restrictions = [[0,1]], requests = [[0,2],[2,1]]",
+        "output": "[true,false]",
+        "explanation": null
+      },
+      {
+        "input": "n = 3, restrictions = [[0,1]], requests = [[1,2],[0,2]]",
+        "output": "[true,false]",
+        "explanation": null
+      },
+      {
+        "input": "n = 5, restrictions = [[0,1],[1,2],[2,3]], requests = [[0,4],[1,2],[3,1],[3,4]]",
+        "output": "[true,false,true,false]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def friendRequests(self, n: int, restrictions: List[List[int]], requests: List[List[int]]) -> List[bool]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean[] friendRequests(int n, int[][] restrictions, int[][] requests) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} n\n * @param {number[][]} restrictions\n * @param {number[][]} requests\n * @return {boolean[]}\n */\nvar friendRequests = function(n, restrictions, requests) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<bool> friendRequests(int n, vector<vector<int>>& restrictions, vector<vector<int>>& requests) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "checking-existence-of-edge-length-limited-paths",
+        "title": "Checking Existence of Edge Length Limited Paths",
+        "difficulty": "Hard",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/process-restricted-friend-requests/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "slug": "array-partition",
+  "spec": {
+    "title": "Array Partition",
+    "difficulty": "Easy",
+    "leetcodeNumber": 561,
+    "descriptionSourceUrl": "https://leetcode.com/problems/array-partition/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 10^4",
+      "nums.length == 2 * n",
+      "-10^4 <= nums[i] <= 10^4"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,4,3,2]",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "nums = [6,2,6,5,1,2]",
+        "output": "9",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def arrayPairSum(self, nums: List[int]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int arrayPairSum(int[] nums) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @return {number}\n */\nvar arrayPairSum = function(nums) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int arrayPairSum(vector<int>& nums) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Pair all 2n numbers to maximize the sum of the smaller number from each pair.",
+    "description": "Given an array of 2n integers, partition its numbers into n pairs and maximize the sum of the smaller value in each pair. Constraints: 1 ≤ n ≤ 10^4, nums.length = 2n, and −10^4 ≤ nums[i] ≤ 10^4."
+  },
+  "approaches": [
+    {
+      "id": "sort-and-pair",
+      "name": "Sort and Pair Neighbors",
+      "pattern": "Sorting",
+      "summary": "Sort the numbers and pair adjacent values; add the first value of each pair to the total. Time: O(n log n) time, because sorting 2n values takes O(n log n) time. Space: O(n) auxiliary space to store a sorted copy of the 2n values.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Each pair contributes its smaller value, so values paired with larger values can increase the total.",
+        "Sorting places values in order, making adjacent pairs a natural choice.",
+        "Pair consecutive values and add the smaller value from each pair."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The goal is to maximize a sum of pairwise minimum values.",
+          "Every number must be used exactly once across pairs."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "minimum-number-of-moves-to-seat-everyone",
+        "title": "Minimum Number of Moves to Seat Everyone",
+        "difficulty": "Easy",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/array-partition/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

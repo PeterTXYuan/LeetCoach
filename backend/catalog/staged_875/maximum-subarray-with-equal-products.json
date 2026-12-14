@@ -1,0 +1,88 @@
+{
+  "slug": "maximum-subarray-with-equal-products",
+  "spec": {
+    "title": "Maximum Subarray With Equal Products",
+    "difficulty": "Easy",
+    "leetcodeNumber": 3411,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-subarray-with-equal-products/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= nums.length <= 100",
+      "1 <= nums[i] <= 10"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,2,1,2,1,1,1]",
+        "output": "5",
+        "explanation": null
+      },
+      {
+        "input": "nums = [2,3,4,5,6]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,2,3,1,4,5,1]",
+        "output": "5",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def maxLength(self, nums: List[int]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxLength(int[] nums) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @return {number}\n */\nvar maxLength = function(nums) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxLength(vector<int>& nums) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the longest nonempty contiguous part of the array whose product equals its GCD times its LCM.",
+    "description": "Given an array `nums` with `2 <= nums.length <= 100` and `1 <= nums[i] <= 10`, return the maximum length of a nonempty contiguous subarray whose entries’ product equals the product of that subarray’s greatest common divisor and least common multiple."
+  },
+  "approaches": [
+    {
+      "id": "enumerate-subarrays-by-prime-exponents",
+      "name": "Enumerate subarrays with prime exponents",
+      "pattern": "Enumeration",
+      "summary": "Extend every subarray from each starting position, track the exponent sums, minimum exponents, and maximum exponents for primes 2, 3, 5, and 7, and keep the longest subarray where each sum equals its minimum plus maximum. Time: O(n²), since there are O(n²) subarrays and checking each uses a fixed four primes. Space: O(1) extra space, since the algorithm stores a fixed number of counters and the current best length.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A contiguous subarray is determined by its start and end positions, so consider each possible start.",
+        "As the end moves forward, update the prime exponent counts for the new value.",
+        "For each prime, compare the total exponent with the smallest plus largest exponent in the subarray.",
+        "When the condition holds for every prime, record the subarray’s length if it is the longest seen."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for the longest contiguous subarray, so checking all start and end positions is a direct fit.",
+          "Products, GCDs, and LCMs can be compared through the prime exponents of their factors."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "find-greatest-common-divisor-of-array",
+        "title": "Find Greatest Common Divisor of Array",
+        "difficulty": "Easy",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-subarray-with-equal-products/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

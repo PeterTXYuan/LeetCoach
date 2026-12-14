@@ -1,0 +1,86 @@
+{
+  "slug": "count-subarrays-with-median-k",
+  "spec": {
+    "title": "Count Subarrays With Median K",
+    "difficulty": "Hard",
+    "leetcodeNumber": 2488,
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-subarrays-with-median-k/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == nums.length",
+      "1 <= n <= 10^5",
+      "1 <= nums[i], k <= n",
+      "The integers in nums are distinct."
+    ],
+    "examples": [
+      {
+        "input": "nums = [3,2,1,4,5], k = 4",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "nums = [2,3,1], k = 3",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def countSubarrays(self, nums: List[int], k: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int countSubarrays(int[] nums, int k) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @param {number} k\n * @return {number}\n */\nvar countSubarrays = function(nums, k) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int countSubarrays(vector<int>& nums, int k) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count nonempty contiguous subarrays whose specified middle value is k.",
+    "description": "Given a permutation nums of the integers 1 through n and a value k that occurs exactly once, count the nonempty contiguous subarrays whose median is k. The median is the middle element after sorting; for an even-length subarray, it is the left of the two middle elements. Constraints: n == nums.length, 1 <= n <= 10^5, and 1 <= nums[i], k <= n; all nums values are distinct."
+  },
+  "approaches": [
+    {
+      "id": "balance-around-k",
+      "name": "Balance Around k",
+      "pattern": "Prefix sums",
+      "summary": "Treat k as a pivot and represent values greater than k and less than k with opposite balance contributions. Count left and right balances around the pivot that make k the median. Time: O(n) time because the elements on both sides of k are each processed once. Space: O(n) space for storing the frequencies of balances on one side of k.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A qualifying subarray must contain k, since k appears only once.",
+        "Relative to k, values above and below it determine whether k is the left middle element.",
+        "For each choice of elements around k, combine their balances so the counts above and below k satisfy the median rule.",
+        "Count all valid combinations, including the subarray consisting of k alone."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The target value occurs exactly once, so every valid subarray is anchored by that value.",
+          "The task asks about contiguous subarrays and a median defined by order after sorting.",
+          "The left-middle convention for even lengths makes balance differences of zero or one relevant."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "subarray-sum-equals-k",
+        "title": "Subarray Sum Equals K",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-subarrays-with-median-k/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

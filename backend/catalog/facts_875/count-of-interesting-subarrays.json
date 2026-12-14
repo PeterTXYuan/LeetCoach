@@ -1,0 +1,63 @@
+{
+  "slug": "count-of-interesting-subarrays",
+  "spec": {
+    "title": "Count of Interesting Subarrays",
+    "difficulty": "Medium",
+    "leetcodeNumber": 2845,
+    "taskFacts": [
+      "Count nonempty contiguous subarrays for which the number cnt of elements satisfying nums[i] % modulo == k itself satisfies cnt % modulo == k. The count can exceed 32-bit range."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-of-interesting-subarrays/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 10^5",
+      "1 <= nums[i] <= 10^9",
+      "1 <= modulo <= 10^9",
+      "0 <= k < modulo"
+    ],
+    "examples": [
+      {
+        "input": "nums = [3,2,4], modulo = 2, k = 1",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "nums = [3,1,9,6], modulo = 3, k = 0",
+        "output": "2",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def countInterestingSubarrays(self, nums: List[int], modulo: int, k: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public long countInterestingSubarrays(List<Integer> nums, int modulo, int k) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @param {number} modulo\n * @param {number} k\n * @return {number}\n */\nvar countInterestingSubarrays = function(nums, modulo, k) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    long long countInterestingSubarrays(vector<int>& nums, int modulo, int k) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "subarray-sums-divisible-by-k",
+        "title": "Subarray Sums Divisible by K",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-of-interesting-subarrays/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

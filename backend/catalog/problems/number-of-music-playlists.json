@@ -1,0 +1,87 @@
+{
+  "slug": "number-of-music-playlists",
+  "spec": {
+    "title": "Number of Music Playlists",
+    "difficulty": "Hard",
+    "leetcodeNumber": 920,
+    "descriptionSourceUrl": "https://leetcode.com/problems/number-of-music-playlists/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "0 <= k < n <= goal <= 100"
+    ],
+    "examples": [
+      {
+        "input": "n = 3, goal = 3, k = 1",
+        "output": "6",
+        "explanation": null
+      },
+      {
+        "input": "n = 2, goal = 3, k = 0",
+        "output": "6",
+        "explanation": null
+      },
+      {
+        "input": "n = 2, goal = 3, k = 1",
+        "output": "2",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def numMusicPlaylists(self, n: int, goal: int, k: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int numMusicPlaylists(int n, int goal, int k) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} n\n * @param {number} goal\n * @param {number} k\n * @return {number}\n */\nvar numMusicPlaylists = function(n, goal, k) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int numMusicPlaylists(int n, int goal, int k) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count playlists of a target length that use every song and respect the repeat cooldown.",
+    "description": "Given n distinct songs, count playlists of length goal in which every song appears at least once and a song can repeat only after at least k other songs have played since its previous appearance. The constraints are 0 <= k < n <= goal <= 100. Return the count modulo 10^9 + 7."
+  },
+  "approaches": [
+    {
+      "id": "dynamic-programming-by-used-songs",
+      "name": "Dynamic programming by songs used",
+      "pattern": "Dynamic programming",
+      "summary": "Track how many playlists can be formed at each length using a given number of distinct songs, choosing either a new song or an eligible repeat. Time: The time complexity is O(goal × n) because each length updates states for up to n distinct-song counts. Space: The space complexity is O(n) because only the previous and current rows of states are needed.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Build playlists one position at a time, tracking how many distinct songs have appeared.",
+        "If a new song is chosen, there are n minus the number already used choices, and the used-song count increases.",
+        "If a previously used song is chosen, only songs outside the last k played songs are eligible.",
+        "Add both kinds of choices, keep counts modulo 10^9 + 7, and read the state using all n songs after goal positions."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The requirement that every distinct song appears suggests tracking how many have been used.",
+          "The repeat rule depends on recently played songs, so count eligible repeats from the used songs not in the cooldown window."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "count-all-valid-pickup-and-delivery-options",
+        "title": "Count All Valid Pickup and Delivery Options",
+        "difficulty": "Hard",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/number-of-music-playlists/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

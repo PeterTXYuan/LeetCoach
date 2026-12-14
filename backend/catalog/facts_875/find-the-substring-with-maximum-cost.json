@@ -1,0 +1,65 @@
+{
+  "slug": "find-the-substring-with-maximum-cost",
+  "spec": {
+    "title": "Find the Substring With Maximum Cost",
+    "difficulty": "Medium",
+    "leetcodeNumber": 2606,
+    "taskFacts": [
+      "Assign each lowercase letter its one-based alphabet position, except letters listed in chars use their corresponding vals entries instead. Find the maximum sum over contiguous substrings of s; choosing the empty substring with cost zero is allowed."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-the-substring-with-maximum-cost/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 10^5",
+      "s consist of lowercase English letters.",
+      "1 <= chars.length <= 26",
+      "chars consist of distinct lowercase English letters.",
+      "vals.length == chars.length",
+      "-1000 <= vals[i] <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "s = \"adaa\", chars = \"d\", vals = [-1000]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "s = \"abc\", chars = \"abc\", vals = [-1,-1,-1]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def maximumCostSubstring(self, s: str, chars: str, vals: List[int]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maximumCostSubstring(String s, String chars, int[] vals) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} s\n * @param {string} chars\n * @param {number[]} vals\n * @return {number}\n */\nvar maximumCostSubstring = function(s, chars, vals) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maximumCostSubstring(string s, string chars, vector<int>& vals) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "maximum-subarray",
+        "title": "Maximum Subarray",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-the-substring-with-maximum-cost/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

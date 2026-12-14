@@ -1,0 +1,88 @@
+{
+  "slug": "maximum-points-after-collecting-coins-from-all-nodes",
+  "spec": {
+    "title": "Maximum Points After Collecting Coins From All Nodes",
+    "difficulty": "Hard",
+    "leetcodeNumber": 2920,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-points-after-collecting-coins-from-all-nodes/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == coins.length",
+      "2 <= n <= 10^5",
+      "0 <= coins[i] <= 10^4",
+      "edges.length == n - 1",
+      "0 <= edges[i][0], edges[i][1] < n",
+      "0 <= k <= 10^4"
+    ],
+    "examples": [
+      {
+        "input": "edges = [[0,1],[1,2],[2,3]], coins = [10,10,3,3], k = 5",
+        "output": "11",
+        "explanation": null
+      },
+      {
+        "input": "edges = [[0,1],[0,2]], coins = [8,4,4], k = 0",
+        "output": "16",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def maximumPoints(self, edges: List[List[int]], coins: List[int], k: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maximumPoints(int[][] edges, int[] coins, int k) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[][]} edges\n * @param {number[]} coins\n * @param {number} k\n * @return {number}\n */\nvar maximumPoints = function(edges, coins, k) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maximumPoints(vector<vector<int>>& edges, vector<int>& coins, int k) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Choose how to collect each node’s coins to maximize the total points.",
+    "description": "The tree is rooted at node 0, and you must collect coins from every node after collecting all its ancestors. At each node, choose either to earn its current coin count minus k points, even if that is negative, or to earn the floor of half its current coins; the second choice also halves the current coins at every node in that node’s subtree for future collections. Maximize the total points. Constraints: n == coins.length, 2 <= n <= 10^5, 0 <= coins[i] <= 10^4, edges.length == n - 1, 0 <= edges[i][0], edges[i][1] < n, and 0 <= k <= 10^4."
+  },
+  "approaches": [
+    {
+      "id": "tree-dp-by-halving-count",
+      "name": "Tree DP by halving count",
+      "pattern": "Tree dynamic programming",
+      "summary": "Root the tree and evaluate each node for each useful number of ancestor halvings in iterative postorder, comparing the two choices and combining child totals. Time: O(n (1+log(C+1))), where C is the maximum initial coin count, because each node has that many useful halving states, including when C=0. Space: O(n (1+log(C+1))) for the states plus O(n) for adjacency and an explicit traversal stack; avoid recursive DFS on a 100,000-node path.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Root the tree at 0 and build parent and traversal order with an explicit stack.",
+        "Process nodes in reverse order so child results are ready before a parent.",
+        "For each useful inherited halving count, compare current coins minus k with floor(current coins/2).",
+        "Combine child states at the same halving count for the first choice and one additional halving for the second; stop tracking once all coins become zero."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "A choice at one node changes values for every descendant.",
+          "The optimal decision depends on the path from the root as well as the node.",
+          "The tree structure lets each node’s best total combine results from its children."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "house-robber-iii",
+        "title": "House Robber III",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-points-after-collecting-coins-from-all-nodes/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

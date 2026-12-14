@@ -1,0 +1,65 @@
+{
+  "slug": "alert-using-same-key-card-three-or-more-times-in-a-one-hour-period",
+  "spec": {
+    "title": "Alert Using Same Key-Card Three or More Times in a One Hour Period",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1604,
+    "taskFacts": [
+      "For each employee, inspect all recorded card-use times from one day. Alert if any three uses fit within an inclusive 60-minute span. Return each alerted name once in alphabetical order. Times use HH:MM; the period does not wrap across midnight."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/alert-using-same-key-card-three-or-more-times-in-a-one-hour-period/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= keyName.length, keyTime.length <= 10^5",
+      "keyName.length == keyTime.length",
+      "keyTime[i] is in the format \"HH:MM\".",
+      "[keyName[i], keyTime[i]] is unique.",
+      "1 <= keyName[i].length <= 10",
+      "keyName[i] contains only lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "keyName = [\"daniel\",\"daniel\",\"daniel\",\"luis\",\"luis\",\"luis\",\"luis\"], keyTime = [\"10:00\",\"10:40\",\"11:00\",\"09:00\",\"11:00\",\"13:00\",\"15:00\"]",
+        "output": "[\"daniel\"]",
+        "explanation": null
+      },
+      {
+        "input": "keyName = [\"alice\",\"alice\",\"alice\",\"bob\",\"bob\",\"bob\",\"bob\"], keyTime = [\"12:01\",\"12:00\",\"18:00\",\"21:00\",\"21:20\",\"21:30\",\"23:00\"]",
+        "output": "[\"bob\"]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def alertNames(self, keyName: List[str], keyTime: List[str]) -> List[str]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<String> alertNames(String[] keyName, String[] keyTime) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string[]} keyName\n * @param {string[]} keyTime\n * @return {string[]}\n */\nvar alertNames = function(keyName, keyTime) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<string> alertNames(vector<string>& keyName, vector<string>& keyTime) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [
+      {
+        "slug": "contains-duplicate-ii",
+        "title": "Contains Duplicate II",
+        "difficulty": "Easy",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/alert-using-same-key-card-three-or-more-times-in-a-one-hour-period/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

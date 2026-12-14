@@ -1,0 +1,95 @@
+{
+  "slug": "process-restricted-friend-requests",
+  "spec": {
+    "title": "Process Restricted Friend Requests",
+    "difficulty": "Hard",
+    "leetcodeNumber": 2076,
+    "descriptionSourceUrl": "https://leetcode.com/problems/process-restricted-friend-requests/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= n <= 1000",
+      "0 <= restrictions.length <= 1000",
+      "restrictions[i].length == 2",
+      "0 <= xi, yi <= n - 1",
+      "xi != yi",
+      "1 <= requests.length <= 1000",
+      "requests[j].length == 2",
+      "0 <= uj, vj <= n - 1",
+      "uj != vj"
+    ],
+    "examples": [
+      {
+        "input": "n = 3, restrictions = [[0,1]], requests = [[0,2],[2,1]]",
+        "output": "[true,false]",
+        "explanation": null
+      },
+      {
+        "input": "n = 3, restrictions = [[0,1]], requests = [[1,2],[0,2]]",
+        "output": "[true,false]",
+        "explanation": null
+      },
+      {
+        "input": "n = 5, restrictions = [[0,1],[1,2],[2,3]], requests = [[0,4],[1,2],[3,1],[3,4]]",
+        "output": "[true,false,true,false]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def friendRequests(self, n: int, restrictions: List[List[int]], requests: List[List[int]]) -> List[bool]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean[] friendRequests(int n, int[][] restrictions, int[][] requests) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} n\n * @param {number[][]} restrictions\n * @param {number[][]} requests\n * @return {boolean[]}\n */\nvar friendRequests = function(n, restrictions, requests) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<bool> friendRequests(int n, vector<vector<int>>& restrictions, vector<vector<int>>& requests) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Process each friendship request in order and report whether it can be accepted without violating any restriction.",
+    "description": "Begin with n isolated people and process requests in order. Accept a request if joining the endpoints’ friendship groups would not put both members of any restricted pair in the same group; accepted friendships persist. A request whose endpoints are already connected succeeds. Return one decision per request in order. Constraints: 2 ≤ n ≤ 1000; there are 0–1000 restrictions and 1–1000 requests, each a pair of distinct people whose indices are between 0 and n − 1."
+  },
+  "approaches": [
+    {
+      "id": "disjoint-set-with-restriction-checks",
+      "name": "Disjoint Set with Restriction Checks",
+      "pattern": "Disjoint Set Union",
+      "summary": "Track friendship groups with a disjoint-set structure, checking every restricted pair before joining two groups. Time: O(Q(R + 1) α(n)) time, because each request checks all R restrictions and performs a constant number of near-constant-time set lookups or unions. Space: O(n) auxiliary space for the disjoint-set structure; the returned decisions are not counted.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Represent each connected friendship group as a set, initially with one person in each set.",
+        "For each request, find the current groups of its two endpoints.",
+        "Check every restricted pair’s current groups; reject if joining the requested groups would put a restricted pair together.",
+        "Otherwise, join the endpoint groups and record success; if they already share a group, record success without changing the sets."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Friendships accumulate, so the connected groups change over time.",
+          "Each request asks whether two groups can merge while preserving a pairwise separation rule."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "checking-existence-of-edge-length-limited-paths",
+        "title": "Checking Existence of Edge Length Limited Paths",
+        "difficulty": "Hard",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/process-restricted-friend-requests/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

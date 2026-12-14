@@ -1,0 +1,76 @@
+{
+  "slug": "apply-operations-to-make-sum-of-array-greater-than-or-equal-to-k",
+  "spec": {
+    "title": "Apply Operations to Make Sum of Array Greater Than or Equal to k",
+    "difficulty": "Medium",
+    "leetcodeNumber": 3091,
+    "descriptionSourceUrl": "https://leetcode.com/problems/apply-operations-to-make-sum-of-array-greater-than-or-equal-to-k/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= k <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "k = 11",
+        "output": "5",
+        "explanation": null
+      },
+      {
+        "input": "k = 1",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def minOperations(self, k: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minOperations(int k) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} k\n * @return {number}\n */\nvar minOperations = function(k) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minOperations(int k) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the fewest operations needed to raise the array’s sum to at least k.",
+    "description": "The array starts as [1]. In each operation, either increase any existing entry by one or append a copy of any existing entry. Return the minimum number of operations needed for the sum to reach at least k, where 1 <= k <= 10^5."
+  },
+  "approaches": [
+    {
+      "id": "sqrt-value-search",
+      "name": "Search candidate values",
+      "pattern": "Enumeration",
+      "summary": "Choose a value to build by increments, then append copies of it until the sum reaches k; check candidate values up to the square root of k. Time: O(√k) time, since the search checks candidate values only up to √k. Space: O(1) extra space, since the search keeps only a few counters and the best operation count.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "If the repeated value is x, building it from 1 takes x - 1 increments.",
+        "Each copy adds x to the sum, so at least ceil(k / x) copies are needed in total.",
+        "Appending those copies takes ceil(k / x) - 1 operations, for a total of x + ceil(k / x) - 2.",
+        "The value and copy count can be swapped when one exceeds √k, so checking values through √k covers an optimal choice."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "One operation grows a value additively, while another increases the number of copies.",
+          "A repeated value contributes its size times the number of copies to the sum.",
+          "The target is small enough for a square-root-sized candidate search."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/apply-operations-to-make-sum-of-array-greater-than-or-equal-to-k/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

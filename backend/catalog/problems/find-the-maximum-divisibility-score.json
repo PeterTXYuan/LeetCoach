@@ -1,0 +1,81 @@
+{
+  "slug": "find-the-maximum-divisibility-score",
+  "spec": {
+    "title": "Find the Maximum Divisibility Score",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2644,
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-the-maximum-divisibility-score/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length, divisors.length <= 1000",
+      "1 <= nums[i], divisors[i] <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "nums = [2,9,15,50], divisors = [5,3,7,2]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "nums = [4,7,9,3,9], divisors = [5,2,3]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "nums = [20,14,21,10], divisors = [10,16,20]",
+        "output": "10",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def maxDivScore(self, nums: List[int], divisors: List[int]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxDivScore(int[] nums, int[] divisors) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @param {number[]} divisors\n * @return {number}\n */\nvar maxDivScore = function(nums, divisors) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxDivScore(vector<int>& nums, vector<int>& divisors) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Choose the divisor that divides the most entries in nums, using the smallest divisor to break ties.",
+    "description": "For each given divisor, count how many entries in nums it divides. Return a divisor with the greatest count; if multiple divisors have that count, return the smallest value."
+  },
+  "approaches": [
+    {
+      "id": "count-each-divisor",
+      "name": "Count each divisor directly",
+      "pattern": "Brute force",
+      "summary": "Check every nums entry for each divisor, count its divisible entries, and keep the divisor with the highest count, breaking ties by value. Time: O(nums.length × divisors.length), because each divisor is checked against every nums entry. Space: O(1) extra space, because only counters and the current best divisor are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A divisor contributes one point for each nums entry it divides evenly.",
+        "Find this count for every candidate divisor.",
+        "Keep the candidate with the largest count; when counts match, keep the smaller value."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for a count separately for each candidate.",
+          "The constraints allow checking every candidate against every entry.",
+          "A tie-breaking rule specifies which equally scoring candidate to return."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-the-maximum-divisibility-score/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

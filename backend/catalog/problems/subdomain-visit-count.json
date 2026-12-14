@@ -1,0 +1,86 @@
+{
+  "slug": "subdomain-visit-count",
+  "spec": {
+    "title": "Subdomain Visit Count",
+    "difficulty": "Medium",
+    "leetcodeNumber": 811,
+    "descriptionSourceUrl": "https://leetcode.com/problems/subdomain-visit-count/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= cpdomain.length <= 100",
+      "1 <= cpdomain[i].length <= 100",
+      "cpdomain[i] follows either the \"repi d1i.d2i.d3i\" format or the \"repi d1i.d2i\" format.",
+      "repi is an integer in the range [1, 10^4].",
+      "d1i, d2i, and d3i consist of lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "cpdomains = [\"9001 discuss.leetcode.com\"]",
+        "output": "[\"9001 leetcode.com\",\"9001 discuss.leetcode.com\",\"9001 com\"]",
+        "explanation": null
+      },
+      {
+        "input": "cpdomains = [\"900 google.mail.com\", \"50 yahoo.com\", \"1 intel.mail.com\", \"5 wiki.org\"]",
+        "output": "[\"901 mail.com\",\"50 yahoo.com\",\"900 google.mail.com\",\"5 wiki.org\",\"5 org\",\"1 intel.mail.com\",\"951 com\"]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def subdomainVisits(self, cpdomains: List[str]) -> List[str]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<String> subdomainVisits(String[] cpdomains) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string[]} cpdomains\n * @return {string[]}\n */\nvar subdomainVisits = function(cpdomains) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<string> subdomainVisits(vector<string>& cpdomains) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Aggregate visit counts for each full domain and each of its parent domains.",
+    "description": "Each input item contains a visit count and a dot-separated domain with two or three lowercase English labels. The count is an integer from 1 to 10^4. A visit to a domain also counts for every suffix parent domain. Return a count-domain string for every encountered full or parent domain, in any order. There are 1 to 100 input items, each at most 100 characters long."
+  },
+  "approaches": [
+    {
+      "id": "suffix-count-map",
+      "name": "Aggregate counts by domain suffix",
+      "pattern": "Hash map",
+      "summary": "For each input item, add its visit count to the full domain and each suffix parent domain, then format the totals as count-domain strings. Time: O(nL), where n is the number of items and L is the maximum domain length, because each item’s suffix strings are processed and stored. Space: O(kL), where k is the number of distinct full and parent domains, to store their names and aggregated counts.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A visit to a full domain also contributes to each parent suffix.",
+        "Each input domain has only two or three labels, so it has at most three domains to count.",
+        "Combine counts that belong to the same domain, then return one formatted result per domain."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each visit contributes to multiple related domain names.",
+          "The required output aggregates counts for repeated domains.",
+          "The result may be returned in any order."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "top-k-frequent-words",
+        "title": "Top K Frequent Words",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/subdomain-visit-count/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

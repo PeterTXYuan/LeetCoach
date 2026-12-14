@@ -1,0 +1,82 @@
+{
+  "slug": "avoid-flood-in-the-city",
+  "spec": {
+    "title": "Avoid Flood in The City",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1488,
+    "descriptionSourceUrl": "https://leetcode.com/problems/avoid-flood-in-the-city/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= rains.length <= 10^5",
+      "0 <= rains[i] <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "rains = [1,2,3,4]",
+        "output": "[-1,-1,-1,-1]",
+        "explanation": null
+      },
+      {
+        "input": "rains = [1,2,0,0,2,1]",
+        "output": "[-1,-1,2,1,-1,-1]",
+        "explanation": null
+      },
+      {
+        "input": "rains = [1,2,0,1,2]",
+        "output": "[]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def avoidFlood(self, rains: List[int]) -> List[int]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] avoidFlood(int[] rains) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} rains\n * @return {number[]}\n */\nvar avoidFlood = function(rains) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> avoidFlood(vector<int>& rains) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Choose a lake to dry on each non-rainy day so no rain falls on a full lake.",
+    "description": "Process days in order. When it rains on lake x, record -1 for that day and make x full; rain on an already full lake causes a flood. On each day without rain, dry exactly one lake and record its number, even if that lake is already empty. Return any schedule without a flood, or [] if none exists. Constraints: 1 <= rains.length <= 10^5 and 0 <= rains[i] <= 10^9."
+  },
+  "approaches": [
+    {
+      "id": "greedy-earliest-deadline",
+      "name": "Greedy with ordered dry days",
+      "pattern": "Greedy, min heap",
+      "summary": "Precompute each rain day's next rain on the same lake. As days advance, keep full lakes with a future rain in a min heap keyed by that deadline. On a dry day, dry the full lake whose next rain is earliest; on a rain day, fail if that lake is still full. Time: O(n log n) for heap operations. Space: O(n) for next-rain information, full lakes, heap, and output. A heap works in all four supported languages without an ordered-set library.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Scan backward to learn the next rain date for each rain day.",
+        "On rain, reject if the lake is already full; otherwise mark it full and add its next-rain deadline to a min heap when one exists.",
+        "On a zero day, dry the currently full lake with the earliest next rain; if none needs drying, choose any lake number.",
+        "Record -1 on rain days and the chosen lake on dry days; return [] on a forced flood."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "A lake can flood only when it rains again before that lake is dried.",
+          "Dry days are limited resources that must be assigned between two rains on the same lake.",
+          "The schedule may be any valid one, so a local greedy choice can be used."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/avoid-flood-in-the-city/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "slug": "minimum-number-of-operations-to-satisfy-conditions",
+  "spec": {
+    "title": "Minimum Number of Operations to Satisfy Conditions",
+    "difficulty": "Medium",
+    "leetcodeNumber": 3122,
+    "taskFacts": [
+      "Change individual grid cells to nonnegative integers, minimizing changed cells, so entries in each column are all equal and adjacent columns have different values."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-number-of-operations-to-satisfy-conditions/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n, m <= 1000",
+      "0 <= grid[i][j] <= 9"
+    ],
+    "examples": [
+      {
+        "input": "grid = [[1,0,2],[1,0,2]]",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[1,1,1],[0,0,0]]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[1],[2],[3]]",
+        "output": "2",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def minimumOperations(self, grid: List[List[int]]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minimumOperations(int[][] grid) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[][]} grid\n * @return {number}\n */\nvar minimumOperations = function(grid) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minimumOperations(vector<vector<int>>& grid) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "minimum-falling-path-sum",
+        "title": "Minimum Falling Path Sum",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-number-of-operations-to-satisfy-conditions/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

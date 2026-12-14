@@ -1,0 +1,71 @@
+{
+  "slug": "minimum-fuel-cost-to-report-to-the-capital",
+  "spec": {
+    "title": "Minimum Fuel Cost to Report to the Capital",
+    "difficulty": "Medium",
+    "leetcodeNumber": 2477,
+    "taskFacts": [
+      "Representatives start in every city of a tree and all must reach capital city 0. Each city has a car with seats seats; representatives may switch cars and ride together. Traversing one road in one car costs one liter. Minimize total liters, including the n=1 case with no roads."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-fuel-cost-to-report-to-the-capital/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 10^5",
+      "roads.length == n - 1",
+      "roads[i].length == 2",
+      "0 <= ai, bi < n",
+      "ai != bi",
+      "roads represents a valid tree.",
+      "1 <= seats <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "roads = [[0,1],[0,2],[0,3]], seats = 5",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "roads = [[3,1],[3,2],[1,0],[0,4],[0,5],[4,6]], seats = 2",
+        "output": "7",
+        "explanation": null
+      },
+      {
+        "input": "roads = [], seats = 1",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def minimumFuelCost(self, roads: List[List[int]], seats: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public long minimumFuelCost(int[][] roads, int seats) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[][]} roads\n * @param {number} seats\n * @return {number}\n */\nvar minimumFuelCost = function(roads, seats) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    long long minimumFuelCost(vector<vector<int>>& roads, int seats) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "reorder-routes-to-make-all-paths-lead-to-the-city-zero",
+        "title": "Reorder Routes to Make All Paths Lead to the City Zero",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-fuel-cost-to-report-to-the-capital/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "slug": "maximize-consecutive-elements-in-an-array-after-modification",
+  "spec": {
+    "title": "Maximize Consecutive Elements in an Array After Modification",
+    "difficulty": "Hard",
+    "leetcodeNumber": 3041,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximize-consecutive-elements-in-an-array-after-modification/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 10^5",
+      "1 <= nums[i] <= 10^6"
+    ],
+    "examples": [
+      {
+        "input": "nums = [2,1,5,1,1]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,4,7,10]",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def maxSelectedElements(self, nums: List[int]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxSelectedElements(int[] nums) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @return {number}\n */\nvar maxSelectedElements = function(nums) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxSelectedElements(vector<int>& nums) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Choose the largest subset that can become consecutive after each value is optionally increased by one.",
+    "description": "For each value in nums, independently keep it unchanged or increase it by one. From the resulting values, choose a largest subset whose sorted values are strictly consecutive integers with no duplicates. The array length is between 1 and 10^5, and each value is between 1 and 10^6."
+  },
+  "approaches": [
+    {
+      "id": "sorted-dynamic-programming",
+      "name": "Sort and track consecutive lengths",
+      "pattern": "Dynamic programming",
+      "summary": "Sort nums and let dp[v] be the best strictly consecutive chosen sequence ending at value v. For each input x, first update dp[x+1] from the old dp[x], then update dp[x] from dp[x-1]; this order prevents using x twice in one iteration. Time: O(n log n) for sorting plus O(n) map updates. Space: O(n) for the DP map.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Sort values so each input can extend a sequence formed from earlier inputs.",
+        "An input x can be kept as x or increased to x+1, but can be used only once.",
+        "Update the x+1 ending state first using the old x state; then update the x state from x-1.",
+        "Track the largest state reached, including duplicate input values without selecting equal outputs twice."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each item has a small, independent set of possible resulting values.",
+          "The goal is a longest consecutive run with no repeated values.",
+          "The input size makes sorting followed by one pass practical."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "longest-consecutive-sequence",
+        "title": "Longest Consecutive Sequence",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximize-consecutive-elements-in-an-array-after-modification/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

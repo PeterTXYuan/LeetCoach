@@ -1,0 +1,65 @@
+{
+  "slug": "cat-and-mouse",
+  "spec": {
+    "title": "Cat and Mouse",
+    "difficulty": "Hard",
+    "leetcodeNumber": 913,
+    "taskFacts": [
+      "In an undirected graph, mouse starts at node 1 and moves first, cat starts at node 2, and they alternate mandatory edge moves. Cat may never enter hole 0. Mouse wins upon reaching 0; cat wins upon reaching mouse's node; a repeated position with the same player to move is a draw. Under optimal play return 1 for mouse, 2 for cat, or 0 for draw."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/cat-and-mouse/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "3 <= graph.length <= 50",
+      "1 <= graph[i].length < graph.length",
+      "0 <= graph[i][j] < graph.length",
+      "graph[i][j] != i",
+      "graph[i] is unique.",
+      "The mouse and the cat can always move."
+    ],
+    "examples": [
+      {
+        "input": "graph = [[2,5],[3],[0,4,5],[1,4,5],[2,3],[0,2,3]]",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "graph = [[1,3],[0],[3],[0,2]]",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def catMouseGame(self, graph: List[List[int]]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int catMouseGame(int[][] graph) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[][]} graph\n * @return {number}\n */\nvar catMouseGame = function(graph) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int catMouseGame(vector<vector<int>>& graph) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [
+      {
+        "slug": "can-i-win",
+        "title": "Can I Win",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/cat-and-mouse/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "slug": "reduction-operations-to-make-the-array-elements-equal",
+  "spec": {
+    "title": "Reduction Operations to Make the Array Elements Equal",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1887,
+    "descriptionSourceUrl": "https://leetcode.com/problems/reduction-operations-to-make-the-array-elements-equal/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 5 * 10^4",
+      "1 <= nums[i] <= 5 * 10^4"
+    ],
+    "examples": [
+      {
+        "input": "nums = [5,1,3]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,1,1]",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,1,2,2,3]",
+        "output": "4",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def reductionOperations(self, nums: List[int]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int reductionOperations(int[] nums) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @return {number}\n */\nvar reductionOperations = function(nums) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int reductionOperations(vector<int>& nums) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count how many reductions are needed to make every array value equal.",
+    "description": "Given an array with 1 ≤ nums.length ≤ 5 × 10^4 and 1 ≤ nums[i] ≤ 5 × 10^4, one operation reduces the leftmost occurrence of the current largest value to the greatest distinct value smaller than it. Return the number of operations until all values are equal."
+  },
+  "approaches": [
+    {
+      "id": "sort-and-count-levels",
+      "name": "Sort and Count Reduction Levels",
+      "pattern": "Sorting",
+      "summary": "Sort the values in ascending order. Each time a new distinct value appears, every element at that value needs one more reduction for each distinct level below it; add that level count for all elements at or above the new value. Time: Sorting takes O(n log n), followed by one O(n) scan. Space: The sort may use O(n) auxiliary space, depending on the sorting implementation.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Each distinct value above the minimum must be reduced through each smaller distinct level.",
+        "Sorting puts equal values together and orders the levels from smallest to largest.",
+        "When a new level begins, count how many elements are at that level or higher and add that count to the answer."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "An operation moves the current maximum down by exactly one distinct value level.",
+          "The answer depends on distinct value levels, not on the numeric gaps between values.",
+          "Repeated values at a level are handled together in the total operation count."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/reduction-operations-to-make-the-array-elements-equal/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

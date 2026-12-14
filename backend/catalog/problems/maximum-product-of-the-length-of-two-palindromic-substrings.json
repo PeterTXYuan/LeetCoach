@@ -1,0 +1,84 @@
+{
+  "slug": "maximum-product-of-the-length-of-two-palindromic-substrings",
+  "spec": {
+    "title": "Maximum Product of the Length of Two Palindromic Substrings",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1960,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-product-of-the-length-of-two-palindromic-substrings/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= s.length <= 10^5",
+      "s consists of lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "s = \"ababbb\"",
+        "output": "9",
+        "explanation": null
+      },
+      {
+        "input": "s = \"zaaaxbbby\"",
+        "output": "9",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def maxProduct(self, s: str) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public long maxProduct(String s) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} s\n * @return {number}\n */\nvar maxProduct = function(s) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    long long maxProduct(string s) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find two nonempty, non-overlapping odd-length palindromic substrings of s whose lengths have the greatest product.",
+    "description": "Given a string s of 2 to 100,000 lowercase English letters, find the maximum product of the lengths of two nonempty, non-overlapping, odd-length palindromic substrings."
+  },
+  "approaches": [
+    {
+      "id": "manacher-boundary-sweep",
+      "name": "Manacher’s algorithm with boundary sweeps",
+      "pattern": "Palindrome radii and prefix/suffix maxima",
+      "summary": "Use Manacher’s algorithm to find odd-palindrome radii, then sweep to determine the longest palindrome available on each side of every split and maximize their product. Time: O(n), because Manacher’s algorithm and the boundary sweeps each process the string a constant number of times. Space: O(n), for the palindrome radii and the best-length values stored for string boundaries.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Compute each center's longest odd-palindrome radius in linear time with Manacher's algorithm.",
+        "Record the longest odd palindrome ending and starting at each boundary; propagate shorter nested palindromes by moving one boundary and reducing length by two.",
+        "Take prefix maxima of end lengths and suffix maxima of start lengths.",
+        "For each gap, multiply the best palindrome wholly on its left by the best wholly on its right, and keep the maximum."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The substrings must be palindromes, so their centers and radii can summarize many candidates.",
+          "A split cleanly enforces that the two chosen substrings do not overlap.",
+          "The length limit rules out checking every substring pair."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "longest-palindromic-substring",
+        "title": "Longest Palindromic Substring",
+        "difficulty": "Medium",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-product-of-the-length-of-two-palindromic-substrings/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

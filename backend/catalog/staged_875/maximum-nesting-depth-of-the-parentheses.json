@@ -1,0 +1,89 @@
+{
+  "slug": "maximum-nesting-depth-of-the-parentheses",
+  "spec": {
+    "title": "Maximum Nesting Depth of the Parentheses",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1614,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-nesting-depth-of-the-parentheses/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 100",
+      "s consists of digits 0-9 and characters '+', '-', '*', '/', '(', and ')'.",
+      "It is guaranteed that parentheses expression s is a VPS."
+    ],
+    "examples": [
+      {
+        "input": "s = \"(1+(2*3)+((8)/4))+1\"",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "s = \"(1)+((2))+(((3)))\"",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "s = \"()(())((()()))\"",
+        "output": "3",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def maxDepth(self, s: str) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxDepth(String s) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} s\n * @return {number}\n */\nvar maxDepth = function(s) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxDepth(string s) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the greatest number of open parentheses enclosing any position in a valid expression.",
+    "description": "Given a valid parentheses expression `s` containing digits and the arithmetic symbols `+`, `-`, `*`, and `/`, return the largest number of open parentheses simultaneously enclosing a position. Other characters do not affect nesting. The expression is guaranteed to be valid. Constraints: `1 <= s.length <= 100`; `s` contains only digits `0`–`9`, `+`, `-`, `*`, `/`, `(`, and `)`."
+  },
+  "approaches": [
+    {
+      "id": "single-pass-depth-count",
+      "name": "Single-pass depth count",
+      "pattern": "String traversal",
+      "summary": "Scan the expression once, increasing the current depth at each opening parenthesis and decreasing it at each closing parenthesis; track the greatest depth reached. Time: O(n) time, because each character is processed once. Space: O(1) extra space, because only the current and maximum depths are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Keep a count of how many parentheses are currently open.",
+        "Increase the count when an opening parenthesis appears and decrease it when a closing one appears.",
+        "Record the greatest count reached; digits and arithmetic symbols leave the count unchanged."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The expression is guaranteed to be well-formed, so opening and closing parentheses balance.",
+          "The requested maximum depends on how many parentheses are open at once.",
+          "All non-parenthesis characters are irrelevant to nesting."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "valid-parentheses",
+        "title": "Valid Parentheses",
+        "difficulty": "Easy",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-nesting-depth-of-the-parentheses/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

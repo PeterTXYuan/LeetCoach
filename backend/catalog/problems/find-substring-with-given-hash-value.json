@@ -1,0 +1,86 @@
+{
+  "slug": "find-substring-with-given-hash-value",
+  "spec": {
+    "title": "Find Substring With Given Hash Value",
+    "difficulty": "Hard",
+    "leetcodeNumber": 2156,
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-substring-with-given-hash-value/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= k <= s.length <= 2 * 10^4",
+      "1 <= power, modulo <= 10^9",
+      "0 <= hashValue < modulo",
+      "s consists of lowercase English letters only.",
+      "The test cases are generated such that an answer always exists."
+    ],
+    "examples": [
+      {
+        "input": "s = \"leetcode\", power = 7, modulo = 20, k = 2, hashValue = 0",
+        "output": "\"ee\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"fbxzaad\", power = 31, modulo = 100, k = 3, hashValue = 32",
+        "output": "\"fbx\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def subStrHash(self, s: str, power: int, modulo: int, k: int, hashValue: int) -> str:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String subStrHash(String s, int power, int modulo, int k, int hashValue) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} s\n * @param {number} power\n * @param {number} modulo\n * @param {number} k\n * @param {number} hashValue\n * @return {string}\n */\nvar subStrHash = function(s, power, modulo, k, hashValue) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string subStrHash(string s, int power, int modulo, int k, int hashValue) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the leftmost length-k substring whose position-weighted letter values match a target modulo a given number.",
+    "description": "For a lowercase English string s, compute a length-k substring's hash as the sum of each letter's one-based alphabet value multiplied by power raised to that letter's zero-based position, then reduced modulo modulo. Return the leftmost length-k substring with hashValue; the input guarantees at least one answer. Constraints: 1 <= k <= s.length <= 2 * 10^4, 1 <= power, modulo <= 10^9, and 0 <= hashValue < modulo."
+  },
+  "approaches": [
+    {
+      "id": "reverse-rolling-hash",
+      "name": "Reverse rolling hash",
+      "pattern": "Rolling hash",
+      "summary": "Scan possible windows from right to left and update their hashes in constant time, keeping each matching window so the final result is the leftmost one. Time: O(n) time, where n is s.length, to initialize a window hash and scan the remaining positions once. Space: O(1) auxiliary space, using only a few values to track the rolling hash and answer.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The hash assigns the highest power to the rightmost letter, so neighboring windows can share most of their calculation.",
+        "Start with the hash of the final length-k window and move the window's start one position left at a time.",
+        "For each move, remove the old rightmost letter's contribution, shift the remaining hash by multiplying by power, and add the new leftmost letter; reduce modulo modulo.",
+        "When a hash matches hashValue, save that substring. Continuing left ensures the last saved match is the leftmost."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for a fixed-length substring whose weighted sum is checked modulo a value.",
+          "The requested answer is the leftmost match, and at least one matching substring is guaranteed."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "longest-duplicate-substring",
+        "title": "Longest Duplicate Substring",
+        "difficulty": "Hard",
+        "reason": "Practices a related problem-solving pattern."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-substring-with-given-hash-value/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

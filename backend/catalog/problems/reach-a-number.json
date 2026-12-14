@@ -1,0 +1,77 @@
+{
+  "slug": "reach-a-number",
+  "spec": {
+    "title": "Reach a Number",
+    "difficulty": "Medium",
+    "leetcodeNumber": 754,
+    "descriptionSourceUrl": "https://leetcode.com/problems/reach-a-number/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T01:56:03+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "-10^9 <= target <= 10^9",
+      "target != 0"
+    ],
+    "examples": [
+      {
+        "input": "target = 2",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "target = 3",
+        "output": "2",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def reachNumber(self, target: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int reachNumber(int target) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} target\n * @return {number}\n */\nvar reachNumber = function(target) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int reachNumber(int target) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the fewest signed moves of increasing lengths needed to reach the target.",
+    "description": "Start at zero on an infinite line. On move i, starting with i = 1, move exactly i units left or right. Return the fewest moves needed to reach the nonzero target, whether it is positive or negative. The target satisfies -10^9 <= target <= 10^9 and target != 0."
+  },
+  "approaches": [
+    {
+      "id": "triangular-sum-parity",
+      "name": "Triangular Sum and Parity",
+      "pattern": "Greedy",
+      "summary": "Use the target’s absolute value, add move lengths until their sum reaches or passes it, then continue until the excess is even. Time: O(√|target|) time, because the sum of the first n move lengths grows quadratically with n. Space: O(1) space, because only the running sum and move count are needed.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A negative target takes the same number of moves as its positive counterpart, since left and right can be swapped.",
+        "After n moves, the total distance if every move goes right is 1 + 2 + … + n.",
+        "Changing a move from right to left reduces the final position by twice that move’s length, so the difference from the all-right position must be even.",
+        "Take the smallest n whose total is at least the target’s absolute value and whose excess is even."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each move has a fixed length, but its direction is a choice.",
+          "The task asks for a minimum number of moves on an unbounded line.",
+          "The sequence of move lengths has a triangular sum, and reversing a direction changes the total by an even amount."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T01:56:03+00:00",
+    "sourceUrl": "https://leetcode.com/problems/reach-a-number/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}
