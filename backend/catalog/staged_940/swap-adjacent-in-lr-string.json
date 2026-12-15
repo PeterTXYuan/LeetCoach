@@ -1,0 +1,76 @@
+{
+  "slug": "swap-adjacent-in-lr-string",
+  "spec": {
+    "title": "Swap Adjacent in LR String",
+    "difficulty": "Medium",
+    "leetcodeNumber": 777,
+    "descriptionSourceUrl": "https://leetcode.com/problems/swap-adjacent-in-lr-string/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= start.length <= 10^4",
+      "start.length == result.length",
+      "Both start and result will only consist of characters in 'L', 'R', and 'X'."
+    ],
+    "examples": [
+      {
+        "input": "start = \"RXXLRXRXL\", result = \"XRLXXRRLX\"",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "start = \"X\", result = \"L\"",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def canTransform(self, start: str, result: str) -> bool:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean canTransform(String start, String result) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} start\n * @param {string} result\n * @return {boolean}\n */\nvar canTransform = function(start, result) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool canTransform(string start, string result) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether one string can be transformed into another using the allowed adjacent swaps.",
+    "description": "Given equal-length strings `start` and `result`, each containing only `L`, `R`, and `X` and having length from 1 to 10⁴, determine whether `start` can become `result` through any sequence of adjacent replacements: `XL` to `LX` or `RX` to `XR`."
+  },
+  "approaches": [
+    {
+      "id": "two-pointer-invariant",
+      "name": "Two-Pointer Invariant Check",
+      "pattern": "Two Pointers",
+      "summary": "Skip `X` characters and compare the remaining `L` and `R` characters in order; check that each matching character’s position is consistent with the direction it can move. Time: O(n) time because each string position is examined at most once. Space: O(1) extra space because the check uses only a fixed number of indices.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The swaps move `X` past a letter, but they never change the order of the `L` and `R` letters.",
+        "So the strings must have the same sequence after ignoring all `X` characters.",
+        "An `L` can move only left, and an `R` can move only right; compare their positions to see whether each movement is possible."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The allowed swaps involve `X` and one letter, so letters cannot pass each other.",
+          "Each letter has a single permitted direction of movement."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/swap-adjacent-in-lr-string/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

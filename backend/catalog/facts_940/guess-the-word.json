@@ -1,0 +1,59 @@
+{
+  "slug": "guess-the-word",
+  "spec": {
+    "title": "Guess the Word",
+    "difficulty": "Hard",
+    "leetcodeNumber": 843,
+    "taskFacts": [
+      "Use the provided Master.guess API to identify one secret six-letter word from the given candidate list within allowedGuesses calls. Each legal guess returns its count of same-position matches with the secret; a word absent from the list returns -1. The function is interactive and returns no value.",
+      "The judge cases are generated so a reasonable non-brute-force guessing strategy can find the secret within the permitted calls."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/guess-the-word/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= words.length <= 100",
+      "words[i].length == 6",
+      "words[i] consist of lowercase English letters.",
+      "All the strings of wordlist are unique.",
+      "secret exists in words.",
+      "10 <= allowedGuesses <= 30"
+    ],
+    "examples": [
+      {
+        "input": "secret = \"acckzz\", words = [\"acckzz\",\"ccbazz\",\"eiowzz\",\"abcczz\"], allowedGuesses = 10",
+        "output": "You guessed the secret word correctly.",
+        "explanation": null
+      },
+      {
+        "input": "secret = \"hamada\", words = [\"hamada\",\"khaled\"], allowedGuesses = 10",
+        "output": "You guessed the secret word correctly.",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\n# \"\"\"\n# This is Master's API interface.\n# You should not implement it, or speculate about its implementation\n# \"\"\"\n# class Master:\n#     def guess(self, word: str) -> int:\n\nclass Solution:\n    def findSecretWord(self, words: List[str], master: 'Master') -> None:\n        pass\n",
+      "java": "import java.util.*;\n\n/**\n * // This is the Master's API interface.\n * // You should not implement it, or speculate about its implementation\n * interface Master {\n *     public int guess(String word) {}\n * }\n */\nclass Solution {\n    public void findSecretWord(String[] words, Master master) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * // This is the master's API interface.\n * // You should not implement it, or speculate about its implementation\n * function Master() {\n *\n *     @param {string} word\n *     @return {integer}\n *     this.guess = function(word) {\n *         ...\n *     };\n * };\n */\n/**\n * @param {string[]} words\n * @param {Master} master\n * @return {void}\n */\nvar findSecretWord = function(words, master) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n/**\n * // This is the Master's API interface.\n * // You should not implement it, or speculate about its implementation\n * class Master {\n *   public:\n *     int guess(string word);\n * };\n */\nclass Solution {\npublic:\n    void findSecretWord(vector<string>& words, Master& master) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/guess-the-word/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

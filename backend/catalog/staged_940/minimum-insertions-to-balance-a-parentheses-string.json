@@ -1,0 +1,89 @@
+{
+  "slug": "minimum-insertions-to-balance-a-parentheses-string",
+  "spec": {
+    "title": "Minimum Insertions to Balance a Parentheses String",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1541,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-insertions-to-balance-a-parentheses-string/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 10^5",
+      "s consists of '(' and ')' only."
+    ],
+    "examples": [
+      {
+        "input": "s = \"(()))\"",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "s = \"())\"",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "s = \"))())(\"",
+        "output": "3",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def minInsertions(self, s: str) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minInsertions(String s) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} s\n * @return {number}\n */\nvar minInsertions = function(s) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minInsertions(string s) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the fewest parentheses to insert so the string is valid under the rule that each opening parenthesis needs two consecutive closing parentheses.",
+    "description": "Given a string s of length 1 to 100,000 containing only '(' and ')', return the minimum number of characters to insert so every '(' is matched by a consecutive pair of ')' in properly nested order."
+  },
+  "approaches": [
+    {
+      "id": "greedy-track-required-closers",
+      "name": "Greedy Balance Tracking",
+      "pattern": "Greedy",
+      "summary": "Scan the string while tracking how many closing parentheses are still required, inserting a missing opener or closer whenever the scan shows one is necessary. Time: O(n) time because each character is processed once. Space: O(1) extra space because the scan uses only a fixed number of counters.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Each opening parenthesis creates a need for two closing parentheses.",
+        "If an opening arrives while the number of required closers is odd, insert one closer first to finish the previous pair.",
+        "When a closer arrives with no opener waiting, insert an opening parenthesis to match it.",
+        "After scanning, insert any closers still needed."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The goal is to minimize insertions while scanning left to right.",
+          "Each opening requires a pair of consecutive closers.",
+          "Matches must preserve properly nested order."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "valid-parentheses",
+        "title": "Valid Parentheses",
+        "difficulty": "Easy",
+        "reason": "Practices tracking matching parentheses."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-insertions-to-balance-a-parentheses-string/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

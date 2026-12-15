@@ -1,0 +1,60 @@
+{
+  "slug": "reformat-phone-number",
+  "spec": {
+    "title": "Reformat Phone Number",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1694,
+    "taskFacts": [
+      "Discard spaces and hyphens from the phone number, then group its digits from left to right into blocks of three until at most four remain. End with one block of two or three, or two blocks of two; join blocks with hyphens and never leave a one-digit block."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/reformat-phone-number/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= number.length <= 100",
+      "number consists of digits and the characters '-' and ' '.",
+      "There are at least two digits in number."
+    ],
+    "examples": [
+      {
+        "input": "number = \"1-23-45 6\"",
+        "output": "\"123-456\"",
+        "explanation": null
+      },
+      {
+        "input": "number = \"123 4-567\"",
+        "output": "\"123-45-67\"",
+        "explanation": null
+      },
+      {
+        "input": "number = \"123 4-5678\"",
+        "output": "\"123-456-78\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def reformatNumber(self, number: str) -> str:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String reformatNumber(String number) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} number\n * @return {string}\n */\nvar reformatNumber = function(number) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string reformatNumber(string number) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/reformat-phone-number/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

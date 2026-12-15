@@ -1,0 +1,62 @@
+{
+  "slug": "k-divisible-elements-subarrays",
+  "spec": {
+    "title": "K Divisible Elements Subarrays",
+    "difficulty": "Medium",
+    "leetcodeNumber": 2261,
+    "taskFacts": [
+      "Count distinct nonempty value sequences that occur as contiguous subarrays of nums and contain at most k entries divisible by p. Equal sequences at different positions count once, while differing lengths or values are distinct."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/k-divisible-elements-subarrays/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 200",
+      "1 <= nums[i], p <= 200",
+      "1 <= k <= nums.length"
+    ],
+    "examples": [
+      {
+        "input": "nums = [2,3,3,2,2], k = 2, p = 2",
+        "output": "11",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,2,3,4], k = 4, p = 1",
+        "output": "10",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def countDistinct(self, nums: List[int], k: int, p: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int countDistinct(int[] nums, int k, int p) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @param {number} k\n * @param {number} p\n * @return {number}\n */\nvar countDistinct = function(nums, k, p) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int countDistinct(vector<int>& nums, int k, int p) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "repeated-dna-sequences",
+        "title": "Repeated DNA Sequences",
+        "difficulty": "Medium",
+        "reason": "Practices deduplicating value sequences from substrings or subarrays."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/k-divisible-elements-subarrays/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "slug": "minimum-cost-to-change-the-final-value-of-expression",
+  "spec": {
+    "title": "Minimum Cost to Change the Final Value of Expression",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1896,
+    "taskFacts": [
+      "Given a valid Boolean expression of 0, 1, AND, OR, and parentheses, find the fewest single-character changes needed to reverse its evaluated result. A change may flip a digit or exchange AND with OR. Parentheses are evaluated first, and the operators otherwise evaluate left to right with equal precedence."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-cost-to-change-the-final-value-of-expression/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= expression.length <= 10^5",
+      "expression only contains '1','0','&','|','(', and ')'",
+      "All parentheses are properly matched.",
+      "There will be no empty parentheses (i.e: \"()\" is not a substring of expression)."
+    ],
+    "examples": [
+      {
+        "input": "expression = \"1&(0|1)\"",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "expression = \"(0&0)&(0&0&0)\"",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "expression = \"(0|(1|0&1))\"",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def minOperationsToFlip(self, expression: str) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minOperationsToFlip(String expression) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} expression\n * @return {number}\n */\nvar minOperationsToFlip = function(expression) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minOperationsToFlip(string expression) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "basic-calculator",
+        "title": "Basic Calculator",
+        "difficulty": "Hard",
+        "reason": "Practices parsing nested expressions with a stack."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-cost-to-change-the-final-value-of-expression/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

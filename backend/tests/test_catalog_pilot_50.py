@@ -29,6 +29,7 @@ NEW_680_SLUGS = {path.stem for path in (PILOT_DIR.parent / "staged_680").glob("*
 NEW_745_SLUGS = {path.stem for path in (PILOT_DIR.parent / "staged_745").glob("*.json")}
 NEW_810_SLUGS = {path.stem for path in (PILOT_DIR.parent / "staged_810").glob("*.json")}
 NEW_875_SLUGS = {path.stem for path in (PILOT_DIR.parent / "staged_875").glob("*.json")}
+NEW_940_SLUGS = {path.stem for path in (PILOT_DIR.parent / "staged_940").glob("*.json")}
 NEW_60_SLUGS = {
     "add-two-numbers", "asteroid-collision", "jump-game",
     "lowest-common-ancestor-of-a-binary-search-tree", "lru-cache",
@@ -61,12 +62,12 @@ def catalog_snapshot(engine):
 class CatalogPilot50Tests(DatabaseTestCase):
     def test_reviewed_pilot_import_reimport_and_policy9_context(self):
         all_records = load_catalog(PILOT_DIR)
-        self.assertEqual(len(all_records["problems"]), 835)
+        self.assertEqual(len(all_records["problems"]), 900)
         original_20 = (set(all_records["problems"]) - NEW_110_SLUGS
                        - NEW_160_SLUGS - NEW_225_SLUGS - NEW_290_SLUGS
                        - NEW_355_SLUGS - NEW_420_SLUGS - NEW_485_SLUGS
                        - NEW_550_SLUGS - NEW_615_SLUGS - NEW_680_SLUGS
-                       - NEW_745_SLUGS - NEW_810_SLUGS - NEW_875_SLUGS)
+                       - NEW_745_SLUGS - NEW_810_SLUGS - NEW_875_SLUGS - NEW_940_SLUGS)
         self.assertEqual(len(original_20), 20)
         batch = subset(all_records, original_20 - NEW_60_SLUGS)
         self.assertEqual(len(batch["problems"]), 10)
@@ -152,12 +153,12 @@ class CatalogPilot50Tests(DatabaseTestCase):
 
     def test_approved_second_pilot_preserves_first_50_and_reimports_cleanly(self):
         all_records = load_catalog(PILOT_DIR)
-        self.assertEqual(len(all_records["problems"]), 835)
+        self.assertEqual(len(all_records["problems"]), 900)
         original_20 = (set(all_records["problems"]) - NEW_110_SLUGS
                        - NEW_160_SLUGS - NEW_225_SLUGS - NEW_290_SLUGS
                        - NEW_355_SLUGS - NEW_420_SLUGS - NEW_485_SLUGS
                        - NEW_550_SLUGS - NEW_615_SLUGS - NEW_680_SLUGS
-                       - NEW_745_SLUGS - NEW_810_SLUGS - NEW_875_SLUGS)
+                       - NEW_745_SLUGS - NEW_810_SLUGS - NEW_875_SLUGS - NEW_940_SLUGS)
         self.assertEqual(len(original_20), 20)
         first_50 = subset(all_records, original_20 - NEW_60_SLUGS)
         next_10 = subset(all_records, NEW_60_SLUGS)

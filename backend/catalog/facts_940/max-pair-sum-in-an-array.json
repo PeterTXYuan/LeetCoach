@@ -1,0 +1,66 @@
+{
+  "slug": "max-pair-sum-in-an-array",
+  "spec": {
+    "title": "Max Pair Sum in an Array",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2815,
+    "taskFacts": [
+      "Among pairs of different array entries whose largest decimal digit is the same, return the greatest pair sum. Return -1 if no qualifying pair exists."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/max-pair-sum-in-an-array/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= nums.length <= 100",
+      "1 <= nums[i] <= 10^4"
+    ],
+    "examples": [
+      {
+        "input": "nums = [112,131,411]",
+        "output": "-1",
+        "explanation": null
+      },
+      {
+        "input": "nums = [2536,1613,3366,162]",
+        "output": "5902",
+        "explanation": null
+      },
+      {
+        "input": "nums = [51,71,17,24,42]",
+        "output": "88",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def maxSum(self, nums: List[int]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxSum(int[] nums) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @return {number}\n */\nvar maxSum = function(nums) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxSum(vector<int>& nums) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "two-sum",
+        "title": "Two Sum",
+        "difficulty": "Easy",
+        "reason": "Practices choosing pairs under a value condition."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/max-pair-sum-in-an-array/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

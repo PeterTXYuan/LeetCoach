@@ -1,0 +1,78 @@
+{
+  "slug": "design-a-food-rating-system",
+  "spec": {
+    "title": "Design a Food Rating System",
+    "difficulty": "Medium",
+    "leetcodeNumber": 2353,
+    "descriptionSourceUrl": "https://leetcode.com/problems/design-a-food-rating-system/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 2 * 10^4",
+      "n == foods.length == cuisines.length == ratings.length",
+      "1 <= foods[i].length, cuisines[i].length <= 10",
+      "foods[i], cuisines[i] consist of lowercase English letters.",
+      "1 <= ratings[i] <= 10^8",
+      "All the strings in foods are distinct.",
+      "food will be the name of a food item in the system across all calls to changeRating.",
+      "cuisine will be a type of cuisine of at least one food item in the system across all calls to highestRated.",
+      "At most 2 * 10^4 calls in total will be made to changeRating and highestRated."
+    ],
+    "examples": [
+      {
+        "input": "operations = [\"FoodRatings\", \"highestRated\", \"highestRated\", \"changeRating\", \"highestRated\", \"changeRating\", \"highestRated\"], arguments = [[ [\"kimchi\", \"miso\", \"sushi\", \"moussaka\", \"ramen\", \"bulgogi\"], [\"korean\", \"japanese\", \"japanese\", \"greek\", \"japanese\", \"korean\"], [9, 12, 8, 15, 14, 7] ], [\"korean\"], [\"japanese\"], [\"sushi\", 16], [\"japanese\"], [\"ramen\", 16], [\"japanese\"]]",
+        "output": "[null, \"kimchi\", \"ramen\", null, \"sushi\", null, \"ramen\"]",
+        "explanation": "The highest Japanese rating changes after the updates; the final tie between ramen and sushi is resolved by the earlier name."
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List\n\nclass FoodRatings:\n    def __init__(self, foods: List[str], cuisines: List[str], ratings: List[int]):\n        pass\n\n    def changeRating(self, food: str, newRating: int) -> None:\n        pass\n\n    def highestRated(self, cuisine: str) -> str:\n        raise NotImplementedError\n",
+      "java": "import java.util.*;\n\nclass FoodRatings {\n    public FoodRatings(String[] foods, String[] cuisines, int[] ratings) {\n        throw new UnsupportedOperationException();\n    }\n    public void changeRating(String food, int newRating) {\n        throw new UnsupportedOperationException();\n    }\n    public String highestRated(String cuisine) {\n        throw new UnsupportedOperationException();\n    }\n}\n",
+      "javascript": "/**\n * @param {string[]} foods\n * @param {string[]} cuisines\n * @param {number[]} ratings\n */\nvar FoodRatings = function(foods, cuisines, ratings) {\n    \n};\n\n/** \n * @param {string} food \n * @param {number} newRating\n * @return {void}\n */\nFoodRatings.prototype.changeRating = function(food, newRating) {\n    \n};\n\n/** \n * @param {string} cuisine\n * @return {string}\n */\nFoodRatings.prototype.highestRated = function(cuisine) {\n    \n};\n\n/** \n * Your FoodRatings object will be instantiated and called as such:\n * var obj = new FoodRatings(foods, cuisines, ratings)\n * obj.changeRating(food,newRating)\n * var param_2 = obj.highestRated(cuisine)\n */\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass FoodRatings {\npublic:\n    FoodRatings(vector<string>& foods, vector<string>& cuisines, vector<int>& ratings) {\n        throw runtime_error(\"not implemented\");\n    }\n    void changeRating(string food, int newRating) {\n        throw runtime_error(\"not implemented\");\n    }\n    string highestRated(string cuisine) {\n        throw runtime_error(\"not implemented\");\n    }\n};\n"
+    },
+    "summary": "Build a food rating system that updates ratings and returns the top-rated food for a cuisine with a name-based tie-break.",
+    "description": "Initialize `FoodRatings` from equally sized food, cuisine, and rating arrays. `changeRating` updates the rating of a named food. `highestRated` returns the food in a named cuisine with the greatest rating, choosing the lexicographically smaller name when ratings tie. There are 1 to 20,000 foods; food and cuisine names contain 1 to 10 lowercase English letters, foods are distinct, and ratings range from 1 to 100,000,000. Every update names a food in the system, every query names a cuisine represented in the system, and there are at most 20,000 update and query calls combined."
+  },
+  "approaches": [
+    {
+      "id": "lazy-max-heaps",
+      "name": "Per-cuisine heaps with lazy removal",
+      "pattern": "Priority queue",
+      "summary": "Store foods in a max-heap for each cuisine, ordered by rating and then smaller name; push updated records and discard outdated heap entries when they reach the top. Time: Each update takes O(log n) time to push a heap entry; queries take O(log n) amortized time as each stale entry is removed at most once, though a single query can remove many entries. Space: Heap entries accumulate across updates, so space is O(n + u), where u is the number of rating updates.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A heap exposes the highest-ranked food at the top of each cuisine.",
+        "Changing a rating can add a fresh record without finding the old one in the heap.",
+        "Before returning a top record, compare it with the food’s current rating and discard it if outdated."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task repeatedly asks for the maximum-ranked item in a group.",
+          "Many value updates make a sorted collection costly to rebuild.",
+          "A priority queue can keep the current leader readily accessible."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/design-a-food-rating-system/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

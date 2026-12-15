@@ -1,0 +1,82 @@
+{
+  "slug": "maximum-binary-string-after-change",
+  "spec": {
+    "title": "Maximum Binary String After Change",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1702,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-binary-string-after-change/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= binary.length <= 10^5",
+      "binary consist of '0' and '1'."
+    ],
+    "examples": [
+      {
+        "input": "binary = \"000110\"",
+        "output": "\"111011\"",
+        "explanation": null
+      },
+      {
+        "input": "binary = \"01\"",
+        "output": "\"01\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def maximumBinaryString(self, binary: str) -> str:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String maximumBinaryString(String binary) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} binary\n * @return {string}\n */\nvar maximumBinaryString = function(binary) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string maximumBinaryString(string binary) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the lexicographically greatest binary string reachable through the allowed adjacent rewrites.",
+    "description": "Given a binary string, apply either rewrite 00 to 10 or 10 to 01 to adjacent characters as often as desired. Return the lexicographically greatest reachable string with the same length. The string has length from 1 to 100,000 and contains only '0' and '1'."
+  },
+  "approaches": [
+    {
+      "id": "single-zero-position",
+      "name": "Place the Remaining Zero",
+      "pattern": "Greedy",
+      "summary": "Keep the prefix before the first zero, then make every character a one except for a single zero placed after the number of original zeros in the suffix. Time: O(n) time to scan the string and construct the result. Space: O(n) space to build the returned string.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A rewrite can remove a zero with 00 to 10, or move a zero right with 10 to 01; neither operation creates zeros.",
+        "To maximize lexicographic order, preserve the initial run of ones and push the remaining zero as far right as the reachable string allows.",
+        "If the string contains a zero, the best result has just one zero, positioned at the first zero's index plus the number of zeros from there, minus one; if it has none, it stays unchanged."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The goal is lexicographic maximization using local rewrites on adjacent bits.",
+          "One rewrite reduces the number of zeros, while the other shifts a zero to the right."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "remove-k-digits",
+        "title": "Remove K Digits",
+        "difficulty": "Medium",
+        "reason": "Practices greedy improvement of a digit string."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-binary-string-after-change/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

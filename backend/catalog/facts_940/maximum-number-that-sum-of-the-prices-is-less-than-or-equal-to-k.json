@@ -1,0 +1,61 @@
+{
+  "slug": "maximum-number-that-sum-of-the-prices-is-less-than-or-equal-to-k",
+  "spec": {
+    "title": "Maximum Number That Sum of the Prices Is Less Than or Equal to K",
+    "difficulty": "Medium",
+    "leetcodeNumber": 3007,
+    "taskFacts": [
+      "The price of an integer counts set binary bits at one-based positions x, 2x, 3x, and so on, starting at the least significant bit. Find the greatest nonnegative num for which the total prices of all integers from one through num do not exceed k."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-number-that-sum-of-the-prices-is-less-than-or-equal-to-k/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= k <= 10^15",
+      "1 <= x <= 8"
+    ],
+    "examples": [
+      {
+        "input": "k = 9, x = 1",
+        "output": "6",
+        "explanation": null
+      },
+      {
+        "input": "k = 7, x = 2",
+        "output": "9",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def findMaximumNumber(self, k: int, x: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public long findMaximumNumber(long k, int x) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} k\n * @param {number} x\n * @return {number}\n */\nvar findMaximumNumber = function(k, x) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    long long findMaximumNumber(long long k, int x) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [
+      {
+        "slug": "number-of-1-bits",
+        "title": "Number of 1 Bits",
+        "difficulty": "Easy",
+        "reason": "Practices counting set bits in binary representations."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-number-that-sum-of-the-prices-is-less-than-or-equal-to-k/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

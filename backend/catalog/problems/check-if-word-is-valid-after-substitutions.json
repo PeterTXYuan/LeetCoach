@@ -1,0 +1,88 @@
+{
+  "slug": "check-if-word-is-valid-after-substitutions",
+  "spec": {
+    "title": "Check If Word Is Valid After Substitutions",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1003,
+    "descriptionSourceUrl": "https://leetcode.com/problems/check-if-word-is-valid-after-substitutions/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 2 * 10^4",
+      "s consists of letters 'a', 'b', and 'c'"
+    ],
+    "examples": [
+      {
+        "input": "s = \"aabcbc\"",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "s = \"abcabcababcc\"",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "s = \"abccba\"",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def isValid(self, s: str) -> bool:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean isValid(String s) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} s\n * @return {boolean}\n */\nvar isValid = function(s) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool isValid(string s) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether the supplied string can be formed by repeatedly inserting the block \"abc\".",
+    "description": "Starting from the empty string, repeatedly insert the exact contiguous block \"abc\" at any position and decide whether the supplied string can be produced. The string has length from 1 to 2 * 10^4 and contains only the letters 'a', 'b', and 'c'."
+  },
+  "approaches": [
+    {
+      "id": "stack-reduce",
+      "name": "Reduce completed blocks with a stack",
+      "pattern": "Stack",
+      "summary": "Scan the string from left to right, keeping unmatched characters on a stack and removing a completed \"abc\" block whenever it appears at the top. Time: O(n) time because each character is pushed once and removed at most once. Space: O(n) space for the stack in the worst case.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A string formed by insertions can be undone by removing an occurrence of \"abc\".",
+        "Scan the characters in order and keep the part not yet reduced.",
+        "Whenever the kept part ends in \"abc\", remove those three characters.",
+        "The string is valid exactly when nothing remains after the scan."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The string is built by repeatedly inserting one fixed block.",
+          "Validity can be checked by reversing the construction and removing that block."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "valid-parentheses",
+        "title": "Valid Parentheses",
+        "difficulty": "Easy",
+        "reason": "Practices recognizing nested valid structure with a stack."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/check-if-word-is-valid-after-substitutions/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

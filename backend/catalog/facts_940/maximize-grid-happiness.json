@@ -1,0 +1,66 @@
+{
+  "slug": "maximize-grid-happiness",
+  "spec": {
+    "title": "Maximize Grid Happiness",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1659,
+    "taskFacts": [
+      "Place up to the given counts of introverts and extroverts in distinct cells of an m-by-n grid, possibly leaving cells empty. Each introvert starts at 120 happiness and loses 30 for every occupied cardinal neighbor; each extrovert starts at 40 and gains 20 per occupied cardinal neighbor. Maximize the total happiness."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximize-grid-happiness/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= m, n <= 5",
+      "0 <= introvertsCount, extrovertsCount <= min(m * n, 6)"
+    ],
+    "examples": [
+      {
+        "input": "m = 2, n = 3, introvertsCount = 1, extrovertsCount = 2",
+        "output": "240",
+        "explanation": null
+      },
+      {
+        "input": "m = 3, n = 1, introvertsCount = 2, extrovertsCount = 1",
+        "output": "260",
+        "explanation": null
+      },
+      {
+        "input": "m = 2, n = 2, introvertsCount = 4, extrovertsCount = 0",
+        "output": "240",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def getMaxGridHappiness(self, m: int, n: int, introvertsCount: int, extrovertsCount: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int getMaxGridHappiness(int m, int n, int introvertsCount, int extrovertsCount) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} m\n * @param {number} n\n * @param {number} introvertsCount\n * @param {number} extrovertsCount\n * @return {number}\n */\nvar getMaxGridHappiness = function(m, n, introvertsCount, extrovertsCount) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int getMaxGridHappiness(int m, int n, int introvertsCount, int extrovertsCount) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "maximum-and-sum-of-array",
+        "title": "Maximum AND Sum of Array",
+        "difficulty": "Hard",
+        "reason": "Practices compact states for assigning values to limited positions."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximize-grid-happiness/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "slug": "find-kth-largest-xor-coordinate-value",
+  "spec": {
+    "title": "Find Kth Largest XOR Coordinate Value",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1738,
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-kth-largest-xor-coordinate-value/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "m == matrix.length",
+      "n == matrix[i].length",
+      "1 <= m, n <= 1000",
+      "0 <= matrix[i][j] <= 10^6",
+      "1 <= k <= m * n"
+    ],
+    "examples": [
+      {
+        "input": "matrix = [[5,2],[1,6]], k = 1",
+        "output": "7",
+        "explanation": null
+      },
+      {
+        "input": "matrix = [[5,2],[1,6]], k = 2",
+        "output": "5",
+        "explanation": null
+      },
+      {
+        "input": "matrix = [[5,2],[1,6]], k = 3",
+        "output": "4",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def kthLargestValue(self, matrix: List[List[int]], k: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int kthLargestValue(int[][] matrix, int k) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[][]} matrix\n * @param {number} k\n * @return {number}\n */\nvar kthLargestValue = function(matrix, k) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int kthLargestValue(vector<vector<int>>& matrix, int k) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the kth largest XOR of all top-left-anchored rectangles in a matrix.",
+    "description": "For each coordinate, compute the XOR of every cell in the rectangle from the matrix’s top-left corner through that coordinate. Return the one-based kth largest of these values, counting duplicates. The matrix has m rows and n columns, with 1 ≤ m,n ≤ 1000; each cell is between 0 and 10^6, inclusive, and 1 ≤ k ≤ m × n."
+  },
+  "approaches": [
+    {
+      "id": "prefix-xor-min-heap",
+      "name": "Prefix XOR with a Min-Heap",
+      "pattern": "Prefix sums and selection",
+      "summary": "Compute each top-left rectangle XOR using the previous row's prefix XOR, the current row's left prefix, and the old upper-left prefix. Keep only the k largest results in a min-heap. Time: O(mn log k), because each of mn values takes at most O(log k) heap work. Space: O(n + k) extra space for one rolling prefix row and the heap.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A coordinate's rectangle XOR comes from the prefix above, the prefix to the left, the former upper-left prefix, and the current cell.",
+        "Compute prefix XORs row by row, retaining only the previous row rather than the entire matrix of prefix results.",
+        "Keep the largest k values seen so far; the smallest among them is the kth largest overall."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each answer covers a rectangle sharing the same top-left corner.",
+          "The task asks for a ranked value among all coordinate results, with duplicates counted."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "range-sum-query-2d-immutable",
+        "title": "Range Sum Query 2D - Immutable",
+        "difficulty": "Medium",
+        "reason": "Practices combining two-dimensional prefix regions."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-kth-largest-xor-coordinate-value/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

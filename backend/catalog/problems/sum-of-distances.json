@@ -1,0 +1,77 @@
+{
+  "slug": "sum-of-distances",
+  "spec": {
+    "title": "Sum of Distances",
+    "difficulty": "Medium",
+    "leetcodeNumber": 2615,
+    "descriptionSourceUrl": "https://leetcode.com/problems/sum-of-distances/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 10^5",
+      "0 <= nums[i] <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,3,1,1,2]",
+        "output": "[5,0,3,4,0]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [0,5,3]",
+        "output": "[0,0,0]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def distance(self, nums: List[int]) -> List[int]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public long[] distance(int[] nums) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @return {number[]}\n */\nvar distance = function(nums) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<long long> distance(vector<int>& nums) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Compute, for every position, its total distance to positions with the same value.",
+    "description": "For each index, return the sum of its absolute index distances to every other index containing the same value; values that occur once have a total of zero. The array length is between 1 and 100,000, each value is between 0 and 1,000,000,000, and totals may require 64-bit integers."
+  },
+  "approaches": [
+    {
+      "id": "grouped-indices-running-sums",
+      "name": "Group indices and use running sums",
+      "pattern": "Grouping, prefix and suffix sums",
+      "summary": "Group each value’s indices, then calculate each position’s distance to indices on its left and right using running counts and sums. Time: O(n) time because each index is grouped and processed a constant number of times. Space: O(n) extra space for the groups and result array.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Positions with equal values can be handled together.",
+        "Within a group, indices to the left contribute the current index minus their sum; indices to the right contribute their sum minus the current index.",
+        "Maintain counts and index sums while scanning the group to add both contributions for each position.",
+        "Store totals in a 64-bit integer type because sums can exceed 32-bit range."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The question asks for distances only between positions sharing a value.",
+          "Many pairwise distances can be summarized by counts and sums of indices.",
+          "Large totals may need 64-bit storage."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/sum-of-distances/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

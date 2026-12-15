@@ -1,0 +1,83 @@
+{
+  "slug": "maximum-product-after-k-increments",
+  "spec": {
+    "title": "Maximum Product After K Increments",
+    "difficulty": "Medium",
+    "leetcodeNumber": 2233,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-product-after-k-increments/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length, k <= 10^5",
+      "0 <= nums[i] <= 10^6"
+    ],
+    "examples": [
+      {
+        "input": "nums = [0,4], k = 5",
+        "output": "20",
+        "explanation": null
+      },
+      {
+        "input": "nums = [6,3,3,2], k = 2",
+        "output": "216",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def maximumProduct(self, nums: List[int], k: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maximumProduct(int[] nums, int k) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @param {number} k\n * @return {number}\n */\nvar maximumProduct = function(nums, k) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maximumProduct(vector<int>& nums, int k) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Increase array values with at most k unit operations to maximize their product modulo 10^9+7.",
+    "description": "Each operation increases one array value by one. Use at most k operations to maximize the product of the values, then return that product modulo 10^9+7. The array has between 1 and 10^5 values, k is at most 10^5, and each value is between 0 and 10^6."
+  },
+  "approaches": [
+    {
+      "id": "raise-smallest-first",
+      "name": "Raise the Smallest Value First",
+      "pattern": "Greedy with a min-heap",
+      "summary": "Repeatedly increase the current smallest array value, then multiply all final values modulo 10^9+7. Time: O(n + k log n) time: heap construction takes O(n), and each of k updates takes O(log n). Space: O(n) extra space for the min-heap.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "An increase is most useful when applied to a small value, because it brings the values closer together and improves the product efficiently.",
+        "Keep track of the smallest value so each operation can update it and restore the ordering.",
+        "After using the available operations, multiply the resulting values while reducing the product modulo 10^9+7."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each operation changes one value by exactly one.",
+          "The goal is to maximize a product under a limited number of increases.",
+          "The input size makes repeated full sorting after every operation too costly."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "sell-diminishing-valued-colored-balls",
+        "title": "Sell Diminishing-Valued Colored Balls",
+        "difficulty": "Medium",
+        "reason": "Practices allocating repeated operations across changing values."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-product-after-k-increments/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

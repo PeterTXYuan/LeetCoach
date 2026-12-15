@@ -1,0 +1,67 @@
+{
+  "slug": "count-unique-characters-of-all-substrings-of-a-given-string",
+  "spec": {
+    "title": "Count Unique Characters of All Substrings of a Given String",
+    "difficulty": "Hard",
+    "leetcodeNumber": 828,
+    "taskFacts": [
+      "For every nonempty substring of an uppercase string, count letters that occur exactly once within that substring. Sum these counts over all start/end choices, including repeated substring values at different positions.",
+      "The generated test cases guarantee the answer fits in a signed 32-bit integer."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-unique-characters-of-all-substrings-of-a-given-string/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 10^5",
+      "s consists of uppercase English letters only."
+    ],
+    "examples": [
+      {
+        "input": "s = \"ABC\"",
+        "output": "10",
+        "explanation": null
+      },
+      {
+        "input": "s = \"ABA\"",
+        "output": "8",
+        "explanation": null
+      },
+      {
+        "input": "s = \"LEETCODE\"",
+        "output": "92",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def uniqueLetterString(self, s: str) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int uniqueLetterString(String s) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} s\n * @return {number}\n */\nvar uniqueLetterString = function(s) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int uniqueLetterString(string s) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [
+      {
+        "slug": "palindromic-substrings",
+        "title": "Palindromic Substrings",
+        "difficulty": "Medium",
+        "reason": "Practices counting a property over all substring positions."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-unique-characters-of-all-substrings-of-a-given-string/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

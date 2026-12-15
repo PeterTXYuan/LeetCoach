@@ -1,0 +1,54 @@
+{
+  "slug": "count-of-integers",
+  "spec": {
+    "title": "Count of Integers",
+    "difficulty": "Hard",
+    "leetcodeNumber": 2719,
+    "taskFacts": [
+      "Count integers x from numeric string num1 through num2 inclusive whose decimal digit sum lies between min_sum and max_sum inclusive. Return the count modulo 10^9+7; the bounds may have up to 22 digits."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-of-integers/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= num1 <= num2 <= 10^22",
+      "1 <= min_sum <= max_sum <= 400"
+    ],
+    "examples": [
+      {
+        "input": "num1 = \"1\", num2 = \"12\", min_sum = 1, max_sum = 8",
+        "output": "11",
+        "explanation": null
+      },
+      {
+        "input": "num1 = \"1\", num2 = \"5\", min_sum = 1, max_sum = 5",
+        "output": "5",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def count(self, num1: str, num2: str, min_sum: int, max_sum: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int count(String num1, String num2, int min_sum, int max_sum) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} num1\n * @param {string} num2\n * @param {number} min_sum\n * @param {number} max_sum\n * @return {number}\n */\nvar count = function(num1, num2, min_sum, max_sum) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int count(string num1, string num2, int min_sum, int max_sum) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-of-integers/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "slug": "find-maximum-removals-from-source-string",
+  "spec": {
+    "title": "Find Maximum Removals From Source String",
+    "difficulty": "Medium",
+    "leetcodeNumber": 3316,
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-maximum-removals-from-source-string/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n == source.length <= 3 * 10^3",
+      "1 <= pattern.length <= n",
+      "1 <= targetIndices.length <= n",
+      "targetIndices is sorted in ascending order.",
+      "The input is generated such that targetIndices contains distinct elements in the range [0, n - 1].",
+      "source and pattern consist only of lowercase English letters.",
+      "The input is generated such that pattern appears as a subsequence in source."
+    ],
+    "examples": [
+      {
+        "input": "source = \"abbaa\", pattern = \"aba\", targetIndices = [0,1,2]",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "source = \"bcda\", pattern = \"d\", targetIndices = [0,3]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "source = \"dda\", pattern = \"dda\", targetIndices = [0,1,2]",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "source = \"yeyeykyded\" , pattern = \"yeyyd\" , targetIndices = [0,2,3,4]",
+        "output": "2",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def maxRemovals(self, source: str, pattern: str, targetIndices: List[int]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxRemovals(String source, String pattern, int[] targetIndices) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} source\n * @param {string} pattern\n * @param {number[]} targetIndices\n * @return {number}\n */\nvar maxRemovals = function(source, pattern, targetIndices) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxRemovals(string source, string pattern, vector<int>& targetIndices) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the largest number of permitted source characters that can be deleted while the pattern remains a subsequence.",
+    "description": "Given a lowercase source string of length n and a lowercase pattern of length 1 to n, remove as many characters as possible from the source while keeping the pattern as a subsequence. Deletions are permitted only at the distinct original indices in targetIndices, which is sorted and contains between 1 and n indices in the range [0, n - 1]. Deleting a character does not change the original indices of the remaining characters. The input guarantees that the pattern is initially a subsequence of the source. Return the maximum number of permitted deletions. Here, 1 <= n <= 3000."
+  },
+  "approaches": [
+    {
+      "id": "subsequence-dp-minimum-kept",
+      "name": "Subsequence DP for Minimum Kept Positions",
+      "pattern": "Dynamic programming on matched pattern length",
+      "summary": "Find a pattern subsequence that uses as few removable source positions as possible. Let dp[j] be the minimum number of permitted positions kept to match the first j pattern characters. Scan source left to right; for each character, update matching dp[j+1] from dp[j] in descending j order, adding one if this source index is removable. Remove every permitted position not used by the cheapest match. Time: O(nm), where n and m are source and pattern lengths, at most 3000 each. Space: O(m) for the DP array and O(n) for the removable-index flags.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Any permitted position not used to match the pattern can be deleted, so minimize how many permitted positions the chosen subsequence must keep.",
+        "Mark permitted original indices and let dp[j] be the lowest kept-position cost for matching the first j pattern characters.",
+        "Scan source from left to right. When a character can match the next pattern character, update dp in descending j order so one source position is used at most once.",
+        "Subtract the minimum kept-position cost for the full pattern from the number of permitted positions."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "You may choose which permitted positions to remove, not only a prefix of the list.",
+          "The pattern must remain a subsequence, so matching its characters in order is the central constraint.",
+          "Keeping fewer removable positions in a valid match lets you delete more of them."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "is-subsequence",
+        "title": "Is Subsequence",
+        "difficulty": "Easy",
+        "reason": "Practices checking whether selected characters still form a subsequence."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-maximum-removals-from-source-string/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

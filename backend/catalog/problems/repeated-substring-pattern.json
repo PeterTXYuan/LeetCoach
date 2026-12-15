@@ -1,0 +1,88 @@
+{
+  "slug": "repeated-substring-pattern",
+  "spec": {
+    "title": "Repeated Substring Pattern",
+    "difficulty": "Easy",
+    "leetcodeNumber": 459,
+    "descriptionSourceUrl": "https://leetcode.com/problems/repeated-substring-pattern/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 10^4",
+      "s consists of lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "s = \"abab\"",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "s = \"aba\"",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "s = \"abcabcabcabc\"",
+        "output": "true",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def repeatedSubstringPattern(self, s: str) -> bool:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean repeatedSubstringPattern(String s) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} s\n * @return {boolean}\n */\nvar repeatedSubstringPattern = function(s) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool repeatedSubstringPattern(string s) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Check whether the string is made of repeated copies of one nonempty substring.",
+    "description": "Given a string s of 1 to 10⁴ lowercase English letters, determine whether it consists of at least two consecutive copies of the same nonempty substring."
+  },
+  "approaches": [
+    {
+      "id": "prefix-function",
+      "name": "Prefix Function",
+      "pattern": "String matching",
+      "summary": "Use the prefix function to find the longest prefix that is also a suffix, then check whether the remaining length forms a repeating unit. Time: O(n) time because the prefix function processes each character a constant number of times. Space: O(n) space for the prefix-function array.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A repeated string has a final portion that matches a prefix.",
+        "Let the longest such matching prefix have length L; the candidate repeat length is n − L.",
+        "The string repeats if that candidate length is positive, divides n, and is shorter than n."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The whole string must be formed from consecutive copies of one unit.",
+          "A matching prefix and suffix can reveal the candidate unit length.",
+          "The unit must occur at least twice, so its length must be less than the string length."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "maximum-repeating-substring",
+        "title": "Maximum Repeating Substring",
+        "difficulty": "Easy",
+        "reason": "Practices detecting repeated text patterns."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/repeated-substring-pattern/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

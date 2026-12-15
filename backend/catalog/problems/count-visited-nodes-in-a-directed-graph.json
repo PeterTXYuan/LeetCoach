@@ -1,0 +1,85 @@
+{
+  "slug": "count-visited-nodes-in-a-directed-graph",
+  "spec": {
+    "title": "Count Visited Nodes in a Directed Graph",
+    "difficulty": "Hard",
+    "leetcodeNumber": 2876,
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-visited-nodes-in-a-directed-graph/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == edges.length",
+      "2 <= n <= 10^5",
+      "0 <= edges[i] <= n - 1",
+      "edges[i] != i"
+    ],
+    "examples": [
+      {
+        "input": "edges = [1,2,0,0]",
+        "output": "[3,3,3,4]",
+        "explanation": null
+      },
+      {
+        "input": "edges = [1,2,3,4,0]",
+        "output": "[5,5,5,5,5]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def countVisitedNodes(self, edges: List[int]) -> List[int]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] countVisitedNodes(List<Integer> edges) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} edges\n * @return {number[]}\n */\nvar countVisitedNodes = function(edges) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> countVisitedNodes(vector<int>& edges) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "For each node, count the distinct nodes encountered by following outgoing edges until a node repeats on that walk.",
+    "description": "The graph has n nodes, each with exactly one outgoing edge. For each starting node, follow edges until reaching a node already visited on that walk, and return the number of distinct nodes visited. The constraints are 2 ≤ n == edges.length ≤ 10^5, 0 ≤ edges[i] < n, and edges[i] != i."
+  },
+  "approaches": [
+    {
+      "id": "peel-and-propagate",
+      "name": "Peel trees and propagate counts",
+      "pattern": "Functional graph decomposition",
+      "summary": "Remove nodes outside cycles, count each cycle, then propagate counts backward through the removed nodes. Time: O(n), because each node and edge is processed a constant number of times. Space: O(n), for indegrees, queues, visitation state, and per-node counts.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Each walk eventually enters a directed cycle because every node has one outgoing edge.",
+        "Nodes on the same cycle can reach every node in that cycle before repeating, so they share the cycle's size as their count.",
+        "Nodes leading into a cycle add one for themselves to the count of their next node.",
+        "Peel nodes outside cycles into an order, assign counts to cycle nodes, then process the peeled order in reverse so each node's successor already has its count."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Every node has exactly one outgoing edge, so each component has one cycle with trees feeding into it.",
+          "The answer for a node depends on the cycle it reaches and its distance from that cycle."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "course-schedule",
+        "title": "Course Schedule",
+        "difficulty": "Medium",
+        "reason": "Practices reasoning about directed cycles."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-visited-nodes-in-a-directed-graph/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

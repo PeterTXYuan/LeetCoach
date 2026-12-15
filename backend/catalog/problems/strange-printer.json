@@ -1,0 +1,84 @@
+{
+  "slug": "strange-printer",
+  "spec": {
+    "title": "Strange Printer",
+    "difficulty": "Hard",
+    "leetcodeNumber": 664,
+    "descriptionSourceUrl": "https://leetcode.com/problems/strange-printer/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 100",
+      "s consists of lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "s = \"aaabbb\"",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "s = \"aba\"",
+        "output": "2",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def strangePrinter(self, s: str) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int strangePrinter(String s) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} s\n * @return {number}\n */\nvar strangePrinter = function(s) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int strangePrinter(string s) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the fewest turns needed to print a given lowercase string.",
+    "description": "A turn paints one contiguous interval with one repeated character and may overwrite earlier paint. Find the minimum number of turns to produce the target string, where 1 ≤ s.length ≤ 100 and s contains only lowercase English letters."
+  },
+  "approaches": [
+    {
+      "id": "interval-dynamic-programming",
+      "name": "Interval dynamic programming",
+      "pattern": "Dynamic programming",
+      "summary": "Compute the minimum turns for each substring, combining intervals when matching characters can share a printing turn. Time: O(n³) time: each of O(n²) substrings checks up to O(n) split positions. Space: O(n²) space: the DP table stores one result for each substring.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Consider the minimum turns needed to print each substring.",
+        "A single character can be printed in one turn; use this as the base case.",
+        "For a longer interval, compare printing its first character separately with combining it into a turn used for a later matching character.",
+        "Store the best result for every interval length until the whole string is covered."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for a minimum over sequences of operations.",
+          "Each operation affects an interval, so smaller substrings can be treated as subproblems.",
+          "Overwriting means equal characters separated by other letters may be printed together."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "burst-balloons",
+        "title": "Burst Balloons",
+        "difficulty": "Hard",
+        "reason": "Practices interval-based dynamic programming."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/strange-printer/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

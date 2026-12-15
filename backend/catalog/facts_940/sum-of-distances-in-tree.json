@@ -1,0 +1,70 @@
+{
+  "slug": "sum-of-distances-in-tree",
+  "spec": {
+    "title": "Sum of Distances in Tree",
+    "difficulty": "Hard",
+    "leetcodeNumber": 834,
+    "taskFacts": [
+      "For every vertex in a connected undirected tree, return the sum of its edge distances to all other vertices. The answer is an array ordered by vertex index."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/sum-of-distances-in-tree/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 3 * 10^4",
+      "edges.length == n - 1",
+      "edges[i].length == 2",
+      "0 <= ai, bi < n",
+      "ai != bi",
+      "The given input represents a valid tree."
+    ],
+    "examples": [
+      {
+        "input": "n = 6, edges = [[0,1],[0,2],[2,3],[2,4],[2,5]]",
+        "output": "[8,12,6,10,10,10]",
+        "explanation": null
+      },
+      {
+        "input": "n = 1, edges = []",
+        "output": "[0]",
+        "explanation": null
+      },
+      {
+        "input": "n = 2, edges = [[1,0]]",
+        "output": "[1,1]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def sumOfDistancesInTree(self, n: int, edges: List[List[int]]) -> List[int]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] sumOfDistancesInTree(int n, int[][] edges) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} n\n * @param {number[][]} edges\n * @return {number[]}\n */\nvar sumOfDistancesInTree = function(n, edges) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> sumOfDistancesInTree(int n, vector<vector<int>>& edges) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [
+      {
+        "slug": "minimum-fuel-cost-to-report-to-the-capital",
+        "title": "Minimum Fuel Cost to Report to the Capital",
+        "difficulty": "Medium",
+        "reason": "Practices aggregating information across tree edges."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/sum-of-distances-in-tree/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

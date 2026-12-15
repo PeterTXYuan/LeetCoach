@@ -1,0 +1,85 @@
+{
+  "slug": "k-divisible-elements-subarrays",
+  "spec": {
+    "title": "K Divisible Elements Subarrays",
+    "difficulty": "Medium",
+    "leetcodeNumber": 2261,
+    "descriptionSourceUrl": "https://leetcode.com/problems/k-divisible-elements-subarrays/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 200",
+      "1 <= nums[i], p <= 200",
+      "1 <= k <= nums.length"
+    ],
+    "examples": [
+      {
+        "input": "nums = [2,3,3,2,2], k = 2, p = 2",
+        "output": "11",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,2,3,4], k = 4, p = 1",
+        "output": "10",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def countDistinct(self, nums: List[int], k: int, p: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int countDistinct(int[] nums, int k, int p) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @param {number} k\n * @param {number} p\n * @return {number}\n */\nvar countDistinct = function(nums, k, p) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int countDistinct(vector<int>& nums, int k, int p) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count the distinct contiguous subarrays of nums that contain at most k values divisible by p.",
+    "description": "A valid sequence is a nonempty contiguous subarray of nums with at most k entries divisible by p. Count each value sequence once, even if it appears at multiple positions; sequences with different lengths or values are distinct."
+  },
+  "approaches": [
+    {
+      "id": "prefix-trie",
+      "name": "Insert valid subarrays into a trie",
+      "pattern": "Trie",
+      "summary": "Starting at each index, extend a subarray while tracking how many entries are divisible by p. Insert each valid extension into a trie, and count each newly created node as one distinct sequence. Time: O(n²), since at most n extensions are considered for each starting index. Space: O(n²), since the trie can contain at most one node for each considered subarray.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Choose each index as a starting point.",
+        "Extend the subarray one entry at a time, updating the divisible-entry count.",
+        "Stop extending once the count exceeds k, since longer extensions cannot become valid.",
+        "Use trie nodes to merge identical value sequences, counting only newly created nodes."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for distinct sequences formed by contiguous ranges.",
+          "Repeated sequences at different positions count only once.",
+          "The limit on divisible entries allows extensions to stop once it is exceeded."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "repeated-dna-sequences",
+        "title": "Repeated DNA Sequences",
+        "difficulty": "Medium",
+        "reason": "Practices deduplicating value sequences from substrings or subarrays."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/k-divisible-elements-subarrays/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

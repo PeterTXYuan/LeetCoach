@@ -1,0 +1,82 @@
+{
+  "slug": "base-7",
+  "spec": {
+    "title": "Base 7",
+    "difficulty": "Easy",
+    "leetcodeNumber": 504,
+    "descriptionSourceUrl": "https://leetcode.com/problems/base-7/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "-10^7 <= num <= 10^7"
+    ],
+    "examples": [
+      {
+        "input": "num = 100",
+        "output": "\"202\"",
+        "explanation": null
+      },
+      {
+        "input": "num = -7",
+        "output": "\"-10\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def convertToBase7(self, num: int) -> str:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String convertToBase7(int num) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} num\n * @return {string}\n */\nvar convertToBase7 = function(num) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string convertToBase7(int num) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Convert an integer, including negative values and zero, into its base-seven string representation.",
+    "description": "Convert the given integer to a base-seven string. Preserve a leading minus sign for negative values, represent zero as \"0\", and support −10^7 ≤ num ≤ 10^7."
+  },
+  "approaches": [
+    {
+      "id": "repeated-division",
+      "name": "Repeated Division",
+      "pattern": "Base Conversion",
+      "summary": "Convert the absolute value by collecting its base-seven digits, then add the sign if the input is negative. Time: O(log₇ |num|) divisions produce one digit per step, with constant time for zero. Space: O(log₇ |num|) space stores the output digits, with constant space for zero.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Handle zero directly because it has a single-digit representation.",
+        "Separate the sign from the magnitude so digit conversion works with a nonnegative value.",
+        "Find the base-seven digits of the magnitude and restore the minus sign when needed."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for a number in a different base.",
+          "Negative inputs retain their sign while their magnitude is converted.",
+          "Zero has an explicit representation."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "excel-sheet-column-title",
+        "title": "Excel Sheet Column Title",
+        "difficulty": "Easy",
+        "reason": "Practices representing a number in another base."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/base-7/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

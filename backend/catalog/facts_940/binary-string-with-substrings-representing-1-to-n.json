@@ -1,0 +1,62 @@
+{
+  "slug": "binary-string-with-substrings-representing-1-to-n",
+  "spec": {
+    "title": "Binary String With Substrings Representing 1 To N",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1016,
+    "taskFacts": [
+      "Return whether the binary representation of every integer from one through n occurs as a contiguous substring of s. Leading zeroes elsewhere in s do not change which representations must occur."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/binary-string-with-substrings-representing-1-to-n/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 1000",
+      "s[i] is either '0' or '1'.",
+      "1 <= n <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "s = \"0110\", n = 3",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "s = \"0110\", n = 4",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def queryString(self, s: str, n: int) -> bool:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean queryString(String s, int n) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} s\n * @param {number} n\n * @return {boolean}\n */\nvar queryString = function(s, n) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool queryString(string s, int n) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "check-if-a-string-contains-all-binary-codes-of-size-k",
+        "title": "Check If a String Contains All Binary Codes of Size K",
+        "difficulty": "Medium",
+        "reason": "Practices checking binary substrings for required patterns."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/binary-string-with-substrings-representing-1-to-n/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

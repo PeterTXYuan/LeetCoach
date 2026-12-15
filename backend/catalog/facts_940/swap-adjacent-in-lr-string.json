@@ -1,0 +1,55 @@
+{
+  "slug": "swap-adjacent-in-lr-string",
+  "spec": {
+    "title": "Swap Adjacent in LR String",
+    "difficulty": "Medium",
+    "leetcodeNumber": 777,
+    "taskFacts": [
+      "Determine whether start can become result through any sequence of adjacent replacements XL to LX or RX to XR. Both strings have equal length and contain only L, R, and X."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/swap-adjacent-in-lr-string/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= start.length <= 10^4",
+      "start.length == result.length",
+      "Both start and result will only consist of characters in 'L', 'R', and 'X'."
+    ],
+    "examples": [
+      {
+        "input": "start = \"RXXLRXRXL\", result = \"XRLXXRRLX\"",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "start = \"X\", result = \"L\"",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def canTransform(self, start: str, result: str) -> bool:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean canTransform(String start, String result) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} start\n * @param {string} result\n * @return {boolean}\n */\nvar canTransform = function(start, result) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool canTransform(string start, string result) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/swap-adjacent-in-lr-string/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

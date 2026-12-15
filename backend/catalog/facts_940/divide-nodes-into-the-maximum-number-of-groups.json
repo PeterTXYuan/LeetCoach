@@ -1,0 +1,65 @@
+{
+  "slug": "divide-nodes-into-the-maximum-number-of-groups",
+  "spec": {
+    "title": "Divide Nodes Into the Maximum Number of Groups",
+    "difficulty": "Hard",
+    "leetcodeNumber": 2493,
+    "taskFacts": [
+      "Assign each vertex of an undirected, possibly disconnected graph to exactly one numbered group so the group numbers at the endpoints of every edge differ by exactly one. Maximize the total number of groups, or return -1 if no assignment exists."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/divide-nodes-into-the-maximum-number-of-groups/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 500",
+      "1 <= edges.length <= 10^4",
+      "edges[i].length == 2",
+      "1 <= ai, bi <= n",
+      "ai != bi",
+      "There is at most one edge between any pair of vertices."
+    ],
+    "examples": [
+      {
+        "input": "n = 6, edges = [[1,2],[1,4],[1,5],[2,6],[2,3],[4,6]]",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "n = 3, edges = [[1,2],[2,3],[3,1]]",
+        "output": "-1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def magnificentSets(self, n: int, edges: List[List[int]]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int magnificentSets(int n, int[][] edges) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} n\n * @param {number[][]} edges\n * @return {number}\n */\nvar magnificentSets = function(n, edges) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int magnificentSets(int n, vector<vector<int>>& edges) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [
+      {
+        "slug": "is-graph-bipartite",
+        "title": "Is Graph Bipartite?",
+        "difficulty": "Medium",
+        "reason": "Practices recognizing when graph edges can connect alternating layers."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/divide-nodes-into-the-maximum-number-of-groups/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

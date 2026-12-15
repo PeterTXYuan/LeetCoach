@@ -1,0 +1,84 @@
+{
+  "slug": "count-the-number-of-ideal-arrays",
+  "spec": {
+    "title": "Count the Number of Ideal Arrays",
+    "difficulty": "Hard",
+    "leetcodeNumber": 2338,
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-the-number-of-ideal-arrays/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= n <= 10^4",
+      "1 <= maxValue <= 10^4"
+    ],
+    "examples": [
+      {
+        "input": "n = 2, maxValue = 5",
+        "output": "10",
+        "explanation": null
+      },
+      {
+        "input": "n = 5, maxValue = 3",
+        "output": "11",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def idealArrays(self, n: int, maxValue: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int idealArrays(int n, int maxValue) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} n\n * @param {number} maxValue\n * @return {number}\n */\nvar idealArrays = function(n, maxValue) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int idealArrays(int n, int maxValue) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count the length-n arrays whose values stay within the limit and form a divisibility chain.",
+    "description": "Count arrays of length n with values from 1 through maxValue, where each value after the first is divisible by its predecessor. Count different arrays separately and return the count modulo 10^9+7. The constraints are 2 <= n <= 10^4 and 1 <= maxValue <= 10^4."
+  },
+  "approaches": [
+    {
+      "id": "prime-exponents-and-stars-bars",
+      "name": "Prime exponents and stars and bars",
+      "pattern": "Combinatorics",
+      "summary": "For each possible final value, factor it and distribute each prime exponent among the initial value and the n - 1 multiplicative transitions: n nonnegative slots. Multiply the stars-and-bars counts C(n + e - 1, e) across primes and sum over final values modulo 10^9+7. Time: O(maxValue log maxValue + n) for sieve/factorization and combination precomputation. Space: O(maxValue + n) for factorization and combination tables.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A valid array never decreases, so consider grouping arrays by their final value.",
+        "For a fixed final value, each prime's exponent is distributed among n nonnegative slots: the initial value and the n - 1 later multiplicative increases. Zero additions allow equal neighbors.",
+        "Count the distributions for each prime independently, multiply those counts, and sum over all possible final values.",
+        "Use precomputed combinations and take the result modulo 10^9+7."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "A divisibility rule links each value to the one immediately before it.",
+          "Repeated neighboring values are allowed by divisibility.",
+          "A bounded final value gives a finite set of prime exponents to account for."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "number-of-music-playlists",
+        "title": "Number of Music Playlists",
+        "difficulty": "Hard",
+        "reason": "Practices counting constrained sequences with dynamic programming."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-the-number-of-ideal-arrays/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

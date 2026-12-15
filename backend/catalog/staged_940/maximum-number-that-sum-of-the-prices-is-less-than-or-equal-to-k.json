@@ -1,0 +1,84 @@
+{
+  "slug": "maximum-number-that-sum-of-the-prices-is-less-than-or-equal-to-k",
+  "spec": {
+    "title": "Maximum Number That Sum of the Prices Is Less Than or Equal to K",
+    "difficulty": "Medium",
+    "leetcodeNumber": 3007,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-number-that-sum-of-the-prices-is-less-than-or-equal-to-k/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= k <= 10^15",
+      "1 <= x <= 8"
+    ],
+    "examples": [
+      {
+        "input": "k = 9, x = 1",
+        "output": "6",
+        "explanation": null
+      },
+      {
+        "input": "k = 7, x = 2",
+        "output": "9",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def findMaximumNumber(self, k: int, x: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public long findMaximumNumber(long k, int x) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} k\n * @param {number} x\n * @return {number}\n */\nvar findMaximumNumber = function(k, x) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    long long findMaximumNumber(long long k, int x) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the largest nonnegative integer whose cumulative price does not exceed k.",
+    "description": "For each integer from 1 through num, its price is the number of set bits at one-based positions x, 2x, 3x, and so on, counted from the least significant bit. Return the greatest nonnegative num whose prices sum to at most k. Constraints: 1 <= k <= 10^15 and 1 <= x <= 8."
+  },
+  "approaches": [
+    {
+      "id": "binary-search-bit-counts",
+      "name": "Binary Search with Bit Counts",
+      "pattern": "Binary search",
+      "summary": "Binary search for the greatest feasible num, computing each candidate's cumulative price by counting set bits at every selected position across the range. Time: O(log² answer): binary search takes O(log answer) checks, each counting selected bit positions in O(log answer) time. Space: O(1): the bit-count calculation uses only a fixed number of counters.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Check whether a candidate num is valid by summing the prices from 1 through num.",
+        "For each bit at a selected position, count its set bits over the whole range using its repeating zero-and-one pattern.",
+        "Add those counts to get the cumulative price; stop early if it exceeds k.",
+        "Feasibility is monotonic: increasing num cannot lower the total, so binary search for the greatest feasible value."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for the greatest value satisfying a cumulative limit.",
+          "Bit positions repeat in regular patterns across consecutive integers.",
+          "Adding more integers cannot decrease the cumulative price."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "number-of-1-bits",
+        "title": "Number of 1 Bits",
+        "difficulty": "Easy",
+        "reason": "Practices counting set bits in binary representations."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-number-that-sum-of-the-prices-is-less-than-or-equal-to-k/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

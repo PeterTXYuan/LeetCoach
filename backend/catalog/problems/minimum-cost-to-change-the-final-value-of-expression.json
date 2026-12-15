@@ -1,0 +1,91 @@
+{
+  "slug": "minimum-cost-to-change-the-final-value-of-expression",
+  "spec": {
+    "title": "Minimum Cost to Change the Final Value of Expression",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1896,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-cost-to-change-the-final-value-of-expression/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= expression.length <= 10^5",
+      "expression only contains '1','0','&','|','(', and ')'",
+      "All parentheses are properly matched.",
+      "There will be no empty parentheses (i.e: \"()\" is not a substring of expression)."
+    ],
+    "examples": [
+      {
+        "input": "expression = \"1&(0|1)\"",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "expression = \"(0&0)&(0&0&0)\"",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "expression = \"(0|(1|0&1))\"",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def minOperationsToFlip(self, expression: str) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minOperationsToFlip(String expression) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} expression\n * @return {number}\n */\nvar minOperationsToFlip = function(expression) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minOperationsToFlip(string expression) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the fewest allowed character changes that reverse a Boolean expression’s value.",
+    "description": "Given a valid expression containing only `0`, `1`, `&`, `|`, and matched parentheses, return the minimum number of single-character changes needed to reverse its evaluated result. A change flips a digit or exchanges `&` and `|`. Parentheses are evaluated first; outside them, `&` and `|` have equal precedence and are evaluated left to right. The expression has length from 1 to 100,000 and contains no empty parentheses."
+  },
+  "approaches": [
+    {
+      "id": "stacked-value-costs",
+      "name": "Track costs for both Boolean values",
+      "pattern": "Expression parsing with dynamic programming",
+      "summary": "Parse each parenthesized group while tracking the minimum changes needed to make its value 0 or 1, combining operands in left-to-right order and allowing each operator to be flipped. Time: O(n), because each character is parsed once and each operand/operator combination takes constant work. Space: O(n), because the parsing stack may hold frames for up to n nested parentheses.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "For each parsed part, keep the least cost to make it evaluate to 0 and the least cost to make it evaluate to 1.",
+        "When combining two parts, try both possible values for each and both choices for the operator: keep it or spend one change to flip it.",
+        "Use parentheses to delimit subexpressions, and combine operators from left to right within each group.",
+        "Evaluate the full expression and return the cost for the opposite value."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The expression can be changed by editing either digits or operators.",
+          "Parentheses and equal-precedence operators define a specific evaluation order.",
+          "The expression can be long, so the number of possible edits should be summarized compactly."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "basic-calculator",
+        "title": "Basic Calculator",
+        "difficulty": "Hard",
+        "reason": "Practices parsing nested expressions with a stack."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-cost-to-change-the-final-value-of-expression/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

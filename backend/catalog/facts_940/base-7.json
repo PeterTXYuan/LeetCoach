@@ -1,0 +1,60 @@
+{
+  "slug": "base-7",
+  "spec": {
+    "title": "Base 7",
+    "difficulty": "Easy",
+    "leetcodeNumber": 504,
+    "taskFacts": [
+      "Convert the possibly negative integer num to a base-seven string, retaining a leading minus sign when needed and representing zero as zero."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/base-7/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "-10^7 <= num <= 10^7"
+    ],
+    "examples": [
+      {
+        "input": "num = 100",
+        "output": "\"202\"",
+        "explanation": null
+      },
+      {
+        "input": "num = -7",
+        "output": "\"-10\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def convertToBase7(self, num: int) -> str:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String convertToBase7(int num) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} num\n * @return {string}\n */\nvar convertToBase7 = function(num) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string convertToBase7(int num) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "excel-sheet-column-title",
+        "title": "Excel Sheet Column Title",
+        "difficulty": "Easy",
+        "reason": "Practices representing a number in another base."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/base-7/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

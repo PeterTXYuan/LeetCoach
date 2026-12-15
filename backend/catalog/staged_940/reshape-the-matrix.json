@@ -1,0 +1,86 @@
+{
+  "slug": "reshape-the-matrix",
+  "spec": {
+    "title": "Reshape the Matrix",
+    "difficulty": "Easy",
+    "leetcodeNumber": 566,
+    "descriptionSourceUrl": "https://leetcode.com/problems/reshape-the-matrix/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "m == mat.length",
+      "n == mat[i].length",
+      "1 <= m, n <= 100",
+      "-1000 <= mat[i][j] <= 1000",
+      "1 <= r, c <= 300"
+    ],
+    "examples": [
+      {
+        "input": "mat = [[1,2],[3,4]], r = 1, c = 4",
+        "output": "[[1,2,3,4]]",
+        "explanation": null
+      },
+      {
+        "input": "mat = [[1,2],[3,4]], r = 2, c = 4",
+        "output": "[[1,2],[3,4]]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def matrixReshape(self, mat: List[List[int]], r: int, c: int) -> List[List[int]]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[][] matrixReshape(int[][] mat, int r, int c) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[][]} mat\n * @param {number} r\n * @param {number} c\n * @return {number[][]}\n */\nvar matrixReshape = function(mat, r, c) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> matrixReshape(vector<vector<int>>& mat, int r, int c) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Reshape a matrix to the requested dimensions while preserving its row-major order, or return it unchanged if the cell count differs.",
+    "description": "Given an m × n matrix and positive integers r and c, rearrange its entries into r rows and c columns in the same row-major order. If m × n is not equal to r × c, return the original matrix. The matrix has 1–100 rows and columns, values from −1000 to 1000, and requested dimensions from 1–300."
+  },
+  "approaches": [
+    {
+      "id": "linear-index-mapping",
+      "name": "Map by linear index",
+      "pattern": "Index mapping",
+      "summary": "Check whether the old and requested dimensions contain the same number of cells. If so, create the new matrix and map each output position to the corresponding position in the original row-major sequence. Time: O(mn) time in the reshaping case because each cell is copied once; a dimension mismatch returns immediately. Space: O(mn) space for the new matrix; a dimension mismatch needs no additional matrix.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Count the cells in the original matrix and in the requested shape.",
+        "If the counts differ, the original matrix is already the required result.",
+        "Otherwise, preserve the sequence of entries as rows are read and fill the requested shape in that order."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The requested shape may change, but the total number of entries must stay the same.",
+          "Preserving row-major order means entries keep their sequence when read row by row.",
+          "A failed size check requires returning the input unchanged."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "transpose-matrix",
+        "title": "Transpose Matrix",
+        "difficulty": "Easy",
+        "reason": "Practices mapping positions between matrix layouts."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/reshape-the-matrix/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

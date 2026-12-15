@@ -1,0 +1,88 @@
+{
+  "slug": "divide-nodes-into-the-maximum-number-of-groups",
+  "spec": {
+    "title": "Divide Nodes Into the Maximum Number of Groups",
+    "difficulty": "Hard",
+    "leetcodeNumber": 2493,
+    "descriptionSourceUrl": "https://leetcode.com/problems/divide-nodes-into-the-maximum-number-of-groups/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 500",
+      "1 <= edges.length <= 10^4",
+      "edges[i].length == 2",
+      "1 <= ai, bi <= n",
+      "ai != bi",
+      "There is at most one edge between any pair of vertices."
+    ],
+    "examples": [
+      {
+        "input": "n = 6, edges = [[1,2],[1,4],[1,5],[2,6],[2,3],[4,6]]",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "n = 3, edges = [[1,2],[2,3],[3,1]]",
+        "output": "-1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def magnificentSets(self, n: int, edges: List[List[int]]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int magnificentSets(int n, int[][] edges) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} n\n * @param {number[][]} edges\n * @return {number}\n */\nvar magnificentSets = function(n, edges) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int magnificentSets(int n, vector<vector<int>>& edges) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Assign every vertex to a numbered group so each edge connects consecutive groups, maximizing the total number of groups or returning -1 when impossible.",
+    "description": "Given an undirected graph that may be disconnected, assign each of its n vertices to exactly one numbered group; the group numbers at the endpoints of every edge must differ by exactly one. Return the greatest possible total number of groups, or -1 if no assignment exists. Constraints: 1 <= n <= 500, 1 <= edges.length <= 10^4, each edge has two endpoints in [1, n], endpoints differ, and no pair has more than one edge."
+  },
+  "approaches": [
+    {
+      "id": "bipartite-check-and-component-diameters",
+      "name": "Check bipartiteness and sum component diameters",
+      "pattern": "Graph traversal",
+      "summary": "Check that each connected component is bipartite, then run BFS from every vertex and sum each component’s diameter plus one. Time: Time is O(n(n + m)) because BFS runs from every vertex across its component, where m is the number of edges. Space: Space is O(n + m) for the adjacency lists, traversal state, and BFS queue.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "An edge joining consecutive group numbers forces its endpoints to have opposite parity, so every component must be bipartite.",
+        "Treat each connected component separately, since vertices in different components impose no group-number constraints on one another.",
+        "Within a component, the most groups possible equals its longest shortest-path distance plus one.",
+        "Run BFS from each vertex to find the component’s greatest distance, then add those component totals."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Every edge requires neighboring group numbers, which rules out odd cycles.",
+          "The graph may be disconnected, so each component can contribute independently.",
+          "The goal maximizes the number of levels subject to every edge connecting consecutive levels."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "is-graph-bipartite",
+        "title": "Is Graph Bipartite?",
+        "difficulty": "Medium",
+        "reason": "Practices recognizing when graph edges can connect alternating layers."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/divide-nodes-into-the-maximum-number-of-groups/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

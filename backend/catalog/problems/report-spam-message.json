@@ -1,0 +1,77 @@
+{
+  "slug": "report-spam-message",
+  "spec": {
+    "title": "Report Spam Message",
+    "difficulty": "Medium",
+    "leetcodeNumber": 3295,
+    "descriptionSourceUrl": "https://leetcode.com/problems/report-spam-message/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= message.length, bannedWords.length <= 10^5",
+      "1 <= message[i].length, bannedWords[i].length <= 15",
+      "message[i] and bannedWords[i] consist only of lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "message = [\"hello\",\"world\",\"leetcode\"], bannedWords = [\"world\",\"hello\"]",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "message = [\"hello\",\"programming\",\"fun\"], bannedWords = [\"world\",\"programming\",\"leetcode\"]",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def reportSpam(self, message: List[str], bannedWords: List[str]) -> bool:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean reportSpam(String[] message, String[] bannedWords) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string[]} message\n * @param {string[]} bannedWords\n * @return {boolean}\n */\nvar reportSpam = function(message, bannedWords) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool reportSpam(vector<string>& message, vector<string>& bannedWords) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether at least two positions in the message contain a word from bannedWords.",
+    "description": "Return whether at least two message positions exactly match words in bannedWords. Repeated matching words at different positions count separately. The message and bannedWords each contain between 1 and 100,000 words; every word has between 1 and 15 lowercase English letters."
+  },
+  "approaches": [
+    {
+      "id": "hash-set-membership",
+      "name": "Hash set membership",
+      "pattern": "Hashing",
+      "summary": "Store the banned words in a hash set, then count message positions whose words are in the set and return whether the count reaches two. Time: Expected O(N + B) time, where N and B are the numbers of message and banned words, because each word is hashed and checked once; word lengths are at most 15. Space: O(B) space in the worst case to store the banned words in the set.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The task asks whether any message positions match a word from the other list exactly.",
+        "A repeated word at separate positions must contribute more than once, so count matching positions rather than distinct matching words.",
+        "The result only depends on whether the count reaches two."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "A list of words must be checked for exact membership in another list.",
+          "Repeated occurrences at different positions count separately.",
+          "The output is a yes-or-no decision based on reaching a small threshold."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.cn/problems/report-spam-message/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official LeetCode China public problem page reviewed for task, examples, difficulty, and constraints; original English restatement. Official English page and interactive editor were not retrievable. Candidate metadata aided interface transcription. No redistribution license claimed for LeetCode prose."
+  }
+}

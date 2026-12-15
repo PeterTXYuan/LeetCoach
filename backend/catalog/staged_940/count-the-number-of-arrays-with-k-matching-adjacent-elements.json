@@ -1,0 +1,90 @@
+{
+  "slug": "count-the-number-of-arrays-with-k-matching-adjacent-elements",
+  "spec": {
+    "title": "Count the Number of Arrays with K Matching Adjacent Elements",
+    "difficulty": "Hard",
+    "leetcodeNumber": 3405,
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-the-number-of-arrays-with-k-matching-adjacent-elements/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 10^5",
+      "1 <= m <= 10^5",
+      "0 <= k <= n - 1"
+    ],
+    "examples": [
+      {
+        "input": "n = 3, m = 2, k = 1",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "n = 4, m = 2, k = 2",
+        "output": "6",
+        "explanation": null
+      },
+      {
+        "input": "n = 5, m = 2, k = 0",
+        "output": "2",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def countGoodArrays(self, n: int, m: int, k: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int countGoodArrays(int n, int m, int k) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} n\n * @param {number} m\n * @param {number} k\n * @return {number}\n */\nvar countGoodArrays = function(n, m, k) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int countGoodArrays(int n, int m, int k) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count length-n arrays over 1 through m with exactly k equal neighboring pairs.",
+    "description": "Given positive integers n and m and an integer k, count arrays of length n whose entries are from 1 through m and that have exactly k neighboring pairs with equal values. Return the count modulo 10^9+7. Constraints: 1 <= n <= 10^5, 1 <= m <= 10^5, and 0 <= k <= n - 1."
+  },
+  "approaches": [
+    {
+      "id": "choose-equal-boundaries",
+      "name": "Choose the matching boundaries",
+      "pattern": "Combinatorics",
+      "summary": "Choose which k of the n - 1 boundaries have equal values, then count the value choices for the first entry and each remaining boundary. Time: O(n) time to build factorial tables for the binomial coefficient; modular exponentiation takes O(log n). Space: O(n) space for the factorial tables.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "There are n - 1 neighboring boundaries, and exactly k must connect equal values.",
+        "Choose the k matching boundaries; the other n - 1 - k boundaries must change value.",
+        "Choose the first value in m ways, then each changing boundary's next value in m - 1 ways.",
+        "Multiply these counts and reduce modulo 10^9+7."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The condition counts equalities across neighboring pairs.",
+          "Every boundary is either a match or a change, with a fixed total number of matches.",
+          "The value range is the same for each position."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "number-of-music-playlists",
+        "title": "Number of Music Playlists",
+        "difficulty": "Hard",
+        "reason": "Practices combinatorial counting under adjacency rules."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-the-number-of-arrays-with-k-matching-adjacent-elements/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

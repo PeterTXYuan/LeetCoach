@@ -1,0 +1,90 @@
+{
+  "slug": "partition-array-for-maximum-sum",
+  "spec": {
+    "title": "Partition Array for Maximum Sum",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1043,
+    "descriptionSourceUrl": "https://leetcode.com/problems/partition-array-for-maximum-sum/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= arr.length <= 500",
+      "0 <= arr[i] <= 10^9",
+      "1 <= k <= arr.length"
+    ],
+    "examples": [
+      {
+        "input": "arr = [1,15,7,9,2,5,10], k = 3",
+        "output": "84",
+        "explanation": null
+      },
+      {
+        "input": "arr = [1,4,1,5,7,3,6,1,9,9,3], k = 4",
+        "output": "83",
+        "explanation": null
+      },
+      {
+        "input": "arr = [1], k = 1",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def maxSumAfterPartitioning(self, arr: List[int], k: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxSumAfterPartitioning(int[] arr, int k) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} arr\n * @param {number} k\n * @return {number}\n */\nvar maxSumAfterPartitioning = function(arr, k) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxSumAfterPartitioning(vector<int>& arr, int k) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Choose contiguous groups of length at most k to maximize the sum after replacing each group’s values with its maximum.",
+    "description": "Partition arr into contiguous groups, each containing at most k elements. Replace every value in a group with that group’s maximum, and maximize the sum of the resulting array. Constraints: 1 ≤ arr.length ≤ 500, 0 ≤ arr[i] ≤ 10⁹, and 1 ≤ k ≤ arr.length. The generated test cases guarantee the answer fits in a signed 32-bit integer."
+  },
+  "approaches": [
+    {
+      "id": "prefix-dynamic-programming",
+      "name": "Prefix Dynamic Programming",
+      "pattern": "Dynamic Programming",
+      "summary": "For each prefix, try every possible final group of up to k elements and keep the largest sum obtained by appending that group. Time: O(nk) time, because each of the n prefixes checks up to k possible final group lengths. Space: O(n) space for the best sum recorded for each prefix.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The best result for a prefix depends on where its final group begins.",
+        "Consider each possible final group length from 1 to k, limited by the prefix length.",
+        "Track the maximum value in that group; its contribution is that maximum times the group length.",
+        "Add the group’s contribution to the best result for the preceding prefix, then keep the largest total."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Groups must be contiguous and have a maximum allowed length.",
+          "The score of a group depends on its largest value and its length.",
+          "A prefix can be split into an earlier prefix and one final group."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "word-break",
+        "title": "Word Break",
+        "difficulty": "Medium",
+        "reason": "Practices prefix dynamic programming over possible cut positions."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/partition-array-for-maximum-sum/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "slug": "count-of-integers",
+  "spec": {
+    "title": "Count of Integers",
+    "difficulty": "Hard",
+    "leetcodeNumber": 2719,
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-of-integers/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= num1 <= num2 <= 10^22",
+      "1 <= min_sum <= max_sum <= 400"
+    ],
+    "examples": [
+      {
+        "input": "num1 = \"1\", num2 = \"12\", min_sum = 1, max_sum = 8",
+        "output": "11",
+        "explanation": null
+      },
+      {
+        "input": "num1 = \"1\", num2 = \"5\", min_sum = 1, max_sum = 5",
+        "output": "5",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def count(self, num1: str, num2: str, min_sum: int, max_sum: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int count(String num1, String num2, int min_sum, int max_sum) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} num1\n * @param {string} num2\n * @param {number} min_sum\n * @param {number} max_sum\n * @return {number}\n */\nvar count = function(num1, num2, min_sum, max_sum) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int count(string num1, string num2, int min_sum, int max_sum) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count integers in the given inclusive range whose digit sums fall within the allowed inclusive range.",
+    "description": "Given decimal strings num1 and num2, count integers x with num1 <= x <= num2 whose decimal digit sum is between min_sum and max_sum, inclusive. Return the count modulo 10^9 + 7. The bounds satisfy 1 <= num1 <= num2 <= 10^22, and 1 <= min_sum <= max_sum <= 400."
+  },
+  "approaches": [
+    {
+      "id": "digit-dp-prefix-count",
+      "name": "Digit DP with Prefix Counts",
+      "pattern": "Digit DP",
+      "summary": "Use digit DP to count valid numbers up to each bound, then subtract the count below num1 from the count up to num2. Time: For a bound with L digits, the DP takes O(10 × L × max_sum) time by considering each digit choice for each position and sum. Space: The memo uses O(L × max_sum) space for position and sum states, with an additional O(L) recursion stack.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "First count qualifying numbers up to a single bound, since that turns a range query into two prefix counts.",
+        "Process the bound from left to right, tracking the position, digit sum so far, and whether the chosen prefix still matches the bound.",
+        "At the end, count a number only if its digit sum is within the allowed interval.",
+        "Subtract the count below num1 from the count up to num2, decrementing num1 as a decimal string rather than converting a 22-digit bound to a machine integer; apply the modulus."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The input bounds are numeric strings and may be too large for ordinary integer types.",
+          "The condition depends on a sum of decimal digits, which can be tracked while building a number digit by digit.",
+          "An inclusive interval can be handled using counts up to each endpoint."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-of-integers/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

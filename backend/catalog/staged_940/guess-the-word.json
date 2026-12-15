@@ -1,0 +1,80 @@
+{
+  "slug": "guess-the-word",
+  "spec": {
+    "title": "Guess the Word",
+    "difficulty": "Hard",
+    "leetcodeNumber": 843,
+    "descriptionSourceUrl": "https://leetcode.com/problems/guess-the-word/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= words.length <= 100",
+      "words[i].length == 6",
+      "words[i] consist of lowercase English letters.",
+      "All the strings of wordlist are unique.",
+      "secret exists in words.",
+      "10 <= allowedGuesses <= 30"
+    ],
+    "examples": [
+      {
+        "input": "secret = \"acckzz\", words = [\"acckzz\",\"ccbazz\",\"eiowzz\",\"abcczz\"], allowedGuesses = 10",
+        "output": "You guessed the secret word correctly.",
+        "explanation": null
+      },
+      {
+        "input": "secret = \"hamada\", words = [\"hamada\",\"khaled\"], allowedGuesses = 10",
+        "output": "You guessed the secret word correctly.",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\n# \"\"\"\n# This is Master's API interface.\n# You should not implement it, or speculate about its implementation\n# \"\"\"\n# class Master:\n#     def guess(self, word: str) -> int:\n\nclass Solution:\n    def findSecretWord(self, words: List[str], master: 'Master') -> None:\n        pass\n",
+      "java": "import java.util.*;\n\n/**\n * // This is the Master's API interface.\n * // You should not implement it, or speculate about its implementation\n * interface Master {\n *     public int guess(String word) {}\n * }\n */\nclass Solution {\n    public void findSecretWord(String[] words, Master master) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * // This is the master's API interface.\n * // You should not implement it, or speculate about its implementation\n * function Master() {\n *\n *     @param {string} word\n *     @return {integer}\n *     this.guess = function(word) {\n *         ...\n *     };\n * };\n */\n/**\n * @param {string[]} words\n * @param {Master} master\n * @return {void}\n */\nvar findSecretWord = function(words, master) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n/**\n * // This is the Master's API interface.\n * // You should not implement it, or speculate about its implementation\n * class Master {\n *   public:\n *     int guess(string word);\n * };\n */\nclass Solution {\npublic:\n    void findSecretWord(vector<string>& words, Master& master) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Identify the secret six-letter word by using match counts from a limited number of interactive guesses.",
+    "description": "Use the provided Master.guess API to identify the secret word from the candidate list within allowedGuesses calls. Each legal guess returns the number of letters matching the secret in the same positions; a guess absent from the list returns -1. The secret is guaranteed to be in the list, whose unique entries are six lowercase English letters. There are 1 to 100 candidates and 10 to 30 allowed calls. The function is interactive and returns no value. The judge cases are generated so a reasonable non-brute-force guessing strategy can find the secret within the permitted calls."
+  },
+  "approaches": [
+    {
+      "id": "minimax-feedback-elimination",
+      "name": "Minimax feedback elimination",
+      "pattern": "Constraint-based search",
+      "summary": "While guesses remain, choose a candidate word that minimizes the largest same-position-feedback group among the remaining candidates. Call Master.guess only with a listed word, stop immediately on six matches, and otherwise retain candidates with the observed match count. Time: O(G n^2 L) for at most G = allowedGuesses calls, n candidate words, and length L = 6. Space: O(n) for candidate groups and the filtered list. This minimax choice is a search heuristic; it does not prove a universal ten-call bound for every arbitrary candidate set.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A guess gives a match count that rules out candidates with a different count.",
+        "A guess that splits the candidates into smaller groups can reduce uncertainty quickly.",
+        "Use at most allowedGuesses calls, only with words in the supplied list; stop on six matches, otherwise retain candidates consistent with the response."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The secret is guaranteed to be among a small, unique candidate list.",
+          "Each guess returns a small feedback value that can eliminate inconsistent candidates.",
+          "A strict guess limit makes reducing the largest remaining group useful."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/guess-the-word/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

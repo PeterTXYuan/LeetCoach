@@ -1,0 +1,87 @@
+{
+  "slug": "number-of-valid-move-combinations-on-chessboard",
+  "spec": {
+    "title": "Number of Valid Move Combinations On Chessboard",
+    "difficulty": "Hard",
+    "leetcodeNumber": 2056,
+    "descriptionSourceUrl": "https://leetcode.com/problems/number-of-valid-move-combinations-on-chessboard/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == pieces.length",
+      "n == positions.length",
+      "1 <= n <= 4",
+      "pieces only contains the strings \"rook\", \"queen\", and \"bishop\".",
+      "There will be at most one queen on the chessboard.",
+      "1 <= ri, ci <= 8",
+      "Each positions[i] is distinct."
+    ],
+    "examples": [
+      {
+        "input": "pieces = [\"rook\"], positions = [[1,1]]",
+        "output": "15",
+        "explanation": null
+      },
+      {
+        "input": "pieces = [\"queen\"], positions = [[1,1]]",
+        "output": "22",
+        "explanation": null
+      },
+      {
+        "input": "pieces = [\"bishop\"], positions = [[4,3]]",
+        "output": "12",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def countCombinations(self, pieces: List[str], positions: List[List[int]]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int countCombinations(String[] pieces, int[][] positions) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string[]} pieces\n * @param {number[][]} positions\n * @return {number}\n */\nvar countCombinations = function(pieces, positions) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int countCombinations(vector<string>& pieces, vector<vector<int>>& positions) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count the destination assignments that let up to four chess pieces move without sharing a square at any integer time.",
+    "description": "On an eight-by-eight board, assign each rook, bishop, or queen a legal straight-line destination, which may be its current square. All pieces move simultaneously one square per second toward their destinations and stop when they arrive. Count assignments where no two pieces occupy the same square at any integer time; two pieces may swap squares in one second."
+  },
+  "approaches": [
+    {
+      "id": "enumerate-and-check-trajectories",
+      "name": "Enumerate destinations and check trajectories",
+      "pattern": "Backtracking",
+      "summary": "List each piece’s legal destinations, then build assignments one piece at a time. Reject a choice if its trajectory conflicts with any already chosen piece at an integer time; count assignments that pass every check. Time: O(M^n · n · D), where M is the maximum legal destinations per piece, n is the number of pieces, and D is the maximum travel time; each candidate is checked against earlier pieces at each relevant time. Space: O(n) for the recursive call stack and selected destinations, with trajectories computed as needed.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "For each piece, identify every legal destination, including its current square.",
+        "Choose destinations one piece at a time so partial assignments can be checked early.",
+        "Compare each new piece’s position at every integer time with the positions of pieces already assigned.",
+        "Count each complete assignment that has no collision; allow pieces to swap squares between consecutive times."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The number of pieces is small, and each has a limited set of destinations.",
+          "Pieces move simultaneously, so checking only their final squares cannot detect every collision.",
+          "The rule applies at integer times and explicitly permits adjacent pieces to swap."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/number-of-valid-move-combinations-on-chessboard/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

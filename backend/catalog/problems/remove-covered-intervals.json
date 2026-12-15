@@ -1,0 +1,85 @@
+{
+  "slug": "remove-covered-intervals",
+  "spec": {
+    "title": "Remove Covered Intervals",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1288,
+    "descriptionSourceUrl": "https://leetcode.com/problems/remove-covered-intervals/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= intervals.length <= 1000",
+      "intervals[i].length == 2",
+      "0 <= li < ri <= 10^5",
+      "All the given intervals are unique."
+    ],
+    "examples": [
+      {
+        "input": "intervals = [[1,4],[3,6],[2,8]]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "intervals = [[1,4],[2,3]]",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def removeCoveredIntervals(self, intervals: List[List[int]]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int removeCoveredIntervals(int[][] intervals) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[][]} intervals\n * @return {number}\n */\nvar removeCoveredIntervals = function(intervals) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int removeCoveredIntervals(vector<vector<int>>& intervals) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count the intervals that remain after removing every interval covered by another.",
+    "description": "Given a collection of unique, distinct half-open intervals [lᵢ, rᵢ), remove an interval if another starts no later and ends no earlier, then return the number remaining. There is at least one interval; each has two endpoints with 0 ≤ lᵢ < rᵢ ≤ 10⁵, and the collection has at most 1000 intervals."
+  },
+  "approaches": [
+    {
+      "id": "sort-and-scan",
+      "name": "Sort and Scan",
+      "pattern": "Sorting",
+      "summary": "Sort by start ascending and, for ties, end descending; scan in that order while tracking the greatest end seen to count intervals that extend beyond it. Time: Sorting takes O(n log n), and the scan takes O(n), for O(n log n) total time. Space: A sorted copy of the intervals takes O(n) space.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A covered interval must begin at or after the interval covering it.",
+        "Sort starts from earliest to latest; for equal starts, put longer intervals first.",
+        "Track the farthest end reached so far; an interval ending no later is covered, otherwise it remains and extends that reach."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Coverage is defined by comparing both endpoints.",
+          "Ordering by start makes earlier possible covering intervals easy to consider.",
+          "The answer is a count, so a scan can classify each interval once."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "merge-intervals",
+        "title": "Merge Intervals",
+        "difficulty": "Medium",
+        "reason": "Practices sorting intervals and comparing their endpoints."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/remove-covered-intervals/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

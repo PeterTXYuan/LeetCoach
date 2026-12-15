@@ -1,0 +1,58 @@
+{
+  "slug": "sum-multiples",
+  "spec": {
+    "title": "Sum Multiples",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2652,
+    "taskFacts": [
+      "Sum every integer from 1 through n that is divisible by at least one of 3, 5, or 7; count a number only once even if several divisors match."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/sum-multiples/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 10^3"
+    ],
+    "examples": [
+      {
+        "input": "n = 7",
+        "output": "21",
+        "explanation": null
+      },
+      {
+        "input": "n = 10",
+        "output": "40",
+        "explanation": null
+      },
+      {
+        "input": "n = 9",
+        "output": "30",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def sumOfMultiples(self, n: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int sumOfMultiples(int n) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} n\n * @return {number}\n */\nvar sumOfMultiples = function(n) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int sumOfMultiples(int n) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/sum-multiples/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

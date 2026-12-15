@@ -1,0 +1,88 @@
+{
+  "slug": "count-unique-characters-of-all-substrings-of-a-given-string",
+  "spec": {
+    "title": "Count Unique Characters of All Substrings of a Given String",
+    "difficulty": "Hard",
+    "leetcodeNumber": 828,
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-unique-characters-of-all-substrings-of-a-given-string/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 10^5",
+      "s consists of uppercase English letters only."
+    ],
+    "examples": [
+      {
+        "input": "s = \"ABC\"",
+        "output": "10",
+        "explanation": null
+      },
+      {
+        "input": "s = \"ABA\"",
+        "output": "8",
+        "explanation": null
+      },
+      {
+        "input": "s = \"LEETCODE\"",
+        "output": "92",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def uniqueLetterString(self, s: str) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int uniqueLetterString(String s) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} s\n * @return {number}\n */\nvar uniqueLetterString = function(s) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int uniqueLetterString(string s) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Sum, over every nonempty substring position, the number of uppercase letters that appear exactly once in it.",
+    "description": "Given an uppercase string s, consider every nonempty substring at every start and end position. Count the letters that occur exactly once within each substring, then sum those counts; repeated substring values at different positions are counted separately. The string has length from 1 to 10^5 and contains only uppercase English letters. The generated test cases guarantee the answer fits in a signed 32-bit integer."
+  },
+  "approaches": [
+    {
+      "id": "occurrence-contributions",
+      "name": "Count each occurrence’s contribution",
+      "pattern": "Contribution counting",
+      "summary": "For each character occurrence, count the substrings in which it is the only occurrence of that character, using its nearest equal occurrences on either side to determine the valid start and end choices. Time: O(n + 26) time, since the nearest equal occurrences are found with two linear passes over the string and the alphabet has 26 letters. Space: O(n + 26) auxiliary space, since the approach stores previous and next occurrence positions for each index and tracks the fixed alphabet.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Instead of evaluating every substring, ask which substrings count a particular character occurrence.",
+        "For an occurrence, identify the nearest same letter before it and after it; a substring must start after the earlier one and end before the later one.",
+        "Multiply the number of valid start choices by the number of valid end choices, then sum over all occurrences."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The total ranges over every substring position, so equal substring text can contribute multiple times.",
+          "A letter counts only when its occurrence inside a substring is unique.",
+          "The alphabet is fixed and small, while the string can be very long."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "palindromic-substrings",
+        "title": "Palindromic Substrings",
+        "difficulty": "Medium",
+        "reason": "Practices counting a property over all substring positions."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-unique-characters-of-all-substrings-of-a-given-string/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

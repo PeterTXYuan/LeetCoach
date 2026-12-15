@@ -1,0 +1,63 @@
+{
+  "slug": "remove-covered-intervals",
+  "spec": {
+    "title": "Remove Covered Intervals",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1288,
+    "taskFacts": [
+      "An interval is covered when another interval starts no later and ends no earlier. The intervals are distinct and use half-open endpoints. Return how many intervals remain after covered ones are removed."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/remove-covered-intervals/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= intervals.length <= 1000",
+      "intervals[i].length == 2",
+      "0 <= li < ri <= 10^5",
+      "All the given intervals are unique."
+    ],
+    "examples": [
+      {
+        "input": "intervals = [[1,4],[3,6],[2,8]]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "intervals = [[1,4],[2,3]]",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def removeCoveredIntervals(self, intervals: List[List[int]]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int removeCoveredIntervals(int[][] intervals) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[][]} intervals\n * @return {number}\n */\nvar removeCoveredIntervals = function(intervals) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int removeCoveredIntervals(vector<vector<int>>& intervals) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "merge-intervals",
+        "title": "Merge Intervals",
+        "difficulty": "Medium",
+        "reason": "Practices sorting intervals and comparing their endpoints."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/remove-covered-intervals/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

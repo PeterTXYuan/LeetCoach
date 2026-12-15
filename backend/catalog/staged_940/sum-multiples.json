@@ -1,0 +1,81 @@
+{
+  "slug": "sum-multiples",
+  "spec": {
+    "title": "Sum Multiples",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2652,
+    "descriptionSourceUrl": "https://leetcode.com/problems/sum-multiples/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 10^3"
+    ],
+    "examples": [
+      {
+        "input": "n = 7",
+        "output": "21",
+        "explanation": null
+      },
+      {
+        "input": "n = 10",
+        "output": "40",
+        "explanation": null
+      },
+      {
+        "input": "n = 9",
+        "output": "30",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def sumOfMultiples(self, n: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int sumOfMultiples(int n) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} n\n * @return {number}\n */\nvar sumOfMultiples = function(n) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int sumOfMultiples(int n) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the sum of all integers from 1 through n that are divisible by 3, 5, or 7.",
+    "description": "Consider every integer from 1 through n, inclusive. Include it if it is divisible by at least one of 3, 5, or 7, and count it only once even when multiple divisors match. The constraint is 1 <= n <= 10^3."
+  },
+  "approaches": [
+    {
+      "id": "check-each-number",
+      "name": "Check Each Number",
+      "pattern": "Iteration",
+      "summary": "Visit each integer from 1 through n, add it to the sum when at least one of the three divisors divides it evenly. Time: O(n) time because each integer from 1 through n is checked once. Space: O(1) extra space because only a running sum and the current integer are needed.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Start with a sum of zero.",
+        "Check each integer from 1 through n for divisibility by 3, 5, or 7.",
+        "If any divisor matches, add that integer once to the sum.",
+        "Return the sum after checking all integers."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for a total over a bounded range of integers.",
+          "An integer qualifies when it meets at least one of several divisibility conditions.",
+          "Overlapping conditions mean a qualifying integer must contribute only once."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/sum-multiples/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

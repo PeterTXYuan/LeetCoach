@@ -1,0 +1,106 @@
+{
+  "slug": "find-bottom-left-tree-value",
+  "spec": {
+    "title": "Find Bottom Left Tree Value",
+    "difficulty": "Medium",
+    "leetcodeNumber": 513,
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-bottom-left-tree-value/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "The number of nodes in the tree is in the range [1, 10^4].",
+      "-2^31 <= Node.val <= 2^31 - 1"
+    ],
+    "examples": [
+      {
+        "input": "root = [2,1,3]",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "root = [1,2,3,4,null,5,6,null,null,7]",
+        "output": "7",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\n# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\nclass Solution:\n    def findBottomLeftValue(self, root: Optional[TreeNode]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\n/**\n * Definition for a binary tree node.\n * public class TreeNode {\n *     int val;\n *     TreeNode left;\n *     TreeNode right;\n *     TreeNode() {}\n *     TreeNode(int val) { this.val = val; }\n *     TreeNode(int val, TreeNode left, TreeNode right) {\n *         this.val = val;\n *         this.left = left;\n *         this.right = right;\n *     }\n * }\n */\nclass Solution {\n    public int findBottomLeftValue(TreeNode root) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * Definition for a binary tree node.\n * function TreeNode(val, left, right) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.left = (left===undefined ? null : left)\n *     this.right = (right===undefined ? null : right)\n * }\n */\n/**\n * @param {TreeNode} root\n * @return {number}\n */\nvar findBottomLeftValue = function(root) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n/**\n * Definition for a binary tree node.\n * struct TreeNode {\n *     int val;\n *     TreeNode *left;\n *     TreeNode *right;\n *     TreeNode() : val(0), left(nullptr), right(nullptr) {}\n *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}\n * };\n */\nclass Solution {\npublic:\n    int findBottomLeftValue(TreeNode* root) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the value of the leftmost node on the deepest level of a nonempty binary tree.",
+    "description": "Given a nonempty binary tree, return the value of its leftmost node on the deepest level. The tree has between 1 and 10^4 nodes, and each node value is in the range [-2^31, 2^31 - 1]."
+  },
+  "approaches": [
+    {
+      "id": "level-order-traversal",
+      "name": "Left-to-Right Level Order",
+      "pattern": "Breadth-First Search",
+      "summary": "Visit nodes level by level from left to right, recording the first value at each level; return the first value recorded for the final level. Time: Time is O(n) because each of the n nodes is visited once. Space: Space is O(w), where w is the maximum number of nodes held in the queue at one time.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The deepest level is the last level reached by a level-by-level traversal.",
+        "Process each level's nodes from left to right.",
+        "The first node visited on each level is its leftmost node.",
+        "Return the recorded value from the final level."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The question asks for a node at the deepest level.",
+          "The leftmost position matters within that level.",
+          "The tree is nonempty, so a deepest level always exists."
+        ]
+      }
+    },
+    {
+      "id": "left-first-depth-first-search",
+      "name": "Left-First Iterative Depth-First Search",
+      "pattern": "Depth-First Search",
+      "summary": "Traverse root-left-right with an explicit stack of node-depth pairs, pushing the right child before the left. Update the answer only on the first visit to a new depth. Time: O(n), because each node is visited once. Space: O(h) for the explicit DFS stack, where h is tree height; no language call stack is used on a 10,000-node skewed tree.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Track each node's depth on an explicit stack rather than recursively descending a potentially deep tree.",
+        "Push the right child before the left child so the left subtree is popped and visited first.",
+        "When a depth is reached for the first time, save that node's value.",
+        "The first saved value at the greatest depth is the answer."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The desired node is defined by both depth and left-to-right position.",
+          "An explicit depth-first stack can track depth without risking a deep recursive call stack.",
+          "Visiting left before right establishes which node is first at a depth."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "binary-tree-right-side-view",
+        "title": "Binary Tree Right Side View",
+        "difficulty": "Medium",
+        "reason": "Practices level-order traversal and choosing a node from each level."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-bottom-left-tree-value/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

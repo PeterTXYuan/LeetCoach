@@ -1,0 +1,63 @@
+{
+  "slug": "maximum-good-people-based-on-statements",
+  "spec": {
+    "title": "Maximum Good People Based on Statements",
+    "difficulty": "Hard",
+    "leetcodeNumber": 2151,
+    "taskFacts": [
+      "Good people always tell the truth; bad people may say anything. In statements[i][j], zero calls j bad, one calls j good, and two gives no claim. Find the largest possible number of good people consistent with all claims made by people assumed good."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-good-people-based-on-statements/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == statements.length == statements[i].length",
+      "2 <= n <= 15",
+      "statements[i][j] is either 0, 1, or 2.",
+      "statements[i][i] == 2"
+    ],
+    "examples": [
+      {
+        "input": "statements = [[2,1,2],[1,2,2],[2,0,2]]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "statements = [[2,0],[0,2]]",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def maximumGood(self, statements: List[List[int]]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maximumGood(int[][] statements) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[][]} statements\n * @return {number}\n */\nvar maximumGood = function(statements) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maximumGood(vector<vector<int>>& statements) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [
+      {
+        "slug": "subsets-ii",
+        "title": "Subsets II",
+        "difficulty": "Medium",
+        "reason": "Practices checking possible subsets against constraints."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-good-people-based-on-statements/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

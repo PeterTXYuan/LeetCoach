@@ -1,0 +1,88 @@
+{
+  "slug": "maximize-grid-happiness",
+  "spec": {
+    "title": "Maximize Grid Happiness",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1659,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximize-grid-happiness/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= m, n <= 5",
+      "0 <= introvertsCount, extrovertsCount <= min(m * n, 6)"
+    ],
+    "examples": [
+      {
+        "input": "m = 2, n = 3, introvertsCount = 1, extrovertsCount = 2",
+        "output": "240",
+        "explanation": null
+      },
+      {
+        "input": "m = 3, n = 1, introvertsCount = 2, extrovertsCount = 1",
+        "output": "260",
+        "explanation": null
+      },
+      {
+        "input": "m = 2, n = 2, introvertsCount = 4, extrovertsCount = 0",
+        "output": "240",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def getMaxGridHappiness(self, m: int, n: int, introvertsCount: int, extrovertsCount: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int getMaxGridHappiness(int m, int n, int introvertsCount, int extrovertsCount) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} m\n * @param {number} n\n * @param {number} introvertsCount\n * @param {number} extrovertsCount\n * @return {number}\n */\nvar getMaxGridHappiness = function(m, n, introvertsCount, extrovertsCount) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int getMaxGridHappiness(int m, int n, int introvertsCount, int extrovertsCount) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Choose which grid cells to leave empty or fill to maximize the occupants’ combined happiness.",
+    "description": "Place at most the given number of introverts and extroverts in distinct cells of an m-by-n grid; cells may remain empty. Each introvert starts with 120 happiness and loses 30 for each occupied cell sharing an edge, while each extrovert starts with 40 and gains 20 for each occupied cell sharing an edge. Maximize the total happiness."
+  },
+  "approaches": [
+    {
+      "id": "row-profile-dp",
+      "name": "Row-profile dynamic programming",
+      "pattern": "Dynamic programming",
+      "summary": "Process the grid one row at a time, tracking the previous row’s occupant types and how many introverts and extroverts have been placed; score each new row using its baseline happiness and its horizontal and vertical neighbor effects. Time: O(m · I · E · 9^w), where w is the smaller grid dimension, I and E are the given counts, and each of 3^w previous row profiles can pair with 3^w current profiles. Space: O(I · E · 3^w) for the DP states over placed counts and previous row profiles.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Each person contributes a fixed starting happiness, and each occupied neighboring pair adds a predictable change for its occupants.",
+        "Process rows in sequence so that when choosing a row, its horizontal neighbors and the row above are known.",
+        "Keep the previous row’s occupant types and placement counts; allow empty cells and placements below the given limits.",
+        "Take the best score across all final counts, since the task allows placing fewer than the available people."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The grid is small in one dimension, so a row can be represented by a compact profile.",
+          "Neighbor effects depend only on adjacent cells, so scoring a row needs only the preceding row."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "maximum-and-sum-of-array",
+        "title": "Maximum AND Sum of Array",
+        "difficulty": "Hard",
+        "reason": "Practices compact states for assigning values to limited positions."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximize-grid-happiness/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

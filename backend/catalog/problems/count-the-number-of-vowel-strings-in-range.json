@@ -1,0 +1,77 @@
+{
+  "slug": "count-the-number-of-vowel-strings-in-range",
+  "spec": {
+    "title": "Count the Number of Vowel Strings in Range",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2586,
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-the-number-of-vowel-strings-in-range/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= words.length <= 1000",
+      "1 <= words[i].length <= 10",
+      "words[i] consists of only lowercase English letters.",
+      "0 <= left <= right < words.length"
+    ],
+    "examples": [
+      {
+        "input": "words = [\"are\",\"amy\",\"u\"], left = 0, right = 2",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "words = [\"hey\",\"aeo\",\"mu\",\"ooo\",\"artro\"], left = 1, right = 4",
+        "output": "3",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def vowelStrings(self, words: List[str], left: int, right: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int vowelStrings(String[] words, int left, int right) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string[]} words\n * @param {number} left\n * @param {number} right\n * @return {number}\n */\nvar vowelStrings = function(words, left, right) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int vowelStrings(vector<string>& words, int left, int right) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count words in a selected index range whose first and last characters are vowels.",
+    "description": "Given a list of lowercase English words, count those in the inclusive index range from left to right whose first and last characters both belong to {a, e, i, o, u}. There are 1 to 1,000 words, each 1 to 10 characters long, and 0 <= left <= right < words.length."
+  },
+  "approaches": [
+    {
+      "id": "scan-range",
+      "name": "Scan the selected range",
+      "pattern": "Direct scan",
+      "summary": "Visit each word from left through right and count it when both endpoint characters are vowels. Time: O(right - left + 1) time, because each word in the selected range is checked once. Space: O(1) extra space, because only a counter and a constant amount of checking state are needed.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Focus only on indices from left through right, including both ends.",
+        "A word qualifies only if its first and last characters are vowels.",
+        "Count each qualifying word once and return the total."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The requested count is limited to an inclusive index interval.",
+          "Qualification depends only on the first and last characters of each word."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-the-number-of-vowel-strings-in-range/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

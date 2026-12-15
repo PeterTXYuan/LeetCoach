@@ -1,0 +1,93 @@
+{
+  "slug": "sum-of-distances-in-tree",
+  "spec": {
+    "title": "Sum of Distances in Tree",
+    "difficulty": "Hard",
+    "leetcodeNumber": 834,
+    "descriptionSourceUrl": "https://leetcode.com/problems/sum-of-distances-in-tree/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 3 * 10^4",
+      "edges.length == n - 1",
+      "edges[i].length == 2",
+      "0 <= ai, bi < n",
+      "ai != bi",
+      "The given input represents a valid tree."
+    ],
+    "examples": [
+      {
+        "input": "n = 6, edges = [[0,1],[0,2],[2,3],[2,4],[2,5]]",
+        "output": "[8,12,6,10,10,10]",
+        "explanation": null
+      },
+      {
+        "input": "n = 1, edges = []",
+        "output": "[0]",
+        "explanation": null
+      },
+      {
+        "input": "n = 2, edges = [[1,0]]",
+        "output": "[1,1]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def sumOfDistancesInTree(self, n: int, edges: List[List[int]]) -> List[int]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] sumOfDistancesInTree(int n, int[][] edges) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} n\n * @param {number[][]} edges\n * @return {number[]}\n */\nvar sumOfDistancesInTree = function(n, edges) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> sumOfDistancesInTree(int n, vector<vector<int>>& edges) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Compute each vertex’s total edge distance to every other vertex in a tree.",
+    "description": "Given a connected undirected tree with 1 to 30,000 vertices and exactly n - 1 edges, return an array where entry i is the sum of edge distances from vertex i to all other vertices. Each edge has two distinct endpoints, both valid vertex indices, and the input is guaranteed to be a valid tree."
+  },
+  "approaches": [
+    {
+      "id": "rerooted-tree-dp",
+      "name": "Tree rerooting",
+      "pattern": "Tree dynamic programming",
+      "summary": "Root the tree once to calculate subtree sizes and the distance sum for one vertex, then derive each child’s answer from its parent’s answer. Time: The two tree traversals visit each vertex and edge a constant number of times, so the time is O(n). Space: The adjacency list, traversal data, and answer array use O(n) space; an iterative traversal avoids a recursion stack.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Choose one vertex as a temporary root and find each node’s subtree size.",
+        "During the same traversal, compute the distance sum for the root from the depths of all vertices.",
+        "When moving the root across one edge, account for how distances change for vertices on each side.",
+        "Store each computed total at its vertex index."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The input is a tree, so parent-child relationships can organize the calculation.",
+          "Answers are needed for every possible root, not just one fixed vertex.",
+          "Moving a root by one edge changes distances according to the sizes of the two resulting parts."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "minimum-fuel-cost-to-report-to-the-capital",
+        "title": "Minimum Fuel Cost to Report to the Capital",
+        "difficulty": "Medium",
+        "reason": "Practices aggregating information across tree edges."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/sum-of-distances-in-tree/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

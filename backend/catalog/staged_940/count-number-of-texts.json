@@ -1,0 +1,84 @@
+{
+  "slug": "count-number-of-texts",
+  "spec": {
+    "title": "Count Number of Texts",
+    "difficulty": "Medium",
+    "leetcodeNumber": 2266,
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-number-of-texts/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= pressedKeys.length <= 10^5",
+      "pressedKeys only consists of digits from '2' - '9'."
+    ],
+    "examples": [
+      {
+        "input": "pressedKeys = \"22233\"",
+        "output": "8",
+        "explanation": null
+      },
+      {
+        "input": "pressedKeys = \"222222222222222222222222222222222222\"",
+        "output": "82876089",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def countTexts(self, pressedKeys: str) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int countTexts(String pressedKeys) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} pressedKeys\n * @return {number}\n */\nvar countTexts = function(pressedKeys) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int countTexts(string pressedKeys) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count the possible letter interpretations of a pressed digit string.",
+    "description": "Given a string of digits from '2' through '9' with length from 1 to 100,000, count its possible segmentations into letters. Each letter uses one to three presses of the same key for digits 2–6 and 8, or one to four presses for digits 7 and 9. Return the count modulo 1,000,000,007."
+  },
+  "approaches": [
+    {
+      "id": "rolling-dynamic-programming",
+      "name": "Rolling dynamic programming",
+      "pattern": "Dynamic Programming",
+      "summary": "Scan the string and count ways to decode each prefix by extending the previous one to four ways when the added digits are identical and within that key's press limit. Time: O(n), because each position checks at most four possible final letter lengths. Space: O(1) extra space, because only the four most recent prefix counts are needed.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Let dp[i] be the number of interpretations of the first i digits.",
+        "For each position, consider making the last letter from 1 to 3 matching digits, or up to 4 for 7 and 9.",
+        "Add the corresponding earlier prefix counts, keeping the total modulo 1,000,000,007.",
+        "Keep only the recent counts needed for the next positions."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each letter corresponds to a short run of identical digits.",
+          "The maximum run length is bounded by four, so each prefix depends on only a few earlier prefixes.",
+          "The task asks for the number of ways to split a sequence into valid pieces."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "decode-ways",
+        "title": "Decode Ways",
+        "difficulty": "Medium",
+        "reason": "Practices counting string interpretations with dynamic programming."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-number-of-texts/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

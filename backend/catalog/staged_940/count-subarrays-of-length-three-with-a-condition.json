@@ -1,0 +1,77 @@
+{
+  "slug": "count-subarrays-of-length-three-with-a-condition",
+  "spec": {
+    "title": "Count Subarrays of Length Three With a Condition",
+    "difficulty": "Easy",
+    "leetcodeNumber": 3392,
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-subarrays-of-length-three-with-a-condition/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "3 <= nums.length <= 100",
+      "-100 <= nums[i] <= 100"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,2,1,4,1]",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,1,1]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def countSubarrays(self, nums: List[int]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int countSubarrays(int[] nums) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @return {number}\n */\nvar countSubarrays = function(nums) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int countSubarrays(vector<int>& nums) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count the contiguous length-three subarrays where the first and third values sum to half the middle value.",
+    "description": "Given an integer array nums, count every contiguous window of exactly three values whose first value plus its third value equals half its middle value. The array has between 3 and 100 values, inclusive, and each value is between -100 and 100, inclusive."
+  },
+  "approaches": [
+    {
+      "id": "scan-length-three-windows",
+      "name": "Scan each length-three window",
+      "pattern": "Fixed-size sliding window",
+      "summary": "Check each consecutive triple and count it when twice the sum of its outer values equals its middle value. This integer comparison avoids truncation when the middle value is odd or negative. Time: O(n), checking each window once. Space: O(1).",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A valid subarray must contain exactly three consecutive values.",
+        "Compare twice the sum of the first and third values with the middle value using integer arithmetic.",
+        "Move the window forward by one position and check every possible triple.",
+        "Count each triple that satisfies the condition."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task counts contiguous subarrays of one fixed length.",
+          "Each candidate is determined by a condition on its three positions.",
+          "The array is small, and only a single count is requested."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-subarrays-of-length-three-with-a-condition/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

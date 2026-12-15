@@ -1,0 +1,63 @@
+{
+  "slug": "count-visited-nodes-in-a-directed-graph",
+  "spec": {
+    "title": "Count Visited Nodes in a Directed Graph",
+    "difficulty": "Hard",
+    "leetcodeNumber": 2876,
+    "taskFacts": [
+      "Every graph node has exactly one outgoing edge. Starting separately at each node, keep following edges until reaching a node already visited on that walk. Return how many distinct nodes were visited for each start."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-visited-nodes-in-a-directed-graph/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == edges.length",
+      "2 <= n <= 10^5",
+      "0 <= edges[i] <= n - 1",
+      "edges[i] != i"
+    ],
+    "examples": [
+      {
+        "input": "edges = [1,2,0,0]",
+        "output": "[3,3,3,4]",
+        "explanation": null
+      },
+      {
+        "input": "edges = [1,2,3,4,0]",
+        "output": "[5,5,5,5,5]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def countVisitedNodes(self, edges: List[int]) -> List[int]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] countVisitedNodes(List<Integer> edges) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} edges\n * @return {number[]}\n */\nvar countVisitedNodes = function(edges) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> countVisitedNodes(vector<int>& edges) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [
+      {
+        "slug": "course-schedule",
+        "title": "Course Schedule",
+        "difficulty": "Medium",
+        "reason": "Practices reasoning about directed cycles."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-visited-nodes-in-a-directed-graph/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

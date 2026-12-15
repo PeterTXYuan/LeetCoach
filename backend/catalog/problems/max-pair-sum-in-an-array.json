@@ -1,0 +1,89 @@
+{
+  "slug": "max-pair-sum-in-an-array",
+  "spec": {
+    "title": "Max Pair Sum in an Array",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2815,
+    "descriptionSourceUrl": "https://leetcode.com/problems/max-pair-sum-in-an-array/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= nums.length <= 100",
+      "1 <= nums[i] <= 10^4"
+    ],
+    "examples": [
+      {
+        "input": "nums = [112,131,411]",
+        "output": "-1",
+        "explanation": null
+      },
+      {
+        "input": "nums = [2536,1613,3366,162]",
+        "output": "5902",
+        "explanation": null
+      },
+      {
+        "input": "nums = [51,71,17,24,42]",
+        "output": "88",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def maxSum(self, nums: List[int]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxSum(int[] nums) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @return {number}\n */\nvar maxSum = function(nums) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxSum(vector<int>& nums) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the greatest sum of two different array entries whose largest decimal digits match.",
+    "description": "Given an integer array `nums` with `2 <= nums.length <= 100` and `1 <= nums[i] <= 10^4`, consider pairs of different entries whose largest decimal digit is the same. Return the greatest sum among those pairs, or `-1` if no qualifying pair exists."
+  },
+  "approaches": [
+    {
+      "id": "group-by-largest-digit",
+      "name": "Group by largest digit",
+      "pattern": "Grouping",
+      "summary": "For each largest decimal digit, keep the two greatest array values that have that digit, then take the greatest sum among groups with at least two values. Time: O(nL), where n is the array length and L is the maximum number of decimal digits, because each value’s digits are examined once. Space: O(1) extra space, since only the two greatest values for each of the ten possible digits are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Each value belongs to exactly one group, identified by its largest decimal digit.",
+        "A group can produce a pair only if it contains at least two different entries.",
+        "Within a qualifying group, the two greatest values give its greatest pair sum.",
+        "Compare those sums across groups; if no group qualifies, return -1."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Pair eligibility depends on a shared property of each value.",
+          "The task asks for the maximum sum among qualifying pairs.",
+          "A pair must use two different entries, even if their values are equal."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "two-sum",
+        "title": "Two Sum",
+        "difficulty": "Easy",
+        "reason": "Practices choosing pairs under a value condition."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/max-pair-sum-in-an-array/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

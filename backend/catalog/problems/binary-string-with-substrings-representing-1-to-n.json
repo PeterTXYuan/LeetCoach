@@ -1,0 +1,85 @@
+{
+  "slug": "binary-string-with-substrings-representing-1-to-n",
+  "spec": {
+    "title": "Binary String With Substrings Representing 1 To N",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1016,
+    "descriptionSourceUrl": "https://leetcode.com/problems/binary-string-with-substrings-representing-1-to-n/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 1000",
+      "s[i] is either '0' or '1'.",
+      "1 <= n <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "s = \"0110\", n = 3",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "s = \"0110\", n = 4",
+        "output": "false",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def queryString(self, s: str, n: int) -> bool:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean queryString(String s, int n) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} s\n * @param {number} n\n * @return {boolean}\n */\nvar queryString = function(s, n) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool queryString(string s, int n) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether every integer from 1 through n has its binary representation somewhere in s.",
+    "description": "Return true exactly when the binary representation of each integer from 1 through n occurs as a contiguous substring of s. Leading zeroes elsewhere in s do not change which representations are required. The string has length 1 to 1000 and contains only '0' and '1'; n is from 1 to 10^9."
+  },
+  "approaches": [
+    {
+      "id": "enumerate-binary-substrings",
+      "name": "Enumerate binary substrings",
+      "pattern": "Enumeration",
+      "summary": "Build the numeric value of each substring that starts with '1', collect values no greater than n, and check whether all n required values were found. Time: O(L²) time, where L is s.length, because each starting position can be extended across the remaining string while updating its value. Space: O(L²) space in the worst case for the set of distinct substring values.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A required binary representation has no leading zero, so consider only substrings that start with '1'.",
+        "For each such start, extend the substring one character at a time and update its numeric value.",
+        "Record values that are at most n; longer extensions that exceed n cannot match a required value.",
+        "All n required values are present exactly when the number of distinct recorded values is n."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks whether every value in a numeric range has a matching representation.",
+          "The string is short enough to enumerate its substrings.",
+          "Leading zeroes in the surrounding string do not change a number's binary representation."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "check-if-a-string-contains-all-binary-codes-of-size-k",
+        "title": "Check If a String Contains All Binary Codes of Size K",
+        "difficulty": "Medium",
+        "reason": "Practices checking binary substrings for required patterns."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/binary-string-with-substrings-representing-1-to-n/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

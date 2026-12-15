@@ -1,0 +1,86 @@
+{
+  "slug": "maximum-sum-of-an-hourglass",
+  "spec": {
+    "title": "Maximum Sum of an Hourglass",
+    "difficulty": "Medium",
+    "leetcodeNumber": 2428,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-sum-of-an-hourglass/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "m == grid.length",
+      "n == grid[i].length",
+      "3 <= m, n <= 150",
+      "0 <= grid[i][j] <= 10^6"
+    ],
+    "examples": [
+      {
+        "input": "grid = [[6,2,1,3],[4,2,1,5],[9,2,8,7],[4,1,2,9]]",
+        "output": "30",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[1,2,3],[4,5,6],[7,8,9]]",
+        "output": "35",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def maxSum(self, grid: List[List[int]]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxSum(int[][] grid) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[][]} grid\n * @return {number}\n */\nvar maxSum = function(grid) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxSum(vector<vector<int>>& grid) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the greatest sum of the seven cells in any hourglass-shaped window of the grid.",
+    "description": "An hourglass in a three-by-three window uses all three cells in its top and bottom rows and only the center cell in its middle row. Return the largest hourglass sum in the grid. The grid has m rows and n columns, every row has n cells, 3 ≤ m, n ≤ 150, and each cell value is between 0 and 10⁶ inclusive."
+  },
+  "approaches": [
+    {
+      "id": "scan-every-window",
+      "name": "Scan Every Window",
+      "pattern": "Brute Force",
+      "summary": "Visit each three-by-three window, sum its seven hourglass cells, and keep the largest sum. Time: O(mn), because each of the (m − 2)(n − 2) windows takes constant time to sum. Space: O(1), because only a running maximum and temporary sum are needed.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A valid hourglass fits wherever a three-by-three window fits.",
+        "For each window, add its top row, center cell, and bottom row.",
+        "Compare that sum with the largest one seen so far.",
+        "Return the largest sum after checking every window."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The target shape is fixed and small.",
+          "The answer asks for the maximum over all placements.",
+          "The grid dimensions allow a direct scan of every valid window."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "matrix-block-sum",
+        "title": "Matrix Block Sum",
+        "difficulty": "Medium",
+        "reason": "Practices computing values over repeated matrix neighborhoods."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-sum-of-an-hourglass/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

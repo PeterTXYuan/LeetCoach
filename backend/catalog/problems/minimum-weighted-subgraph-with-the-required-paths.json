@@ -1,0 +1,89 @@
+{
+  "slug": "minimum-weighted-subgraph-with-the-required-paths",
+  "spec": {
+    "title": "Minimum Weighted Subgraph With the Required Paths",
+    "difficulty": "Hard",
+    "leetcodeNumber": 2203,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-weighted-subgraph-with-the-required-paths/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "3 <= n <= 10^5",
+      "0 <= edges.length <= 10^5",
+      "edges[i].length == 3",
+      "0 <= fromi, toi, src1, src2, dest <= n - 1",
+      "fromi != toi",
+      "src1, src2, and dest are pairwise distinct.",
+      "1 <= weight[i] <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "n = 6, edges = [[0,2,2],[0,5,6],[1,0,3],[1,4,5],[2,1,1],[2,3,3],[2,3,4],[3,4,2],[4,5,1]], src1 = 0, src2 = 1, dest = 5",
+        "output": "9",
+        "explanation": null
+      },
+      {
+        "input": "n = 3, edges = [[0,1,1],[2,1,1]], src1 = 0, src2 = 1, dest = 2",
+        "output": "-1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def minimumWeight(self, n: int, edges: List[List[int]], src1: int, src2: int, dest: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public long minimumWeight(int n, int[][] edges, int src1, int src2, int dest) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} n\n * @param {number[][]} edges\n * @param {number} src1\n * @param {number} src2\n * @param {number} dest\n * @return {number}\n */\nvar minimumWeight = function(n, edges, src1, src2, dest) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    long long minimumWeight(int n, vector<vector<int>>& edges, int src1, int src2, int dest) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Choose the least total weight of edges that connects both sources to the destination, counting shared edges once.",
+    "description": "Given a weighted directed graph with 3 ≤ n ≤ 10^5 and at most 10^5 edges, find a minimum-total-weight subset of edges that contains a path from each of two distinct sources to a third, pairwise-distinct destination. Each edge has three entries (from, to, weight), its endpoints differ, and its weight is between 1 and 10^5. Count an edge used by both paths only once; return -1 if either route is impossible."
+  },
+  "approaches": [
+    {
+      "id": "dijkstra-common-merge",
+      "name": "Three Dijkstra runs and a shared meeting vertex",
+      "pattern": "Shortest paths",
+      "summary": "Run Dijkstra from each source and on the reversed graph from the destination; try each vertex as the point where the routes join, and take the smallest sum of the two source distances and the distance from that vertex to the destination. Time: O((n + m) log n), since three Dijkstra runs process the graph’s vertices and edges using a priority queue. Space: O(n + m), for the graph, its reverse, and the distance arrays.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The two routes can share a suffix after they meet, so consider a vertex where they join.",
+        "Find shortest distances from both sources to every vertex.",
+        "Reverse the edges to find each vertex’s shortest distance to the destination.",
+        "For each vertex reachable from both sources and able to reach the destination, add those three distances and keep the minimum; if none qualifies, return -1."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Two paths have the same destination, so they may share a suffix.",
+          "The graph is directed and has positive edge weights, making Dijkstra applicable.",
+          "A shared route section must be counted once in the total."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "network-delay-time",
+        "title": "Network Delay Time",
+        "difficulty": "Medium",
+        "reason": "Practices shortest paths in a weighted directed graph."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-weighted-subgraph-with-the-required-paths/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

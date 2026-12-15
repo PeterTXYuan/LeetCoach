@@ -1,0 +1,76 @@
+{
+  "slug": "find-maximum-removals-from-source-string",
+  "spec": {
+    "title": "Find Maximum Removals From Source String",
+    "difficulty": "Medium",
+    "leetcodeNumber": 3316,
+    "taskFacts": [
+      "Remove as many characters as possible from source, using only distinct original indices listed in sorted targetIndices, while pattern remains a subsequence. Deleting a character does not renumber the other positions. Return the maximum number of permitted deletions."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-maximum-removals-from-source-string/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n == source.length <= 3 * 10^3",
+      "1 <= pattern.length <= n",
+      "1 <= targetIndices.length <= n",
+      "targetIndices is sorted in ascending order.",
+      "The input is generated such that targetIndices contains distinct elements in the range [0, n - 1].",
+      "source and pattern consist only of lowercase English letters.",
+      "The input is generated such that pattern appears as a subsequence in source."
+    ],
+    "examples": [
+      {
+        "input": "source = \"abbaa\", pattern = \"aba\", targetIndices = [0,1,2]",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "source = \"bcda\", pattern = \"d\", targetIndices = [0,3]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "source = \"dda\", pattern = \"dda\", targetIndices = [0,1,2]",
+        "output": "0",
+        "explanation": null
+      },
+      {
+        "input": "source = \"yeyeykyded\" , pattern = \"yeyyd\" , targetIndices = [0,2,3,4]",
+        "output": "2",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def maxRemovals(self, source: str, pattern: str, targetIndices: List[int]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxRemovals(String source, String pattern, int[] targetIndices) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} source\n * @param {string} pattern\n * @param {number[]} targetIndices\n * @return {number}\n */\nvar maxRemovals = function(source, pattern, targetIndices) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxRemovals(string source, string pattern, vector<int>& targetIndices) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [
+      {
+        "slug": "is-subsequence",
+        "title": "Is Subsequence",
+        "difficulty": "Easy",
+        "reason": "Practices checking whether selected characters still form a subsequence."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-maximum-removals-from-source-string/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

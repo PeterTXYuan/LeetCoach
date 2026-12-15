@@ -1,0 +1,68 @@
+{
+  "slug": "find-words-containing-character",
+  "spec": {
+    "title": "Find Words Containing Character",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2942,
+    "taskFacts": [
+      "Return the indices of all entries of words that contain the given lowercase character x. The output indices may appear in any order."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-words-containing-character/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= words.length <= 50",
+      "1 <= words[i].length <= 50",
+      "x is a lowercase English letter.",
+      "words[i] consists only of lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "words = [\"leet\",\"code\"], x = \"e\"",
+        "output": "[0,1]",
+        "explanation": null
+      },
+      {
+        "input": "words = [\"abc\",\"bcd\",\"aaaa\",\"cbc\"], x = \"a\"",
+        "output": "[0,2]",
+        "explanation": null
+      },
+      {
+        "input": "words = [\"abc\",\"bcd\",\"aaaa\",\"cbc\"], x = \"z\"",
+        "output": "[]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def findWordsContaining(self, words: List[str], x: str) -> List[int]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<Integer> findWordsContaining(String[] words, char x) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string[]} words\n * @param {character} x\n * @return {number[]}\n */\nvar findWordsContaining = function(words, x) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> findWordsContaining(vector<string>& words, char x) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "string-matching-in-an-array",
+        "title": "String Matching in an Array",
+        "difficulty": "Easy",
+        "reason": "Practices inspecting each word for a text match."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-words-containing-character/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

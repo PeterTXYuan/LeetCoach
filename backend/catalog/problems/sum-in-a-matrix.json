@@ -1,0 +1,77 @@
+{
+  "slug": "sum-in-a-matrix",
+  "spec": {
+    "title": "Sum in a Matrix",
+    "difficulty": "Medium",
+    "leetcodeNumber": 2679,
+    "descriptionSourceUrl": "https://leetcode.com/problems/sum-in-a-matrix/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 300",
+      "1 <= nums[i].length <= 500",
+      "0 <= nums[i][j] <= 10^3"
+    ],
+    "examples": [
+      {
+        "input": "nums = [[7,2,1],[6,4,2],[6,5,3],[3,2,1]]",
+        "output": "15",
+        "explanation": null
+      },
+      {
+        "input": "nums = [[1]]",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def matrixSum(self, nums: List[List[int]]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int matrixSum(int[][] nums) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[][]} nums\n * @return {number}\n */\nvar matrixSum = function(nums) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int matrixSum(vector<vector<int>>& nums) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Repeatedly remove each row’s maximum and add the largest removed value to the score until the rows are empty.",
+    "description": "In each round, remove one maximum value from every row, then add the maximum of the removed values to a score. Continue until every row is empty, and return the score. Constraints: 1 ≤ nums.length ≤ 300, 1 ≤ nums[i].length ≤ 500, and 0 ≤ nums[i][j] ≤ 10³."
+  },
+  "approaches": [
+    {
+      "id": "sort-rows",
+      "name": "Sort each row",
+      "pattern": "Sorting",
+      "summary": "Sort each row in descending order, then for each round add the largest value at that position across the rows. Time: O(r · c log c), because sorting each of r rows takes O(c log c) and scanning all positions takes O(r · c), where c is the longest row. Space: O(1) auxiliary space if rows are sorted in place; the input rows hold the sorted values.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "After a row’s values are sorted, its maximum remaining value is next in order.",
+        "Each round uses one value from every row, so compare values at the same position across rows.",
+        "Add the largest value in each position’s group to the total score."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each round selects a maximum from every row.",
+          "The selected values are reduced to one maximum before scoring.",
+          "All values are eventually removed."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/sum-in-a-matrix/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

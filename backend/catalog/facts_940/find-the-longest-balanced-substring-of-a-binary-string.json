@@ -1,0 +1,66 @@
+{
+  "slug": "find-the-longest-balanced-substring-of-a-binary-string",
+  "spec": {
+    "title": "Find the Longest Balanced Substring of a Binary String",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2609,
+    "taskFacts": [
+      "A balanced substring is a run of zeroes followed by an equally long run of ones; the empty substring qualifies. Return the maximum balanced-substring length."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-the-longest-balanced-substring-of-a-binary-string/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 50",
+      "'0' <= s[i] <= '1'"
+    ],
+    "examples": [
+      {
+        "input": "s = \"01000111\"",
+        "output": "6",
+        "explanation": null
+      },
+      {
+        "input": "s = \"00111\"",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "s = \"111\"",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def findTheLongestBalancedSubstring(self, s: str) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int findTheLongestBalancedSubstring(String s) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} s\n * @return {number}\n */\nvar findTheLongestBalancedSubstring = function(s) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int findTheLongestBalancedSubstring(string s) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": [
+      {
+        "slug": "longest-valid-parentheses",
+        "title": "Longest Valid Parentheses",
+        "difficulty": "Hard",
+        "reason": "Practices checking contiguous balanced structure."
+      }
+    ]
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-the-longest-balanced-substring-of-a-binary-string/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

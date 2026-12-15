@@ -1,0 +1,80 @@
+{
+  "slug": "cat-and-mouse-ii",
+  "spec": {
+    "title": "Cat and Mouse II",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1728,
+    "taskFacts": [
+      "Mouse and Cat alternate moves on a small wall grid, starting with Mouse. Each may stay or move up to its own jump limit in one cardinal direction without crossing walls; Mouse may jump over Cat. Mouse wins by reaching food first; Cat wins by catching Mouse, reaching food first, or preventing Mouse from reaching food within 1,000 turns. Return whether Mouse can force a win under optimal play."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/cat-and-mouse-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "rows == grid.length",
+      "cols = grid[i].length",
+      "1 <= rows, cols <= 8",
+      "grid[i][j] consist only of characters 'C', 'M', 'F', '.', and '#'.",
+      "There is only one of each character 'C', 'M', and 'F' in grid.",
+      "1 <= catJump, mouseJump <= 8"
+    ],
+    "examples": [
+      {
+        "input": "grid = [\"####F\",\"#C...\",\"M....\"], catJump = 1, mouseJump = 2",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "grid = [\"M.C...F\"], catJump = 1, mouseJump = 4",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "grid = [\"M.C...F\"], catJump = 1, mouseJump = 3",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "grid = [\"C...#\",\"...#F\",\"....#\",\"M....\"], catJump = 2, mouseJump = 5",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "grid = [\".M...\",\"..#..\",\"#..#.\",\"C#.#.\",\"...#F\"], catJump = 3, mouseJump = 1",
+        "output": "true",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def canMouseWin(self, grid: List[str], catJump: int, mouseJump: int) -> bool:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean canMouseWin(String[] grid, int catJump, int mouseJump) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string[]} grid\n * @param {number} catJump\n * @param {number} mouseJump\n * @return {boolean}\n */\nvar canMouseWin = function(grid, catJump, mouseJump) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool canMouseWin(vector<string>& grid, int catJump, int mouseJump) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "cat-and-mouse",
+        "title": "Cat and Mouse",
+        "difficulty": "Hard",
+        "reason": "Practices turn-based games with optimal play."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/cat-and-mouse-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

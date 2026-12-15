@@ -1,0 +1,84 @@
+{
+  "slug": "split-linked-list-in-parts",
+  "spec": {
+    "title": "Split Linked List in Parts",
+    "difficulty": "Medium",
+    "leetcodeNumber": 725,
+    "descriptionSourceUrl": "https://leetcode.com/problems/split-linked-list-in-parts/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "The number of nodes in the list is in the range [0, 1000].",
+      "0 <= Node.val <= 1000",
+      "1 <= k <= 50"
+    ],
+    "examples": [
+      {
+        "input": "head = [1,2,3], k = 5",
+        "output": "[[1],[2],[3],[],[]]",
+        "explanation": null
+      },
+      {
+        "input": "head = [1,2,3,4,5,6,7,8,9,10], k = 3",
+        "output": "[[1,2,3,4],[5,6,7],[8,9,10]]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\n# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\nclass Solution:\n    def splitListToParts(self, head: Optional[ListNode], k: int) -> List[Optional[ListNode]]:\n        pass\n",
+      "java": "import java.util.*;\n\n/**\n * Definition for singly-linked list.\n * public class ListNode {\n *     int val;\n *     ListNode next;\n *     ListNode() {}\n *     ListNode(int val) { this.val = val; }\n *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }\n * }\n */\nclass Solution {\n    public ListNode[] splitListToParts(ListNode head, int k) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * Definition for singly-linked list.\n * function ListNode(val, next) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.next = (next===undefined ? null : next)\n * }\n */\n/**\n * @param {ListNode} head\n * @param {number} k\n * @return {ListNode[]}\n */\nvar splitListToParts = function(head, k) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n/**\n * Definition for singly-linked list.\n * struct ListNode {\n *     int val;\n *     ListNode *next;\n *     ListNode() : val(0), next(nullptr) {}\n *     ListNode(int x) : val(x), next(nullptr) {}\n *     ListNode(int x, ListNode *next) : val(x), next(next) {}\n * };\n */\nclass Solution {\npublic:\n    vector<ListNode*> splitListToParts(ListNode* head, int k) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Divide the linked list into k consecutive parts while keeping their sizes as balanced as possible.",
+    "description": "Split the singly linked list in its original order into k consecutive parts. Part sizes must differ by at most one, with earlier parts at least as long as later ones; return null parts when k exceeds the node count. The node count is in [0, 1000], each node value is in [0, 1000], and k is in [1, 50]."
+  },
+  "approaches": [
+    {
+      "id": "count-and-cut",
+      "name": "Count and cut",
+      "pattern": "Linked list traversal",
+      "summary": "Count the nodes, then detach consecutive parts, assigning one extra node to each of the earliest parts until the size difference is at most one. Time: O(n + k), because the list is counted and then traversed to create k parts. Space: O(k) for the returned array of parts; the splitting itself uses O(1) extra space and no recursion stack.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Count the nodes and divide that count by k to find each part's base size.",
+        "Use the remainder to give one extra node to each of the earliest parts.",
+        "Walk each part's allotted number of nodes, then cut its link from the next part.",
+        "If there are fewer nodes than parts, the remaining parts are null."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The result must contain exactly k consecutive parts in the original order.",
+          "Part sizes are balanced, and any extra nodes go to earlier parts."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "rotate-list",
+        "title": "Rotate List",
+        "difficulty": "Medium",
+        "reason": "Practices locating and changing linked-list boundaries."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/split-linked-list-in-parts/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

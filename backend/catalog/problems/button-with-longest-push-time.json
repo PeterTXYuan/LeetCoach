@@ -1,0 +1,78 @@
+{
+  "slug": "button-with-longest-push-time",
+  "spec": {
+    "title": "Button with Longest Push Time",
+    "difficulty": "Easy",
+    "leetcodeNumber": 3386,
+    "descriptionSourceUrl": "https://leetcode.com/problems/button-with-longest-push-time/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= events.length <= 1000",
+      "events[i] == [indexi, timei]",
+      "1 <= indexi, timei <= 10^5",
+      "The input is generated such that events is sorted in increasing order of timei."
+    ],
+    "examples": [
+      {
+        "input": "events = [[1,2],[2,5],[3,9],[1,15]]",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "events = [[10,5],[1,7]]",
+        "output": "10",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def buttonWithLongestTime(self, events: List[List[int]]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int buttonWithLongestTime(int[][] events) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[][]} events\n * @return {number}\n */\nvar buttonWithLongestTime = function(events) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int buttonWithLongestTime(vector<vector<int>>& events) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the button with the longest press duration, choosing the smaller ID when durations tie.",
+    "description": "Each event is [button ID, press end time]. The first press starts at time 0; each later press starts at the previous event’s end time. Return the ID of the longest press, breaking ties by smaller ID. There are 1–1000 events, each ID and end time is from 1 to 10^5, and events are sorted by increasing end time."
+  },
+  "approaches": [
+    {
+      "id": "single-pass-duration-scan",
+      "name": "Single-Pass Duration Scan",
+      "pattern": "Linear Scan",
+      "summary": "Scan events in time order, calculate each press duration from the previous end time (or 0 for the first press), and keep the button with the longest duration, using the smaller ID to break ties. Time: O(n) time, since each event is examined once. Space: O(1) extra space, since only the previous time and current best are tracked.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A press duration is its end time minus its start time.",
+        "The first start time is 0; later start times are the previous event’s end time.",
+        "Compare each duration with the best so far, applying the smaller-ID tie rule."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Events are already ordered by increasing end time.",
+          "Each press duration depends on the previous event’s time.",
+          "The result has an explicit tie-breaking rule."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/button-with-longest-push-time/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

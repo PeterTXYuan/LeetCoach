@@ -1,0 +1,66 @@
+{
+  "slug": "minimum-weighted-subgraph-with-the-required-paths",
+  "spec": {
+    "title": "Minimum Weighted Subgraph With the Required Paths",
+    "difficulty": "Hard",
+    "leetcodeNumber": 2203,
+    "taskFacts": [
+      "In a weighted directed graph, choose a minimum-total-weight edge subset containing a path from each of two distinct sources to a third destination. Shared edges are counted once; return -1 if either required route is impossible."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-weighted-subgraph-with-the-required-paths/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "3 <= n <= 10^5",
+      "0 <= edges.length <= 10^5",
+      "edges[i].length == 3",
+      "0 <= fromi, toi, src1, src2, dest <= n - 1",
+      "fromi != toi",
+      "src1, src2, and dest are pairwise distinct.",
+      "1 <= weight[i] <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "n = 6, edges = [[0,2,2],[0,5,6],[1,0,3],[1,4,5],[2,1,1],[2,3,3],[2,3,4],[3,4,2],[4,5,1]], src1 = 0, src2 = 1, dest = 5",
+        "output": "9",
+        "explanation": null
+      },
+      {
+        "input": "n = 3, edges = [[0,1,1],[2,1,1]], src1 = 0, src2 = 1, dest = 2",
+        "output": "-1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def minimumWeight(self, n: int, edges: List[List[int]], src1: int, src2: int, dest: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public long minimumWeight(int n, int[][] edges, int src1, int src2, int dest) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} n\n * @param {number[][]} edges\n * @param {number} src1\n * @param {number} src2\n * @param {number} dest\n * @return {number}\n */\nvar minimumWeight = function(n, edges, src1, src2, dest) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    long long minimumWeight(int n, vector<vector<int>>& edges, int src1, int src2, int dest) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [
+      {
+        "slug": "network-delay-time",
+        "title": "Network Delay Time",
+        "difficulty": "Medium",
+        "reason": "Practices shortest paths in a weighted directed graph."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-weighted-subgraph-with-the-required-paths/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

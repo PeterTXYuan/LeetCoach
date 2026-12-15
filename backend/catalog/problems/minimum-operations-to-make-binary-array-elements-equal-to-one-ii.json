@@ -1,0 +1,77 @@
+{
+  "slug": "minimum-operations-to-make-binary-array-elements-equal-to-one-ii",
+  "spec": {
+    "title": "Minimum Operations to Make Binary Array Elements Equal to One II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 3192,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-operations-to-make-binary-array-elements-equal-to-one-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 10^5",
+      "0 <= nums[i] <= 1"
+    ],
+    "examples": [
+      {
+        "input": "nums = [0,1,1,0,1]",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,0,0,0]",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def minOperations(self, nums: List[int]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minOperations(int[] nums) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @return {number}\n */\nvar minOperations = function(nums) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minOperations(vector<int>& nums) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the fewest suffix flips needed to make every value in a binary array equal to one.",
+    "description": "Given a binary array, one operation selects an index and flips that bit and every bit to its right. Return the minimum number of operations required to make every value one. The array has between 1 and 100,000 elements, and each value is 0 or 1."
+  },
+  "approaches": [
+    {
+      "id": "track-flip-parity",
+      "name": "Track flip parity",
+      "pattern": "Greedy scan",
+      "summary": "Scan from left to right, tracking whether the number of earlier suffix flips is odd or even; flip at the current index whenever its effective value is zero. Time: Time is O(n) because each array element is processed once. Space: Space is O(1) because only the flip parity and operation count are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A suffix flip changes the current bit and all later bits, but cannot affect earlier positions.",
+        "When reaching an index, account for the parity of flips that started before it.",
+        "If the current effective bit is zero, flip from this index so it becomes one.",
+        "Count each needed flip and continue to the end."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each operation affects a suffix beginning at a chosen index.",
+          "Earlier choices change the effective values of every later position.",
+          "The goal is to minimize operations while fixing values from left to right."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-operations-to-make-binary-array-elements-equal-to-one-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

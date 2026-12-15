@@ -1,0 +1,90 @@
+{
+  "slug": "minimize-the-maximum-of-two-arrays",
+  "spec": {
+    "title": "Minimize the Maximum of Two Arrays",
+    "difficulty": "Medium",
+    "leetcodeNumber": 2513,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimize-the-maximum-of-two-arrays/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= divisor1, divisor2 <= 10^5",
+      "1 <= uniqueCnt1, uniqueCnt2 < 10^9",
+      "2 <= uniqueCnt1 + uniqueCnt2 <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "divisor1 = 2, divisor2 = 7, uniqueCnt1 = 1, uniqueCnt2 = 3",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "divisor1 = 3, divisor2 = 5, uniqueCnt1 = 2, uniqueCnt2 = 1",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "divisor1 = 2, divisor2 = 4, uniqueCnt1 = 8, uniqueCnt2 = 2",
+        "output": "15",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def minimizeSet(self, divisor1: int, divisor2: int, uniqueCnt1: int, uniqueCnt2: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minimizeSet(int divisor1, int divisor2, int uniqueCnt1, int uniqueCnt2) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} divisor1\n * @param {number} divisor2\n * @param {number} uniqueCnt1\n * @param {number} uniqueCnt2\n * @return {number}\n */\nvar minimizeSet = function(divisor1, divisor2, uniqueCnt1, uniqueCnt2) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minimizeSet(int divisor1, int divisor2, int uniqueCnt1, int uniqueCnt2) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Choose two disjoint arrays of distinct positive integers that obey separate divisibility rules while minimizing their largest value.",
+    "description": "Construct an array of exactly uniqueCnt1 distinct positive integers, none divisible by divisor1, and an array of exactly uniqueCnt2 distinct positive integers, none divisible by divisor2. The arrays must share no values. Return the smallest possible largest value among all entries in both arrays."
+  },
+  "approaches": [
+    {
+      "id": "binary-search-counts",
+      "name": "Binary Search with Counting",
+      "pattern": "Binary search",
+      "summary": "Binary search the smallest maximum x. Check that x - floor(x/divisor1) can fill the first array, x - floor(x/divisor2) can fill the second, and x - floor(x/lcm(divisor1,divisor2)) can fill both arrays without overlap. Time: O(log U) feasibility checks with constant-time integer arithmetic for a search upper bound U. Space: O(1). Use wide intermediate arithmetic for the least common multiple and counts.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "For a proposed maximum x, count values from 1 through x that are not divisible by each array's divisor.",
+        "For a bound x, the combined pool eligible for at least one array is x minus the multiples of lcm(divisor1, divisor2); only those multiples are forbidden to both arrays.",
+        "Check that each array has enough eligible values and that the union of eligible values can fill both arrays without overlap.",
+        "Binary search for the smallest x that passes these checks, using 64-bit arithmetic for counts and the least common multiple."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The objective is to minimize a maximum value, so feasibility can be checked for a proposed bound.",
+          "Divisibility rules make eligible-value counts computable with floor division and inclusion-exclusion.",
+          "The arrays need separate capacity checks plus a combined check because their eligible values may overlap."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "ugly-number-iii",
+        "title": "Ugly Number III",
+        "difficulty": "Medium",
+        "reason": "Practices binary search with divisibility counts."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimize-the-maximum-of-two-arrays/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

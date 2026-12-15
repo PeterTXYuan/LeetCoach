@@ -1,0 +1,89 @@
+{
+  "slug": "find-words-containing-character",
+  "spec": {
+    "title": "Find Words Containing Character",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2942,
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-words-containing-character/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= words.length <= 50",
+      "1 <= words[i].length <= 50",
+      "x is a lowercase English letter.",
+      "words[i] consists only of lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "words = [\"leet\",\"code\"], x = \"e\"",
+        "output": "[0,1]",
+        "explanation": null
+      },
+      {
+        "input": "words = [\"abc\",\"bcd\",\"aaaa\",\"cbc\"], x = \"a\"",
+        "output": "[0,2]",
+        "explanation": null
+      },
+      {
+        "input": "words = [\"abc\",\"bcd\",\"aaaa\",\"cbc\"], x = \"z\"",
+        "output": "[]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def findWordsContaining(self, words: List[str], x: str) -> List[int]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<Integer> findWordsContaining(String[] words, char x) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string[]} words\n * @param {character} x\n * @return {number[]}\n */\nvar findWordsContaining = function(words, x) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> findWordsContaining(vector<string>& words, char x) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find every word index whose word contains the given lowercase character.",
+    "description": "Return the indices of all words containing the given lowercase English letter x; the indices may be in any order. Each word contains only lowercase English letters."
+  },
+  "approaches": [
+    {
+      "id": "scan-each-word",
+      "name": "Scan Each Word",
+      "pattern": "String Scan",
+      "summary": "Check each word for x and collect the index whenever it appears. Time: O(total characters across all words), because each character is checked at most once. Space: O(k) for the k returned indices, with O(1) auxiliary space beyond the output.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Visit each word and look for x.",
+        "If the word contains x, record its index.",
+        "Return the collected indices; their order does not matter."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for positions of items that satisfy a condition.",
+          "Each word can be checked independently for a character."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "string-matching-in-an-array",
+        "title": "String Matching in an Array",
+        "difficulty": "Easy",
+        "reason": "Practices inspecting each word for a text match."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-words-containing-character/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

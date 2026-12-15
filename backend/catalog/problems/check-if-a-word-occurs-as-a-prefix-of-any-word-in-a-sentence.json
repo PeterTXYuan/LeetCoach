@@ -1,0 +1,91 @@
+{
+  "slug": "check-if-a-word-occurs-as-a-prefix-of-any-word-in-a-sentence",
+  "spec": {
+    "title": "Check If a Word Occurs As a Prefix of Any Word in a Sentence",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1455,
+    "descriptionSourceUrl": "https://leetcode.com/problems/check-if-a-word-occurs-as-a-prefix-of-any-word-in-a-sentence/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= sentence.length <= 100",
+      "1 <= searchWord.length <= 10",
+      "sentence consists of lowercase English letters and spaces.",
+      "searchWord consists of lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "sentence = \"i love eating burger\", searchWord = \"burg\"",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "sentence = \"this problem is an easy problem\", searchWord = \"pro\"",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "sentence = \"i am tired\", searchWord = \"you\"",
+        "output": "-1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def isPrefixOfWord(self, sentence: str, searchWord: str) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int isPrefixOfWord(String sentence, String searchWord) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} sentence\n * @param {string} searchWord\n * @return {number}\n */\nvar isPrefixOfWord = function(sentence, searchWord) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int isPrefixOfWord(string sentence, string searchWord) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the first word in a sentence that starts with the given search word.",
+    "description": "Given a sentence of 1–100 characters containing lowercase English letters separated by single spaces and a lowercase search word of 1–10 characters, return the one-based index of the first word that begins with the search word, or -1 if none does."
+  },
+  "approaches": [
+    {
+      "id": "scan-words",
+      "name": "Scan words in order",
+      "pattern": "Linear scan",
+      "summary": "Visit each word from left to right and compare its beginning with the search word; return the first matching word's one-based index. Time: O(n · m) time, where n is the sentence length and m is the search word length, because each word may require checking up to m characters. Space: O(1) extra space when scanning the sentence directly without storing its words.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Start at the first character of the sentence and track the current one-based word index.",
+        "Check whether the current word begins with the search word.",
+        "Return the index as soon as a match is found.",
+        "If no word matches, return -1."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The first matching word is required, so word order matters.",
+          "Each word is checked against the same prefix.",
+          "The sentence is short and words are separated by spaces."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "find-the-index-of-the-first-occurrence-in-a-string",
+        "title": "Find the Index of the First Occurrence in a String",
+        "difficulty": "Easy",
+        "reason": "Practices finding the earliest text match."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/check-if-a-word-occurs-as-a-prefix-of-any-word-in-a-sentence/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

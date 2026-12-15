@@ -1,0 +1,103 @@
+{
+  "slug": "cat-and-mouse-ii",
+  "spec": {
+    "title": "Cat and Mouse II",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1728,
+    "descriptionSourceUrl": "https://leetcode.com/problems/cat-and-mouse-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "rows == grid.length",
+      "cols = grid[i].length",
+      "1 <= rows, cols <= 8",
+      "grid[i][j] consist only of characters 'C', 'M', 'F', '.', and '#'.",
+      "There is only one of each character 'C', 'M', and 'F' in grid.",
+      "1 <= catJump, mouseJump <= 8"
+    ],
+    "examples": [
+      {
+        "input": "grid = [\"####F\",\"#C...\",\"M....\"], catJump = 1, mouseJump = 2",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "grid = [\"M.C...F\"], catJump = 1, mouseJump = 4",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "grid = [\"M.C...F\"], catJump = 1, mouseJump = 3",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "grid = [\"C...#\",\"...#F\",\"....#\",\"M....\"], catJump = 2, mouseJump = 5",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "grid = [\".M...\",\"..#..\",\"#..#.\",\"C#.#.\",\"...#F\"], catJump = 3, mouseJump = 1",
+        "output": "true",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def canMouseWin(self, grid: List[str], catJump: int, mouseJump: int) -> bool:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean canMouseWin(String[] grid, int catJump, int mouseJump) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string[]} grid\n * @param {number} catJump\n * @param {number} mouseJump\n * @return {boolean}\n */\nvar canMouseWin = function(grid, catJump, mouseJump) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool canMouseWin(vector<string>& grid, int catJump, int mouseJump) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether Mouse can force a win against Cat on the grid under optimal play.",
+    "description": "Mouse and Cat alternate moves, with Mouse moving first. On a turn, a player may stay or move up to its own jump limit in one cardinal direction without crossing a wall; Mouse may jump over Cat. Mouse wins by reaching food first. Cat wins by catching Mouse, reaching food first, or keeping Mouse from reaching food within 1,000 turns. The grid has 1–8 rows and columns, uses only 'C', 'M', 'F', '.', and '#', and has exactly one Cat, Mouse, and food. Each jump limit is from 1 to 8."
+  },
+  "approaches": [
+    {
+      "id": "retrograde-game-analysis",
+      "name": "Retrograde Game Analysis",
+      "pattern": "Game-state graph and reverse reachability search",
+      "summary": "Build states from the Mouse cell, Cat cell, and player to move. Seed Mouse-at-food states with forced-win distance zero, excluding capture and Cat-at-food states. Propagate Mouse-winning states backward through legal stay/jump moves in increasing distance order: a Mouse-turn state wins through its first winning successor, while a Cat-turn state wins for Mouse only when every legal Cat move reaches a Mouse-winning state. The distances are one plus the minimum or maximum successor distance, respectively. Unresolved states favor Cat; Mouse wins initially only if its forced-win distance is at most 1,000 turns. Time: O(P^2 J log(P^2)) with a priority queue over at most 2P^2 states and O(P^2 J) legal transitions, where P is the number of walkable cells (at most 64) and J bounds moves per state. Space: O(P^2 J) for states, degrees, reverse transitions, and distances; the search is iterative.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Represent a position by both players' cells and whose turn comes next; staying is a legal move for both players.",
+        "Start from Mouse-at-food states. Capture and Cat-at-food states cannot be Mouse wins; check terminal priority after each move.",
+        "Process known Mouse wins backward by increasing forced-win distance. Mouse needs one winning move, while Cat must have no move that avoids a Mouse win; use the minimum or maximum successor distance accordingly.",
+        "Unresolved cycles favor Cat. Return true only if the opening state has a forced Mouse win within the 1,000-turn limit."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Both players choose moves and can revisit positions, so a simple path search cannot decide the winner.",
+          "A state depends on both player positions and whose turn it is.",
+          "The problem gives clear winning end states and a limit on how long Mouse may take."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "cat-and-mouse",
+        "title": "Cat and Mouse",
+        "difficulty": "Hard",
+        "reason": "Practices turn-based games with optimal play."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/cat-and-mouse-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

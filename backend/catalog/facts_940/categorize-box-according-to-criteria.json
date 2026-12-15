@@ -1,0 +1,54 @@
+{
+  "slug": "categorize-box-according-to-criteria",
+  "spec": {
+    "title": "Categorize Box According to Criteria",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2525,
+    "taskFacts": [
+      "A box is Bulky if any dimension is at least 10^4 or its volume is at least 10^9, and Heavy if mass is at least 100. Return Both, Bulky, Heavy, or Neither according to which labels apply."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/categorize-box-according-to-criteria/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-14T04:44:28+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= length, width, height <= 10^5",
+      "1 <= mass <= 10^3"
+    ],
+    "examples": [
+      {
+        "input": "length = 1000, width = 35, height = 700, mass = 300",
+        "output": "\"Heavy\"",
+        "explanation": null
+      },
+      {
+        "input": "length = 200, width = 50, height = 800, mass = 50",
+        "output": "\"Neither\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def categorizeBox(self, length: int, width: int, height: int, mass: int) -> str:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String categorizeBox(int length, int width, int height, int mass) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} length\n * @param {number} width\n * @param {number} height\n * @param {number} mass\n * @return {string}\n */\nvar categorizeBox = function(length, width, height, mass) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string categorizeBox(int length, int width, int height, int mass) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-14T04:44:28+00:00",
+    "sourceUrl": "https://leetcode.com/problems/categorize-box-according-to-criteria/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}
