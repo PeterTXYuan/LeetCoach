@@ -1,0 +1,63 @@
+{
+  "slug": "maximum-number-of-robots-within-budget",
+  "spec": {
+    "title": "Maximum Number of Robots Within Budget",
+    "difficulty": "Hard",
+    "leetcodeNumber": 2398,
+    "taskFacts": [
+      "Choose the longest contiguous group of robots whose running cost is the largest charge time plus group size times the sum of running costs; this total must not exceed budget."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-number-of-robots-within-budget/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "chargeTimes.length == runningCosts.length == n",
+      "1 <= n <= 5 * 10^4",
+      "1 <= chargeTimes[i], runningCosts[i] <= 10^5",
+      "1 <= budget <= 10^15"
+    ],
+    "examples": [
+      {
+        "input": "chargeTimes = [3,6,1,3,4], runningCosts = [2,1,3,4,5], budget = 25",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "chargeTimes = [11,12,19], runningCosts = [10,8,7], budget = 19",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def maximumRobots(self, chargeTimes: List[int], runningCosts: List[int], budget: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maximumRobots(int[] chargeTimes, int[] runningCosts, long budget) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} chargeTimes\n * @param {number[]} runningCosts\n * @param {number} budget\n * @return {number}\n */\nvar maximumRobots = function(chargeTimes, runningCosts, budget) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maximumRobots(vector<int>& chargeTimes, vector<int>& runningCosts, long long budget) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "sliding-window-maximum",
+        "title": "Sliding Window Maximum",
+        "difficulty": "Hard",
+        "reason": "Practices tracking a window maximum while a window changes."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-number-of-robots-within-budget/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

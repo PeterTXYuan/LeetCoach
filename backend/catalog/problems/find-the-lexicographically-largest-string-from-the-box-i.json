@@ -1,0 +1,78 @@
+{
+  "slug": "find-the-lexicographically-largest-string-from-the-box-i",
+  "spec": {
+    "title": "Find the Lexicographically Largest String From the Box I",
+    "difficulty": "Medium",
+    "leetcodeNumber": 3403,
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-the-lexicographically-largest-string-from-the-box-i/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= word.length <= 5 * 10^3",
+      "word consists only of lowercase English letters.",
+      "1 <= numFriends <= word.length"
+    ],
+    "examples": [
+      {
+        "input": "word = \"dbca\", numFriends = 2",
+        "output": "\"dbc\"",
+        "explanation": null
+      },
+      {
+        "input": "word = \"gggg\", numFriends = 4",
+        "output": "\"g\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def answerString(self, word: str, numFriends: int) -> str:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String answerString(String word, int numFriends) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} word\n * @param {number} numFriends\n * @return {string}\n */\nvar answerString = function(word, numFriends) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string answerString(string word, int numFriends) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the lexicographically largest piece that can appear when the word is split into the required number of parts.",
+    "description": "For every possible way to split word into exactly numFriends nonempty contiguous pieces, consider every piece and return the lexicographically largest one. The word has length from 1 to 5,000 and contains only lowercase English letters; numFriends is between 1 and word.length, inclusive."
+  },
+  "approaches": [
+    {
+      "id": "bounded-substring-scan",
+      "name": "Compare bounded substrings",
+      "pattern": "Enumeration",
+      "summary": "Scan each start position and compare the longest substring from there that can still fit in a valid split. Time: O(n²) time, since up to n starting positions each require comparing up to n characters. Space: O(1) auxiliary space, excluding the returned substring.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "If numFriends is one, the only valid piece is the entire word; return it immediately.",
+        "Otherwise every selected piece must leave at least numFriends - 1 characters for the other nonempty pieces.",
+        "At each start position, the longest feasible piece ends at either the word end or the maximum allowed length.",
+        "A shorter piece at the same start is its prefix and cannot be lexicographically larger; compare only the longest candidates."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for the largest substring that can occur as one piece.",
+          "The number of required nonempty pieces gives a direct upper bound on piece length.",
+          "The word length is small enough for a quadratic scan."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-the-lexicographically-largest-string-from-the-box-i/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

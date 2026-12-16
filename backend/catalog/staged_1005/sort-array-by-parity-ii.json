@@ -1,0 +1,107 @@
+{
+  "slug": "sort-array-by-parity-ii",
+  "spec": {
+    "title": "Sort Array By Parity II",
+    "difficulty": "Easy",
+    "leetcodeNumber": 922,
+    "descriptionSourceUrl": "https://leetcode.com/problems/sort-array-by-parity-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= nums.length <= 2 * 10^4",
+      "nums.length is even.",
+      "Half of the integers in nums are even.",
+      "0 <= nums[i] <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "nums = [4,2,5,7]",
+        "output": "[4,5,2,7]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [2,3]",
+        "output": "[2,3]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def sortArrayByParityII(self, nums: List[int]) -> List[int]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] sortArrayByParityII(int[] nums) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @return {number[]}\n */\nvar sortArrayByParityII = function(nums) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> sortArrayByParityII(vector<int>& nums) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Rearrange the array so each index contains a value with matching parity.",
+    "description": "Place an even value at every even index and an odd value at every odd index. The array has even length, equal counts of even and odd values, and values from 0 to 1000; any valid ordering is accepted. Rearranging in place is an optional follow-up, not a requirement."
+  },
+  "approaches": [
+    {
+      "id": "two-pointer-in-place",
+      "name": "Two pointers in place",
+      "pattern": "Two pointers",
+      "summary": "Scan even indices and odd indices for misplaced values, then swap each mismatched pair. Time: O(n) time because each index is examined at most once. Space: O(1) extra space because swaps rearrange the input directly.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Check even indices for odd values and odd indices for even values.",
+        "Keep one pointer for each kind of index and advance it past correctly placed values.",
+        "When both pointers find a mismatch, swap those values.",
+        "Equal parity counts ensure every mismatch can be paired."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each index has a required parity.",
+          "The counts of both parities are equal, so misplaced values can pair up.",
+          "Any valid arrangement is accepted."
+        ]
+      }
+    },
+    {
+      "id": "separate-parity-slots",
+      "name": "Fill matching index slots",
+      "pattern": "Direct placement",
+      "summary": "Create a result array and place each value into the next available index with matching parity. Time: O(n) time because every input value is read and placed once. Space: O(n) extra space for the result array.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Create an output array the same length as the input.",
+        "Track the next available even index and odd index.",
+        "Place each value into the next output slot with matching parity."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The required position is determined entirely by value parity.",
+          "The input contains equal counts of even and odd values.",
+          "The task accepts any ordering that satisfies the index rules."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": [
+      {
+        "slug": "sort-colors",
+        "title": "Sort Colors",
+        "difficulty": "Medium",
+        "reason": "Practices placing values into their intended categories."
+      }
+    ]
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/sort-array-by-parity-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

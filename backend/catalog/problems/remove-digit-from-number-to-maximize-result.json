@@ -1,0 +1,91 @@
+{
+  "slug": "remove-digit-from-number-to-maximize-result",
+  "spec": {
+    "title": "Remove Digit From Number to Maximize Result",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2259,
+    "descriptionSourceUrl": "https://leetcode.com/problems/remove-digit-from-number-to-maximize-result/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= number.length <= 100",
+      "number consists of digits from '1' to '9'.",
+      "digit is a digit from '1' to '9'.",
+      "digit occurs at least once in number."
+    ],
+    "examples": [
+      {
+        "input": "number = \"123\", digit = \"3\"",
+        "output": "\"12\"",
+        "explanation": null
+      },
+      {
+        "input": "number = \"1231\", digit = \"1\"",
+        "output": "\"231\"",
+        "explanation": null
+      },
+      {
+        "input": "number = \"551\", digit = \"5\"",
+        "output": "\"51\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def removeDigit(self, number: str, digit: str) -> str:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String removeDigit(String number, char digit) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} number\n * @param {character} digit\n * @return {string}\n */\nvar removeDigit = function(number, digit) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string removeDigit(string number, char digit) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Remove one specified digit from a positive decimal string to make the remaining number as large as possible.",
+    "description": "Given a string of digits from '1' to '9' and a digit from '1' to '9' that appears in the string, delete exactly one occurrence of that digit and return the numerically greatest possible remaining string. The string has length from 2 to 100."
+  },
+  "approaches": [
+    {
+      "id": "greedy-left-to-right",
+      "name": "Greedy left-to-right scan",
+      "pattern": "Greedy",
+      "summary": "Choose the earliest occurrence whose removal lets a larger digit move into its place; if there is no such occurrence, remove the last matching digit. Time: O(n) time, because the string is scanned once to choose the occurrence and once to form the result. Space: O(n) space, because the remaining digits are returned as a new string.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Compare each matching digit with the digit immediately after it.",
+        "If the following digit is larger, removing the match makes the result larger at the earliest differing position.",
+        "Otherwise, continue searching; when no such increase is possible, remove the last matching digit.",
+        "Join the digits before and after the chosen position."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Exactly one occurrence must be removed.",
+          "The result is compared by its numeric value.",
+          "A larger digit earlier in the string can outweigh later digits."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": [
+      {
+        "slug": "remove-k-digits",
+        "title": "Remove K Digits",
+        "difficulty": "Medium",
+        "reason": "Practices choosing which digit deletion changes the result most."
+      }
+    ]
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/remove-digit-from-number-to-maximize-result/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

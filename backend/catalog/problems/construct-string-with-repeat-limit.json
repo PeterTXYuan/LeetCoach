@@ -1,0 +1,84 @@
+{
+  "slug": "construct-string-with-repeat-limit",
+  "spec": {
+    "title": "Construct String With Repeat Limit",
+    "difficulty": "Medium",
+    "leetcodeNumber": 2182,
+    "descriptionSourceUrl": "https://leetcode.com/problems/construct-string-with-repeat-limit/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= repeatLimit <= s.length <= 10^5",
+      "s consists of lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "s = \"cczazcc\", repeatLimit = 3",
+        "output": "\"zzcccac\"",
+        "explanation": null
+      },
+      {
+        "input": "s = \"aababab\", repeatLimit = 2",
+        "output": "\"bbabaa\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def repeatLimitedString(self, s: str, repeatLimit: int) -> str:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String repeatLimitedString(String s, int repeatLimit) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} s\n * @param {number} repeatLimit\n * @return {string}\n */\nvar repeatLimitedString = function(s, repeatLimit) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string repeatLimitedString(string s, int repeatLimit) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Rearrange letters from the given string to make the lexicographically greatest result while limiting repeated characters.",
+    "description": "Rearrange and optionally omit letters from s to create the lexicographically greatest string with no run of the same character longer than repeatLimit. The input satisfies 1 <= repeatLimit <= s.length <= 10^5, and s contains only lowercase English letters."
+  },
+  "approaches": [
+    {
+      "id": "greedy-frequency-counts",
+      "name": "Greedy with frequency counts",
+      "pattern": "Greedy",
+      "summary": "Count each letter, then repeatedly append the largest available letter up to the run limit; when that letter cannot continue, use the next largest available letter as a separator. Time: O(n) time, since each input letter is counted or appended at most once and scans over the 26-letter alphabet have constant cost. Space: O(1) auxiliary space for the 26 letter counts; the constructed result uses O(n) space.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "To maximize lexicographic order, prefer using the largest remaining letter first.",
+        "Append that letter only until adding another would exceed the run limit.",
+        "If possible, place the largest smaller available letter next to break the run, then continue.",
+        "Stop when no smaller letter can break a run that has reached the limit; unused letters may be omitted."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The goal is to build the lexicographically greatest string from available characters.",
+          "Characters may be omitted, but consecutive copies have a strict maximum length.",
+          "The alphabet is small and fixed, even though the input can be long."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "reorganize-string",
+        "title": "Reorganize String",
+        "difficulty": "Medium",
+        "reason": "Practices building a string under repetition limits."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/construct-string-with-repeat-limit/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

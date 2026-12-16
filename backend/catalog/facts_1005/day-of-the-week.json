@@ -1,0 +1,59 @@
+{
+  "slug": "day-of-the-week",
+  "spec": {
+    "title": "Day of the Week",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1185,
+    "taskFacts": [
+      "Given a valid Gregorian calendar date as day, month and year, return its weekday's English name.",
+      "January 1, 1971 was a Friday, a supplied reference date."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/day-of-the-week/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "The given dates are valid dates between the years 1971 and 2100."
+    ],
+    "examples": [
+      {
+        "input": "day = 31, month = 8, year = 2019",
+        "output": "\"Saturday\"",
+        "explanation": null
+      },
+      {
+        "input": "day = 18, month = 7, year = 1999",
+        "output": "\"Sunday\"",
+        "explanation": null
+      },
+      {
+        "input": "day = 15, month = 8, year = 1993",
+        "output": "\"Sunday\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def dayOfTheWeek(self, day: int, month: int, year: int) -> str:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String dayOfTheWeek(int day, int month, int year) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} day\n * @param {number} month\n * @param {number} year\n * @return {string}\n */\nvar dayOfTheWeek = function(day, month, year) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string dayOfTheWeek(int day, int month, int year) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/day-of-the-week/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

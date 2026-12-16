@@ -1,0 +1,83 @@
+{
+  "slug": "projection-area-of-3d-shapes",
+  "spec": {
+    "title": "Projection Area of 3D Shapes",
+    "difficulty": "Easy",
+    "leetcodeNumber": 883,
+    "descriptionSourceUrl": "https://leetcode.com/problems/projection-area-of-3d-shapes/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == grid.length == grid[i].length",
+      "1 <= n <= 50",
+      "0 <= grid[i][j] <= 50"
+    ],
+    "examples": [
+      {
+        "input": "grid = [[1,2],[3,4]]",
+        "output": "17",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[2]]",
+        "output": "5",
+        "explanation": null
+      },
+      {
+        "input": "grid = [[1,0],[0,2]]",
+        "output": "8",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def projectionArea(self, grid: List[List[int]]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int projectionArea(int[][] grid) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[][]} grid\n * @return {number}\n */\nvar projectionArea = function(grid) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int projectionArea(vector<vector<int>>& grid) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the total area of a grid of stacked cubes when viewed from the three coordinate planes.",
+    "description": "Each grid cell gives the height of a stack of unit cubes. Return the sum of the shape’s projection areas onto the three coordinate planes. The grid is n × n, where 1 ≤ n ≤ 50, and each height is between 0 and 50, inclusive."
+  },
+  "approaches": [
+    {
+      "id": "count-visible-projections",
+      "name": "Count the three projections",
+      "pattern": "Row and column maxima",
+      "summary": "Count one unit of top-view area for each nonempty cell, then add the tallest stack in each row and each column for the two side views. Time: O(n²), because the grid is scanned to count occupied cells and find row and column maxima. Space: O(1) extra space, because only running totals and maxima are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A stack contributes to the top view whenever its height is positive.",
+        "For one side view, each row is represented by its tallest stack.",
+        "For the other side view, each column is represented by its tallest stack.",
+        "Add the areas from all three views."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The input describes vertical stacks by their heights.",
+          "The task asks for projections onto three perpendicular planes.",
+          "A side projection is determined by the tallest stack along each viewing line."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/projection-area-of-3d-shapes/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

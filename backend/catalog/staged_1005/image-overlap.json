@@ -1,0 +1,107 @@
+{
+  "slug": "image-overlap",
+  "spec": {
+    "title": "Image Overlap",
+    "difficulty": "Medium",
+    "leetcodeNumber": 835,
+    "descriptionSourceUrl": "https://leetcode.com/problems/image-overlap/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == img1.length == img1[i].length",
+      "n == img2.length == img2[i].length",
+      "1 <= n <= 30",
+      "img1[i][j] is either 0 or 1.",
+      "img2[i][j] is either 0 or 1."
+    ],
+    "examples": [
+      {
+        "input": "img1 = [[1,1,0],[0,1,0],[0,1,0]], img2 = [[0,0,0],[0,1,1],[0,0,1]]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "img1 = [[1]], img2 = [[1]]",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "img1 = [[0]], img2 = [[0]]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def largestOverlap(self, img1: List[List[int]], img2: List[List[int]]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int largestOverlap(int[][] img1, int[][] img2) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[][]} img1\n * @param {number[][]} img2\n * @return {number}\n */\nvar largestOverlap = function(img1, img2) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int largestOverlap(vector<vector<int>>& img1, vector<vector<int>>& img2) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the largest number of matching one-cells after translating one binary image over another.",
+    "description": "Given two binary square images of the same size n, where 1 ≤ n ≤ 30 and each cell is 0 or 1, translate one image horizontally and vertically relative to the other. Return the maximum number of positions where both images contain a 1."
+  },
+  "approaches": [
+    {
+      "id": "count-point-displacements",
+      "name": "Count One-Cell Displacements",
+      "pattern": "Frequency counting",
+      "summary": "For every pair of one-cells, one from each image, count the translation that would align them; the largest count is the maximum overlap. Time: O(n^4) time in the worst case because each image can contain O(n^2) one-cells, producing O(n^4) pairs. Space: O(n^2) extra space because there are O(n^2) possible relative displacements.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Record the coordinates of every cell containing a one in each image.",
+        "For each cross-image pair, compute the horizontal and vertical shift that aligns them.",
+        "Count how often each shift occurs; each count gives the overlap for that translation.",
+        "Return the largest shift count, or zero if there are no one-cell pairs."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The score depends on aligning pairs of marked cells.",
+          "A translation is determined by the relative displacement between two coordinates.",
+          "The small maximum grid size allows considering all pairs of one-cells."
+        ]
+      }
+    },
+    {
+      "id": "enumerate-translations",
+      "name": "Check Every Translation",
+      "pattern": "Brute force",
+      "summary": "Try every relative horizontal and vertical shift, count coincident one-cells within the images, and keep the largest count. Time: O(n^4) time because O(n^2) shifts are checked and each shift compares up to O(n^2) cells. Space: O(1) extra space because shifts and overlap counts can be tracked with a fixed number of variables.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "List the relative shifts that can place part of one image over the other.",
+        "For each shift, inspect the cells that fall on top of each other.",
+        "Count positions where both cells are one and keep the maximum count.",
+        "Return that maximum after all shifts are checked."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for a maximum over possible horizontal and vertical placements.",
+          "Only overlapping cells contribute to the score.",
+          "The grid size is small enough to check every placement."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/image-overlap/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

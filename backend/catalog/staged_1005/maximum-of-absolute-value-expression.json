@@ -1,0 +1,77 @@
+{
+  "slug": "maximum-of-absolute-value-expression",
+  "spec": {
+    "title": "Maximum of Absolute Value Expression",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1131,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-of-absolute-value-expression/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= arr1.length == arr2.length <= 40000",
+      "-10^6 <= arr1[i], arr2[i] <= 10^6"
+    ],
+    "examples": [
+      {
+        "input": "arr1 = [1,2,3,4], arr2 = [-1,4,5,6]",
+        "output": "13",
+        "explanation": null
+      },
+      {
+        "input": "arr1 = [1,-2,-5,0,10], arr2 = [0,-2,-1,-7,-4]",
+        "output": "20",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def maxAbsValExpr(self, arr1: List[int], arr2: List[int]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxAbsValExpr(int[] arr1, int[] arr2) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} arr1\n * @param {number[]} arr2\n * @return {number}\n */\nvar maxAbsValExpr = function(arr1, arr2) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxAbsValExpr(vector<int>& arr1, vector<int>& arr2) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the largest combined absolute difference between two entries and their indices in equal-length arrays.",
+    "description": "Given equal-length arrays arr1 and arr2, return the maximum, over all pairs of indices i and j, of |arr1[i] - arr1[j]| + |arr2[i] - arr2[j]| + |i - j|. The arrays have lengths from 2 to 40,000, and each value is between -1,000,000 and 1,000,000."
+  },
+  "approaches": [
+    {
+      "id": "signed-expression-extrema",
+      "name": "Signed Expression Extrema",
+      "pattern": "Algebraic transformation",
+      "summary": "Rewrite the three absolute differences as a maximum over sign choices, then track the minimum and maximum value of each signed expression across indices. Time: O(n) time because each index updates the extrema for a fixed number of sign choices. Space: O(1) extra space because only a fixed number of extrema are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "For any real value x, |x| is the larger of x and -x.",
+        "Apply this identity to each of the three differences and consider the possible sign choices.",
+        "For each resulting expression, the best pair uses its largest and smallest values across indices.",
+        "Track those extrema in one pass and take the largest resulting range."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The objective adds several absolute differences involving the same pair of indices.",
+          "The index difference can be treated like another value difference by including each index in a transformed expression.",
+          "The large array limit favors summarizing each expression with its extrema."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-of-absolute-value-expression/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "slug": "generate-binary-strings-without-adjacent-zeros",
+  "spec": {
+    "title": "Generate Binary Strings Without Adjacent Zeros",
+    "difficulty": "Medium",
+    "leetcodeNumber": 3211,
+    "descriptionSourceUrl": "https://leetcode.com/problems/generate-binary-strings-without-adjacent-zeros/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 18"
+    ],
+    "examples": [
+      {
+        "input": "n = 3",
+        "output": "[\"010\",\"011\",\"101\",\"110\",\"111\"]",
+        "explanation": null
+      },
+      {
+        "input": "n = 1",
+        "output": "[\"0\",\"1\"]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def validStrings(self, n: int) -> List[str]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<String> validStrings(int n) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} n\n * @return {string[]}\n */\nvar validStrings = function(n) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<string> validStrings(int n) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Return all binary strings of length n that contain no consecutive zeros.",
+    "description": "Given an integer n with 1 <= n <= 18, return every binary string of length n with no adjacent zeroes. The strings may be returned in any order."
+  },
+  "approaches": [
+    {
+      "id": "backtracking",
+      "name": "Backtracking",
+      "pattern": "Backtracking",
+      "summary": "Build each string one character at a time, allowing a zero only when the previous character is not zero. Time: O(n · F(n+2)) time, where F(n+2) is the number of valid strings, because each result takes O(n) work to build and emit. Space: O(n) auxiliary space for the current string and recursion stack, excluding the returned strings.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Start with an empty string and add one binary digit at a time.",
+        "If the last digit is zero, the next digit must be one.",
+        "Otherwise, try both zero and one.",
+        "When the string reaches length n, add it to the results."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for every valid string, so each valid choice must be explored.",
+          "A restriction between neighboring characters can be checked while building the string."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "generate-parentheses",
+        "title": "Generate Parentheses",
+        "difficulty": "Medium",
+        "reason": "Practices building valid strings one choice at a time."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/generate-binary-strings-without-adjacent-zeros/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

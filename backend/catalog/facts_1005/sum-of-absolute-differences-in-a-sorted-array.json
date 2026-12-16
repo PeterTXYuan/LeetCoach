@@ -1,0 +1,61 @@
+{
+  "slug": "sum-of-absolute-differences-in-a-sorted-array",
+  "spec": {
+    "title": "Sum of Absolute Differences in a Sorted Array",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1685,
+    "taskFacts": [
+      "Given an array already sorted in nondecreasing order, return for every position the sum of absolute differences between its value and every other array entry. Repeated values remain distinct positions."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/sum-of-absolute-differences-in-a-sorted-array/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= nums.length <= 10^5",
+      "1 <= nums[i] <= nums[i + 1] <= 10^4"
+    ],
+    "examples": [
+      {
+        "input": "nums = [2,3,5]",
+        "output": "[4,3,5]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,4,6,8,10]",
+        "output": "[24,15,13,15,21]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def getSumAbsoluteDifferences(self, nums: List[int]) -> List[int]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] getSumAbsoluteDifferences(int[] nums) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @return {number[]}\n */\nvar getSumAbsoluteDifferences = function(nums) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> getSumAbsoluteDifferences(vector<int>& nums) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "sum-of-distances",
+        "title": "Sum of Distances",
+        "difficulty": "Medium",
+        "reason": "Also uses prefix information to total distances efficiently."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/sum-of-absolute-differences-in-a-sorted-array/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

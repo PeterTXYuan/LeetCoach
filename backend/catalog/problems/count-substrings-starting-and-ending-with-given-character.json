@@ -1,0 +1,76 @@
+{
+  "slug": "count-substrings-starting-and-ending-with-given-character",
+  "spec": {
+    "title": "Count Substrings Starting and Ending with Given Character",
+    "difficulty": "Medium",
+    "leetcodeNumber": 3084,
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-substrings-starting-and-ending-with-given-character/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 10^5",
+      "s and c consist only of lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "s = \"abada\", c = \"a\"",
+        "output": "6",
+        "explanation": null
+      },
+      {
+        "input": "s = \"zzz\", c = \"z\"",
+        "output": "6",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def countSubstrings(self, s: str, c: str) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public long countSubstrings(String s, char c) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} s\n * @param {character} c\n * @return {number}\n */\nvar countSubstrings = function(s, c) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    long long countSubstrings(string s, char c) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count the nonempty substrings of s whose first and last characters are c.",
+    "description": "Count nonempty substrings whose first and last characters both equal c; substrings with different start or end positions count separately. The string s has length from 1 to 10^5, and s and c contain only lowercase English letters."
+  },
+  "approaches": [
+    {
+      "id": "count-matching-positions",
+      "name": "Count matching positions",
+      "pattern": "Combinatorics",
+      "summary": "Count how many positions contain c, then choose any two of them in order as a substring’s start and end, allowing the same position for a one-character substring. Time: O(n) time, where n is the length of s, because each character is checked once. Space: O(1) extra space, since only a counter is needed.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Every valid substring starts at a position containing c and ends at a position containing c.",
+        "If c appears k times, each pair of matching positions with the start no later than the end defines one valid substring.",
+        "Include pairs using the same position, since one-character substrings are nonempty and valid.",
+        "Count all such pairs with k(k + 1) / 2."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Both substring endpoints must match a specified character.",
+          "Different endpoint positions produce distinct substrings, even when their contents match."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-substrings-starting-and-ending-with-given-character/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

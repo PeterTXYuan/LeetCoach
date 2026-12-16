@@ -1,0 +1,82 @@
+{
+  "slug": "self-crossing",
+  "spec": {
+    "title": "Self Crossing",
+    "difficulty": "Hard",
+    "leetcodeNumber": 335,
+    "descriptionSourceUrl": "https://leetcode.com/problems/self-crossing/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= distance.length <= 10^5",
+      "1 <= distance[i] <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "distance = [2,1,1,2]",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "distance = [1,2,3,4]",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "distance = [1,1,1,2,1]",
+        "output": "true",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def isSelfCrossing(self, distance: List[int]) -> bool:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean isSelfCrossing(int[] distance) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} distance\n * @return {boolean}\n */\nvar isSelfCrossing = function(distance) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool isSelfCrossing(vector<int>& distance) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether the walk formed by the given distances intersects itself.",
+    "description": "Start at the origin and walk the listed distances in repeating north, west, south, east order. Return whether any part of the path intersects an earlier part, including at an endpoint. The distance list has 1 to 100,000 positive entries, each from 1 to 100,000."
+  },
+  "approaches": [
+    {
+      "id": "check-spiral-crossing-patterns",
+      "name": "Check local crossing patterns",
+      "pattern": "Geometric case analysis",
+      "summary": "Scan the path and check the three ways a new segment can cross the earlier spiral using only nearby distances. Time: O(n) time, since each distance is checked a constant number of times. Space: O(1) extra space, since the scan uses only a fixed number of indices and comparisons.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The directions repeat in a fixed order, so the path forms an inward or outward spiral.",
+        "A new segment can cross the path in one of three local configurations; compare its length with the nearby segments that bound that configuration.",
+        "Treat equality as a crossing because touching at an endpoint counts.",
+        "Return true as soon as any configuration is met; otherwise return false after the scan."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The path follows a fixed repeating sequence of perpendicular directions.",
+          "The question is whether a segment intersects any earlier part of the path.",
+          "Endpoint contact is explicitly included as an intersection."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/self-crossing/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

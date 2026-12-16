@@ -1,0 +1,60 @@
+{
+  "slug": "online-majority-element-in-subarray",
+  "spec": {
+    "title": "Online Majority Element In Subarray",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1157,
+    "taskFacts": [
+      "Implement MajorityChecker(arr) and query(left,right,threshold), returning a value occurring at least threshold times in that inclusive range or -1. Each query guarantees threshold is more than half the range length."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/online-majority-element-in-subarray/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= arr.length <= 2 * 10^4",
+      "1 <= arr[i] <= 2 * 10^4",
+      "0 <= left <= right < arr.length",
+      "threshold <= right - left + 1",
+      "2 * threshold > right - left + 1",
+      "At most 10^4 calls will be made to query."
+    ],
+    "examples": [
+      {
+        "input": "operations = [\"MajorityChecker\",\"query\",\"query\",\"query\"], arguments = [[[1,1,2,2,1,1]],[0,5,4],[0,3,3],[2,3,2]]",
+        "output": "[null,1,-1,2]",
+        "explanation": "Only a value meeting the threshold in each inclusive range is returned."
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass MajorityChecker:\n\n    def __init__(self, arr: List[int]):\n        pass\n    def query(self, left: int, right: int, threshold: int) -> int:\n        pass\n# Your MajorityChecker object will be instantiated and called as such:\n# obj = MajorityChecker(arr)\n# param_1 = obj.query(left,right,threshold)\n",
+      "java": "import java.util.*;\n\nclass MajorityChecker {\n\n    public MajorityChecker(int[] arr) {\n        \n    }\n    \n    public int query(int left, int right, int threshold) {\n        \n        throw new UnsupportedOperationException();\n    }\n}\n\n/**\n * Your MajorityChecker object will be instantiated and called as such:\n * MajorityChecker obj = new MajorityChecker(arr);\n * int param_1 = obj.query(left,right,threshold);\n */",
+      "javascript": "/**\n * @param {number[]} arr\n */\nvar MajorityChecker = function(arr) {\n    \n};\n\n/** \n * @param {number} left \n * @param {number} right \n * @param {number} threshold\n * @return {number}\n */\nMajorityChecker.prototype.query = function(left, right, threshold) {\n    \n};\n\n/** \n * Your MajorityChecker object will be instantiated and called as such:\n * var obj = new MajorityChecker(arr)\n * var param_1 = obj.query(left,right,threshold)\n */\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass MajorityChecker {\npublic:\n    MajorityChecker(vector<int>& arr) {\n        \n    }\n    \n    int query(int left, int right, int threshold) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};\n\n/**\n * Your MajorityChecker object will be instantiated and called as such:\n * MajorityChecker* obj = new MajorityChecker(arr);\n * int param_1 = obj->query(left,right,threshold);\n */"
+    }
+  },
+  "related": {
+    "easier": [
+      {
+        "slug": "majority-element",
+        "title": "Majority Element",
+        "difficulty": "Easy",
+        "reason": "Practices finding a value occurring more than half the time."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/online-majority-element-in-subarray/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

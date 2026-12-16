@@ -1,0 +1,88 @@
+{
+  "slug": "minimum-length-of-anagram-concatenation",
+  "spec": {
+    "title": "Minimum Length of Anagram Concatenation",
+    "difficulty": "Medium",
+    "leetcodeNumber": 3138,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-length-of-anagram-concatenation/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 10^5",
+      "s consist only of lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "s = \"abba\"",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "s = \"cdef\"",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "s = \"abcbcacabbaccba\"",
+        "output": "3",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def minAnagramLength(self, s: str) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minAnagramLength(String s) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} s\n * @return {number}\n */\nvar minAnagramLength = function(s) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minAnagramLength(string s) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the shortest block size that lets the string be split into anagrams of its first block.",
+    "description": "Given a string s of length 1 to 100,000 containing only lowercase English letters, find the minimum positive block length that divides the string evenly so it can be partitioned into equal-length blocks, each an anagram of the first block."
+  },
+  "approaches": [
+    {
+      "id": "check-divisor-lengths",
+      "name": "Check possible block lengths",
+      "pattern": "Enumeration",
+      "summary": "Try each block length that divides the string length, compare the letter counts of every block with the first, and return the first length that works. Time: O(26 · n · √n) time: there are at most O(√n) divisors to check, and counting and comparing blocks takes O(26 · n) per length. Space: O(26) extra space: store letter counts for the first block and one block being checked.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A valid block length must divide the string length so every character belongs to an equal-sized block.",
+        "Two blocks are anagrams exactly when each lowercase letter appears the same number of times in both.",
+        "Check valid lengths from shortest to longest and stop when all blocks match the first."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The string must be split evenly, so candidate lengths must divide its total length.",
+          "Anagram equality depends on letter frequencies, not letter order.",
+          "The task asks for the minimum valid length, so candidates can be considered from small to large."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "valid-anagram",
+        "title": "Valid Anagram",
+        "difficulty": "Easy",
+        "reason": "Practices comparing character counts across strings."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-length-of-anagram-concatenation/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

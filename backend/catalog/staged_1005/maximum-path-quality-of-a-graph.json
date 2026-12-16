@@ -1,0 +1,90 @@
+{
+  "slug": "maximum-path-quality-of-a-graph",
+  "spec": {
+    "title": "Maximum Path Quality of a Graph",
+    "difficulty": "Hard",
+    "leetcodeNumber": 2065,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-path-quality-of-a-graph/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == values.length",
+      "1 <= n <= 1000",
+      "0 <= values[i] <= 10^8",
+      "0 <= edges.length <= 2000",
+      "edges[j].length == 3",
+      "0 <= uj < vj <= n - 1",
+      "10 <= timej, maxTime <= 100",
+      "All the pairs [uj, vj] are unique.",
+      "There are at most four edges connected to each node.",
+      "The graph may not be connected."
+    ],
+    "examples": [
+      {
+        "input": "values = [0,32,10,43], edges = [[0,1,10],[1,2,15],[0,3,10]], maxTime = 49",
+        "output": "75",
+        "explanation": null
+      },
+      {
+        "input": "values = [5,10,15,20], edges = [[0,1,10],[1,2,10],[0,3,10]], maxTime = 30",
+        "output": "25",
+        "explanation": null
+      },
+      {
+        "input": "values = [1,2,3,4], edges = [[0,1,10],[1,2,11],[2,3,12],[1,3,13]], maxTime = 50",
+        "output": "7",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def maximalPathQuality(self, values: List[int], edges: List[List[int]], maxTime: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maximalPathQuality(int[] values, int[][] edges, int maxTime) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} values\n * @param {number[][]} edges\n * @param {number} maxTime\n * @return {number}\n */\nvar maximalPathQuality = function(values, edges, maxTime) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maximalPathQuality(vector<int>& values, vector<vector<int>>& edges, int maxTime) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the greatest distinct-node value total on a walk that starts and ends at node zero within the time limit.",
+    "description": "Each node has a value, and each edge has a travel time. Starting at node zero, travel along edges and revisit nodes as needed, then return to zero within maxTime. Count each visited node’s value only once, and maximize the total; the graph may be disconnected."
+  },
+  "approaches": [
+    {
+      "id": "bounded-depth-dfs",
+      "name": "Bounded-depth DFS with backtracking",
+      "pattern": "Depth-first search",
+      "summary": "Explore every walk that fits the time limit, track which nodes have contributed value, and update the best total whenever the walk is at node zero. Time: O(4^10) in the worst case because each node has at most four incident edges and every edge takes at least 10 time units, allowing at most 10 traversals. Space: O(n + 10) for the graph and visited-value tracking, plus a recursion stack of at most 10 traversals.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Treat each route as a sequence of edge traversals with a running travel-time total.",
+        "Track whether each node has already contributed its value on the current walk.",
+        "When reaching node zero, compare the current total with the best found so far.",
+        "Backtrack after each choice so other time-feasible walks can be explored."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The time limit and minimum edge time bound the walk length.",
+          "Revisiting nodes is allowed, but their values count only once.",
+          "The route must return to its starting node to be valid."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-path-quality-of-a-graph/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

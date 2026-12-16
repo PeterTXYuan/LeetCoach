@@ -1,0 +1,68 @@
+{
+  "slug": "substring-matching-pattern",
+  "spec": {
+    "title": "Substring Matching Pattern",
+    "difficulty": "Easy",
+    "leetcodeNumber": 3407,
+    "taskFacts": [
+      "Given text s and pattern p containing exactly one asterisk, return true if p can be made equal to a contiguous substring of s by replacing the asterisk with zero or more characters; otherwise return false. The fixed parts of p must remain in order."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/substring-matching-pattern/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T08:23:50+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 50",
+      "1 <= p.length <= 50",
+      "s contains only lowercase English letters.",
+      "p contains only lowercase English letters and exactly one '*'"
+    ],
+    "examples": [
+      {
+        "input": "s = \"leetcode\", p = \"ee*e\"",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "s = \"car\", p = \"c*v\"",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "s = \"luck\", p = \"u*\"",
+        "output": "true",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def hasMatch(self, s: str, p: str) -> bool:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean hasMatch(String s, String p) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} s\n * @param {string} p\n * @return {boolean}\n */\nvar hasMatch = function(s, p) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool hasMatch(string s, string p) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": [
+      {
+        "slug": "wildcard-matching",
+        "title": "Wildcard Matching",
+        "difficulty": "Hard",
+        "reason": "Also practices matching a string against a pattern with a wildcard."
+      }
+    ]
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T08:23:50+00:00",
+    "sourceUrl": "https://leetcode.com/problems/substring-matching-pattern/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

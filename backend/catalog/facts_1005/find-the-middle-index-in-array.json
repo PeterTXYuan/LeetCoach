@@ -1,0 +1,66 @@
+{
+  "slug": "find-the-middle-index-in-array",
+  "spec": {
+    "title": "Find the Middle Index in Array",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1991,
+    "taskFacts": [
+      "Return the earliest index where the sum of entries before it equals the sum after it, treating an empty side as zero; return -1 if none exists."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-the-middle-index-in-array/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 100",
+      "-1000 <= nums[i] <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "nums = [2,3,-1,8,4]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,-1,4]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "nums = [2,5]",
+        "output": "-1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def findMiddleIndex(self, nums: List[int]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int findMiddleIndex(int[] nums) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @return {number}\n */\nvar findMiddleIndex = function(nums) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int findMiddleIndex(vector<int>& nums) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "find-pivot-index",
+        "title": "Find Pivot Index",
+        "difficulty": "Easy",
+        "reason": "Practices comparing sums on either side of an index."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-the-middle-index-in-array/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

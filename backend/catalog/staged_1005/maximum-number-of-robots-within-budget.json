@@ -1,0 +1,86 @@
+{
+  "slug": "maximum-number-of-robots-within-budget",
+  "spec": {
+    "title": "Maximum Number of Robots Within Budget",
+    "difficulty": "Hard",
+    "leetcodeNumber": 2398,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-number-of-robots-within-budget/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "chargeTimes.length == runningCosts.length == n",
+      "1 <= n <= 5 * 10^4",
+      "1 <= chargeTimes[i], runningCosts[i] <= 10^5",
+      "1 <= budget <= 10^15"
+    ],
+    "examples": [
+      {
+        "input": "chargeTimes = [3,6,1,3,4], runningCosts = [2,1,3,4,5], budget = 25",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "chargeTimes = [11,12,19], runningCosts = [10,8,7], budget = 19",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def maximumRobots(self, chargeTimes: List[int], runningCosts: List[int], budget: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maximumRobots(int[] chargeTimes, int[] runningCosts, long budget) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} chargeTimes\n * @param {number[]} runningCosts\n * @param {number} budget\n * @return {number}\n */\nvar maximumRobots = function(chargeTimes, runningCosts, budget) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maximumRobots(vector<int>& chargeTimes, vector<int>& runningCosts, long long budget) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the longest contiguous robot group whose operating cost stays within the budget.",
+    "description": "For a contiguous group, compute its cost as the largest charge time in the group plus the group size multiplied by the sum of its running costs; find the maximum group size with cost at most the budget. The two input arrays have equal length n, where 1 ≤ n ≤ 5 × 10⁴; each charge time and running cost is between 1 and 10⁵, and the budget is between 1 and 10¹⁵."
+  },
+  "approaches": [
+    {
+      "id": "sliding-window-monotonic-deque",
+      "name": "Sliding Window with a Monotonic Deque",
+      "pattern": "Sliding window",
+      "summary": "Expand a window across the arrays, tracking its running-cost sum and maximum charge time; shrink from the left until the window fits the budget, then record its length. Time: The time complexity is O(n), because each index enters and leaves the window and deque at most once. Space: The space complexity is O(n) in the worst case for the deque of candidate maximum charge times.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Keep the current group contiguous by representing it with a left and right boundary.",
+        "Maintain the sum of running costs and the largest charge time as the right boundary advances.",
+        "If the cost exceeds the budget, move the left boundary forward until the group is affordable.",
+        "Track the largest affordable window length seen."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The requested group must be contiguous, so it can be represented as a window.",
+          "The cost depends on both a running sum and a maximum within the same group.",
+          "The task asks for the longest window satisfying a budget limit."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "sliding-window-maximum",
+        "title": "Sliding Window Maximum",
+        "difficulty": "Hard",
+        "reason": "Practices tracking a window maximum while a window changes."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-number-of-robots-within-budget/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

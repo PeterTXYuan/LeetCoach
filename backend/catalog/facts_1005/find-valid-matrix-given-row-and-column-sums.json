@@ -1,0 +1,55 @@
+{
+  "slug": "find-valid-matrix-given-row-and-column-sums",
+  "spec": {
+    "title": "Find Valid Matrix Given Row and Column Sums",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1605,
+    "taskFacts": [
+      "Construct any nonnegative integer matrix whose row sums and column sums equal the supplied arrays; an answer is guaranteed to exist."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-valid-matrix-given-row-and-column-sums/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= rowSum.length, colSum.length <= 500",
+      "0 <= rowSum[i], colSum[i] <= 10^8",
+      "sum(rowSum) == sum(colSum)"
+    ],
+    "examples": [
+      {
+        "input": "rowSum = [3,8], colSum = [4,7]",
+        "output": "[[3,0], [1,7]]",
+        "explanation": null
+      },
+      {
+        "input": "rowSum = [5,7,10], colSum = [8,6,8]",
+        "output": "[[0,5,0], [6,1,0], [2,0,8]]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def restoreMatrix(self, rowSum: List[int], colSum: List[int]) -> List[List[int]]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[][] restoreMatrix(int[] rowSum, int[] colSum) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} rowSum\n * @param {number[]} colSum\n * @return {number[][]}\n */\nvar restoreMatrix = function(rowSum, colSum) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> restoreMatrix(vector<int>& rowSum, vector<int>& colSum) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-valid-matrix-given-row-and-column-sums/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

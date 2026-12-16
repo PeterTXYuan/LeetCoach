@@ -1,0 +1,80 @@
+{
+  "slug": "random-pick-with-blacklist",
+  "spec": {
+    "title": "Random Pick with Blacklist",
+    "difficulty": "Hard",
+    "leetcodeNumber": 710,
+    "descriptionSourceUrl": "https://leetcode.com/problems/random-pick-with-blacklist/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 10^9",
+      "0 <= blacklist.length <= min(10^5, n - 1)",
+      "0 <= blacklist[i] < n",
+      "All the values of blacklist are unique.",
+      "At most 2 * 10^4 calls will be made to pick."
+    ],
+    "examples": [
+      {
+        "input": "operations = [\"Solution\",\"pick\",\"pick\",\"pick\",\"pick\",\"pick\",\"pick\",\"pick\"], arguments = [[7,[2,3,5]],[],[],[],[],[],[],[]]",
+        "output": "[null,0,4,1,6,1,0,4]",
+        "explanation": "The shown draws are one possible result; 0, 1, 4, and 6 each must be equally likely on every draw."
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n\n    def __init__(self, n: int, blacklist: List[int]):\n        pass\n    def pick(self) -> int:\n        pass\n# Your Solution object will be instantiated and called as such:\n# obj = Solution(n, blacklist)\n# param_1 = obj.pick()\n",
+      "java": "import java.util.*;\n\nclass Solution {\n\n    public Solution(int n, int[] blacklist) {\n        \n    }\n    \n    public int pick() {\n        \n        throw new UnsupportedOperationException();\n    }\n}\n\n/**\n * Your Solution object will be instantiated and called as such:\n * Solution obj = new Solution(n, blacklist);\n * int param_1 = obj.pick();\n */",
+      "javascript": "/**\n * @param {number} n\n * @param {number[]} blacklist\n */\nvar Solution = function(n, blacklist) {\n    \n};\n\n/**\n * @return {number}\n */\nSolution.prototype.pick = function() {\n    \n};\n\n/** \n * Your Solution object will be instantiated and called as such:\n * var obj = new Solution(n, blacklist)\n * var param_1 = obj.pick()\n */\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    Solution(int n, vector<int>& blacklist) {\n        \n    }\n    \n    int pick() {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};\n\n/**\n * Your Solution object will be instantiated and called as such:\n * Solution* obj = new Solution(n, blacklist);\n * int param_1 = obj->pick();\n */"
+    },
+    "summary": "Implement a solution that returns allowed integers from [0, n) uniformly at random while never returning a blacklisted value.",
+    "description": "Implement Solution(n, blacklist) and pick(). Each call to pick() must return an integer in [0, n) that is not blacklisted, with every allowed integer equally likely, while using few calls to the language's random generator. Here, 1 <= n <= 10^9; blacklist has at most min(10^5, n - 1) unique values, each in [0, n); and pick() is called at most 2 * 10^4 times."
+  },
+  "approaches": [
+    {
+      "id": "remap-blacklisted-prefix",
+      "name": "Remap the blacklisted prefix",
+      "pattern": "Hash map",
+      "summary": "Choose a uniform index among the allowed-count range, and remap any blacklisted index in that range to an allowed value near the end of [0, n). Time: Construction takes O(B) expected time to collect and map blacklisted values, where B is the blacklist length; each pick takes O(1) expected time. Space: The map and blacklist set use O(B) extra space.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Count the allowed values; this is the size of the range from which each draw should be uniform.",
+        "Values in that range that are blacklisted need replacements from the allowed values at the end of [0, n).",
+        "Store those replacements in a map, then draw one random index and use its replacement if one exists."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The full range can be enormous even though the blacklist is small.",
+          "Each draw must be uniform over allowed values and must avoid the blacklist."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "random-pick-with-weight",
+        "title": "Random Pick with Weight",
+        "difficulty": "Medium",
+        "reason": "Practices mapping random draws to allowed outcomes."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/random-pick-with-blacklist/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

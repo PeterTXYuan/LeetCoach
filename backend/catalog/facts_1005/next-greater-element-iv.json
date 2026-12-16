@@ -1,0 +1,61 @@
+{
+  "slug": "next-greater-element-iv",
+  "spec": {
+    "title": "Next Greater Element IV",
+    "difficulty": "Hard",
+    "leetcodeNumber": 2454,
+    "taskFacts": [
+      "For each array position, find the value of the second later entry strictly greater than the value at that position, or -1 if fewer than two such entries follow."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/next-greater-element-iv/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 10^5",
+      "0 <= nums[i] <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "nums = [2,4,0,9,6]",
+        "output": "[9,6,6,-1,-1]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [3,3]",
+        "output": "[-1,-1]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def secondGreaterElement(self, nums: List[int]) -> List[int]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] secondGreaterElement(int[] nums) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @return {number[]}\n */\nvar secondGreaterElement = function(nums) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> secondGreaterElement(vector<int>& nums) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [
+      {
+        "slug": "next-greater-element-ii",
+        "title": "Next Greater Element II",
+        "difficulty": "Medium",
+        "reason": "Practices tracking later greater values."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/next-greater-element-iv/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

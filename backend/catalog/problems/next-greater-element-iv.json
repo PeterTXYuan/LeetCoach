@@ -1,0 +1,84 @@
+{
+  "slug": "next-greater-element-iv",
+  "spec": {
+    "title": "Next Greater Element IV",
+    "difficulty": "Hard",
+    "leetcodeNumber": 2454,
+    "descriptionSourceUrl": "https://leetcode.com/problems/next-greater-element-iv/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 10^5",
+      "0 <= nums[i] <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "nums = [2,4,0,9,6]",
+        "output": "[9,6,6,-1,-1]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [3,3]",
+        "output": "[-1,-1]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def secondGreaterElement(self, nums: List[int]) -> List[int]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] secondGreaterElement(int[] nums) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @return {number[]}\n */\nvar secondGreaterElement = function(nums) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> secondGreaterElement(vector<int>& nums) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "For each position, find the second later value that is strictly greater, or report -1 if there are fewer than two.",
+    "description": "Given an integer array `nums` with `1 <= nums.length <= 10^5` and `0 <= nums[i] <= 10^9`, return an array where each position contains the value of the second later entry strictly greater than the value at that position, or -1 if fewer than two such entries follow."
+  },
+  "approaches": [
+    {
+      "id": "two-monotonic-stacks",
+      "name": "Two monotonic stacks",
+      "pattern": "Monotonic stack",
+      "summary": "Scan left to right with one stack of indices still waiting for their first greater value and another waiting for their second; resolve second matches before promoting first matches. Time: O(n), because each index is pushed and moved or resolved only a constant number of times. Space: O(n), because the result and the two stacks can each hold up to n entries.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Keep a decreasing stack of indices still waiting for their first strictly greater value and a second stack waiting for their second.",
+        "For each new value, first resolve smaller values already in the second stack, so the current value is their second greater value.",
+        "Pop smaller indices from the first stack into a temporary list, then append them to the second stack in reverse pop order to preserve its monotonic order.",
+        "Push the current index onto the first stack; unresolved positions retain -1."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The answer depends on later values, and each position needs an ordered greater match.",
+          "A left-to-right scan can resolve waiting positions when a qualifying value appears.",
+          "Strictly greater means equal values cannot satisfy either match."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "next-greater-element-ii",
+        "title": "Next Greater Element II",
+        "difficulty": "Medium",
+        "reason": "Practices tracking later greater values."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/next-greater-element-iv/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

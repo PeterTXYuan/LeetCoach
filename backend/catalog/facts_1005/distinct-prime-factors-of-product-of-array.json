@@ -1,0 +1,61 @@
+{
+  "slug": "distinct-prime-factors-of-product-of-array",
+  "spec": {
+    "title": "Distinct Prime Factors of Product of Array",
+    "difficulty": "Medium",
+    "leetcodeNumber": 2521,
+    "taskFacts": [
+      "Count distinct prime numbers dividing the product of the array values, regardless of multiplicity."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/distinct-prime-factors-of-product-of-array/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 10^4",
+      "2 <= nums[i] <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "nums = [2,4,3,7,10,6]",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "nums = [2,4,8,16]",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def distinctPrimeFactors(self, nums: List[int]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int distinctPrimeFactors(int[] nums) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @return {number}\n */\nvar distinctPrimeFactors = function(nums) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int distinctPrimeFactors(vector<int>& nums) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "count-primes",
+        "title": "Count Primes",
+        "difficulty": "Medium",
+        "reason": "Practices reasoning about prime factors."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/distinct-prime-factors-of-product-of-array/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

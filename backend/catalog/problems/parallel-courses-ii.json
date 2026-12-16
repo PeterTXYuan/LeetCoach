@@ -1,0 +1,90 @@
+{
+  "slug": "parallel-courses-ii",
+  "spec": {
+    "title": "Parallel Courses II",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1494,
+    "descriptionSourceUrl": "https://leetcode.com/problems/parallel-courses-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 15",
+      "1 <= k <= n",
+      "0 <= relations.length <= n * (n-1) / 2",
+      "relations[i].length == 2",
+      "1 <= prevCoursei, nextCoursei <= n",
+      "prevCoursei != nextCoursei",
+      "All the pairs [prevCoursei, nextCoursei] are unique.",
+      "The given graph is a directed acyclic graph."
+    ],
+    "examples": [
+      {
+        "input": "n = 4, relations = [[2,1],[3,1],[1,4]], k = 2",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "n = 5, relations = [[2,1],[3,1],[4,1],[1,5]], k = 2",
+        "output": "4",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def minNumberOfSemesters(self, n: int, relations: List[List[int]], k: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minNumberOfSemesters(int n, int[][] relations, int k) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} n\n * @param {number[][]} relations\n * @param {number} k\n * @return {number}\n */\nvar minNumberOfSemesters = function(n, relations, k) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minNumberOfSemesters(int n, vector<vector<int>>& relations, int k) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the fewest semesters needed to complete all courses while respecting prerequisites and the per-semester course limit.",
+    "description": "Courses are numbered 1 through n, and each relation [prevCourse, nextCourse] means prevCourse must be completed before nextCourse. Each semester, take at most k courses whose prerequisites were completed in earlier semesters. Return the minimum semesters needed to finish every course. The relations are unique, have two course numbers each, connect distinct courses, and form a directed acyclic graph. Constraints: 1 <= n <= 15; 1 <= k <= n; 0 <= relations.length <= n * (n - 1) / 2; each course number is from 1 through n."
+  },
+  "approaches": [
+    {
+      "id": "bitmask-dynamic-programming",
+      "name": "Bitmask dynamic programming",
+      "pattern": "Dynamic programming",
+      "summary": "Track the minimum semesters needed for each set of completed courses, then transition by adding up to k courses whose prerequisites are already complete. Time: O(3^n) time in the worst case, since each completed-course set may examine its available course subsets. Space: O(2^n) space for the minimum-semester value stored for each course subset.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Represent a set of completed courses as a bitmask.",
+        "For each mask, identify courses whose prerequisites are all included in that mask.",
+        "Try each nonempty group of those courses with size at most k and update the resulting mask.",
+        "The answer is the minimum semester count for the mask containing every course."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The small upper bound on n makes representing course sets with bitmasks practical.",
+          "Each semester advances the schedule by completing a subset of currently eligible courses.",
+          "The goal is a minimum number of repeated steps through prerequisite states."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "course-schedule",
+        "title": "Course Schedule",
+        "difficulty": "Medium",
+        "reason": "Practices prerequisite relationships among courses."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/parallel-courses-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

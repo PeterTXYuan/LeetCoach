@@ -1,0 +1,82 @@
+{
+  "slug": "minimum-number-of-k-consecutive-bit-flips",
+  "spec": {
+    "title": "Minimum Number of K Consecutive Bit Flips",
+    "difficulty": "Hard",
+    "leetcodeNumber": 995,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-number-of-k-consecutive-bit-flips/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 10^5",
+      "1 <= k <= nums.length"
+    ],
+    "examples": [
+      {
+        "input": "nums = [0,1,0], k = 1",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,1,0], k = 2",
+        "output": "-1",
+        "explanation": null
+      },
+      {
+        "input": "nums = [0,0,0,1,0,1,1,0], k = 3",
+        "output": "3",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def minKBitFlips(self, nums: List[int], k: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minKBitFlips(int[] nums, int k) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @param {number} k\n * @return {number}\n */\nvar minKBitFlips = function(nums, k) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minKBitFlips(vector<int>& nums, int k) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the fewest flips needed to make every binary entry equal to one.",
+    "description": "Each operation flips exactly k consecutive binary entries. Return the minimum number of operations that makes the entire array all ones, or -1 if it cannot be done. The array length is between 1 and 10^5, and k is between 1 and the array length."
+  },
+  "approaches": [
+    {
+      "id": "greedy-flip-parity",
+      "name": "Greedy scan with flip parity",
+      "pattern": "Greedy, sliding window",
+      "summary": "Scan left to right, tracking whether each position is currently flipped by an odd or even number of active operations; when a zero remains, start a flip there if a full k-entry window fits. Time: O(n), because each array position is processed once and each flip's effect expires at a single later position. Space: O(n), for recording where flip effects expire.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A flip changes each covered bit, so overlapping flips can be summarized by their parity.",
+        "When the leftmost unresolved bit is zero, any successful solution must flip a window beginning at that position; a window starting later cannot change it.",
+        "If fewer than k entries remain, no valid flip can fix that zero, so the task is impossible.",
+        "Count each forced flip and check whether all entries become one."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The operation affects a fixed-length consecutive window.",
+          "The goal is a minimum number of operations, with a possible impossible result.",
+          "Earlier operations change the current state of later positions only while their windows overlap."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-number-of-k-consecutive-bit-flips/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "slug": "time-taken-to-mark-all-nodes",
+  "spec": {
+    "title": "Time Taken to Mark All Nodes",
+    "difficulty": "Hard",
+    "leetcodeNumber": 3241,
+    "descriptionSourceUrl": "https://leetcode.com/problems/time-taken-to-mark-all-nodes/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= n <= 10^5",
+      "edges.length == n - 1",
+      "edges[i].length == 2",
+      "0 <= edges[i][0], edges[i][1] <= n - 1",
+      "The input is generated such that edges represents a valid tree."
+    ],
+    "examples": [
+      {
+        "input": "edges = [[0,1],[0,2]]",
+        "output": "[2,4,3]",
+        "explanation": null
+      },
+      {
+        "input": "edges = [[0,1]]",
+        "output": "[1,2]",
+        "explanation": null
+      },
+      {
+        "input": "edges = [[2,4],[0,1],[2,3],[0,2]]",
+        "output": "[4,6,3,5,5]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def timeTaken(self, edges: List[List[int]]) -> List[int]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] timeTaken(int[][] edges) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[][]} edges\n * @return {number[]}\n */\nvar timeTaken = function(edges) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> timeTaken(vector<vector<int>>& edges) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the completion time for every possible starting node in a tree.",
+    "description": "The input is a valid tree with 2 to 100,000 nodes and n - 1 edges, each connecting two node labels from 0 to n - 1. For each node independently, treat it as marked at time zero and determine when every node is marked. An unmarked odd-indexed node is marked one time unit after an adjacent marked node; an unmarked even-indexed node is marked two time units after an adjacent marked node."
+  },
+  "approaches": [
+    {
+      "id": "rerooted-tree-dp",
+      "name": "Rerooted tree dynamic programming",
+      "pattern": "Tree DP",
+      "summary": "Compute the longest marking time into each side of every edge, then combine the two directions to get the answer for each starting node. Time: O(n), because two tree traversals compute and combine the best branch times. Space: O(n), for the adjacency lists, traversal data, and branch values.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Entering an odd node costs one time unit; entering an even node costs two, regardless of the source node.",
+        "For each possible start, the answer is the largest destination-entry cost along a path from that start.",
+        "Build a parent order iteratively, then process it backward to compute the best downward path for each node.",
+        "Process the order forward to pass the best outside-subtree path into each child, using the best and second-best sibling contributions.",
+        "Combine downward and outside paths for every start. Iterative passes handle a 100,000-node chain safely."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for the same tree-wide quantity from every possible starting node.",
+          "Marking spreads along tree edges with a delay determined by the node being entered.",
+          "A valid tree has a unique path between any two nodes, so path times can be combined with tree dynamic programming."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "sum-of-distances-in-tree",
+        "title": "Sum of Distances in Tree",
+        "difficulty": "Hard",
+        "reason": "Practices computing an answer for every possible tree root."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/time-taken-to-mark-all-nodes/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

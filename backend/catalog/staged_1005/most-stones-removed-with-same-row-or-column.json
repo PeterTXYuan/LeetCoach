@@ -1,0 +1,89 @@
+{
+  "slug": "most-stones-removed-with-same-row-or-column",
+  "spec": {
+    "title": "Most Stones Removed with Same Row or Column",
+    "difficulty": "Medium",
+    "leetcodeNumber": 947,
+    "descriptionSourceUrl": "https://leetcode.com/problems/most-stones-removed-with-same-row-or-column/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= stones.length <= 1000",
+      "0 <= xi, yi <= 10^4",
+      "No two stones are at the same coordinate point."
+    ],
+    "examples": [
+      {
+        "input": "stones = [[0,0],[0,1],[1,0],[1,2],[2,1],[2,2]]",
+        "output": "5",
+        "explanation": null
+      },
+      {
+        "input": "stones = [[0,0],[0,2],[1,1],[2,0],[2,2]]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "stones = [[0,0]]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def removeStones(self, stones: List[List[int]]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int removeStones(int[][] stones) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[][]} stones\n * @return {number}\n */\nvar removeStones = function(stones) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int removeStones(vector<vector<int>>& stones) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the largest number of stones that can be removed under the row-or-column sharing rule.",
+    "description": "You are given stones at distinct integer coordinates. Remove a stone only when another remaining stone shares its row or column, and return the maximum number you can remove. There are 1 to 1000 stones, and each coordinate is between 0 and 10^4 inclusive."
+  },
+  "approaches": [
+    {
+      "id": "union-find-components",
+      "name": "Union-Find Connected Components",
+      "pattern": "Disjoint Set Union",
+      "summary": "Treat each stone as a node and connect stones that share a row or column. The maximum removals equal the number of stones minus the number of connected components. Time: O(n α(n)) time, where n is the number of stones and α is the inverse Ackermann function, because each stone is processed with near-constant-time unions using row and column maps. Space: O(n) space for the disjoint-set structure and maps from rows and columns to stones.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Connect stones whenever they share a row or column; chains of such connections belong to one group.",
+        "Within each group, keep one stone and remove the others while a connected stone remains.",
+        "Count the groups and subtract that count from the total number of stones."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "A stone is removable when it has a row-or-column neighbor among the remaining stones.",
+          "A chain of valid connections lets a whole group be reduced to one stone.",
+          "The task asks for the maximum removals, so the number of connected groups matters."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "number-of-islands",
+        "title": "Number of Islands",
+        "difficulty": "Medium",
+        "reason": "Practices finding connected groups."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/most-stones-removed-with-same-row-or-column/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

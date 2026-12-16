@@ -1,0 +1,82 @@
+{
+  "slug": "subsequences-with-a-unique-middle-mode-i",
+  "spec": {
+    "title": "Subsequences with a Unique Middle Mode I",
+    "difficulty": "Hard",
+    "leetcodeNumber": 3395,
+    "descriptionSourceUrl": "https://leetcode.com/problems/subsequences-with-a-unique-middle-mode-i/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "5 <= nums.length <= 1000",
+      "-10^9 <= nums[i] <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,1,1,1,1,1]",
+        "output": "6",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,2,2,3,3,4]",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "nums = [0,1,2,3,4,5,6,7,8]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def subsequencesWithMiddleMode(self, nums: List[int]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int subsequencesWithMiddleMode(int[] nums) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @return {number}\n */\nvar subsequencesWithMiddleMode = function(nums) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int subsequencesWithMiddleMode(vector<int>& nums) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count five-index subsequences whose middle selected value is the unique most frequent value.",
+    "description": "Given an integer array, count the subsequences formed by choosing five indices in increasing order such that the value at the third chosen index occurs more often than every other value among the five. Return the count modulo 10^9 + 7."
+  },
+  "approaches": [
+    {
+      "id": "center-and-frequency-counting",
+      "name": "Center and frequency counting",
+      "pattern": "Combinatorics",
+      "summary": "Fix the third selected index and maintain frequency counts on both sides. Count choices where the center value appears at least three times directly. When it appears exactly twice, count only choices whose other three values are pairwise distinct, subtracting collisions with per-value frequency aggregates. Time: O(n²), since each center scans the distinct values a constant number of times. Space: O(n) for side frequencies. Use modular arithmetic throughout.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Choose the middle index; two earlier and two later indices complete the five-element subsequence.",
+        "A center value with at least three occurrences in the chosen five is automatically the unique mode.",
+        "With exactly two center occurrences, the other three selected values must all differ from each other and from the center.",
+        "Maintain left and right value frequencies, use combinations for index choices, and subtract equal-value collisions using per-value aggregates.",
+        "Add each center's valid cases modulo 10^9 + 7."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The middle position of every subsequence is specified by its third selected index.",
+          "A fixed subsequence length makes frequency cases and combination counts manageable."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/subsequences-with-a-unique-middle-mode-i/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "slug": "maximum-score-words-formed-by-letters",
+  "spec": {
+    "title": "Maximum Score Words Formed by Letters",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1255,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-score-words-formed-by-letters/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= words.length <= 14",
+      "1 <= words[i].length <= 15",
+      "1 <= letters.length <= 100",
+      "letters[i].length == 1",
+      "score.length == 26",
+      "0 <= score[i] <= 10",
+      "words[i], letters[i] contains only lower case English letters."
+    ],
+    "examples": [
+      {
+        "input": "words = [\"dog\",\"cat\",\"dad\",\"good\"], letters = [\"a\",\"a\",\"c\",\"d\",\"d\",\"d\",\"g\",\"o\",\"o\"], score = [1,0,9,5,0,0,3,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0]",
+        "output": "23",
+        "explanation": null
+      },
+      {
+        "input": "words = [\"xxxz\",\"ax\",\"bx\",\"cx\"], letters = [\"z\",\"a\",\"b\",\"c\",\"x\",\"x\",\"x\"], score = [4,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,0,10]",
+        "output": "27",
+        "explanation": null
+      },
+      {
+        "input": "words = [\"leetcode\"], letters = [\"l\",\"e\",\"t\",\"c\",\"o\",\"d\"], score = [0,0,1,1,1,0,0,0,0,0,0,1,0,0,1,0,0,0,0,1,0,0,0,0,0,0]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def maxScoreWords(self, words: List[str], letters: List[str], score: List[int]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxScoreWords(String[] words, char[] letters, int[] score) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string[]} words\n * @param {character[]} letters\n * @param {number[]} score\n * @return {number}\n */\nvar maxScoreWords = function(words, letters, score) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxScoreWords(vector<string>& words, vector<char>& letters, vector<int>& score) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Choose a set of supplied words that fits the available letters and has the highest total letter score.",
+    "description": "Select each supplied word at most once, and use no letter more often than it appears in the available letters. Maximize the sum of the scores of the selected words; unused letters are allowed. Constraints: 1 <= words.length <= 14; 1 <= words[i].length <= 15; 1 <= letters.length <= 100; each letters[i] is one lowercase English letter; score has 26 values, each from 0 to 10; words and letters contain only lowercase English letters."
+  },
+  "approaches": [
+    {
+      "id": "include-exclude-search",
+      "name": "Include-or-exclude search",
+      "pattern": "Backtracking",
+      "summary": "Explore the choices to take or skip each word, keeping track of remaining letter counts and the score accumulated by chosen words; return the highest score among valid choices. Time: O(2^n * 26), where n is the number of words, because each subset is considered and checking a word's letter counts takes at most 26 operations. Space: O(n + 26), for the recursion stack over words and the fixed-size letter count array.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Count how many copies of each letter are available.",
+        "For each word, consider both choosing it and leaving it out.",
+        "Choose a word only when its letters are available, then restore the counts after exploring that choice.",
+        "Compare valid totals, including the choice to select no more words."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "There are at most 14 words, so considering subsets is practical.",
+          "Each word can be selected once, with a shared limited supply of letters.",
+          "The objective is the best total, and leaving letters or words unused is allowed."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "subsets",
+        "title": "Subsets",
+        "difficulty": "Medium",
+        "reason": "Practices choosing a subset under shared resource limits."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-score-words-formed-by-letters/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

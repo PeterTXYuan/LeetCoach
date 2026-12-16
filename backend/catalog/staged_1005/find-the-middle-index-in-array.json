@@ -1,0 +1,89 @@
+{
+  "slug": "find-the-middle-index-in-array",
+  "spec": {
+    "title": "Find the Middle Index in Array",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1991,
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-the-middle-index-in-array/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 100",
+      "-1000 <= nums[i] <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "nums = [2,3,-1,8,4]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,-1,4]",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "nums = [2,5]",
+        "output": "-1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def findMiddleIndex(self, nums: List[int]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int findMiddleIndex(int[] nums) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @return {number}\n */\nvar findMiddleIndex = function(nums) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int findMiddleIndex(vector<int>& nums) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the earliest index whose left and right sums are equal.",
+    "description": "Given an array of 1 to 100 integers, each from -1000 to 1000, return the earliest index whose preceding entries sum to the entries after it. Treat an empty side as having sum zero, and return -1 if no such index exists."
+  },
+  "approaches": [
+    {
+      "id": "running-sums",
+      "name": "Running sums",
+      "pattern": "Prefix sums",
+      "summary": "Compute the total sum, then scan once while tracking the sum to the left; compare it with the remaining sum to the right at each index. Time: O(n) time because the array is scanned once. Space: O(1) extra space because only a few running totals are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The right-side sum can be found from the total after accounting for the current value and the left-side sum.",
+        "Start with a left sum of zero and compute the total of all entries.",
+        "Check indices from left to right and return the first one with equal side sums.",
+        "If the scan ends without a match, return -1."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task compares sums on either side of each index.",
+          "The earliest valid index is required, so indices are considered in order.",
+          "An empty side has a defined sum, so boundary indices can qualify."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "find-pivot-index",
+        "title": "Find Pivot Index",
+        "difficulty": "Easy",
+        "reason": "Practices comparing sums on either side of an index."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-the-middle-index-in-array/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

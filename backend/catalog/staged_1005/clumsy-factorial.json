@@ -1,0 +1,76 @@
+{
+  "slug": "clumsy-factorial",
+  "spec": {
+    "title": "Clumsy Factorial",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1006,
+    "descriptionSourceUrl": "https://leetcode.com/problems/clumsy-factorial/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 10^4"
+    ],
+    "examples": [
+      {
+        "input": "n = 4",
+        "output": "7",
+        "explanation": null
+      },
+      {
+        "input": "n = 10",
+        "output": "12",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def clumsy(self, n: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int clumsy(int n) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} n\n * @return {number}\n */\nvar clumsy = function(n) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int clumsy(int n) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Compute the value formed by applying a repeating arithmetic cycle to the descending integers from n to 1.",
+    "description": "Starting with n and continuing down to 1, apply multiplication, division, addition, and subtraction in that repeating order. Follow normal arithmetic precedence, evaluate multiplication and division left to right, and use floor division. Return the result."
+  },
+  "approaches": [
+    {
+      "id": "precedence-aware-evaluation",
+      "name": "Precedence-aware evaluation",
+      "pattern": "Stack",
+      "summary": "Process the descending numbers and operator cycle while keeping multiplication and division within the current term; combine the completed terms by addition. Time: O(n) time because each number and operator is processed once. Space: O(n) space because the terms may be stored until they can be combined.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "List the numbers from n down to 1 and match each gap to the repeating operator cycle.",
+        "Keep multiplication and division in the current term so their precedence is respected.",
+        "Finish each positive multiplication/division group using floor division before applying its preceding plus or minus sign; flooring an already-negative intermediate would give a different result.",
+        "Return the resulting integer after using floor division for each division."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The operators repeat in a fixed cycle over descending consecutive numbers.",
+          "Normal precedence requires multiplication and division to be handled before addition and subtraction.",
+          "The task explicitly specifies left-to-right multiplication and division and floor division."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/clumsy-factorial/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

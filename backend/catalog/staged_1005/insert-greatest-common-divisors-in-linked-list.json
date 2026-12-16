@@ -1,0 +1,77 @@
+{
+  "slug": "insert-greatest-common-divisors-in-linked-list",
+  "spec": {
+    "title": "Insert Greatest Common Divisors in Linked List",
+    "difficulty": "Medium",
+    "leetcodeNumber": 2807,
+    "descriptionSourceUrl": "https://leetcode.com/problems/insert-greatest-common-divisors-in-linked-list/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "The number of nodes in the list is in the range [1, 5000].",
+      "1 <= Node.val <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "head = [18,6,10,3]",
+        "output": "[18,6,6,2,10,1,3]",
+        "explanation": null
+      },
+      {
+        "input": "head = [7]",
+        "output": "[7]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\n# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\nclass Solution:\n    def insertGreatestCommonDivisors(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        pass\n",
+      "java": "import java.util.*;\n\n/**\n * Definition for singly-linked list.\n * public class ListNode {\n *     int val;\n *     ListNode next;\n *     ListNode() {}\n *     ListNode(int val) { this.val = val; }\n *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }\n * }\n */\nclass Solution {\n    public ListNode insertGreatestCommonDivisors(ListNode head) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * Definition for singly-linked list.\n * function ListNode(val, next) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.next = (next===undefined ? null : next)\n * }\n */\n/**\n * @param {ListNode} head\n * @return {ListNode}\n */\nvar insertGreatestCommonDivisors = function(head) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\n/**\n * Definition for singly-linked list.\n * struct ListNode {\n *     int val;\n *     ListNode *next;\n *     ListNode() : val(0), next(nullptr) {}\n *     ListNode(int x) : val(x), next(nullptr) {}\n *     ListNode(int x, ListNode *next) : val(x), next(next) {}\n * };\n */\nclass Solution {\npublic:\n    ListNode* insertGreatestCommonDivisors(ListNode* head) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Insert the greatest common divisor of each adjacent pair of values into the linked list and return the modified list.",
+    "description": "Given a linked list with 1 to 5000 nodes, insert a node containing the greatest common divisor of each pair of adjacent node values, then return the modified list. Each node value is between 1 and 1000, inclusive."
+  },
+  "approaches": [
+    {
+      "id": "in-place-adjacent-scan",
+      "name": "In-Place Adjacent Scan",
+      "pattern": "Linked list traversal; greatest common divisor",
+      "summary": "Scan the list once, computing the greatest common divisor for each adjacent pair and linking a new node between them. Time: O(n log V) time, where n is the number of nodes and V is the largest value, because each of the n−1 adjacent pairs requires a greatest common divisor calculation. Space: O(1) auxiliary space, since the scan uses only a fixed number of pointers and updates the list in place.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Start at the first node and examine it alongside its next node.",
+        "Compute the greatest common divisor of their values.",
+        "Link a new node with that value between the pair.",
+        "Continue from the original next node until no adjacent pair remains."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The requested value is defined for each neighboring pair.",
+          "The result adds nodes between existing nodes while preserving their order.",
+          "A single-node list has no adjacent pair to process."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/insert-greatest-common-divisors-in-linked-list/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

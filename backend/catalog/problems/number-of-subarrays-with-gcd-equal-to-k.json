@@ -1,0 +1,76 @@
+{
+  "slug": "number-of-subarrays-with-gcd-equal-to-k",
+  "spec": {
+    "title": "Number of Subarrays With GCD Equal to K",
+    "difficulty": "Medium",
+    "leetcodeNumber": 2447,
+    "descriptionSourceUrl": "https://leetcode.com/problems/number-of-subarrays-with-gcd-equal-to-k/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 1000",
+      "1 <= nums[i], k <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "nums = [9,3,1,2,6,3], k = 3",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "nums = [4], k = 7",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def subarrayGCD(self, nums: List[int], k: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int subarrayGCD(int[] nums, int k) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @param {number} k\n * @return {number}\n */\nvar subarrayGCD = function(nums, k) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int subarrayGCD(vector<int>& nums, int k) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count the nonempty contiguous subarrays of nums whose greatest common divisor is exactly k.",
+    "description": "Given an integer array nums and a positive integer k, count the nonempty contiguous subarrays whose greatest common divisor equals k. Constraints: 1 <= nums.length <= 1000 and 1 <= nums[i], k <= 10^9."
+  },
+  "approaches": [
+    {
+      "id": "extend-each-start",
+      "name": "Extend each starting position",
+      "pattern": "Enumeration with a running GCD",
+      "summary": "For each starting index, extend the subarray one element at a time and track its GCD, counting each time it equals k. Time: O(n^2 log M), since there are O(n^2) subarrays and each running GCD update takes O(log M), where M is the largest array value. Space: O(1) auxiliary space, since only the current GCD and counters are stored.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A subarray is determined by its starting and ending indices.",
+        "For a fixed start, extending the end adds one value to the GCD calculation.",
+        "Count each extension whose GCD is exactly k.",
+        "Repeat for every possible start."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for a count over contiguous ranges.",
+          "A range property can be updated as each new element is added."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/number-of-subarrays-with-gcd-equal-to-k/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

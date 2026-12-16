@@ -1,0 +1,78 @@
+{
+  "slug": "reverse-subarray-to-maximize-array-value",
+  "spec": {
+    "title": "Reverse Subarray To Maximize Array Value",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1330,
+    "descriptionSourceUrl": "https://leetcode.com/problems/reverse-subarray-to-maximize-array-value/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= nums.length <= 3 * 10^4",
+      "-10^5 <= nums[i] <= 10^5",
+      "The answer is guaranteed to fit in a 32-bit integer."
+    ],
+    "examples": [
+      {
+        "input": "nums = [2,3,1,5,4]",
+        "output": "10",
+        "explanation": null
+      },
+      {
+        "input": "nums = [2,4,9,24,2,1,10]",
+        "output": "68",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def maxValueAfterReverse(self, nums: List[int]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxValueAfterReverse(int[] nums) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @return {number}\n */\nvar maxValueAfterReverse = function(nums) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxValueAfterReverse(vector<int>& nums) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the greatest sum of adjacent absolute differences after reversing at most one contiguous part of the array.",
+    "description": "For an array `nums`, its value is the sum of the absolute differences between neighboring entries. Reverse at most one contiguous subarray, then return the maximum possible value. The array has 2 to 30,000 entries, each from -100,000 to 100,000, and the answer fits in a 32-bit integer."
+  },
+  "approaches": [
+    {
+      "id": "boundary-gain-scan",
+      "name": "Single scan of reversal gains",
+      "pattern": "Greedy",
+      "summary": "Start with the current value, then scan for the largest improvement possible by changing the two boundary edges of a reversal. Time: O(n), since each neighboring pair is examined a constant number of times. Space: O(1), since the scan keeps only a fixed number of running values.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Compute the value of the original array from its neighboring pairs.",
+        "Observe that reversing a contiguous subarray leaves its internal neighboring differences unchanged; only its boundary differences can change.",
+        "Scan the neighboring pairs to track the best gain from a boundary involving either array end or from two interior boundaries.",
+        "Add the greatest positive gain to the original value; if no reversal helps, keep the original value."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The objective is a sum over neighboring pairs.",
+          "A contiguous reversal preserves the relationships inside the reversed section.",
+          "The array is large enough that checking every possible subarray is costly."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/reverse-subarray-to-maximize-array-value/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

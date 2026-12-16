@@ -1,0 +1,103 @@
+{
+  "slug": "find-common-elements-between-two-arrays",
+  "spec": {
+    "title": "Find Common Elements Between Two Arrays",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2956,
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-common-elements-between-two-arrays/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == nums1.length",
+      "m == nums2.length",
+      "1 <= n, m <= 100",
+      "1 <= nums1[i], nums2[i] <= 100"
+    ],
+    "examples": [
+      {
+        "input": "nums1 = [2,3,2], nums2 = [1,2]",
+        "output": "[2,1]",
+        "explanation": null
+      },
+      {
+        "input": "nums1 = [4,3,2,3,1], nums2 = [2,2,5,2,3,6]",
+        "output": "[3,4]",
+        "explanation": null
+      },
+      {
+        "input": "nums1 = [3,4,2,3], nums2 = [1,5]",
+        "output": "[0,0]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def findIntersectionValues(self, nums1: List[int], nums2: List[int]) -> List[int]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] findIntersectionValues(int[] nums1, int[] nums2) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums1\n * @param {number[]} nums2\n * @return {number[]}\n */\nvar findIntersectionValues = function(nums1, nums2) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> findIntersectionValues(vector<int>& nums1, vector<int>& nums2) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count how many positions in each array contain a value found anywhere in the other array.",
+    "description": "Given nums1 and nums2, return two counts in order: the number of positions in nums1 whose value occurs in nums2, then the number of positions in nums2 whose value occurs in nums1. Count each position separately, including repeated values. The arrays have lengths from 1 to 100, and their values are from 1 to 100."
+  },
+  "approaches": [
+    {
+      "id": "set-membership",
+      "name": "Set Membership",
+      "pattern": "Hashing",
+      "summary": "Build a set from each array, then count positions in each array whose value appears in the other array’s set. Time: The time complexity is O(n + m) because building both sets and checking every position takes linear time in the array lengths. Space: The space complexity is O(n + m) because the two sets can store the values from both arrays.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Each count asks whether a position’s value occurs anywhere in the other array.",
+        "Repeated values still count once for every matching position.",
+        "Compute the count in each direction and return them in the requested order."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks whether each value occurs anywhere in the other array.",
+          "It counts positions, so repeated values can contribute multiple times.",
+          "The result contains two counts, one for each direction."
+        ]
+      }
+    },
+    {
+      "id": "direct-comparison",
+      "name": "Direct Comparison",
+      "pattern": "Brute Force",
+      "summary": "For every position in each array, scan the other array and count the position if a matching value is found. Time: The time complexity is O(nm) because each position may be compared with every position in the other array. Space: The extra space complexity is O(1) because the scans use only a fixed amount of additional storage.",
+      "isPrimary": false,
+      "displayOrder": 2,
+      "thinkingSteps": [
+        "Take one position from the first array and look for its value in the second.",
+        "Count that position once if any match exists.",
+        "Repeat with the arrays reversed to get the second count."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each count depends on finding at least one matching value in the other array.",
+          "The two counts use the same membership rule with the arrays reversed."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-common-elements-between-two-arrays/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "slug": "maximum-number-of-operations-with-the-same-score-ii",
+  "spec": {
+    "title": "Maximum Number of Operations With the Same Score II",
+    "difficulty": "Medium",
+    "leetcodeNumber": 3040,
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-number-of-operations-with-the-same-score-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= nums.length <= 2000",
+      "1 <= nums[i] <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "nums = [3,2,1,2,3,4]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "nums = [3,2,6,1,4]",
+        "output": "2",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def maxOperations(self, nums: List[int]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxOperations(int[] nums) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @return {number}\n */\nvar maxOperations = function(nums) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxOperations(vector<int>& nums) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the greatest number of allowed pair deletions that all have the same sum.",
+    "description": "Repeatedly delete either the first two entries, the last two entries, or the first and last entries. Every deleted pair must have the same sum; maximize the number of deletions."
+  },
+  "approaches": [
+    {
+      "id": "interval-dp-by-score",
+      "name": "Interval DP for each possible score",
+      "pattern": "Dynamic programming",
+      "summary": "Try the at most three sums available from the first deletion. For each sum, fill an interval DP table by increasing interval length, considering the three allowed pairs of ends when their sum matches. Time: O(n²), since there are at most three scores and O(n²) intervals per score. Space: O(n²) for the table. An iterative table avoids a recursion stack exceeding Python's limit when n is 2000.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The first deletion fixes the score for every later operation; try its at most three possible pairs.",
+        "For a fixed score, a state is the remaining inclusive interval.",
+        "Compute shorter intervals first; from each interval, try deleting its left pair, right pair, or two ends when they sum to the score.",
+        "Take the best valid transition, then compare the answers for the initial scores."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each move removes entries only from the ends, leaving a contiguous interval.",
+          "The same pair-sum condition applies throughout the sequence.",
+          "The first move offers only a few possible sums to consider."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-number-of-operations-with-the-same-score-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

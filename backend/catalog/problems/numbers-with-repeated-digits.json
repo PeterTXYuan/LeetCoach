@@ -1,0 +1,88 @@
+{
+  "slug": "numbers-with-repeated-digits",
+  "spec": {
+    "title": "Numbers With Repeated Digits",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1012,
+    "descriptionSourceUrl": "https://leetcode.com/problems/numbers-with-repeated-digits/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 10^9"
+    ],
+    "examples": [
+      {
+        "input": "n = 20",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "n = 100",
+        "output": "10",
+        "explanation": null
+      },
+      {
+        "input": "n = 1000",
+        "output": "262",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def numDupDigitsAtMostN(self, n: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int numDupDigitsAtMostN(int n) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} n\n * @return {number}\n */\nvar numDupDigitsAtMostN = function(n) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int numDupDigitsAtMostN(int n) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count the positive integers at most n that contain a repeated decimal digit.",
+    "description": "Given n, count positive integers no greater than n that contain at least one repeated decimal digit."
+  },
+  "approaches": [
+    {
+      "id": "digit-dp-complement",
+      "name": "Digit DP by counting numbers without repeats",
+      "pattern": "Digit DP",
+      "summary": "Count positive integers up to n whose digits are all distinct, then subtract that count from n. Time: O(L × 2^10 × 10), where L is the number of digits in n, for each position, used-digit mask, and next digit. Space: O(L × 2^10) for memoized states, plus an O(L) recursion stack.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Count the positive integers from 1 through n; each either has all distinct digits or has a repeated digit.",
+        "Process n from left to right, tracking the digits already used and whether the chosen prefix still matches n's prefix.",
+        "Skip leading zeroes so they do not count as digits, and only count completed positive numbers.",
+        "Subtract the count with distinct digits from n."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for a count of numbers bounded by n.",
+          "The property depends on which decimal digits have appeared before.",
+          "The range is large enough that checking every integer up to n is impractical."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "count-numbers-with-unique-digits",
+        "title": "Count Numbers with Unique Digits",
+        "difficulty": "Medium",
+        "reason": "Practices counting decimal numbers without repeated digits."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/numbers-with-repeated-digits/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

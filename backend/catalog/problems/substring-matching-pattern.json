@@ -1,0 +1,91 @@
+{
+  "slug": "substring-matching-pattern",
+  "spec": {
+    "title": "Substring Matching Pattern",
+    "difficulty": "Easy",
+    "leetcodeNumber": 3407,
+    "descriptionSourceUrl": "https://leetcode.com/problems/substring-matching-pattern/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T08:23:50+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 50",
+      "1 <= p.length <= 50",
+      "s contains only lowercase English letters.",
+      "p contains only lowercase English letters and exactly one '*'"
+    ],
+    "examples": [
+      {
+        "input": "s = \"leetcode\", p = \"ee*e\"",
+        "output": "true",
+        "explanation": null
+      },
+      {
+        "input": "s = \"car\", p = \"c*v\"",
+        "output": "false",
+        "explanation": null
+      },
+      {
+        "input": "s = \"luck\", p = \"u*\"",
+        "output": "true",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def hasMatch(self, s: str, p: str) -> bool:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean hasMatch(String s, String p) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} s\n * @param {string} p\n * @return {boolean}\n */\nvar hasMatch = function(s, p) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool hasMatch(string s, string p) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Determine whether a contiguous part of s matches p when its single asterisk can represent any string, including the empty string.",
+    "description": "Given a text string and a pattern containing exactly one asterisk, decide whether replacing the asterisk with any sequence of zero or more characters can make the pattern equal to a contiguous substring of the text. Return a boolean."
+  },
+  "approaches": [
+    {
+      "id": "prefix-and-suffix-search",
+      "name": "Search for the two fixed parts",
+      "pattern": "String matching",
+      "summary": "Split p at its asterisk, then look for an occurrence of the prefix in s with an occurrence of the suffix starting at or after the prefix ends. Time: O(|s|² · |p|) time in a direct search, checking possible prefix and suffix positions and comparing their characters. Space: O(|p|) space to hold the two parts of the pattern.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The asterisk divides p into a fixed prefix and a fixed suffix.",
+        "A matching portion of s must begin with the prefix.",
+        "The suffix must follow the prefix, with no required limit on the gap.",
+        "Allow the gap to have length zero, and accept if any ordered pair of positions matches."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "A single wildcard separates two fixed strings.",
+          "The wildcard can match an empty string or any-length gap.",
+          "The requested match is a contiguous portion of the input string."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": [
+      {
+        "slug": "wildcard-matching",
+        "title": "Wildcard Matching",
+        "difficulty": "Hard",
+        "reason": "Also practices matching a string against a pattern with a wildcard."
+      }
+    ]
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T08:23:50+00:00",
+    "sourceUrl": "https://leetcode.com/problems/substring-matching-pattern/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

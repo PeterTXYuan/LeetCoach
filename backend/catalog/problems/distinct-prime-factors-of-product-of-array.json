@@ -1,0 +1,76 @@
+{
+  "slug": "distinct-prime-factors-of-product-of-array",
+  "spec": {
+    "title": "Distinct Prime Factors of Product of Array",
+    "difficulty": "Medium",
+    "leetcodeNumber": 2521,
+    "descriptionSourceUrl": "https://leetcode.com/problems/distinct-prime-factors-of-product-of-array/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 10^4",
+      "2 <= nums[i] <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "nums = [2,4,3,7,10,6]",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "nums = [2,4,8,16]",
+        "output": "1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def distinctPrimeFactors(self, nums: List[int]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int distinctPrimeFactors(int[] nums) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @return {number}\n */\nvar distinctPrimeFactors = function(nums) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int distinctPrimeFactors(vector<int>& nums) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find how many different prime numbers divide the product of all array values.",
+    "description": "Given an array `nums` with 1 ≤ `nums.length` ≤ 10⁴ and 2 ≤ `nums[i]` ≤ 1000, return the number of distinct prime numbers that divide the product of its values. Count each prime once, regardless of how many times it divides the product."
+  },
+  "approaches": [
+    {
+      "id": "factor-and-collect",
+      "name": "Factor Each Value and Collect Primes",
+      "pattern": "Prime factorization",
+      "summary": "Find each value’s prime factors and collect them in a set; the set size is the answer. Time: O(n√M) time, where n is the array length and M is its largest value, because each value is tested for divisors up to its square root. Space: O(P) space for the set, where P is the number of distinct prime factors found.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A prime divides the full product if it divides at least one array value.",
+        "Factor each value into its distinct prime divisors.",
+        "Store those primes together so repeats count only once.",
+        "Return the number of primes collected."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for distinct prime divisors, so repeated factors should contribute only once.",
+          "The values are small enough that trial division can factor each one directly."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/distinct-prime-factors-of-product-of-array/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

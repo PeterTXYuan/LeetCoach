@@ -1,0 +1,90 @@
+{
+  "slug": "minimized-maximum-of-products-distributed-to-any-store",
+  "spec": {
+    "title": "Minimized Maximum of Products Distributed to Any Store",
+    "difficulty": "Medium",
+    "leetcodeNumber": 2064,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimized-maximum-of-products-distributed-to-any-store/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "m == quantities.length",
+      "1 <= m <= n <= 10^5",
+      "1 <= quantities[i] <= 10^5"
+    ],
+    "examples": [
+      {
+        "input": "n = 6, quantities = [11,6]",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "n = 7, quantities = [15,10,10]",
+        "output": "5",
+        "explanation": null
+      },
+      {
+        "input": "n = 1, quantities = [100000]",
+        "output": "100000",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def minimizedMaximum(self, n: int, quantities: List[int]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minimizedMaximum(int n, int[] quantities) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} n\n * @param {number[]} quantities\n * @return {number}\n */\nvar minimizedMaximum = function(n, quantities) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minimizedMaximum(int n, vector<int>& quantities) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Distribute all product units across stores while minimizing the largest amount assigned to any one store.",
+    "description": "Given n stores and quantities for m product types, distribute every product unit among the stores. Each store may hold units of at most one product type, or hold zero units. Minimize the largest number of units assigned to any store. The constraints are m == quantities.length, 1 <= m <= n <= 10^5, and 1 <= quantities[i] <= 10^5."
+  },
+  "approaches": [
+    {
+      "id": "binary-search-maximum",
+      "name": "Binary Search the Maximum Store Load",
+      "pattern": "Binary Search on Answer",
+      "summary": "Search for the smallest possible maximum store load, checking whether each product type can be split across enough stores to stay within a proposed load. Time: O(m log Q), where each feasibility check scans m product types and binary search takes O(log Q) checks; Q is the largest quantity. Space: O(1) auxiliary space, since the feasibility check only accumulates a store count.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "A proposed maximum load determines how many stores each product type needs.",
+        "For a product quantity q and limit x, it needs ceil(q / x) stores.",
+        "Add those needs across product types; the limit is feasible when the total is at most n.",
+        "Feasibility remains true for larger limits, so find the smallest feasible one with binary search."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The goal is to minimize a maximum amount.",
+          "A candidate limit can be checked by counting the resources it requires.",
+          "If one limit works, every larger limit also works."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "koko-eating-bananas",
+        "title": "Koko Eating Bananas",
+        "difficulty": "Medium",
+        "reason": "Also uses a feasibility check to find a minimum maximum value."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimized-maximum-of-products-distributed-to-any-store/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

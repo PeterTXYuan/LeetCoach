@@ -1,0 +1,77 @@
+{
+  "slug": "count-special-subsequences",
+  "spec": {
+    "title": "Count Special Subsequences",
+    "difficulty": "Medium",
+    "leetcodeNumber": 3404,
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-special-subsequences/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "7 <= nums.length <= 1000",
+      "1 <= nums[i] <= 1000"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,2,3,4,3,6,1]",
+        "output": "1",
+        "explanation": null
+      },
+      {
+        "input": "nums = [3,4,3,4,3,4,3,4]",
+        "output": "3",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def numberOfSubsequences(self, nums: List[int]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public long numberOfSubsequences(int[] nums) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @return {number}\n */\nvar numberOfSubsequences = function(nums) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    long long numberOfSubsequences(vector<int>& nums) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count index quadruples whose separated elements satisfy the required product equality.",
+    "description": "Count each quadruple of indices p < q < r < s once when there is at least one unused index between each consecutive pair and nums[p] * nums[r] equals nums[q] * nums[s]. The array length is from 7 to 1000, and each value is from 1 to 1000."
+  },
+  "approaches": [
+    {
+      "id": "reduced-ratio-sweep",
+      "name": "Sweep with reduced ratios",
+      "pattern": "Hash map; sweep",
+      "summary": "Sweep over the third index, counting eligible left pairs by their reduced value ratio, then match those ratios against pairs to its right. Time: O(n²) time because each eligible left pair is added once and the right-side pairs are checked across all sweep positions. Space: O(n²) space in the worst case for the stored reduced ratios of left pairs.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Rewrite the product equality as nums[p] / nums[q] = nums[s] / nums[r].",
+        "Represent each ratio as a reduced numerator and denominator so equal ratios share the same key.",
+        "As r advances, add left pairs with q <= r - 2 and p <= q - 2 to a frequency map.",
+        "For each s >= r + 2, add the map frequency of nums[s] / nums[r] to the count."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The condition compares two products, suggesting a rearrangement into equal ratios.",
+          "The ordering and required gaps let eligible left pairs be accumulated as the third index advances.",
+          "The values are positive, so ratios can be reduced without handling zero denominators."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-special-subsequences/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

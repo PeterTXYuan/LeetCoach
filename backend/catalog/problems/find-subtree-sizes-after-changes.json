@@ -1,0 +1,88 @@
+{
+  "slug": "find-subtree-sizes-after-changes",
+  "spec": {
+    "title": "Find Subtree Sizes After Changes",
+    "difficulty": "Medium",
+    "leetcodeNumber": 3331,
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-subtree-sizes-after-changes/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == parent.length == s.length",
+      "1 <= n <= 10^5",
+      "0 <= parent[i] <= n - 1 for all i >= 1.",
+      "parent[0] == -1",
+      "parent represents a valid tree.",
+      "s consists only of lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "parent = [-1,0,0,1,1,1], s = \"abaabc\"",
+        "output": "[6,3,1,1,1,1]",
+        "explanation": null
+      },
+      {
+        "input": "parent = [-1,0,4,0,1], s = \"abbba\"",
+        "output": "[5,2,1,1,1]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def findSubtreeSizes(self, parent: List[int], s: str) -> List[int]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] findSubtreeSizes(int[] parent, String s) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} parent\n * @param {string} s\n * @return {number[]}\n */\nvar findSubtreeSizes = function(parent, s) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> findSubtreeSizes(vector<int>& parent, string s) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find each node’s subtree size after same-character nodes are reattached in the tree.",
+    "description": "Simultaneously reattach every non-root node to its closest ancestor with the same character, if one exists, using ancestry in the original tree; otherwise, leave it attached as before. Return the subtree size of every node in the resulting tree."
+  },
+  "approaches": [
+    {
+      "id": "nearest-ancestor-then-count",
+      "name": "Find nearest ancestors, then count subtrees",
+      "pattern": "Tree traversal",
+      "summary": "Traverse the original tree iteratively, keeping the nearest original ancestor for each character to determine every new parent. Then process nodes in reverse tree order to accumulate subtree sizes through the new parent links. Time: O(n); space: O(n). Iterative traversal avoids call-stack failure on a 100,000-node chain.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Find replacements using only the original ancestry, before changing any parent link.",
+        "During an iterative depth-first traversal, keep the nearest ancestor for each character and restore it when leaving a node.",
+        "Store every new parent separately; each new parent remains an original ancestor.",
+        "Process nodes in reverse original traversal order, adding each subtree size to its new parent."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "A node’s new connection depends on matching labels among its ancestors.",
+          "The task specifies that ancestry comes from the original tree.",
+          "The requested values are subtree totals after all connections change."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": [
+      {
+        "slug": "sum-of-distances-in-tree",
+        "title": "Sum of Distances in Tree",
+        "difficulty": "Hard",
+        "reason": "Practices aggregating information over tree subtrees."
+      }
+    ]
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-subtree-sizes-after-changes/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

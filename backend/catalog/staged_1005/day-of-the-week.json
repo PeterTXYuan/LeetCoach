@@ -1,0 +1,81 @@
+{
+  "slug": "day-of-the-week",
+  "spec": {
+    "title": "Day of the Week",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1185,
+    "descriptionSourceUrl": "https://leetcode.com/problems/day-of-the-week/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "The given dates are valid dates between the years 1971 and 2100."
+    ],
+    "examples": [
+      {
+        "input": "day = 31, month = 8, year = 2019",
+        "output": "\"Saturday\"",
+        "explanation": null
+      },
+      {
+        "input": "day = 18, month = 7, year = 1999",
+        "output": "\"Sunday\"",
+        "explanation": null
+      },
+      {
+        "input": "day = 15, month = 8, year = 1993",
+        "output": "\"Sunday\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def dayOfTheWeek(self, day: int, month: int, year: int) -> str:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String dayOfTheWeek(int day, int month, int year) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} day\n * @param {number} month\n * @param {number} year\n * @return {string}\n */\nvar dayOfTheWeek = function(day, month, year) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string dayOfTheWeek(int day, int month, int year) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Return the English weekday name for a given valid Gregorian calendar date.",
+    "description": "Given a valid Gregorian calendar date with day, month, and year between 1971 and 2100, return the weekday’s English name."
+  },
+  "approaches": [
+    {
+      "id": "gregorian-day-count",
+      "name": "Count days from a reference date",
+      "pattern": "Calendar arithmetic",
+      "summary": "Compute the number of days between the given date and a fixed reference date, then use the remainder modulo seven to find the weekday. Time: O(1), since the calculation uses a fixed number of arithmetic operations. Space: O(1), since only a fixed number of counters are needed.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Choose a reference date whose weekday is known.",
+        "Count the days from that date to the start of the given year, accounting for Gregorian leap years.",
+        "Add the days in the months before the given month and the elapsed days in that month.",
+        "Use the total day offset modulo seven to select the weekday name."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task asks for a weekday from a calendar date.",
+          "Gregorian leap years affect the number of elapsed days.",
+          "Weekdays repeat in a cycle of seven."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/day-of-the-week/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

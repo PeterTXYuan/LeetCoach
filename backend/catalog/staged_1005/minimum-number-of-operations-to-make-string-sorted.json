@@ -1,0 +1,85 @@
+{
+  "slug": "minimum-number-of-operations-to-make-string-sorted",
+  "spec": {
+    "title": "Minimum Number of Operations to Make String Sorted",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1830,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-number-of-operations-to-make-string-sorted/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= s.length <= 3000",
+      "s​​​​​​ consists only of lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "s = \"cba\"",
+        "output": "5",
+        "explanation": null
+      },
+      {
+        "input": "s = \"aabaa\"",
+        "output": "2",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def makeStringSorted(self, s: str) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int makeStringSorted(String s) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string} s\n * @return {number}\n */\nvar makeStringSorted = function(s) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int makeStringSorted(string s) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find how many operations the given string needs to reach its sorted order.",
+    "description": "An operation finds the longest nonincreasing suffix, swaps the character immediately before it with the largest smaller character in that suffix, then reverses the suffix. Count the operations needed to reach the sorted string, modulo 10^9 + 7. The string has length from 1 to 3000 and contains only lowercase English letters."
+  },
+  "approaches": [
+    {
+      "id": "lexicographic-rank",
+      "name": "Count the lexicographic rank",
+      "pattern": "Combinatorics",
+      "summary": "Count the distinct permutations that come before the string, then return that count modulo 10^9 + 7. Time: O(n × 26) time: for each position, try each smaller remaining letter and count the possible suffix arrangements. Space: O(n + 26) space: store factorial tables and the remaining letter counts.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Each operation moves to the immediately preceding distinct arrangement in lexicographic order.",
+        "At each position, count arrangements that would come first by placing a smaller available letter there.",
+        "Use the remaining letter frequencies to count each choice's possible suffix arrangements, accounting for duplicates.",
+        "Add these counts modulo 10^9 + 7; this gives the number of operations to reach the first, sorted arrangement.",
+        "When implementing modular factorial products in JavaScript, use BigInt for intermediate multiplication; ordinary Number multiplication can lose integer precision."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The operation repeatedly moves through arrangements toward sorted order.",
+          "Repeated letters mean several positional arrangements represent the same string.",
+          "The task asks for a count modulo a large number."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "next-permutation",
+        "title": "Next Permutation",
+        "difficulty": "Medium",
+        "reason": "Practices the ordering of repeated-character permutations."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-number-of-operations-to-make-string-sorted/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

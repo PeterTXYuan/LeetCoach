@@ -1,0 +1,55 @@
+{
+  "slug": "manhattan-distances-of-all-arrangements-of-pieces",
+  "spec": {
+    "title": "Manhattan Distances of All Arrangements of Pieces",
+    "difficulty": "Hard",
+    "leetcodeNumber": 3426,
+    "taskFacts": [
+      "For every way to place k indistinguishable pieces in distinct cells of an m-by-n grid, sum Manhattan distances over all pairs of placed pieces. Return the combined sum modulo 10^9+7."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/manhattan-distances-of-all-arrangements-of-pieces/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= m, n <= 10^5",
+      "2 <= m * n <= 10^5",
+      "2 <= k <= m * n"
+    ],
+    "examples": [
+      {
+        "input": "m = 2, n = 2, k = 2",
+        "output": "8",
+        "explanation": null
+      },
+      {
+        "input": "m = 1, n = 4, k = 3",
+        "output": "20",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def distanceSum(self, m: int, n: int, k: int) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int distanceSum(int m, int n, int k) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} m\n * @param {number} n\n * @param {number} k\n * @return {number}\n */\nvar distanceSum = function(m, n, k) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int distanceSum(int m, int n, int k) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/manhattan-distances-of-all-arrangements-of-pieces/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

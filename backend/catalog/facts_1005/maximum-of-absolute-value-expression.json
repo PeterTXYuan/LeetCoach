@@ -1,0 +1,54 @@
+{
+  "slug": "maximum-of-absolute-value-expression",
+  "spec": {
+    "title": "Maximum of Absolute Value Expression",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1131,
+    "taskFacts": [
+      "Over all pairs of indices in two equal-length arrays, maximize the sum of the absolute difference in each array plus the absolute index difference."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/maximum-of-absolute-value-expression/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= arr1.length == arr2.length <= 40000",
+      "-10^6 <= arr1[i], arr2[i] <= 10^6"
+    ],
+    "examples": [
+      {
+        "input": "arr1 = [1,2,3,4], arr2 = [-1,4,5,6]",
+        "output": "13",
+        "explanation": null
+      },
+      {
+        "input": "arr1 = [1,-2,-5,0,10], arr2 = [0,-2,-1,-7,-4]",
+        "output": "20",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def maxAbsValExpr(self, arr1: List[int], arr2: List[int]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int maxAbsValExpr(int[] arr1, int[] arr2) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} arr1\n * @param {number[]} arr2\n * @return {number}\n */\nvar maxAbsValExpr = function(arr1, arr2) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxAbsValExpr(vector<int>& arr1, vector<int>& arr2) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/maximum-of-absolute-value-expression/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

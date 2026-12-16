@@ -1,0 +1,59 @@
+{
+  "slug": "closest-room",
+  "spec": {
+    "title": "Closest Room",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1847,
+    "taskFacts": [
+      "For each preferred room ID and minimum room size, among qualifying rooms choose the ID with smallest absolute difference from the preference, breaking ties toward the smaller ID; return -1 if none qualifies.",
+      "Every room ID is unique."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/closest-room/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T08:26:12+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "n == rooms.length",
+      "1 <= n <= 10^5",
+      "k == queries.length",
+      "1 <= k <= 10^4",
+      "1 <= roomIdi, preferredj <= 10^7",
+      "1 <= sizei, minSizej <= 10^7"
+    ],
+    "examples": [
+      {
+        "input": "rooms = [[2,2],[1,2],[3,2]], queries = [[3,1],[3,3],[5,2]]",
+        "output": "[3,-1,3]",
+        "explanation": null
+      },
+      {
+        "input": "rooms = [[1,4],[2,3],[3,5],[4,1],[5,2]], queries = [[2,3],[2,4],[2,5]]",
+        "output": "[2,1,3]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def closestRoom(self, rooms: List[List[int]], queries: List[List[int]]) -> List[int]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] closestRoom(int[][] rooms, int[][] queries) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[][]} rooms\n * @param {number[][]} queries\n * @return {number[]}\n */\nvar closestRoom = function(rooms, queries) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> closestRoom(vector<vector<int>>& rooms, vector<vector<int>>& queries) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T08:26:12+00:00",
+    "sourceUrl": "https://leetcode.com/problems/closest-room/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

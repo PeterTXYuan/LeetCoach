@@ -1,0 +1,94 @@
+{
+  "slug": "minimum-number-of-valid-strings-to-form-target-ii",
+  "spec": {
+    "title": "Minimum Number of Valid Strings to Form Target II",
+    "difficulty": "Hard",
+    "leetcodeNumber": 3292,
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-number-of-valid-strings-to-form-target-ii/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= words.length <= 100",
+      "1 <= words[i].length <= 5 * 10^4",
+      "The input is generated such that sum(words[i].length) <= 10^5.",
+      "words[i] consists only of lowercase English letters.",
+      "1 <= target.length <= 5 * 10^4",
+      "target consists only of lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": "words = [\"abc\",\"aaaaa\",\"bcdef\"], target = \"aabcdabc\"",
+        "output": "3",
+        "explanation": null
+      },
+      {
+        "input": "words = [\"abababab\",\"ab\"], target = \"ababaababa\"",
+        "output": "2",
+        "explanation": null
+      },
+      {
+        "input": "words = [\"abcdef\"], target = \"xyz\"",
+        "output": "-1",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def minValidStrings(self, words: List[str], target: str) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int minValidStrings(String[] words, String target) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {string[]} words\n * @param {string} target\n * @return {number}\n */\nvar minValidStrings = function(words, target) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int minValidStrings(vector<string>& words, string target) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the fewest valid pieces whose concatenation forms target, or report that it cannot be formed.",
+    "description": "A valid piece is any nonempty prefix of any word in words. Return the minimum number of valid pieces whose concatenation equals target, or -1 if no such concatenation exists. words contains 1 to 100 lowercase English words, each 1 to 50,000 characters, with at most 100,000 characters total. target contains 1 to 50,000 lowercase English characters."
+  },
+  "approaches": [
+    {
+      "id": "z-matches-and-greedy",
+      "name": "Z Matches and Greedy Coverage",
+      "pattern": "Z algorithm, greedy interval coverage",
+      "summary": "For each word, run the Z algorithm on word + separator + target to find how long that word's prefix matches at every target position. Keep the longest such match per position across words. Treat each match as a reachable interval and greedily extend coverage in the same way as a minimum-jumps scan. Time: O(S + W·T), where S is total word length, W the number of words, and T target length (at most about 5.1 million scanned characters under the limits). Space: O(S + T) for the per-position reaches and one Z array. This deterministic method avoids hash collisions.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "At a target position, every length up to the longest matching word prefix is a valid next piece.",
+        "Run a Z match for each word against the target and keep the largest prefix-match length at every position.",
+        "Each position now reaches an interval ending at its position plus that match length.",
+        "Scan reachable positions while tracking the farthest next reach; when the current layer ends, take one more piece.",
+        "If the farthest reach does not advance, return -1; otherwise stop when coverage reaches the target end."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Every shorter nonempty prefix of a word is also a valid piece.",
+          "The goal is to cover a target from left to right with as few pieces as possible.",
+          "The input sizes make checking every possible word prefix at every target position too costly."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [
+      {
+        "slug": "word-break",
+        "title": "Word Break",
+        "difficulty": "Medium",
+        "reason": "Practices forming a target from reusable string pieces."
+      }
+    ],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-number-of-valid-strings-to-form-target-ii/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

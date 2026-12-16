@@ -1,0 +1,55 @@
+{
+  "slug": "minimum-number-game",
+  "spec": {
+    "title": "Minimum Number Game",
+    "difficulty": "Easy",
+    "leetcodeNumber": 2974,
+    "taskFacts": [
+      "Repeatedly remove the two smallest values from an even-length array: Alice takes the first, Bob the second, and Bob's value then Alice's are appended to the output. Return the final output array."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/minimum-number-game/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= nums.length <= 100",
+      "1 <= nums[i] <= 100",
+      "nums.length % 2 == 0"
+    ],
+    "examples": [
+      {
+        "input": "nums = [5,4,2,3]",
+        "output": "[3,2,5,4]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [2,5]",
+        "output": "[5,2]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def numberGame(self, nums: List[int]) -> List[int]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] numberGame(int[] nums) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @return {number[]}\n */\nvar numberGame = function(nums) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> numberGame(vector<int>& nums) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/minimum-number-game/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

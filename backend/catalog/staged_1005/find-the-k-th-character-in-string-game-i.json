@@ -1,0 +1,76 @@
+{
+  "slug": "find-the-k-th-character-in-string-game-i",
+  "spec": {
+    "title": "Find the K-th Character in String Game I",
+    "difficulty": "Easy",
+    "leetcodeNumber": 3304,
+    "descriptionSourceUrl": "https://leetcode.com/problems/find-the-k-th-character-in-string-game-i/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= k <= 500"
+    ],
+    "examples": [
+      {
+        "input": "k = 5",
+        "output": "\"b\"",
+        "explanation": null
+      },
+      {
+        "input": "k = 10",
+        "output": "\"c\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def kthCharacter(self, k: int) -> str:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public char kthCharacter(int k) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} k\n * @return {character}\n */\nvar kthCharacter = function(k) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    char kthCharacter(int k) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Find the one-based k-th character in a word built through repeated letter-shifted appends.",
+    "description": "Start with the word \"a\". Repeatedly append a copy of the current word with each letter advanced by one, wrapping z back to a, until the word has at least k characters. Return its one-based k-th character. Constraint: 1 <= k <= 500."
+  },
+  "approaches": [
+    {
+      "id": "count-set-bits",
+      "name": "Count set bits",
+      "pattern": "Bit manipulation",
+      "summary": "Use the zero-based position k - 1: each set bit means the character came from a shifted copy, so advance 'a' by the number of set bits, wrapping after z. Time: O(log k), since counting set bits examines the binary digits of k - 1. Space: O(1), using only a counter and the current character offset.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "The word doubles in length with every append.",
+        "A position in the appended half is one shift past its matching position in the first half.",
+        "Track how many times the position falls in an appended half as the word doubles.",
+        "Advance from 'a' by that count, wrapping around the alphabet."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "Each stage doubles the word and applies the same shift to the new half.",
+          "The requested character depends on how many shifted copies contain its position.",
+          "The letter shift wraps around after z."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/find-the-k-th-character-in-string-game-i/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "slug": "count-pairs-of-nodes",
+  "spec": {
+    "title": "Count Pairs Of Nodes",
+    "difficulty": "Hard",
+    "leetcodeNumber": 1782,
+    "descriptionSourceUrl": "https://leetcode.com/problems/count-pairs-of-nodes/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= n <= 2 * 10^4",
+      "1 <= edges.length <= 10^5",
+      "1 <= ui, vi <= n",
+      "ui != vi",
+      "1 <= queries.length <= 20",
+      "0 <= queries[j] < edges.length"
+    ],
+    "examples": [
+      {
+        "input": "n = 4, edges = [[1,2],[2,4],[1,3],[2,3],[2,1]], queries = [2,3]",
+        "output": "[6,5]",
+        "explanation": null
+      },
+      {
+        "input": "n = 5, edges = [[1,5],[1,5],[3,4],[2,5],[1,3],[5,1],[2,3],[2,5]], queries = [1,2,3,4,5]",
+        "output": "[10,10,9,8,6]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def countPairs(self, n: int, edges: List[List[int]], queries: List[int]) -> List[int]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] countPairs(int n, int[][] edges, int[] queries) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} n\n * @param {number[][]} edges\n * @param {number[]} queries\n * @return {number[]}\n */\nvar countPairs = function(n, edges, queries) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> countPairs(int n, vector<vector<int>>& edges, vector<int>& queries) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "For each threshold, count the distinct node pairs whose combined incident-edge count is greater than that threshold.",
+    "description": "Given a graph and several thresholds, return the number of unordered pairs of distinct nodes for each threshold. Count the edges incident to either endpoint, counting an edge joining the pair only once; parallel edges are allowed."
+  },
+  "approaches": [
+    {
+      "id": "sorted-degrees-with-edge-correction",
+      "name": "Sorted degrees with shared-edge correction",
+      "pattern": "Sorting and frequency correction",
+      "summary": "Sort node degrees to count pairs whose degree sum exceeds each threshold, then correct pairs connected by edges because their shared edges were counted twice. Time: O(m + n log n + q(n + m)): building degrees and edge counts takes O(m), sorting takes O(n log n), and each of q thresholds scans the sorted degrees and edge counts. Space: O(n + m) for the degree list and the counts of node pairs joined by edges.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Each node’s degree counts all edges incident to it, including parallel edges.",
+        "Adding two degrees counts every edge between those nodes twice, so subtract their shared-edge count to get the number touching either endpoint.",
+        "Sorted degrees let you count qualifying pairs efficiently for each threshold.",
+        "For connected pairs, check whether the shared-edge correction changes whether the pair passes the threshold."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The output asks for pair counts across multiple thresholds.",
+          "The pair score comes from adding values associated with individual nodes.",
+          "Edges between the chosen nodes need special handling, including parallel edges."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/count-pairs-of-nodes/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

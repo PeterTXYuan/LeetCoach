@@ -1,0 +1,82 @@
+{
+  "slug": "sum-of-absolute-differences-in-a-sorted-array",
+  "spec": {
+    "title": "Sum of Absolute Differences in a Sorted Array",
+    "difficulty": "Medium",
+    "leetcodeNumber": 1685,
+    "descriptionSourceUrl": "https://leetcode.com/problems/sum-of-absolute-differences-in-a-sorted-array/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "2 <= nums.length <= 10^5",
+      "1 <= nums[i] <= nums[i + 1] <= 10^4"
+    ],
+    "examples": [
+      {
+        "input": "nums = [2,3,5]",
+        "output": "[4,3,5]",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,4,6,8,10]",
+        "output": "[24,15,13,15,21]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def getSumAbsoluteDifferences(self, nums: List[int]) -> List[int]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] getSumAbsoluteDifferences(int[] nums) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @return {number[]}\n */\nvar getSumAbsoluteDifferences = function(nums) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> getSumAbsoluteDifferences(vector<int>& nums) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "For each position in a sorted array, compute the sum of its absolute differences from all other entries.",
+    "description": "Given an array sorted in nondecreasing order, return an array with one value per position: the sum of the absolute differences between that entry and every other array entry. Repeated values count as distinct positions. The array has 2 to 100,000 entries, and each value is between 1 and 10,000 inclusive."
+  },
+  "approaches": [
+    {
+      "id": "prefix-sums",
+      "name": "Prefix sums",
+      "pattern": "Prefix sums",
+      "summary": "Use prefix sums to find the totals to the left and right of each value, then combine their differences from that value. Time: O(n) time, since one pass builds prefix sums and one pass computes each position's result. Space: O(n) space for the prefix sums and returned results.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Because the array is sorted, every value to the left is no greater than the current value, and every value to the right is no smaller.",
+        "Use prefix sums to get the count and total of values on each side of a position.",
+        "Compute each side's total difference from the current value, then add the two amounts."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The input is already sorted, so values on each side have a consistent relationship to the current value.",
+          "The task asks for a result at every position, and each result sums contributions from the rest of the array."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "sum-of-distances",
+        "title": "Sum of Distances",
+        "difficulty": "Medium",
+        "reason": "Also uses prefix information to total distances efficiently."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/sum-of-absolute-differences-in-a-sorted-array/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

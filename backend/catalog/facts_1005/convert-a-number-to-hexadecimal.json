@@ -1,0 +1,60 @@
+{
+  "slug": "convert-a-number-to-hexadecimal",
+  "spec": {
+    "title": "Convert a Number to Hexadecimal",
+    "difficulty": "Easy",
+    "leetcodeNumber": 405,
+    "taskFacts": [
+      "Convert a signed 32-bit integer to lowercase hexadecimal without leading zeroes, interpreting negative values using 32-bit two's complement. Do not use a built-in conversion routine."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/convert-a-number-to-hexadecimal/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "-2^31 <= num <= 2^31 - 1"
+    ],
+    "examples": [
+      {
+        "input": "num = 26",
+        "output": "\"1a\"",
+        "explanation": null
+      },
+      {
+        "input": "num = -1",
+        "output": "\"ffffffff\"",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def toHex(self, num: int) -> str:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public String toHex(int num) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} num\n * @return {string}\n */\nvar toHex = function(num) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    string toHex(int num) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "base-7",
+        "title": "Base 7",
+        "difficulty": "Easy",
+        "reason": "Practices representing a number in a different base."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/convert-a-number-to-hexadecimal/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}

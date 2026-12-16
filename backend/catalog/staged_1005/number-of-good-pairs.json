@@ -1,0 +1,88 @@
+{
+  "slug": "number-of-good-pairs",
+  "spec": {
+    "title": "Number of Good Pairs",
+    "difficulty": "Easy",
+    "leetcodeNumber": 1512,
+    "descriptionSourceUrl": "https://leetcode.com/problems/number-of-good-pairs/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= nums.length <= 100",
+      "1 <= nums[i] <= 100"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1,2,3,1,1,3]",
+        "output": "4",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,1,1,1]",
+        "output": "6",
+        "explanation": null
+      },
+      {
+        "input": "nums = [1,2,3]",
+        "output": "0",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def numIdenticalPairs(self, nums: List[int]) -> int:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int numIdenticalPairs(int[] nums) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number[]} nums\n * @return {number}\n */\nvar numIdenticalPairs = function(nums) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int numIdenticalPairs(vector<int>& nums) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    },
+    "summary": "Count how many pairs of distinct positions have the same value, with the earlier position first.",
+    "description": "Given an integer array nums, count pairs of indices i and j such that i < j and nums[i] equals nums[j]. The array has between 1 and 100 elements, and each value is between 1 and 100."
+  },
+  "approaches": [
+    {
+      "id": "frequency-counting",
+      "name": "Count Earlier Occurrences",
+      "pattern": "Frequency counting",
+      "summary": "Scan the array from left to right; each value contributes as many good pairs as there are earlier occurrences of that value. Time: O(n + 100) time: scan n values and initialize a frequency table for the value range 1 through 100. Space: O(100) space for the frequency table, which is constant for the given value range.",
+      "isPrimary": true,
+      "displayOrder": 1,
+      "thinkingSteps": [
+        "Process values in index order so every value already counted comes from an earlier index.",
+        "For the current value, its frequency is the number of earlier positions with that value.",
+        "Add that frequency to the pair total, then increase the frequency for the current value."
+      ],
+      "recognitionSignals": {
+        "quote": null,
+        "bullets": [
+          "The task counts pairs of positions, with the order i < j specified.",
+          "A pair is good exactly when both positions contain the same value.",
+          "The values lie in a small, bounded range."
+        ]
+      }
+    }
+  ],
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "contains-duplicate",
+        "title": "Contains Duplicate",
+        "difficulty": "Easy",
+        "reason": "Practices identifying equal values in an array."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": false,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/number-of-good-pairs/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose. Generated editorial is unreviewed; source permission and originality must be checked before import."
+  }
+}

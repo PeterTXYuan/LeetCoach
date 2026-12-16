@@ -1,0 +1,60 @@
+{
+  "slug": "generate-binary-strings-without-adjacent-zeros",
+  "spec": {
+    "title": "Generate Binary Strings Without Adjacent Zeros",
+    "difficulty": "Medium",
+    "leetcodeNumber": 3211,
+    "taskFacts": [
+      "Return every length-n binary string with no adjacent zeroes, in any order."
+    ],
+    "descriptionSourceUrl": "https://leetcode.com/problems/generate-binary-strings-without-adjacent-zeros/",
+    "descriptionSourceType": "curated_restatement",
+    "descriptionVerifiedAt": "2026-12-16T07:48:36+00:00",
+    "timeLimitMs": null,
+    "memoryLimitMb": null,
+    "timeComplexityInstruction": null,
+    "spaceComplexityInstruction": null,
+    "constraints": [
+      "1 <= n <= 18"
+    ],
+    "examples": [
+      {
+        "input": "n = 3",
+        "output": "[\"010\",\"011\",\"101\",\"110\",\"111\"]",
+        "explanation": null
+      },
+      {
+        "input": "n = 1",
+        "output": "[\"0\",\"1\"]",
+        "explanation": null
+      }
+    ],
+    "submissionTemplates": {
+      "python": "from __future__ import annotations\nfrom typing import List, Optional\n\nclass Solution:\n    def validStrings(self, n: int) -> List[str]:\n        pass\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public List<String> validStrings(int n) {\n        \n        throw new UnsupportedOperationException();\n    }\n}",
+      "javascript": "/**\n * @param {number} n\n * @return {string[]}\n */\nvar validStrings = function(n) {\n    \n};\n",
+      "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<string> validStrings(int n) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
+    }
+  },
+  "related": {
+    "easier": [],
+    "similar": [
+      {
+        "slug": "generate-parentheses",
+        "title": "Generate Parentheses",
+        "difficulty": "Medium",
+        "reason": "Practices building valid strings one choice at a time."
+      }
+    ],
+    "harder": []
+  },
+  "provenance": {
+    "reviewed": true,
+    "reviewedBy": "Codex manual official-page facts review",
+    "reviewedAt": "2026-12-16T07:48:36+00:00",
+    "sourceUrl": "https://leetcode.com/problems/generate-binary-strings-without-adjacent-zeros/",
+    "collectionMethod": "manual_review",
+    "reuseBasis": "original_editorial",
+    "permissionNote": "Official public problem page reviewed; original task restatement. Candidate metadata aided transcription of numeric examples and interfaces. No redistribution license claimed for LeetCode prose."
+  }
+}
