@@ -11,7 +11,7 @@ const approaches = [
   recognitionSignals: { quote: "two numbers", bullets: [`Recognize ${a.id}`, "A plain-language clue."] }
 }));
 
-const hints = (id: string) => ({ slug: "two-sum", approachId: id, hints: [`${id} hint 1`, `${id} hint 2`] });
+const hints = (id: string) => ({ slug: "two-sum", approachId: id, isAiGenerated: true, hints: [1, 2, 3].map((i) => `${id} hint ${i}`) });
 const solution = (language: string) => ({
   slug: "two-sum", approachId: "brute-force", language, isAiGenerated: false,
   warning: "Curated mock example", code: `${language} example code`, explanation: "Check each pair",

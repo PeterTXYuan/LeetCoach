@@ -6,6 +6,7 @@ reported as NOT_RUN; this module never falls back to host execution.
 """
 import ast
 import json
+import os
 import shutil
 import subprocess
 import tempfile
@@ -192,6 +193,13 @@ def _sandbox_run(source: str, extension: str, command: str, output_dir: Path,
             "cases": tests, "summary": f"{sum(item['status'] == 'PASS' for item in tests)}/{len(tests)} fixtures passed"}
 
 
+def compiler_environment(temporary: str) -> dict:
+    """Do not pass provider credentials or runtime injection options to compiler tools."""
+    environment = {key: os.environ[key] for key in ("PATH", "SystemRoot", "WINDIR")
+                   if key in os.environ}
+    return dict(environment, TMP=temporary, TEMP=temporary, TMPDIR=temporary)
+
+
 def check_syntax(code: str, language: str, output_dir: Path) -> dict:
     if language == "python":
         try:
@@ -207,7 +215,7 @@ def check_syntax(code: str, language: str, output_dir: Path) -> dict:
             path.write_text(code, encoding="utf-8")
             try:
                 result = subprocess.run(["node", "--check", str(path)], capture_output=True,
-                                        text=True, timeout=10)
+                                        text=True, timeout=10, env=compiler_environment(temporary))
             except (OSError, subprocess.TimeoutExpired):
                 return {"status": "NOT_RUN", "summary": "Node.js syntax check unavailable"}
         return {"status": "PASS" if result.returncode == 0 else "FAIL",
@@ -222,7 +230,7 @@ def check_syntax(code: str, language: str, output_dir: Path) -> dict:
             try:
                 result = subprocess.run(["javac", "-proc:none", "-encoding", "UTF-8",
                                          "-d", temporary, str(path)], capture_output=True,
-                                        text=True, timeout=15)
+                                        text=True, timeout=15, env=compiler_environment(temporary))
             except (OSError, subprocess.TimeoutExpired):
                 return {"status": "NOT_RUN", "summary": "Java compilation unavailable"}
         return {"status": "PASS" if result.returncode == 0 else "FAIL",

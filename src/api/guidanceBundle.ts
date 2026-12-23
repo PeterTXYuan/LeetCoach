@@ -1,3 +1,4 @@
+import { AiRequestError, failedAnswerMessage, requestAiJson } from "./aiRequest";
 import type { SolutionLanguage } from "./approachSolution";
 
 export const linkedGuidancePolicyVersion = 9;
@@ -12,7 +13,7 @@ export type GuidanceBundle = {
   isAiGenerated: boolean; notice: string;
   level1: string; level2: string; level3: string;
   solution: null | { code: string; explanation: string; timeComplexity: string; spaceComplexity: string };
-  verification: { status: "PASS" | "FAIL" | "NOT_RUN"; summary: string };
+  verification: { status: "PASS" | "NOT_RUN"; summary: string };
   warnings?: GuidanceWarning[];
   usage?: null | { promptTokens: number | null; completionTokens: number | null;
     totalTokens: number | null; latencyMs: number; outputChars: number; finishReason: string | null };
@@ -22,17 +23,23 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 
 export function normalizeGuidanceBundle(value: unknown): GuidanceBundle {
+  if (isRecord(value) && ((isRecord(value.verification) && value.verification.status === "FAIL") ||
+      (Array.isArray(value.warnings) && value.warnings.some((warning) =>
+        isRecord(warning) && warning.code === "CORRECTNESS_FIXTURE_FAILED"))))
+    throw new AiRequestError(failedAnswerMessage);
   if (!isRecord(value) || value.policyVersion !== linkedGuidancePolicyVersion ||
-      typeof value.generationId !== "string" || !value.generationId ||
+      typeof value.generationId !== "string" || !value.generationId.trim() ||
       typeof value.slug !== "string" || typeof value.approachId !== "string" ||
       !["python", "java", "javascript", "cpp"].includes(value.language as string) ||
       !["linked", "starterOnlyMock"].includes(value.kind as string) ||
       typeof value.isAiGenerated !== "boolean" || typeof value.notice !== "string" ||
       ![value.level1, value.level2, value.level3].every(
-        (code) => typeof code === "string" && Boolean(code.trim())) ||
+        (code) => typeof code === "string" && Boolean(code.trim()) && code.length <= 20000 && !code.includes("```")) ||
       !isRecord(value.verification) ||
-      !["PASS", "FAIL", "NOT_RUN"].includes(value.verification.status as string) ||
-      typeof value.verification.summary !== "string") throw new Error("Invalid linked guidance bundle.");
+      !["PASS", "NOT_RUN"].includes(value.verification.status as string) ||
+      typeof value.verification.summary !== "string" || !value.verification.summary.trim()) throw new Error("Invalid linked guidance bundle.");
+  if (value.kind === "starterOnlyMock" && (value.isAiGenerated || value.verification.status !== "NOT_RUN"))
+    throw new Error("Invalid offline provenance.");
   if (value.kind === "linked" && (!isRecord(value.solution) || !value.isAiGenerated))
     throw new Error("Linked answer is missing.");
   if (value.solution !== null && (!isRecord(value.solution) ||
@@ -40,6 +47,15 @@ export function normalizeGuidanceBundle(value: unknown): GuidanceBundle {
         (key) => typeof (value.solution as Record<string, unknown>)[key] === "string" &&
           Boolean(((value.solution as Record<string, unknown>)[key] as string).trim()))))
     throw new Error("Invalid linked answer.");
+  let solution: GuidanceBundle["solution"] = null;
+  if (isRecord(value.solution)) {
+    const { code, explanation, timeComplexity, spaceComplexity } = value.solution as NonNullable<GuidanceBundle["solution"]>;
+    if (code.length > 30000 || code.includes("```") || explanation.length > 5000 ||
+        timeComplexity.length > 500 || spaceComplexity.length > 500)
+      throw new Error("Invalid linked answer.");
+    // Extra fields must never override the panel's context or uncertainty notice.
+    solution = { code, explanation, timeComplexity, spaceComplexity };
+  }
   if (value.warnings !== undefined && (!Array.isArray(value.warnings) ||
       value.warnings.length > 32 || value.warnings.some((warning) =>
         !isRecord(warning) ||
@@ -47,19 +63,18 @@ export function normalizeGuidanceBundle(value: unknown): GuidanceBundle {
         typeof warning.code !== "string" || !warning.code ||
         typeof warning.message !== "string" || !warning.message || warning.message.length > 300)))
     throw new Error("Invalid guidance warnings.");
-  return value as GuidanceBundle;
+  return { ...value, solution } as GuidanceBundle;
 }
 
 export async function fetchGuidanceBundle(slug: string, approachId: string,
   language: SolutionLanguage, signal?: AbortSignal): Promise<GuidanceBundle | null> {
-  const response = await fetch(
+  const response = await requestAiJson(
     `http://localhost:8000/api/problems/${encodeURIComponent(slug)}/approaches/${encodeURIComponent(approachId)}/guidance`,
     { method: "POST", cache: "no-store", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ language }), signal }
+      body: JSON.stringify({ language }), signal }, 35000
   );
-  if (response.status === 404) return null;
-  if (!response.ok) throw new Error(`Guidance request failed: ${response.status}`);
-  const result = normalizeGuidanceBundle(await response.json());
+  if (response === null) return null;
+  const result = normalizeGuidanceBundle(response);
   if (result.slug !== slug || result.approachId !== approachId || result.language !== language)
     throw new Error("Guidance response did not match the requested context.");
   return result;

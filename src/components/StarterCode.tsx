@@ -4,6 +4,7 @@ import { starterCodePolicyVersion, starterLevel, type GuidanceLevel } from "../a
 import { emptyStarter, starterBatchKey, type SavedStarter } from "../coachWorkspaceStorage";
 import { useStarterCode } from "../hooks/useStarterCode";
 import type { GuidanceBundle } from "../api/guidanceBundle";
+import { useRetryCooldown } from "../hooks/useRetryCooldown";
 import type { BundleStatus } from "../hooks/useGuidanceBundle";
 
 const languages: { value: SolutionLanguage; label: string }[] = [
@@ -60,13 +61,16 @@ export function StarterCode({ slug, approachId, approachNumber, saved, onSave,
       }));
     }
   });
-  const currentStatus = onRequestLinked ? linkedStatus?.(language) ?? { status: "idle" } : state;
+  const linkedState = linkedStatus?.(language);
+  const coolingDown = useRetryCooldown(linkedState?.retryAt);
+  const currentStatus = onRequestLinked ? linkedState ?? { status: "idle" } : state;
   const hideResult = () => {
     if (!onRequestLinked) clear();
     else onHideLinked?.();
     updateSettings((current) => ({ ...current, isVisible: false }));
   };
   const chooseLanguage = (next: SolutionLanguage) => {
+    onHideLinked?.();
     updateSettings((current) => ({ ...current, language: next,
       isVisible: Boolean(onRequestLinked ? linkedBundles?.[next] : current.batches[starterBatchKey(next)]) }));
   };
@@ -142,27 +146,35 @@ export function StarterCode({ slug, approachId, approachNumber, saved, onSave,
           {levels.find((option) => option.value === level)?.description}
         </p>
         {!approachId && <p className="analysis-message">Choose an approach to generate starter code.</p>}
-        <button className="primary-action" type="button" disabled={!approachId || currentStatus.status === "loading"}
+        <button className="primary-action" type="button" disabled={!approachId || currentStatus.status === "loading" || (coolingDown && !cached)}
           onClick={handleGenerate}>
           {currentStatus.status === "loading" ? "Generating starter code..." : "Generate Starter Code"}
         </button>
+        {coolingDown && currentStatus.status !== "error" && (
+          <p className="analysis-message">Starter Code and answers share a cooldown. Please wait to generate again.</p>
+        )}
         {currentStatus.status === "loading" && <p className="analysis-message" role="status">Loading your scaffold...</p>}
         {currentStatus.status === "not_found" && <p className="analysis-message" role="alert">Starter code is not available for this problem and approach yet.</p>}
         {currentStatus.status === "invalid_options" && <p className="analysis-message" role="alert">This language or guidance level is not supported. Choose another option and generate again.</p>}
         {currentStatus.status === "error" && (
           <div className="answer-error" role="alert">
-            <p>{settings.isVisible && cached
-              ? "Unable to regenerate starter code. Your previous scaffold is still available."
-              : "Unable to load starter code. Please try again."}</p>
+            <p>{linkedState?.message
+              ? (settings.isVisible && cached ? "Unable to regenerate starter code. " : "") + linkedState.message
+              : settings.isVisible && cached
+                ? "Unable to regenerate starter code. Your previous scaffold is still available."
+                : "Unable to load starter code. Please try again."}</p>
             {!(settings.isVisible && cached) && (
-              <button className="secondary-action" type="button" onClick={() => onRequestLinked
+              <button className="secondary-action" type="button" disabled={coolingDown} onClick={() => onRequestLinked
                 ? onRequestLinked(language, false) : void generate()}>Retry starter code</button>
             )}
           </div>
         )}
         {settings.isVisible && cached && (
           <article className="starter-result reveal-motion" aria-label="Generated starter code">
-            <p className="starter-notice">{cached.notice}</p>
+            <p className="starter-notice">
+              {linked?.kind === "linked" && "AI-generated starter code may contain mistakes. "}
+              {cached.notice}
+            </p>
             {visibleWarnings.length > 0 && (
               <div className="guidance-feedback" role="note" aria-label="Starter code warnings">
                 <strong>Review this scaffold before running it.</strong>
@@ -177,7 +189,7 @@ export function StarterCode({ slug, approachId, approachNumber, saved, onSave,
               </span>
               <code>{cached.code}</code>
             </pre>
-            <button className="secondary-action" type="button" disabled={currentStatus.status === "loading"}
+            <button className="secondary-action" type="button" disabled={currentStatus.status === "loading" || coolingDown}
               onClick={() => onRequestLinked ? onRequestLinked(language, true) : void generate()}>
               {currentStatus.status === "loading" ? "Regenerating starter code..." :
                 cached.usedFallback ? "Try AI generation again" : "Regenerate starter code"}

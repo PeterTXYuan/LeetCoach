@@ -30,8 +30,8 @@ class StarterOutputDiagnostic(ProviderOutputError):
 class StarterProviderDiagnostic(ProviderUnavailableError):
     """A failed starter provider request with its typed failure category."""
 
-    def __init__(self, reason: str):
-        super().__init__("Starter code provider unavailable")
+    def __init__(self, reason: str, message: str = "Starter code provider unavailable"):
+        super().__init__(message)
         self.reason = reason
         self.stage = "provider"
 

@@ -98,16 +98,17 @@ function parseSavedHints(value: unknown, slug: string, approachId: string): Save
   if (!isRecord(value) || !isRecord(value.response)) return null;
   const response = value.response;
   if (
+    (response.isAiGenerated !== undefined && response.isAiGenerated !== true) ||
     response.slug !== slug || response.approachId !== approachId ||
     !Array.isArray(response.hints) || response.hints.length === 0 ||
     response.hints.length > 3 ||
-    !response.hints.every((hint) => typeof hint === "string" && hint.trim().length > 0) ||
+    !response.hints.every((hint) => typeof hint === "string" && hint.trim().length > 0 && hint.length <= 120) ||
     !Number.isInteger(value.visibleHintCount) ||
     (value.visibleHintCount as number) < 0 ||
     (value.visibleHintCount as number) > response.hints.length
   ) return null;
   return {
-    response: { slug, approachId, hints: [...response.hints] as string[] },
+    response: { slug, approachId, isAiGenerated: response.isAiGenerated, hints: [...response.hints] as string[] },
     visibleHintCount: 0
   };
 }
@@ -147,9 +148,9 @@ function parseWorkspace(value: unknown, slug: string): CoachWorkspace | null {
 
   const hintsByApproach: Record<string, SavedHints> = {};
   for (const [approachId, saved] of Object.entries(value.hintsByApproach)) {
-    if (!canonicalKey.test(approachId)) return null;
+    if (!canonicalKey.test(approachId)) continue;
     const parsed = parseSavedHints(saved, slug, approachId);
-    if (!parsed) return null;
+    if (!parsed) continue;
     hintsByApproach[approachId] = parsed;
   }
   const starterByApproach: Record<string, SavedStarter> = {};
@@ -178,7 +179,7 @@ function parseWorkspace(value: unknown, slug: string): CoachWorkspace | null {
         try {
           if (languages[language] === undefined) continue;
           const bundle = normalizeGuidanceBundle(languages[language]);
-          if (bundle.slug === slug && bundle.approachId === approachId && bundle.language === language)
+          if (bundle.kind === "linked" && bundle.slug === slug && bundle.approachId === approachId && bundle.language === language)
             valid[language] = bundle;
         } catch { /* Discard only this corrupt or old-policy entry. */ }
       }

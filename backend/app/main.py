@@ -1,5 +1,6 @@
 import logging
 import os
+import re
 from uuid import uuid4
 
 from fastapi import Depends, FastAPI, HTTPException
@@ -34,7 +35,23 @@ app.add_middleware(
     allow_origin_regex=r"^(chrome-extension://.*|http://localhost(:[0-9]+)?|http://127\.0\.0\.1(:[0-9]+)?)$",
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
+    expose_headers=["Retry-After"],
 )
+
+
+def provider_error(exc: ProviderUnavailableError) -> HTTPException:
+    """Keep SDK messages private. Publish a bounded retry hint, never retry inline."""
+    diagnostic = failure_metadata(exc)
+    reason = diagnostic["reason"]
+    if reason == "PROVIDER_TIMEOUT":
+        return HTTPException(504, detail=diagnostic)
+    status = 429 if reason == "PROVIDER_RATE_LIMITED" else 503
+    headers = getattr(getattr(exc.__cause__, "response", None), "headers", {})
+    retry = str(headers.get("retry-after", ""))
+    seconds = int(retry) if re.fullmatch(r"[0-9]{1,5}", retry) else 0
+    if not 1 <= seconds <= 86400:
+        seconds = 60 if status == 429 else 30
+    return HTTPException(status, detail=diagnostic, headers={"Retry-After": str(seconds)})
 
 
 class SolutionRequest(BaseModel):
@@ -66,20 +83,26 @@ def generate_linked_guidance(
     context = find_problem_context(session, slug, approach_id, language)
     if context is None:
         raise HTTPException(status_code=404, detail="Submission template is not available.")
+    # Context is plain data. Release the read connection before waiting for AI.
+    session.close()
     try:
         model_context(context, language)
         provider = get_llm_provider()
         if provider.is_ai_generated:
             generated = provider.generate_guidance_bundle(context, language)
+            if not isinstance(generated, dict) or "output" not in generated:
+                raise StarterOutputDiagnostic("Invalid provider envelope", "INVALID_BATCH_FIELDS")
             bundle = validate_linked_bundle(generated["output"], context, language)
             verification = check_linked_correctness(slug, language, bundle["solution"]["code"])
-            if verification["status"] == "FAIL":
-                bundle["warnings"].append({
-                    "scope": "solution", "code": "CORRECTNESS_FIXTURE_FAILED",
-                    "message": "The full answer failed representative test cases. Review or regenerate it."
-                })
+            if isinstance(verification, dict) and verification.get("status") == "FAIL":
+                raise StarterOutputDiagnostic("Answer failed checks", "CORRECTNESS_FIXTURE_FAILED",
+                                              "verification")
+            if (not isinstance(verification, dict) or verification.get("status") not in ("PASS", "NOT_RUN")
+                    or not isinstance(verification.get("summary"), str) or not verification["summary"].strip()):
+                raise StarterOutputDiagnostic("Invalid verification result", "INVALID_VERIFICATION",
+                                              "verification")
             kind = "linked"
-            usage = generated["usage"]
+            usage = generated.get("usage")
         else:
             # The offline fixtures predate linked generation. Never claim lineage.
             batch = validate_starter_batch(provider.generate_starter_batch(context, language),
@@ -92,6 +115,8 @@ def generate_linked_guidance(
             verification = {"status": "NOT_RUN", "summary": "Offline curated responses are separate fixtures"}
             kind = "starterOnlyMock"
             usage = None
+    except (RecursionError, UnicodeError):
+        raise HTTPException(status_code=502, detail={"reason": "INVALID_STRUCTURE"}) from None
     except ProviderConfigurationError:
         raise HTTPException(status_code=503, detail="Guidance provider is not configured.")
     except (ProviderUnavailableError, ProviderOutputError) as exc:
@@ -99,9 +124,9 @@ def generate_linked_guidance(
         observe({"kind": "failure", **diagnostic})
         logger.warning("Linked guidance rejected slug=%s approach=%s language=%s reason=%s",
                        slug, approach_id, language, diagnostic["reason"])
-        raise HTTPException(status_code=503 if isinstance(exc, ProviderUnavailableError) else 502,
-                            detail={"message": "Guidance could not be generated. Previous content is retained.",
-                                    **diagnostic})
+        if isinstance(exc, ProviderUnavailableError):
+            raise provider_error(exc) from None
+        raise HTTPException(status_code=502, detail=diagnostic) from None
     return {"slug": slug, "approachId": approach_id, "language": language,
             "policyVersion": LINKED_GUIDANCE_POLICY_VERSION, "generationId": str(uuid4()),
             "kind": kind, "isAiGenerated": provider.is_ai_generated,
@@ -132,17 +157,19 @@ def get_problem_analysis(slug: str, session: Session = Depends(get_session)):
 def generate_db_hints(problem_context: dict, approach: dict):
     context = {"problem": problem_context["problem"], "approach": approach}
     try:
-        hints = validate_hints(get_llm_provider().generate_hints(context))
+        provider = get_llm_provider()
+        hints = validate_hints(provider.generate_hints(context))
     except ProviderConfigurationError:
         raise HTTPException(status_code=503, detail="Hint provider is not configured.")
-    except ProviderUnavailableError:
-        raise HTTPException(status_code=503, detail="Hint provider is temporarily unavailable.")
+    except ProviderUnavailableError as exc:
+        raise provider_error(exc) from None
     except ProviderOutputError:
         raise HTTPException(status_code=502, detail="Hint provider returned invalid hints.")
     return {
         "slug": problem_context["problem"]["slug"],
         "approachId": approach["id"],
         "hints": hints,
+        "isAiGenerated": provider.is_ai_generated,
     }
 
 
@@ -156,6 +183,7 @@ def get_problem_hints(slug: str, session: Session = Depends(get_session)):
     )
     if approach is None:
         raise HTTPException(status_code=404, detail=APPROACH_UNAVAILABLE_DETAIL)
+    session.close()
     return generate_db_hints(problem_context, approach)
 
 
@@ -179,6 +207,7 @@ def get_problem_approach_hints(
     )
     if approach is None:
         raise HTTPException(status_code=404, detail=APPROACH_UNAVAILABLE_DETAIL)
+    session.close()
     return generate_db_hints(problem_context, approach)
 
 
@@ -315,12 +344,13 @@ def get_problem_starter_batch(
     context = find_problem_context(session, slug, approach_id, language)
     if context is None:
         raise HTTPException(status_code=404, detail="Submission template is not available.")
+    # Context is plain data. Release the read connection before waiting for AI.
+    session.close()
     try:
         model_context(context, language)  # Fail explicitly before a paid request.
         provider = get_llm_provider()
         batch = provider.generate_starter_batch(context, language)
-        # Compile/parse once at the API boundary for every provider, without
-        # ever running a generated program.
+        # API checks parse the submission without external compilers or execution.
         batch = validate_starter_batch(batch, context, language)
     except ProviderConfigurationError:
         raise HTTPException(status_code=503, detail="Starter code provider is not configured.")
@@ -332,7 +362,7 @@ def get_problem_starter_batch(
         status = 503 if isinstance(exc, ProviderUnavailableError) else 502
         if diagnostic["stage"] == "context": status = 409
         raise HTTPException(status_code=status, detail={
-            "message": "Starter code could not be generated. Please retry; previous code is retained.",
+            "message": "Starter code could not be generated. Please retry.",
             **diagnostic,
         })
     observe({"kind": "accepted", "stage": "accepted", "reason": None})

@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
+import { aiFailure, AiRequestError } from "../api/aiRequest";
 import { fetchGuidanceBundle, type GuidanceBundle } from "../api/guidanceBundle";
 import type { SolutionLanguage } from "../api/approachSolution";
 import { emptySolution, emptyStarter, type CoachWorkspace } from "../coachWorkspaceStorage";
 
 export type BundleStatus = { status: "idle" | "loading" | "error" | "not_found";
-  message?: string; stage?: "starter" | "answer" | "both" };
+  message?: string; retryAt?: number; stage?: "starter" | "answer" | "both" };
 type Stage = "starter" | "answer";
 type Entry = { promise: Promise<GuidanceBundle | null>; controller: AbortController; sequence: number };
 const requestKey = (slug: string, approachId: string, language: SolutionLanguage) =>
@@ -26,8 +27,10 @@ export function useGuidanceBundle(workspace: CoachWorkspace | undefined,
   const statusFor = (slug: string, approachId: string | null, language: SolutionLanguage,
     stage?: Stage): BundleStatus => {
     const status = approachId ? statuses[requestKey(slug, approachId, language)] : undefined;
-    return status && (!stage || !status.stage || status.stage === stage || status.stage === "both")
-      ? status : { status: "idle" };
+    if (!status) return { status: "idle" };
+    if (!stage || !status.stage || status.stage === stage || status.stage === "both") return status;
+    // The cooldown covers the shared request. The error belongs to the stage that requested it.
+    return { status: "idle", retryAt: status.retryAt };
   };
   const bundleFor = (approachId: string | null, language: SolutionLanguage) =>
     approachId ? workspace?.guidanceByApproach?.[approachId]?.[language] : undefined;
@@ -81,6 +84,9 @@ export function useGuidanceBundle(workspace: CoachWorkspace | undefined,
       const promise = fetchGuidanceBundle(slug, approachId, language, controller.signal)
         .then((bundle) => {
           if (controller.signal.aborted || sequences.current.get(key) !== sequence) return null;
+          if (cached && (!bundle || (cached.kind === "linked" && bundle.kind !== "linked") ||
+              (cached.solution && !bundle.solution)))
+            throw new AiRequestError("No matching replacement was available.");
           if (bundle) updateWorkspace(slug, (current) => ({ ...current,
             guidanceByApproach: { ...current.guidanceByApproach,
               [approachId]: { ...current.guidanceByApproach?.[approachId], [language]: bundle } }
@@ -88,11 +94,11 @@ export function useGuidanceBundle(workspace: CoachWorkspace | undefined,
           setStatuses((current) => ({ ...current, [key]: { status: bundle ? "idle" : "not_found" } }));
           return bundle;
         }).catch((error: unknown) => {
+          const failure = aiFailure(error);
           if (!controller.signal.aborted && sequences.current.get(key) === sequence)
             setStatuses((current) => ({ ...current, [key]: { status: "error",
-              stage: current[key]?.stage,
-              message: `${error instanceof Error ? error.message : "Could not generate guidance."} ` +
-                "Your previous Starter Code and answer are still available." } }));
+              stage: current[key]?.stage, retryAt: failure.retryAt,
+              message: failure.message + (cached ? " Your previous guidance is still available." : "") } }));
           return null;
         }).finally(() => {
           if (inFlight.current.get(key)?.sequence === sequence) inFlight.current.delete(key);
@@ -103,7 +109,7 @@ export function useGuidanceBundle(workspace: CoachWorkspace | undefined,
       setStatuses((current) => ({ ...current, [key]: { status: "loading", stage: "both" } }));
     }
     const bundle = await entry.promise;
-    if (bundle?.solution || stage === "starter") reveal(slug, approachId, language, stage, revision, token);
+    if (bundle && (bundle.solution || stage === "starter")) reveal(slug, approachId, language, stage, revision, token);
     else if (bundle && stage === "answer")
       setStatuses((current) => ({ ...current, [key]: { status: "not_found", stage } }));
   };

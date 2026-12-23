@@ -11,7 +11,7 @@ from app.llm.mock_provider import MockLLMProvider
 
 def get_llm_provider() -> LLMProvider:
     load_dotenv(BACKEND_DIR / ".env", override=False)
-    provider = os.environ.get("LEETCOACH_LLM_PROVIDER", "mock").strip().lower()
+    provider = os.environ.get("LEETCOACH_LLM_PROVIDER", "").strip().lower()
     if provider == "mock":
         return MockLLMProvider()
     if provider == "groq":

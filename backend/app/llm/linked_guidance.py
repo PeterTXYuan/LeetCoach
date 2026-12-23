@@ -1,8 +1,6 @@
 """Policy 9: validate one progressively completed implementation as a unit."""
 import ast
 import re
-import tempfile
-from pathlib import Path
 from typing import Any
 
 from app.llm.base import StarterOutputDiagnostic
@@ -40,18 +38,50 @@ def _submission_code(value: Any, template: str, language: str, scope: str,
     if not isinstance(value, str) or not value.strip() or len(value) > max_length or "```" in value:
         raise StarterOutputDiagnostic("Invalid linked guidance source", "INVALID_STRUCTURE")
     code = value.strip()
-    validate_interface(code, template, language)
+    methods = validate_interface(code, template, language)
+    if scope == "solution" and _has_explicit_stub(code, language, methods):
+        raise StarterOutputDiagnostic("Full solution contains an explicit stub", "UNFINISHED_SOLUTION")
     syntax = check_syntax(code, language, slug=slug)
     if syntax["status"] == "FAIL":
-        if syntax["summary"] not in {"Bounded syntax check could not complete",
-                                      "Syntax validation busy; retry generation"}:
-            raise StarterOutputDiagnostic("Invalid linked guidance syntax", "INVALID_SYNTAX")
-        warnings.append(_warning(scope, "SYNTAX_NOT_CHECKED",
-                                 "The syntax checker was unavailable. Review this code before running it."))
-    elif syntax["status"] == "NOT_RUN":
-        warnings.append(_warning(scope, "SYNTAX_NOT_CHECKED",
-                                 "A compiler was unavailable, so this code was not syntax-checked."))
+        raise StarterOutputDiagnostic("Invalid linked guidance syntax", "INVALID_SYNTAX")
+    if syntax["status"] == "NOT_RUN":
+        warnings.append(_warning(scope, "SYNTAX_NOT_CHECKED", syntax["summary"]))
     return code
+
+
+def _has_explicit_stub(code: str, language: str, methods: list) -> bool:
+    """Block concrete unfinished bodies. Comments and ambiguous paths stay advisory."""
+    if language == "python":
+        for node in ast.walk(ast.parse(code)):
+            if isinstance(node, ast.Raise):
+                error = node.exc.func if isinstance(node.exc, ast.Call) else node.exc
+                if isinstance(error, ast.Name) and error.id == "NotImplementedError":
+                    return True
+            if isinstance(node, ast.FunctionDef) and node.name != "__init__" and all(
+                isinstance(stmt, ast.Pass) or isinstance(stmt, ast.Expr)
+                and isinstance(stmt.value, ast.Constant)
+                and (stmt.value.value is Ellipsis or isinstance(stmt.value.value, str))
+                for stmt in node.body
+            ):
+                return True
+        return False
+    for method in methods:
+        body = method.body.text.decode()
+        active = masked_source(body)
+        constructor = (method.body.parent.type == "constructor_declaration"
+                       or language == "cpp" and method.header[0] == method.name.encode()
+                       or language == "javascript" and any(
+                           other.name.startswith(method.name + ".prototype.") for other in methods))
+        if not constructor and not active.strip("{} \t\r\n;"):
+            return True
+        for match in re.finditer(r"\bthrow\b[^;]*", active):
+            statement = body[match.start():match.end()]
+            if re.search(r"\b(?:UnsupportedOperationException|NotImplementedError)\b", match.group()) or re.search(
+                r"""["'`]\s*(?:not\s*implemented|todo|implement|complete|unfinished|placeholder|stub)\b""",
+                statement, re.I
+            ):
+                return True
+    return False
 
 
 def _working_lines(code: str, language: str) -> set[str]:
@@ -156,15 +186,5 @@ def validate_linked_bundle(raw: Any, context: dict, language: str) -> dict:
 
 
 def check_linked_correctness(slug: str, language: str, code: str) -> dict:
-    """Execute only in the existing WSL bubblewrap runner, never on the API host."""
-    from evaluation.correctness import FIXTURES, execute_solution, probe_sandbox
-    if slug not in FIXTURES:
-        return {"status": "NOT_RUN", "summary": "No representative fixture for this problem"}
-    if language not in {"python", "cpp"} or language == "cpp" and slug not in {"two-sum", "3sum"}:
-        return {"status": "NOT_RUN", "summary": "No isolated fixture harness for this language and problem"}
-    available, reason = probe_sandbox()
-    if not available:
-        return {"status": "NOT_RUN", "summary": f"Isolated runner unavailable: {reason}"}
-    with tempfile.TemporaryDirectory(prefix="leetcoach-guidance-") as temp:
-        result = execute_solution(slug, language, code, Path(temp), sandbox_available=True)
-    return {"status": result["status"], "summary": result["summary"]}
+    """API verification boundary. Only offline evaluation has access to a runner."""
+    return {"status": "NOT_RUN", "summary": "Execution checks are disabled on the API server."}

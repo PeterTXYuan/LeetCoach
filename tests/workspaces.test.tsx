@@ -95,7 +95,7 @@ beforeEach(() => {
         ? parts[5]
         : catalogs[slug].find((approach) => approach.isPrimary)!.id;
       return json({
-        slug, approachId,
+        slug, approachId, isAiGenerated: true,
         hints: [1, 2, 3].map((index) => `${slug} ${approachId} hint ${index}`)
       });
     }
@@ -122,7 +122,7 @@ beforeEach(() => {
   vi.stubGlobal("fetch", fetchMock);
 });
 
-afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
+afterEach(() => { vi.useRealTimers(); cleanup(); vi.unstubAllGlobals(); });
 
 async function mount() {
   const view = render(<App />);
@@ -212,22 +212,174 @@ describe("persistent Coach workspaces", () => {
       ...bundle("two-sum", "hash-map", "python"),
       warnings: [
         { scope: "level1", code: "NO_USEFUL_SETUP", message: "Level 1 is very minimal." },
-        { scope: "solution", code: "CORRECTNESS_FIXTURE_FAILED", message: "The answer failed sample checks." }
+        { scope: "solution", code: "POSSIBLE_EMPTY_ANSWER", message: "Review the empty result." }
       ],
-      verification: { status: "FAIL", summary: "2/4 fixtures passed" }
+      verification: { status: "NOT_RUN", summary: "No isolated runner." }
     }));
     click("Get starter code");
     click("Generate Starter Code");
     await screen.findByText("Level 1 is very minimal.");
-    expect(screen.queryByText("The answer failed sample checks.")).toBeNull();
+    expect(screen.queryByText("Review the empty result.")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: /Level 2/ }));
     expect(screen.queryByText("Level 1 is very minimal.")).toBeNull();
     click("Generate answer in Python");
-    await screen.findByText("The answer failed sample checks.");
-    expect(screen.getByText(/Representative checks: failed/)).toBeTruthy();
+    await screen.findByText("Review the empty result.");
+    expect(screen.getByText(/Representative checks: not tested. No isolated runner/)).toBeTruthy();
     click("Regenerate answer");
-    await waitFor(() => expect(screen.queryByText("The answer failed sample checks.")).toBeNull());
+    await waitFor(() => expect(screen.queryByText("Review the empty result.")).toBeNull());
     expect(starterRequests()).toBe(2);
+  });
+
+  it("withholds a failed first bundle without promising previous content or revealing it on retry", async () => {
+    await mount();
+    click("Approach 2");
+    click("Get starter code");
+    fetchMock.mockResolvedValueOnce({ status: 502, ok: false,
+      json: async () => ({ detail: { reason: "CORRECTNESS_FIXTURE_FAILED", message: "private" } }) });
+    click("Generate Starter Code");
+    await screen.findByText(/failed its checks/);
+    expect(screen.queryByText(/previous|private/i)).toBeNull();
+    expect(storedWorkspace("two-sum")?.guidanceByApproach).toEqual({});
+    click("Generate answer in Python");
+    await screen.findByText("two-sum hash-map python full solution");
+    expect(screen.queryByText("// TODO: two-sum hash-map python 1")).toBeNull();
+    expect(starterRequests()).toBe(2);
+  });
+
+  it.each(["failure", "mock", "missing", "malformed"])("retains a good answer on %s during refresh", async (kind) => {
+    await mount();
+    click("Approach 2");
+    click("Generate answer in Python");
+    await screen.findByText("two-sum hash-map python full solution");
+    const old = structuredClone(storedWorkspace("two-sum").guidanceByApproach);
+    const replacement = { ...bundle("two-sum", "hash-map", "python"), generationId: "unusable" };
+    fetchMock.mockResolvedValueOnce(kind === "missing" ? { status: 404, ok: false } :
+      json({ ...replacement, ...(kind === "failure" ? { verification: { status: "FAIL", summary: "Wrong" } }
+        : kind === "mock" ? { kind: "starterOnlyMock", isAiGenerated: false } : { level3: "" }) }));
+    click("Regenerate answer");
+    await screen.findByText(/previous guidance is still available/);
+    expect(screen.getByText("two-sum hash-map python full solution")).toBeTruthy();
+    expect(storedWorkspace("two-sum").guidanceByApproach).toEqual(old);
+    expect(starterRequests()).toBe(2);
+  });
+
+  it("drops failed and inconsistent historical bundles individually on hydration", async () => {
+    disk[workspaceStorageKey] = { "two-sum": {
+      selectedApproachId: "hash-map", activeSection: "coach", isThinkingExpanded: false,
+      hintsByApproach: {}, guidanceByApproach: { "hash-map": {
+        python: { ...bundle("two-sum", "hash-map", "python"), verification: { status: "FAIL", summary: "bad" } },
+        cpp: { ...bundle("two-sum", "hash-map", "cpp"), warnings: [
+          { scope: "solution", code: "CORRECTNESS_FIXTURE_FAILED", message: "bad" }] },
+        javascript: { ...bundle("two-sum", "hash-map", "javascript"), kind: "starterOnlyMock", isAiGenerated: false },
+        java: bundle("two-sum", "hash-map", "java")
+      } }
+    } };
+    await mount();
+    expect(Object.keys(storedWorkspace("two-sum").guidanceByApproach["hash-map"])).toEqual(["java"]);
+    click("Generate answer in Python");
+    await screen.findByText("two-sum hash-map python full solution");
+    expect(starterRequests()).toBe(1);
+  });
+
+  it("honors Retry-After without auto-retry and leaves static guidance available", async () => {
+    await mount();
+    click("Approach 2");
+    vi.useFakeTimers();
+    fetchMock.mockResolvedValueOnce({ ok: false, status: 429, headers: new Headers({ "Retry-After": "7" }) });
+    await act(async () => click("Generate answer in Python"));
+    expect(screen.getByText(/limit reached.*Try again after/)).toBeTruthy();
+    const retry = screen.getByRole("button", { name: "Retry" }) as HTMLButtonElement;
+    expect(retry.disabled).toBe(true);
+    click("Show thinking process");
+    expect(screen.getByText("Think about hash-map")).toBeTruthy();
+    click("Reveal recognition signals");
+    expect(screen.getByText("Recognize two-sum hash-map")).toBeTruthy();
+    await act(async () => vi.advanceTimersByTimeAsync(7000));
+    expect(retry.disabled).toBe(false);
+    expect(starterRequests()).toBe(1);
+    await act(async () => click("Retry"));
+    expect(starterRequests()).toBe(2);
+    expect(screen.getByText("two-sum hash-map python full solution")).toBeTruthy();
+  });
+
+  it("times out stalled response bodies and ignores their late completion", async () => {
+    await mount();
+    click("Approach 2");
+    vi.useFakeTimers();
+    let finish!: (body: unknown) => void;
+    fetchMock.mockResolvedValueOnce({ status: 200, ok: true,
+      json: () => new Promise((resolve) => { finish = resolve; }) });
+    await act(async () => click("Generate answer in Python"));
+    const signal = fetchMock.mock.lastCall![1].signal;
+    await act(async () => vi.advanceTimersByTimeAsync(35000));
+    expect(signal.aborted).toBe(true);
+    expect(screen.getByText(/timed out/)).toBeTruthy();
+    expect(starterRequests()).toBe(1);
+    await act(async () => click("Get starter code"));
+    await act(async () => click("Generate Starter Code"));
+    await act(async () => finish({ ...bundle("two-sum", "hash-map", "python"), generationId: "late" }));
+    expect(screen.queryByRole("article", { name: "Generated answer" })).toBeNull();
+    expect(storedWorkspace("two-sum").guidanceByApproach["hash-map"].python.generationId).not.toBe("late");
+  });
+
+  it("bounds hint waiting and keeps previously revealed hints on an outage or invalid refresh", async () => {
+    await mount();
+    vi.useFakeTimers();
+    fetchMock.mockImplementationOnce(() => new Promise(() => {}));
+    click("Get first hint");
+    await act(async () => vi.advanceTimersByTimeAsync(25000));
+    expect(screen.getByText(/timed out/)).toBeTruthy();
+    expect(screen.queryByText(/previous hints/)).toBeNull();
+    await act(async () => click("Retry loading hints"));
+    click("Show next hint");
+    const saved = structuredClone(storedWorkspace("two-sum").hintsByApproach);
+    fetchMock.mockResolvedValueOnce({ status: 503, ok: false });
+    await act(async () => click("Regenerate hints"));
+    expect(screen.getByText(/temporarily unavailable.*previous hints/)).toBeTruthy();
+    expect(screen.getByText("two-sum hash-map hint 2")).toBeTruthy();
+    await act(async () => vi.advanceTimersByTimeAsync(30000));
+    expect(hintRequests()).toBe(3);
+    fetchMock.mockResolvedValueOnce(json({ slug: "two-sum", approachId: "hash-map",
+      isAiGenerated: true, hints: [null, "tip", "tip"] }));
+    await act(async () => click("Regenerate hints"));
+    expect(screen.getByText(/unusable guidance/)).toBeTruthy();
+    expect(storedWorkspace("two-sum").hintsByApproach).toEqual(saved);
+    expect(screen.getByText("two-sum hash-map hint 2")).toBeTruthy();
+  });
+
+  it("labels offline hints and prevents a mock refresh from replacing AI hints", async () => {
+    await mount();
+    const mock = json({ slug: "two-sum", approachId: "hash-map", isAiGenerated: false,
+      hints: ["Offline one", "Offline two", "Offline three"] });
+    click("Get first hint");
+    await screen.findByText("two-sum hash-map hint 1");
+    fetchMock.mockResolvedValueOnce(mock);
+    click("Regenerate hints");
+    await screen.findByText(/Offline examples cannot replace/);
+    expect(screen.getByText("two-sum hash-map hint 1")).toBeTruthy();
+    expect(screen.queryByText("Offline one")).toBeNull();
+    click("Approach 1");
+    fetchMock.mockResolvedValueOnce(json({ ...await mock.json(), approachId: "brute-force" }));
+    click("Get first hint");
+    await screen.findByText("Offline example hints.");
+    expect(screen.getByText("Offline one")).toBeTruthy();
+    const restored = parseWorkspaces(disk[workspaceStorageKey])["two-sum"];
+    expect(Object.keys(restored.hintsByApproach)).toEqual(["hash-map"]);
+  });
+
+  it("requires a fresh reveal after switching away and back during a pending answer", async () => {
+    await mount();
+    click("Approach 2");
+    let finish!: (response: Response) => void;
+    fetchMock.mockImplementationOnce(() => new Promise((resolve) => { finish = resolve; }));
+    click("Generate answer in Python");
+    for (const value of ["cpp", "python"])
+      fireEvent.change(screen.getByLabelText("Language"), { target: { value } });
+    await act(async () => finish(json(bundle("two-sum", "hash-map", "python"))));
+    expect(screen.queryByRole("article", { name: "Generated answer" })).toBeNull();
+    click("Generate answer in Python");
+    expect(screen.getByText("two-sum hash-map python full solution")).toBeTruthy();
+    expect(starterRequests()).toBe(1);
   });
 
   it("shares one Policy 9 bundle between Starter Code and the hidden full answer", async () => {
@@ -438,12 +590,22 @@ describe("persistent Coach workspaces", () => {
     await waitFor(() => expect(storedWorkspace("two-sum")?.hintsByApproach["brute-force"].visibleHintCount).toBe(0));
     view.unmount();
 
+    // Workspace hydration can restore Practice before problem analysis finishes.
+    const respond = fetchMock.getMockImplementation()!;
+    let resume!: () => void;
+    const delayed = new Promise<void>((resolve) => { resume = resolve; });
+    fetchMock.mockImplementation(async (url: string) => {
+      if (url.endsWith("/two-sum")) await delayed;
+      return respond(url);
+    });
     render(<App />);
     await waitFor(() => expect(screen.getByRole("tab", { name: "Practice" }).getAttribute("aria-selected")).toBe("true"));
     section("Coach");
+    expect(screen.queryByRole("button", { name: "Close selected approach" })).toBeNull();
+    await act(async () => resume());
+    await screen.findByRole("button", { name: "Close selected approach" });
     expect(screen.queryByText("two-sum brute-force hint 2")).toBeNull();
     expect(screen.queryByText("Think about brute-force")).toBeNull();
-    expect(screen.getByRole("button", { name: "Close selected approach" })).toBeTruthy();
     expect(hintRequests()).toBe(1);
     click("Get first hint");
     expect(screen.getByText("two-sum brute-force hint 1")).toBeTruthy();
@@ -663,10 +825,13 @@ describe("persistent Coach workspaces", () => {
         }
       }
     };
-    expect(parseWorkspaces(disk[workspaceStorageKey])).toEqual({});
+    expect(parseWorkspaces(disk[workspaceStorageKey])["two-sum"].hintsByApproach).toEqual({});
     const view = await mount();
     expect(screen.getByRole("tab", { name: "Coach" }).getAttribute("aria-selected")).toBe("true");
-    expect(screen.queryByRole("button", { name: "Close selected approach" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Close selected approach" })).toBeTruthy();
+    click("Get first hint");
+    await screen.findByText("two-sum hash-map hint 1");
+    expect(screen.queryByText("Wrong")).toBeNull();
     view.unmount();
   });
 

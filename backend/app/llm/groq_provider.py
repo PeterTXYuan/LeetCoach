@@ -116,6 +116,16 @@ def _remove_outer_code_fence(code: str) -> str:
     return match.group(1) if match else code
 
 
+def _generation_metrics(response, started, content, finish_reason):
+    usage = getattr(response, "usage", None)
+    return {"promptTokens": getattr(usage, "prompt_tokens", None),
+            "completionTokens": getattr(usage, "completion_tokens", None),
+            "totalTokens": getattr(usage, "total_tokens", None),
+            "latencyMs": round((time.perf_counter() - started) * 1000, 1),
+            "outputChars": len(content) if isinstance(content, str) else 0,
+            "finishReason": finish_reason}
+
+
 class GroqLLMProvider:
     is_ai_generated = True
 
@@ -128,6 +138,7 @@ class GroqLLMProvider:
 
     def generate_hints(self, context: dict) -> list[str]:
         # Only the selected approach and canonical problem facts reach Groq.
+        started = time.perf_counter()
         try:
             response = self.client.chat.completions.create(
                 model=self.model,
@@ -136,18 +147,24 @@ class GroqLLMProvider:
                     {"role": "user", "content": json.dumps(context, ensure_ascii=False)},
                 ],
                 response_format={"type": "json_object"},
-                temperature=0.3,
+                temperature=0.3, max_completion_tokens=1500,
             )
         except Exception as exc:
-            raise ProviderUnavailableError("Hint provider unavailable") from exc
+            raise StarterProviderDiagnostic(provider_reason(exc), "Hint provider unavailable") from exc
 
         try:
-            content = response.choices[0].message.content
+            choice = response.choices[0]
+            content = choice.message.content
+            finish = getattr(choice, "finish_reason", None)
+            observe({"kind": "hint_usage", **_generation_metrics(response, started, content, finish)})
+            if (finish != "stop"
+                    or not isinstance(content, str) or len(content) > 12000):
+                raise ValueError("Incomplete hint response")
             payload = json.loads(content)
             if not isinstance(payload, dict):
                 raise ValueError("Expected an object")
             hints = validate_hints(payload.get("hints"))
-        except (AttributeError, IndexError, TypeError, ValueError) as exc:
+        except (AttributeError, IndexError, KeyError, TypeError, ValueError, RecursionError) as exc:
             raise ProviderOutputError("Invalid hint provider output") from exc
         approach = context.get("approach", {})
         labels = {
@@ -240,23 +257,17 @@ class GroqLLMProvider:
             )
         except Exception as exc:
             raise StarterProviderDiagnostic(provider_reason(exc)) from exc
-        latency = round((time.perf_counter() - started) * 1000, 1)
         try:
             choice = response.choices[0]
             content = choice.message.content
             finish_reason = choice.finish_reason
         except (AttributeError, IndexError, TypeError, KeyError) as exc:
             raise StarterOutputDiagnostic("Invalid linked guidance response", "INVALID_OUTPUT_TYPE", "response") from exc
-        usage = getattr(response, "usage", None)
-        metrics = {"promptTokens": getattr(usage, "prompt_tokens", None),
-                   "completionTokens": getattr(usage, "completion_tokens", None),
-                   "totalTokens": getattr(usage, "total_tokens", None),
-                   "latencyMs": latency, "outputChars": len(content) if isinstance(content, str) else 0,
-                   "finishReason": finish_reason}
+        metrics = _generation_metrics(response, started, content, finish_reason)
         observe({"kind": "linked_usage", **metrics})
         if finish_reason == "length":
             raise StarterOutputDiagnostic("Linked guidance was truncated", "TOKEN_LIMIT_TRUNCATION", "response")
-        if finish_reason not in ("stop", None):
+        if finish_reason != "stop":
             raise StarterOutputDiagnostic("Linked guidance did not complete", "INCOMPLETE_RESPONSE", "response")
         if not isinstance(content, str) or len(content) > 160000:
             raise StarterOutputDiagnostic("Invalid linked guidance response", "INVALID_OUTPUT_TYPE", "response")

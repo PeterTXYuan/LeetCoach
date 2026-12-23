@@ -10,7 +10,7 @@ from db_test_support import BACKEND_DIR
 from app.catalog_import import load_catalog
 from app.llm.base import StarterOutputDiagnostic
 from app.llm.linked_guidance import _submission_code, validate_linked_bundle
-from app.llm.starter_syntax import check_syntax
+from evaluation.offline_checks import check_syntax
 from app.llm.submission_interface import validate_interface
 from app.stable_data import CURATED_PROBLEM_SPECS
 
@@ -60,6 +60,12 @@ class SubmissionInterfaceTests(unittest.TestCase):
                         if "throw " in template:
                             throws[lang] += 1
                             self.assertNotIn("throw ", code)
+                        # Retain the exact original throw-only probe at the interface gate.
+                        # A complete answer must also fill the remaining void method bodies.
+                        validate_interface(code, template, lang)
+                        if lang in ("java", "cpp"):
+                            code = re.sub(r"(\bvoid\s+\w+\s*\([^)]*\)\s*\{)\s*}",
+                                          r"\1 int probe = 1; }", code)
                         _submission_code(code, template, lang, "solution", [], max_length=30000, slug=slug)
                         # Rename the real declaration in the comment-free probe.
                         # A comment can itself contain a judge API declaration.

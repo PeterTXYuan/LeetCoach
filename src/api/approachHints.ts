@@ -1,4 +1,7 @@
+import { requestAiJson } from "./aiRequest";
+
 export type ApproachHintsResponse = {
+  isAiGenerated?: boolean;
   slug: string;
   approachId: string;
   hints: string[];
@@ -8,47 +11,33 @@ const backendBaseUrl = "http://localhost:8000";
 
 export async function fetchPrimaryApproachHints(
   slug: string,
-  signal?: AbortSignal,
-  forceFresh = false
+  signal?: AbortSignal
 ) {
   return fetchApproachHintsResponse(
     `${backendBaseUrl}/api/problems/${encodeURIComponent(slug)}/hints`,
-    signal,
-    forceFresh
+    signal
   );
 }
 
 export async function fetchSpecificApproachHints(
   slug: string,
   approachId: string,
-  signal?: AbortSignal,
-  forceFresh = false
+  signal?: AbortSignal
 ) {
   return fetchApproachHintsResponse(
     `${backendBaseUrl}/api/problems/${encodeURIComponent(
       slug
     )}/approaches/${encodeURIComponent(approachId)}/hints`,
-    signal,
-    forceFresh
+    signal
   );
 }
 
 async function fetchApproachHintsResponse(
   url: string,
-  signal?: AbortSignal,
-  forceFresh = false
+  signal?: AbortSignal
 ): Promise<ApproachHintsResponse | null> {
-  const response = await fetch(url, { signal, cache: forceFresh ? "no-store" : undefined });
-
-  if (response.status === 404) {
-    return null;
-  }
-
-  if (!response.ok) {
-    throw new Error(`Approach hints request failed: ${response.status}`);
-  }
-
-  return normalizeApproachHintsResponse(await response.json());
+  const response = await requestAiJson(url, { signal }, 25000);
+  return response === null ? null : normalizeApproachHintsResponse(response);
 }
 
 function normalizeApproachHintsResponse(rawResponse: unknown) {
@@ -56,7 +45,9 @@ function normalizeApproachHintsResponse(rawResponse: unknown) {
     !isRecord(rawResponse) ||
     typeof rawResponse.slug !== "string" ||
     typeof rawResponse.approachId !== "string" ||
-    !Array.isArray(rawResponse.hints)
+    typeof rawResponse.isAiGenerated !== "boolean" ||
+    !Array.isArray(rawResponse.hints) || rawResponse.hints.length !== 3 ||
+    !rawResponse.hints.every((hint) => typeof hint === "string" && hint.trim() && hint.length <= 120)
   ) {
     throw new Error("Invalid approach hints response.");
   }
@@ -64,7 +55,8 @@ function normalizeApproachHintsResponse(rawResponse: unknown) {
   return {
     slug: rawResponse.slug,
     approachId: rawResponse.approachId,
-    hints: rawResponse.hints.map(String)
+    hints: rawResponse.hints as string[],
+    isAiGenerated: rawResponse.isAiGenerated
   };
 }
 

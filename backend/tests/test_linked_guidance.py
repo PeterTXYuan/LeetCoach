@@ -1,8 +1,11 @@
 """Policy 9 regressions use fake providers; never contact Groq."""
 from copy import deepcopy
 import json
+import os
+from pathlib import Path
+import subprocess
 from types import SimpleNamespace
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from sqlalchemy.orm import Session
 
@@ -11,7 +14,8 @@ from test_starter_v2 import TWO_SUM
 from app.llm.base import StarterOutputDiagnostic
 from app.llm.groq_provider import GroqLLMProvider
 from app.llm.starter_diagnostics import starter_observer
-from app.llm.linked_guidance import validate_linked_bundle, check_linked_correctness
+from app.llm.linked_guidance import validate_linked_bundle
+from evaluation.offline_checks import check_linked_correctness
 from app.services.problem_repository import find_problem_context
 
 
@@ -77,7 +81,7 @@ class LinkedGuidanceTests(DatabaseTestCase):
         self.assertEqual(response.status_code, 502)
         self.assertNotIn("level1", response.json())
 
-    def test_failing_isolated_fixtures_warn_and_not_run_is_explicit(self):
+    def test_failing_isolated_fixtures_withhold_bundle_and_not_run_is_explicit(self):
         class Provider:
             is_ai_generated = True
             def generate_guidance_bundle(self, context, language):
@@ -88,10 +92,10 @@ class LinkedGuidanceTests(DatabaseTestCase):
         ):
             failed = self.client.post("/api/problems/two-sum/approaches/hash-map/guidance",
                                       json={"language": "python"})
-            self.assertEqual(failed.status_code, 200, failed.text)
-            self.assertEqual(failed.json()["verification"]["status"], "FAIL")
-            self.assertIn("CORRECTNESS_FIXTURE_FAILED",
-                          [warning["code"] for warning in failed.json()["warnings"]])
+            self.assertEqual(failed.status_code, 502, failed.text)
+            self.assertEqual(failed.json()["detail"]["reason"], "CORRECTNESS_FIXTURE_FAILED")
+            self.assertEqual(set(failed.json()), {"detail"})
+            self.assertNotIn("seen", failed.text)
         with patch("app.main.get_llm_provider", return_value=Provider()), patch(
             "app.main.check_linked_correctness", return_value={"status": "NOT_RUN", "summary": "No sandbox"}
         ):
@@ -100,7 +104,7 @@ class LinkedGuidanceTests(DatabaseTestCase):
         self.assertEqual(response.status_code, 200, response.text)
         self.assertEqual(response.json()["verification"]["status"], "NOT_RUN")
 
-    def test_design_and_incomplete_answers_are_soft_warnings(self):
+    def test_soft_warnings_distinguish_ambiguous_quality_from_explicit_answer_stubs(self):
         context = self.context()
         output = self.payload()
         output["level2"] = output["level2"].replace("seen = {}", "other = {}")
@@ -109,6 +113,11 @@ class LinkedGuidanceTests(DatabaseTestCase):
         output = self.payload()
         output["solution"]["code"] = output["solution"]["code"].replace(
             "return [seen[complement], index]", 'raise NotImplementedError("later")')
+        with self.assertRaises(StarterOutputDiagnostic) as error:
+            validate_linked_bundle(output, context, "python")
+        self.assertEqual(error.exception.reason, "UNFINISHED_SOLUTION")
+        output = self.payload()
+        output["solution"]["code"] += "\n# TODO: compare alternative approaches"
         self.assertIn("INCOMPLETE_FULL_SOLUTION",
                       [warning["code"] for warning in validate_linked_bundle(output, context, "python")["warnings"]])
         output = self.payload()
@@ -120,6 +129,95 @@ class LinkedGuidanceTests(DatabaseTestCase):
         output["level2"] = output["level1"].replace("decide what information", "explain what information")
         self.assertIn("INVALID_LEVEL_PROGRESSION",
                       [warning["code"] for warning in validate_linked_bundle(output, context, "python")["warnings"]])
+
+    def test_api_never_starts_compilers_or_fixture_processes(self):
+        from app.llm.linked_guidance import _submission_code
+        provider = Mock(is_ai_generated=True)
+        provider.generate_guidance_bundle.return_value = {"output": self.payload(), "usage": None}
+        with patch("subprocess.Popen", side_effect=AssertionError("API subprocess")), \
+                patch("app.main.get_llm_provider", return_value=provider), Session(self.engine) as session:
+            for language in ("java", "javascript", "cpp"):
+                context = find_problem_context(session, "two-sum", "hash-map", language)
+                template = context["problem"]["submissionTemplate"]["code"]
+                warnings = []
+                _submission_code(template, template, language, "level1", warnings, max_length=20000)
+                self.assertEqual([w["code"] for w in warnings], ["SYNTAX_NOT_CHECKED"])
+                with self.assertRaises(StarterOutputDiagnostic):
+                    _submission_code(template + " }", template, language, "level1", [], max_length=20000)
+            response = self.client.post("/api/problems/two-sum/approaches/hash-map/guidance",
+                                        json={"language": "python"})
+            self.assertEqual(response.status_code, 200, response.text)
+            self.assertEqual(response.json()["verification"]["status"], "NOT_RUN")
+
+    def test_offline_compiler_timeout_cleans_up_and_does_not_inherit_secrets(self):
+        from evaluation.offline_checks import check_syntax
+        with patch.dict(os.environ, {"GROQ_API_KEY": "secret", "NODE_OPTIONS": "secret"}), \
+                patch("shutil.which", return_value="node"), patch(
+                    "subprocess.run", side_effect=subprocess.TimeoutExpired("node", 8)) as run:
+            result = check_syntax("function f() {}", "javascript")
+        self.assertNotEqual(result["status"], "PASS")
+        options = run.call_args.kwargs
+        self.assertNotIn("GROQ_API_KEY", options["env"])
+        self.assertNotIn("NODE_OPTIONS", options["env"])
+        self.assertEqual(options["stdout"], subprocess.DEVNULL)
+        self.assertEqual(options["timeout"], 8)
+        self.assertFalse(Path(options["cwd"]).exists())
+
+    def test_unfinished_answer_bodies_are_rejected_in_all_languages(self):
+        from app.llm.linked_guidance import _submission_code
+        for language, template, stub in [
+            ("python", "class Solution:\n    def f(self): pass", "..."),
+            ("javascript", "var f = function() { pass };", "throw new Error('TODO');"),
+            ("java", "class Solution { public int f() { pass } }", "throw new UnsupportedOperationException();"),
+            ("cpp", "class Solution { public: int f() { pass } };", 'throw runtime_error("not implemented");')
+        ]:
+            with self.subTest(language=language):
+                template = template.replace("pass", "return 1;")
+                code = template.replace("return 1;", stub)
+                _submission_code(code, template, language, "level3", [], max_length=20000)
+                with self.assertRaises(StarterOutputDiagnostic) as error:
+                    _submission_code(code, template, language, "solution", [], max_length=20000)
+                self.assertEqual(error.exception.reason, "UNFINISHED_SOLUTION")
+
+    def test_empty_constructor_is_valid_but_empty_required_mutator_is_not(self):
+        from app.llm.linked_guidance import _submission_code
+        for language, code in [
+            ("java", "class Store { public Store() {} public void put(int n) {} }"),
+            ("cpp", "class Store { public: Store() {} void put(int n) {} };"),
+            ("javascript", "var Store = function() {}; Store.prototype.put = function(n) {};"),
+        ]:
+            with self.subTest(language=language):
+                with self.assertRaises(StarterOutputDiagnostic) as error:
+                    _submission_code(code, code, language, "solution", [], max_length=20000)
+                self.assertEqual(error.exception.reason, "UNFINISHED_SOLUTION")
+                completed = code.replace("n) {}", "n) { this.value = n; }" if language == "javascript"
+                                         else "n) { last = n; }")
+                _submission_code(completed, code, language, "solution", [], max_length=20000)
+
+    def test_provider_failures_are_bounded_sanitized_and_do_not_affect_static_routes(self):
+        for status, reason, delay in [(429, "PROVIDER_RATE_LIMITED", "17"),
+                                      (504, "PROVIDER_TIMEOUT", None),
+                                      (503, "UNKNOWN_FAILURE", "30")]:
+            error = TimeoutError("secret") if status == 504 else Exception("secret")
+            error.status_code = status
+            error.response = SimpleNamespace(headers={"retry-after": "17" if status == 429 else "secret"})
+            client = Mock()
+            create = client.chat.completions.create
+            create.side_effect = error
+            provider = GroqLLMProvider("unused", "model", client)
+            with patch("app.main.get_llm_provider", return_value=provider):
+                for response in (
+                    self.client.get("/api/problems/two-sum/hints"),
+                    self.client.post("/api/problems/two-sum/approaches/hash-map/guidance",
+                                     json={"language": "python"}),
+                ):
+                    self.assertEqual(response.status_code, status)
+                    self.assertEqual(response.json()["detail"]["reason"], reason)
+                    self.assertEqual(response.headers.get("Retry-After"), delay)
+                    self.assertNotIn("secret", response.text)
+                self.assertEqual(self.client.get("/api/problems/two-sum").status_code, 200)
+                self.assertEqual(self.client.get("/api/problems/two-sum/related").status_code, 200)
+                self.assertEqual(create.call_count, 2)
 
     def test_minimal_level_and_long_correct_complexity_text_are_accepted(self):
         output = self.payload()
@@ -150,7 +248,7 @@ class LinkedGuidanceTests(DatabaseTestCase):
 
     def test_unavailable_syntax_checker_adds_warning_instead_of_rejecting(self):
         with patch("app.llm.linked_guidance.check_syntax", return_value={
-            "status": "FAIL", "summary": "Bounded syntax check could not complete"
+            "status": "NOT_RUN", "summary": "External compiler disabled"
         }):
             result = validate_linked_bundle(self.payload(), self.context(), "python")
         self.assertIn("SYNTAX_NOT_CHECKED", [warning["code"] for warning in result["warnings"]])
@@ -171,6 +269,24 @@ class LinkedGuidanceTests(DatabaseTestCase):
         self.assertEqual(calls[0]["max_completion_tokens"], 10000)
         self.assertEqual(calls[0]["timeout"], 30.0)
         self.assertIn("In L2/L3, add short comments", calls[0]["messages"][0]["content"])
+
+    def test_missing_finish_and_invalid_verification_cannot_become_success(self):
+        client = Mock()
+        client.chat.completions.create.return_value = SimpleNamespace(choices=[
+            SimpleNamespace(message=SimpleNamespace(content=json.dumps(self.payload())), finish_reason=None)])
+        with self.assertRaises(StarterOutputDiagnostic) as error:
+            GroqLLMProvider("test", "model", client=client).generate_guidance_bundle(self.context(), "python")
+        self.assertEqual(error.exception.reason, "INCOMPLETE_RESPONSE")
+        provider = Mock(is_ai_generated=True)
+        provider.generate_guidance_bundle.return_value = {"output": self.payload(), "usage": None}
+        with patch("app.main.get_llm_provider", return_value=provider), patch(
+            "app.main.check_linked_correctness", return_value={"status": "UNKNOWN", "summary": "private"}
+        ):
+            response = self.client.post("/api/problems/two-sum/approaches/hash-map/guidance",
+                                        json={"language": "python"})
+        self.assertEqual(response.status_code, 502)
+        self.assertEqual(response.json()["detail"]["reason"], "INVALID_VERIFICATION")
+        self.assertNotIn("private", response.text)
 
     def test_completed_provider_records_metrics_without_raw_code(self):
         observed = []

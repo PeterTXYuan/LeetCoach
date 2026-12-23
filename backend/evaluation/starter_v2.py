@@ -16,7 +16,7 @@ from app.database import BACKEND_DIR, SessionLocal
 from app.llm.base import STARTER_CODE_POLICY_VERSION, ProviderOutputError
 from app.llm.starter_batch import LEVEL_KEYS, model_context, validate_level, validate_starter_batch
 from app.llm.starter_diagnostics import starter_observer, starter_raw_capture
-from app.llm.starter_syntax import check_syntax
+from evaluation.offline_checks import check_syntax
 from app.main import app
 from app.services.problem_repository import find_problem_context
 from evaluation.correctness import _sandbox_run, probe_sandbox

@@ -11,6 +11,7 @@ import { SectionNav, type SectionId, type SectionOption } from "./components/Sec
 import { StarterCode } from "./components/StarterCode";
 import { ThinkingProcess } from "./components/ThinkingProcess";
 import { useApproachHints } from "./hooks/useApproachHints";
+import { useRetryCooldown } from "./hooks/useRetryCooldown";
 import { useGuidanceBundle } from "./hooks/useGuidanceBundle";
 import { useCoachWorkspaces } from "./hooks/useCoachWorkspaces";
 import { collapseWorkspaceDisclosure, emptySolution, emptyStarter } from "./coachWorkspaceStorage";
@@ -149,12 +150,13 @@ export default function App() {
   const answerBundle = guidance.bundleFor(selectedApproachId, solutionLanguage);
   const answerStatus = workspaceSlug
     ? guidance.statusFor(workspaceSlug, selectedApproachId, solutionLanguage, "answer") : { status: "idle" as const };
+  const answerCoolingDown = useRetryCooldown(answerStatus.retryAt);
   const answerVisible = Boolean(solutionSaved.visibleByLanguage[solutionLanguage] && answerBundle?.solution);
   const answerResponse = answerBundle?.solution && workspaceSlug && selectedApproachId ? {
     slug: workspaceSlug, approachId: selectedApproachId, language: solutionLanguage,
     isAiGenerated: answerBundle.isAiGenerated,
     warning: answerBundle.kind === "linked"
-      ? "Full solution revealed. Try solving the problem yourself before relying on this answer."
+      ? "AI-generated answers can be wrong. Review and test this solution before submitting it."
       : "Offline curated full answer; it was prepared separately from this starter code.",
     ...answerBundle.solution
   } : null;
@@ -171,6 +173,7 @@ export default function App() {
   };
   const changeSolutionLanguage = (language: typeof solutionLanguage) => {
     if (!workspaceSlug || !selectedApproachId) return;
+    guidance.cancelDisclosure(workspaceSlug, selectedApproachId, solutionLanguage, "answer");
     updateWorkspace(workspaceSlug, (current) => {
       const previous = current.solutionByApproach[selectedApproachId] ?? emptySolution();
       return { ...current, solutionByApproach: { ...current.solutionByApproach,
@@ -276,6 +279,8 @@ export default function App() {
                   <HintPanel
                     approachNumber={hintApproachNumber || undefined}
                     hintState={approachHints.hintState}
+                    failureMessage={approachHints.failureMessage}
+                    coolingDown={approachHints.coolingDown}
                     onRequestFirstHint={approachHints.requestFirstHint}
                     onResetHints={approachHints.resetHints}
                     onRetryHints={approachHints.retryHints}
@@ -352,6 +357,7 @@ export default function App() {
                               ? { status: "error", message: answerStatus.message } : null}
                           onHide={hideAnswer}
                           solutionState={solutionState}
+                          coolingDown={answerCoolingDown}
                           verification={answerBundle?.verification}
                           warnings={answerBundle?.warnings}
                         />

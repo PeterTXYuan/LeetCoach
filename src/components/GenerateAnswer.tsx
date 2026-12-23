@@ -4,6 +4,7 @@ import type { ApproachSolutionState } from "../hooks/useApproachSolution";
 
 type GenerateAnswerProps = {
   solutionState: ApproachSolutionState;
+  coolingDown?: boolean;
   language: SolutionLanguage;
   onGenerate: () => void;
   onRetry: () => void;
@@ -11,7 +12,7 @@ type GenerateAnswerProps = {
   regenerationStatus: { status: "idle" | "loading" | "error"; message?: string } | null;
   onLanguageChange: (language: SolutionLanguage) => void;
   onHide: () => void;
-  verification?: { status: "PASS" | "FAIL" | "NOT_RUN"; summary: string };
+  verification?: { status: "PASS" | "NOT_RUN"; summary: string };
   warnings?: GuidanceWarning[];
 };
 
@@ -27,6 +28,7 @@ const languageOptions: Array<{
 
 export function GenerateAnswer({
   solutionState,
+  coolingDown,
   language,
   onGenerate,
   onRetry,
@@ -90,13 +92,16 @@ export function GenerateAnswer({
       <button
         className="primary-action generate-button"
         type="button"
-        disabled={isLoading}
+        disabled={isLoading || (coolingDown && !verification)}
         aria-label={`Generate answer in ${getLanguageLabel(language)}`}
         onClick={onGenerate}
       >
         {isLoading ? "Generating answer..." : "Generate answer"}
       </button>
 
+      {coolingDown && solutionState.status !== "error" && !regenerationStatus && (
+        <p className="analysis-message">Starter Code and answers share a cooldown. Please wait to generate again.</p>
+      )}
       {solutionState.status === "loading" && (
         <p className="analysis-message" role="status">
           Generating approach-specific answer...
@@ -105,8 +110,7 @@ export function GenerateAnswer({
 
       {solutionState.status === "not_found" && (
         <p className="analysis-message" role="alert">
-          This problem or approach is not available in the local LeetCoach
-          dataset yet.
+          A full answer is unavailable for this approach and language.
         </p>
       )}
 
@@ -119,7 +123,7 @@ export function GenerateAnswer({
       {solutionState.status === "error" && (
         <div className="answer-error" role="alert">
           <p>{solutionState.message}</p>
-          <button className="secondary-action" type="button" onClick={onRetry}>
+          <button className="secondary-action" type="button" onClick={onRetry} disabled={coolingDown}>
             Retry
           </button>
         </div>
@@ -141,8 +145,7 @@ export function GenerateAnswer({
             </div>
           )}
           {verification && <p className="section-copy" role="note">
-            Representative checks: {verification.status === "PASS" ? "passed" :
-              verification.status === "NOT_RUN" ? "not tested" : "failed"}. {verification.summary}
+            Representative checks: {verification.status === "PASS" ? "passed" : "not tested"}. {verification.summary}
           </p>}
           <pre className="code-block">
             <span className="code-language">{getLanguageLabel(solutionState.response.language)}</span>
@@ -162,7 +165,7 @@ export function GenerateAnswer({
               <dd>{solutionState.response.spaceComplexity}</dd>
             </div>
           </dl>
-          <button className="secondary-action" type="button" onClick={onRegenerate} disabled={isLoading}>
+          <button className="secondary-action" type="button" onClick={onRegenerate} disabled={isLoading || coolingDown}>
             {regenerationStatus?.status === "loading" ? "Regenerating answer..." : "Regenerate answer"}
           </button>
           {verification && <p className="section-copy">Regenerating refreshes the full answer and all three Starter Code levels together.</p>}

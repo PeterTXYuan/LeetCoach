@@ -15,7 +15,7 @@ from app.llm.base import StarterOutputDiagnostic
 from app.llm.groq_provider import GroqLLMProvider, STARTER_SYSTEM_PROMPT
 from app.llm.mock_provider import MockLLMProvider
 from app.llm.starter_batch import validate_level, validate_starter_batch
-from app.llm.starter_syntax import check_syntax
+from evaluation.offline_checks import check_syntax
 from app.models import Problem
 from app.services.problem_repository import find_problem_context
 from app.stable_data import CURATED_PROBLEMS

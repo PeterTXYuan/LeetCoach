@@ -21,6 +21,7 @@ from app.llm.base import (
 )
 from app.llm.groq_provider import GroqLLMProvider, SYSTEM_PROMPT
 from app.llm.mock_provider import MockLLMProvider
+from app.llm.starter_diagnostics import starter_observer
 from app.llm.provider_factory import get_llm_provider
 from app.main import APPROACH_UNAVAILABLE_DETAIL, UNAVAILABLE_DETAIL
 from app.models import Approach, Problem
@@ -29,6 +30,7 @@ from app.stable_data import CURATED_PROBLEMS
 
 
 class RecordingProvider:
+    is_ai_generated = True
     def __init__(self, hints=None):
         self.contexts = []
         self.hints = hints if hints is not None else ["First", "Second", "Third"]
@@ -45,7 +47,7 @@ class HintRouteTests(DatabaseTestCase):
             response = self.client.get("/api/problems/two-sum/hints")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json(), {
-            "slug": "two-sum", "approachId": "hash-map", "hints": provider.hints,
+            "slug": "two-sum", "approachId": "hash-map", "hints": provider.hints, "isAiGenerated": True,
         })
         self.assertEqual(len(provider.contexts), 1)
         context = provider.contexts[0]
@@ -119,7 +121,7 @@ class HintRouteTests(DatabaseTestCase):
             (ProviderConfigurationError("secret configuration"), 503,
              "Hint provider is not configured."),
             (ProviderUnavailableError("secret provider response"), 503,
-             "Hint provider is temporarily unavailable."),
+             {"stage": "provider", "reason": "UNKNOWN_FAILURE", "certainty": "unknown"}),
         ):
             with patch("app.main.get_llm_provider", side_effect=failure):
                 response = self.client.get("/api/problems/two-sum/hints")
@@ -134,7 +136,7 @@ class HintRouteTests(DatabaseTestCase):
             response = self.client.get("/api/problems/two-sum/hints")
         self.assertEqual(response.status_code, 503)
         self.assertEqual(response.json(), {
-            "detail": "Hint provider is temporarily unavailable."
+            "detail": {"stage": "provider", "reason": "UNKNOWN_FAILURE", "certainty": "unknown"}
         })
 
     def test_repository_context_comes_from_database(self):
@@ -192,6 +194,9 @@ class ProviderTests(unittest.TestCase):
 
     def test_factory_selects_mock_and_requires_groq_configuration(self):
         with patch("app.llm.provider_factory.load_dotenv", return_value=False):
+            with patch.dict(os.environ, {}, clear=True):
+                with self.assertRaises(ProviderConfigurationError):
+                    get_llm_provider()
             with patch.dict(os.environ, {"LEETCOACH_LLM_PROVIDER": "mock", "GROQ_API_KEY": ""}):
                 self.assertIsInstance(get_llm_provider(), MockLLMProvider)
             with patch.dict(os.environ, {
@@ -221,7 +226,7 @@ class ProviderTests(unittest.TestCase):
 
         def create(**kwargs):
             calls.append(kwargs)
-            return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(
+            return SimpleNamespace(choices=[SimpleNamespace(finish_reason="stop", message=SimpleNamespace(
                 content=json.dumps({"hints": [
                     "What matters?", "What could help?", "What could you check?"
                 ]})
@@ -235,6 +240,7 @@ class ProviderTests(unittest.TestCase):
         ])
         self.assertEqual(len(calls), 1)
         self.assertEqual(calls[0]["model"], "configured-model")
+        self.assertEqual(calls[0]["max_completion_tokens"], 1500)
         self.assertEqual(calls[0]["response_format"], {"type": "json_object"})
         self.assertEqual(json.loads(calls[0]["messages"][1]["content"]), context)
         self.assertNotIn("test-only-key", str(calls[0]))
@@ -249,7 +255,7 @@ class ProviderTests(unittest.TestCase):
             "Check every value, store its index, and return the matching pair.",
         ]})
         client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(
-            create=lambda **kwargs: SimpleNamespace(choices=[SimpleNamespace(
+            create=lambda **kwargs: SimpleNamespace(choices=[SimpleNamespace(finish_reason="stop",
                 message=SimpleNamespace(content=content)
             )])
         )))
@@ -262,12 +268,31 @@ class ProviderTests(unittest.TestCase):
         for content in ("not json", '{"hints": ["one"]}', '{"hints": ["one", "", "three"]}'):
             with self.subTest(content=content):
                 client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(
-                    create=lambda **kwargs: SimpleNamespace(choices=[SimpleNamespace(
+                    create=lambda **kwargs: SimpleNamespace(choices=[SimpleNamespace(finish_reason="stop",
                         message=SimpleNamespace(content=content)
                     )])
                 )))
                 with self.assertRaises(ProviderOutputError):
                     GroqLLMProvider("test-only-key", "model", client=client).generate_hints({})
+
+    def test_incomplete_hints_are_rejected_but_report_usage_without_text(self):
+        client = Mock()
+        payload = json.dumps({"hints": ["One?", "Two?", "Three?"]})
+        events = []
+        token = starter_observer.set(events.append)
+        try:
+            for finish in ("length", None, "content_filter"):
+                client.chat.completions.create.return_value = SimpleNamespace(
+                    choices=[SimpleNamespace(message=SimpleNamespace(content=payload), finish_reason=finish)],
+                    usage=SimpleNamespace(prompt_tokens=7, completion_tokens=10, total_tokens=17))
+                with self.assertRaises(ProviderOutputError):
+                    GroqLLMProvider("test", "model", client=client).generate_hints({})
+                self.assertEqual(events[-1]["kind"], "hint_usage")
+                self.assertEqual(events[-1]["totalTokens"], 17)
+                self.assertEqual(events[-1]["finishReason"], finish)
+                self.assertNotIn("Three?", str(events))
+        finally:
+            starter_observer.reset(token)
 
     def test_groq_timeout_is_a_sanitized_provider_failure(self):
         def timeout(**kwargs):

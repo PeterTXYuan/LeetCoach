@@ -30,7 +30,7 @@ The side panel calls `http://localhost:8000` directly. It does not currently con
 
 Use a recent Chrome version with side-panel support, Node.js/npm, and Python 3.11 or newer. Run the backend and extension in separate terminals. The [release catalog workflow](backend/README.md#clean-release-catalog) builds a separate verified database for beta testing.
 
-1. Install and initialize the backend from `backend/`:
+1. From `backend/`, copy `.env.example` to `.env` if you need a new local configuration. It explicitly selects offline mock guidance. Install and initialize the backend:
 
    ```bash
    cd backend
@@ -52,11 +52,11 @@ Use a recent Chrome version with side-panel support, Node.js/npm, and Python 3.1
 
 3. Open `chrome://extensions`, enable **Developer mode**, choose **Load unpacked**, and select this repository's `dist/` directory. Open a supported LeetCode problem page and click the LeetCoach toolbar icon to open the side panel. After frontend changes, rebuild and reload the unpacked extension.
 
-The default provider is `mock`, so no API key is required to explore the UI. For live generation, copy `backend/.env.example` to `backend/.env`, set `LEETCOACH_LLM_PROVIDER=groq`, `LEETCOACH_LLM_MODEL`, and `GROQ_API_KEY`, then restart the backend. Shell environment variables take precedence. Keep `backend/.env` private; it is Git-ignored. Groq mode sends the selected problem context and language template to the provider and may be subject to that provider's limits. See [backend setup and API details](backend/README.md).
+Use `LEETCOACH_LLM_PROVIDER=mock` for offline development without an API key. Without an explicit provider, AI routes return 503 and the static catalog remains available. For live generation, set `LEETCOACH_LLM_PROVIDER=groq`, `LEETCOACH_LLM_MODEL`, and `GROQ_API_KEY`, then restart the backend. Shell environment variables take precedence. Keep `backend/.env` private; it is Git-ignored. Groq mode sends the selected problem context and language template to the provider and may be subject to that provider's limits. See [backend setup and API details](backend/README.md).
 
 ## Guidance and its limits
 
-The three starter levels are intentionally unfinished. Level 1 exposes basic structure, Level 2 adds useful setup, and Level 3 provides more of the control flow while leaving meaningful work for the learner. The full answer is a separate reveal of the same generated bundle in Groq mode. Generation can return quality warnings. Where an isolated sandbox and a representative fixture are available, the backend checks the full answer and reports `PASS` or `FAIL`; otherwise it reports `NOT_RUN`. These checks are useful signals, not a proof that generated code handles every input. Review and test an answer before submitting it.
+The three starter levels are intentionally unfinished. Level 1 exposes basic structure, Level 2 adds useful setup, and Level 3 provides more of the control flow while leaving meaningful work for the learner. The full answer is a separate reveal of the same generated bundle in Groq mode. Generation can return quality warnings. The API parses submissions without compiling or running them. It reports `NOT_RUN` for execution. Failed verification results are withheld, and a failed refresh preserves the previous guidance. Review and test an answer before submitting it.
 
 Generated guidance is cached locally across restarts. Changing an approach, reopening the panel, or navigating to a problem collapses revealed content without discarding its cached response. Regenerate explicitly to request a new bundle. The data catalog and local workspaces stay on your device, except for problem context sent to Groq when that provider is enabled.
 

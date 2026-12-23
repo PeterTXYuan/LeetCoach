@@ -4,6 +4,8 @@ import {
   fetchPrimaryApproachHints,
   fetchSpecificApproachHints
 } from "../api/approachHints";
+import { useRetryCooldown } from "./useRetryCooldown";
+import { aiFailure, AiRequestError } from "../api/aiRequest";
 import type { SavedHints } from "../coachWorkspaceStorage";
 
 export type ApproachHintsState =
@@ -25,7 +27,7 @@ type UseApproachHintsOptions = {
   ) => void;
 };
 
-type RequestState = { contextKey: string; status: "idle" | "loading" | "not_found" | "error" };
+type RequestState = { message?: string; retryAt?: number; contextKey: string; status: "idle" | "loading" | "not_found" | "error" };
 
 export function useApproachHints({
   slug,
@@ -70,21 +72,24 @@ export function useApproachHints({
     setStatus({ contextKey, status: "loading" });
     try {
       const response = selectedApproachId
-        ? await fetchSpecificApproachHints(slug, selectedApproachId, controller.signal, forceFresh)
-        : await fetchPrimaryApproachHints(slug, controller.signal, forceFresh);
+        ? await fetchSpecificApproachHints(slug, selectedApproachId, controller.signal)
+        : await fetchPrimaryApproachHints(slug, controller.signal);
       if (controller.signal.aborted || currentContextKey.current !== contextKey) return;
       if (!response) {
         setStatus({ contextKey, status: forceFresh ? "error" : "not_found" });
         return;
       }
+      if (saved && !response.isAiGenerated && saved.response.isAiGenerated !== false)
+        throw new AiRequestError("Offline examples cannot replace your hints.");
       if (response.slug !== slug || response.approachId !== approachId) {
         throw new Error("The hints do not match the requested canonical approach.");
       }
       updateHints(slug, approachId, () => ({ response, visibleHintCount: 1 }));
       setStatus({ contextKey, status: "idle" });
-    } catch {
+    } catch (error) {
       if (!controller.signal.aborted && currentContextKey.current === contextKey) {
-        setStatus({ contextKey, status: "error" });
+        const failure = aiFailure(error);
+        setStatus({ contextKey, status: "error", message: failure.message, retryAt: failure.retryAt });
       }
     }
   }, [slug, approachId, saved, selectedApproachId, contextKey, updateHints]);
@@ -115,8 +120,13 @@ export function useApproachHints({
       ? { status: requestState.status }
       : { status: "idle" };
 
+  const latest = saved ? regenerationState : requestState;
+  const failure = latest.contextKey === contextKey ? latest : undefined;
+  const coolingDown = useRetryCooldown(failure?.retryAt);
   return {
     hintState,
+    failureMessage: failure?.message,
+    coolingDown,
     visibleHintCount: saved?.visibleHintCount ?? 0,
     requestFirstHint,
     retryHints: requestFirstHint,

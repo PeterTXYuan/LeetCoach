@@ -3,6 +3,8 @@ import type { ApproachHintsState } from "../hooks/useApproachHints";
 type HintPanelProps = {
   approachNumber?: number;
   hintState: ApproachHintsState;
+  failureMessage?: string;
+  coolingDown?: boolean;
   onRequestFirstHint: () => void;
   onResetHints: () => void;
   onRetryHints: () => void;
@@ -15,6 +17,8 @@ type HintPanelProps = {
 export function HintPanel({
   approachNumber,
   hintState,
+  failureMessage,
+  coolingDown,
   onRequestFirstHint,
   onResetHints,
   onRetryHints,
@@ -90,6 +94,7 @@ export function HintPanel({
             aria-label="Retry loading hints"
             className="secondary-action"
             type="button"
+            disabled={coolingDown}
             onClick={onRetryHints}
           >
             Retry
@@ -99,13 +104,14 @@ export function HintPanel({
 
       {hintState.status === "error" && (
         <>
-          <p className="analysis-message">
-            Unable to load hints from the local LeetCoach backend.
+          <p className="analysis-message" role="alert">
+            {failureMessage ?? "Unable to load hints. Please try again."}
           </p>
           <button
             aria-label="Retry loading hints"
             className="secondary-action"
             type="button"
+            disabled={coolingDown}
             onClick={onRetryHints}
           >
             Retry
@@ -113,6 +119,11 @@ export function HintPanel({
         </>
       )}
 
+      {hasVisibleHints && hintState.status === "success" && (
+        <p className="section-copy" role="note">{hintState.response.isAiGenerated === false
+          ? "Offline example hints." : hintState.response.isAiGenerated
+            ? "AI hints can be mistaken." : "Saved hints from an earlier version. Source unknown."}</p>
+      )}
       {hasVisibleHints && (
         <ol className="hint-list">
           {visibleHints.map((hint, index) => (
@@ -151,7 +162,7 @@ export function HintPanel({
 
       {hasVisibleHints && (
         <button className="secondary-action" type="button" onClick={onRegenerateHints}
-          disabled={regenerationStatus === "loading"}>
+          disabled={regenerationStatus === "loading" || coolingDown}>
           {regenerationStatus === "loading" ? "Regenerating hints..." : "Regenerate hints"}
         </button>
       )}
@@ -159,7 +170,7 @@ export function HintPanel({
         <p className="analysis-message" role="status">Generating new hints...</p>
       )}
       {regenerationStatus === "error" && (
-        <p className="analysis-message" role="alert">Could not regenerate hints. Your previous hints are still available.</p>
+        <p className="analysis-message" role="alert">Could not regenerate hints. {failureMessage} Your previous hints are still available.</p>
       )}
 
       {hintState.status === "success" &&
