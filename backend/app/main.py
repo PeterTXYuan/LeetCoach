@@ -208,7 +208,7 @@ def generate_problem_approach_solution(
     try:
         solution = validate_solution(
             provider.generate_solution(context, language),
-            context["problem"]["submissionTemplate"]["code"], language,
+            context["problem"]["submissionTemplate"]["code"], language, slug=slug,
         )
     except ProviderUnavailableError:
         detail = ("No curated offline full solution exists for this approach. Configure Groq to generate one."

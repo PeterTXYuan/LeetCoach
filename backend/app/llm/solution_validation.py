@@ -27,7 +27,7 @@ class SolutionFields(BaseModel):
         return stripped
 
 
-def validate_solution(raw: Any, template: str, language: str) -> dict[str, str]:
+def validate_solution(raw: Any, template: str, language: str, *, slug: str = "") -> dict[str, str]:
     """Preserve LeetCode entry points and reject obvious incomplete code."""
     try:
         fields = SolutionFields.model_validate(raw)
@@ -40,14 +40,8 @@ def validate_solution(raw: Any, template: str, language: str) -> dict[str, str]:
     if re.search(r"\b(?:throw|raise)\b[^\n]*(?:complete|implement|placeholder|todo|unfinished|pending|later|stub)", code, re.I):
         raise ProviderOutputError("Unfinished solution branch")
 
-    signatures = [line.strip().rstrip(" {") for line in template.splitlines() if "(" in line]
-    output_lines = [line.strip().rstrip(" {") for line in code.splitlines()]
-    if not signatures or any(output_lines.count(signature) != 1 for signature in signatures):
-        raise ProviderOutputError("Full solution changed a submission signature")
-    class_line = next((line.strip().rstrip(" {") for line in template.splitlines()
-                       if line.strip().startswith("class ")), None)
-    if class_line and output_lines.count(class_line) != 1:
-        raise ProviderOutputError("Full solution changed the submission class")
+    from app.llm.submission_interface import validate_interface
+    methods = validate_interface(code, template, language)
 
     if language == "python":
         try:
@@ -62,8 +56,8 @@ def validate_solution(raw: Any, template: str, language: str) -> dict[str, str]:
         # Ignore comments and quoted text for simple delimiter checks.
         cleaned = re.sub(r"/\*.*?\*/|//[^\n]*", "", code, flags=re.DOTALL)
         cleaned = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'', '""', cleaned)
-        if any(re.search(re.escape(signature) + r"\s*\{\s*\}", cleaned)
-               for signature in signatures):
+        if any(not any(not node.is_extra for node in method.body.named_children)
+               for method in methods):
             raise ProviderOutputError("Unimplemented solution method")
         for opening, closing in (("{", "}"), ("(", ")")):
             depth = 0
@@ -80,6 +74,6 @@ def validate_solution(raw: Any, template: str, language: str) -> dict[str, str]:
             raise ProviderOutputError("JavaScript submission entry point is missing")
 
     from app.llm.starter_syntax import check_syntax
-    if check_syntax(code, language)["status"] == "FAIL":
+    if check_syntax(code, language, slug=slug)["status"] == "FAIL":
         raise ProviderOutputError("Invalid full solution syntax")
     return fields.model_dump()

@@ -109,14 +109,8 @@ def validate_starter_code(raw: Any, template: str, language: str, level: int) ->
         raise StarterOutputDiagnostic("Invalid starter code output", "INVALID_STRUCTURE")
     if not re.search(r"\btodo\b", code, re.IGNORECASE):
         raise StarterOutputDiagnostic("Invalid starter code output", "MISSING_TODO")
-    signatures = [line.strip().rstrip(" {") for line in template.splitlines() if "(" in line]
-    output_lines = [line.strip().rstrip(" {") for line in code.splitlines()]
-    if any(output_lines.count(signature) != 1 for signature in signatures):
-        raise StarterOutputDiagnostic("Starter code changed the submission signature", "CHANGED_SIGNATURE")
-    class_line = next((line.strip().rstrip(" {") for line in template.splitlines()
-                       if line.strip().startswith("class ")), None)
-    if class_line and class_line not in output_lines:
-        raise StarterOutputDiagnostic("Starter code changed the submission class", "CHANGED_CLASS")
+    from app.llm.submission_interface import validate_interface
+    validate_interface(code, template, language)
     placeholders = {
         "python": ("NotImplementedError",),
         "java": ("UnsupportedOperationException",),

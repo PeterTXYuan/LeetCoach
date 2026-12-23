@@ -34,7 +34,7 @@
       "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int makeStringSorted(string s) {\n        \n        throw runtime_error(\"not implemented\");\n    }\n};"
     },
     "summary": "Find how many operations the given string needs to reach its sorted order.",
-    "description": "An operation finds the longest nonincreasing suffix, swaps the character immediately before it with the largest smaller character in that suffix, then reverses the suffix. Count the operations needed to reach the sorted string, modulo 10^9 + 7. The string has length from 1 to 3000 and contains only lowercase English letters."
+    "description": "While the string is not sorted, find its longest nondecreasing suffix. Swap the character just before the suffix with the rightmost character in the suffix that is strictly smaller than it, then reverse the suffix. Count the operations needed to reach sorted order, modulo 10^9 + 7."
   },
   "approaches": [
     {

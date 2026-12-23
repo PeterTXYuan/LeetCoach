@@ -8,6 +8,9 @@ import subprocess
 import tempfile
 from threading import BoundedSemaphore
 
+from app.llm.judge_stubs import judge_stub
+from app.llm.submission_interface import masked_source
+
 
 _COMPILERS = BoundedSemaphore(2)
 _JAVA_NODES = """
@@ -22,7 +25,7 @@ struct TreeNode { int val; TreeNode *left,*right; TreeNode(int v=0, TreeNode* l=
 """
 
 
-def check_syntax(code: str, language: str) -> dict:
+def check_syntax(code: str, language: str, *, slug: str = "") -> dict:
     if language == "python":
         try: ast.parse(code)
         except (SyntaxError, ValueError, RecursionError): return {"status": "FAIL", "summary": "Python syntax error"}
@@ -42,17 +45,20 @@ def check_syntax(code: str, language: str) -> dict:
         with tempfile.TemporaryDirectory(prefix="leetcoach-syntax-") as temporary:
             root = Path(temporary)
             if language == "java":
-                class_name = re.search(r"\bpublic\s+class\s+(\w+)", code)
+                # A judge API comment can include an example public class.
+                declarations = masked_source(code)
+                class_name = re.search(r"\bpublic\s+class\s+(\w+)", declarations)
                 path = root / ((class_name.group(1) if class_name else "Solution") + ".java")
-                node_types = _JAVA_NODES if re.search(r"\b(?:ListNode|TreeNode)\b", code) else ""
-                source = "import java.util.*;\n" + code + "\n" + node_types
+                node_types = _JAVA_NODES if re.search(r"\b(?:ListNode|TreeNode)\b", declarations) else ""
+                source = "import java.util.*;\n" + code + "\n" + node_types + judge_stub(slug, language)
                 command = [executable, "-J-Xmx128m", "-proc:none", "-encoding", "UTF-8", "-d", temporary, str(path)]
             elif language == "cpp":
                 path = root / "solution.cpp"
                 headers = "\n".join(f"#include <{header}>" for header in (
                     "vector", "string", "unordered_map", "unordered_set", "map", "set", "stack", "queue",
                     "deque", "algorithm", "utility", "stdexcept", "climits", "cctype", "functional"))
-                source = headers + "\nusing namespace std;\n" + _CPP_NODES + "\n" + code
+                source = (headers + "\nusing namespace std;\n" + _CPP_NODES
+                          + judge_stub(slug, language) + "\n" + code)
                 command = [executable, "-std=c++17", "-fsyntax-only", "-fmax-errors=3", str(path)]
             else:
                 path = root / "solution.js"

@@ -4,7 +4,7 @@ Local FastAPI backend using SQLAlchemy 2.x and SQLite for stable editorial data.
 
 ## Setup
 
-Create and activate a Python virtual environment, then install dependencies:
+Create and activate a Python 3.11+ virtual environment, then install dependencies. The pinned Tree-sitter binding requires Python 3.11 or newer.
 
 ```bash
 pip install -r requirements.txt
@@ -12,6 +12,18 @@ python -m alembic upgrade head
 python -m app.seed
 python -m app.catalog_import apply --input-dir catalog/problems
 ```
+
+## Clean release catalog
+
+From `backend/`, install `requirements.txt` and build to a **new** file. This command uses a separate SQLite engine and a private temporary directory beside the destination.
+
+```bash
+python -B -m app.release_catalog
+```
+
+The default output is `backend/release/leetcoach-1005.db`. To reproduce it later, use `python -B -m app.release_catalog --output release/leetcoach-1005-check.db`. Existing files and the configured development database are protected. The destination filesystem must allow hard links so the command can publish a verified file without overwriting a concurrent build.
+
+The builder migrates to Alembic head, syncs the 40 legacy problems and imports the 965 reviewed JSON records. A final read-only plan compares **both** groups and their children with source. The build also checks membership, integrity, foreign keys, one primary per problem, 1,400 approaches and all 4,020 primary language contexts. A normal JSON-only plan omits legacy drift. SQLite artifacts are ignored by Git. The command does not switch the running API to the new file.
 
 ## Run
 
@@ -128,6 +140,8 @@ Hints, Starter Code, and Full Solution resolve canonical problem/approach IDs an
 The analysis response includes `recognitionSignals` on each canonical approach: an optional `quote` string and a `bullets` string array. All 64 seeded approaches have two or three short recognition cues. This metadata is stored directly with its approach and revealed locally in Coach, without an additional endpoint or request.
 
 ### Linked Coach guidance policy 9
+
+Submission checks use Python's AST and pinned Tree-sitter grammars for Java, JavaScript and C++. Reinstall the backend requirements when upgrading. The validator compares the catalog's public declarations, including class contracts, constructors and JavaScript prototype methods. Comments, initializer expressions and method implementations are outside that comparison. Separate syntax checks use installed tools and problem-specific compile-only judge declarations where needed. Passing the interface check alone makes no claim about algorithm correctness. See the [core correctness report](../docs/prelaunch_core_correctness_report.md).
 
 Coach uses the new `/guidance` POST. One Groq JSON-object request returns `level1`, `level2`, `level3`, and a `solution` object (`code`, `explanation`, `timeComplexity`, `spaceComplexity`) for the same canonical approach and language. The response adds `policyVersion: 9`, `generationId`, `kind: linked`, `warnings` (scoped to a level, solution, or bundle), and `verification` (`PASS`, `FAIL`, or `NOT_RUN`). The provider caps completion at 10,000 tokens, allows 30 seconds, and disables SDK retries. It records prompt/completion/total tokens, latency, output character count, and finish reason for later evaluation; production does not log raw generated code. A length-truncated response is rejected.
 

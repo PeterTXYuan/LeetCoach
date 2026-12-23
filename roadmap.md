@@ -50,6 +50,12 @@ AI
 
 ---
 
+## Public beta preparation · P0-03 and P0-04 (December 16, 2026 Pacific)
+
+Catalog expansion is frozen at 1,005 problems. Build a separate SQLite release with `python -B -m app.release_catalog` from `backend/`. The builder verifies the legacy 40 alongside 965 approved JSON records, excludes local synthetic data and checks all 4,020 primary language contexts. The reviewed inputs for #1830 now describe the nondecreasing suffix used to find the previous permutation.
+
+Policy 9 compares parsed submission declarations across all four languages. Regression checks cover changes to method bodies, comments, incompatible interfaces and judge-provided dependencies. The release gate still needs runtime AI evaluation and the remaining deployment, safety and distribution work in the [launch audit](docs/launch_readiness_audit.md). See the [core correctness report](docs/prelaunch_core_correctness_report.md) for evidence and limits.
+
 ## Approved Catalog Import: 1,005 Problems (December 16, 2026 Pacific)
 
 The 940→1,005 batch adds 65 reviewed problems and 70 canonical approaches, crossing the 1,000-problem milestone. Luna/High produced all 65 final drafts on their first call; independent Sol review approved 46/65 on first pass, made 14 substantive corrections and five minor related-card corrections, and removed one quadratic alternative. The original drafts and historical checkpoints remain preserved. See `backend/catalog_1005_review_ledger.md` for every editorial decision and `backend/catalog_1005_pilot_report.md` for generation usage.

@@ -8,6 +8,7 @@ from typing import Any
 from app.llm.base import StarterOutputDiagnostic
 from app.llm.starter_batch import LEVEL_KEYS, validate_level, masked_source
 from app.llm.starter_syntax import check_syntax
+from app.llm.submission_interface import validate_interface
 
 
 WARNING_MESSAGES = {
@@ -34,20 +35,13 @@ def _warning(scope: str, code: str, message: str | None = None) -> dict[str, str
 
 
 def _submission_code(value: Any, template: str, language: str, scope: str,
-                     warnings: list[dict[str, str]], *, max_length: int) -> str:
+                     warnings: list[dict[str, str]], *, max_length: int, slug: str = "") -> str:
     """Only malformed, wrong-entry-point, or demonstrably invalid code blocks the response."""
     if not isinstance(value, str) or not value.strip() or len(value) > max_length or "```" in value:
         raise StarterOutputDiagnostic("Invalid linked guidance source", "INVALID_STRUCTURE")
     code = value.strip()
-    signatures = [line.strip().rstrip(" {") for line in template.splitlines() if "(" in line]
-    lines = [line.strip().rstrip(" {") for line in code.splitlines()]
-    if not signatures or any(lines.count(signature) != 1 for signature in signatures):
-        raise StarterOutputDiagnostic("Linked guidance changed a submission signature", "CHANGED_SIGNATURE")
-    class_line = next((line.strip().rstrip(" {") for line in template.splitlines()
-                       if line.strip().startswith("class ")), None)
-    if class_line and lines.count(class_line) != 1:
-        raise StarterOutputDiagnostic("Linked guidance changed the submission class", "CHANGED_CLASS")
-    syntax = check_syntax(code, language)
+    validate_interface(code, template, language)
+    syntax = check_syntax(code, language, slug=slug)
     if syntax["status"] == "FAIL":
         if syntax["summary"] not in {"Bounded syntax check could not complete",
                                       "Syntax validation busy; retry generation"}:
@@ -98,9 +92,10 @@ def validate_linked_bundle(raw: Any, context: dict, language: str) -> dict:
         raise StarterOutputDiagnostic("Invalid linked guidance fields", "INVALID_BATCH_FIELDS", "parsing")
     template = context["problem"]["submissionTemplate"]["code"]
     warnings: list[dict[str, str]] = []
+    slug = context["problem"]["slug"]
     starters = {}
     for index, key in enumerate(LEVEL_KEYS, 1):
-        code = _submission_code(raw[key], template, language, key, warnings, max_length=20000)
+        code = _submission_code(raw[key], template, language, key, warnings, max_length=20000, slug=slug)
         starters[key] = code
         try:
             # The legacy quality validator remains a useful diagnostic. Its
@@ -119,7 +114,7 @@ def validate_linked_bundle(raw: Any, context: dict, language: str) -> dict:
     solution = {field: source[field].strip() for field in
                 ("code", "explanation", "timeComplexity", "spaceComplexity")}
     solution["code"] = _submission_code(solution["code"], template, language, "solution",
-                                        warnings, max_length=30000)
+                                        warnings, max_length=30000, slug=slug)
     if (re.search(r"\b(?:TODO|FIXME|NotImplementedError|UnsupportedOperationException|NotImplemented|placeholder)\b",
                   solution["code"], re.I)
         or re.search(r"(?m)^\s*(?:pass|\.\.\.)\s*(?:#.*)?$", solution["code"])

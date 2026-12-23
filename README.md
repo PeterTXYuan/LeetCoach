@@ -28,7 +28,7 @@ The side panel calls `http://localhost:8000` directly. It does not currently con
 
 ## Run locally
 
-Prerequisites: a recent Chrome version with side-panel support, Node.js/npm, and Python. Run the backend and extension in separate terminals.
+Use a recent Chrome version with side-panel support, Node.js/npm, and Python 3.11 or newer. Run the backend and extension in separate terminals. The [release catalog workflow](backend/README.md#clean-release-catalog) builds a separate verified database for beta testing.
 
 1. Install and initialize the backend from `backend/`:
 

@@ -8,6 +8,7 @@ import re
 from typing import Any
 
 from app.llm.base import StarterOutputDiagnostic, SUPPORTED_STARTER_LANGUAGES
+from app.llm.submission_interface import masked_source, match_methods, python_methods
 
 
 LEVEL_KEYS = ("level1", "level2", "level3")
@@ -41,20 +42,6 @@ def model_context(context: dict, language: str) -> dict:
     }
 
 
-_COMMENTS_LITERALS = re.compile(
-    r"(?P<comment>/\*.*?\*/|//[^\n]*)|(?P<literal>\"(?:\\.|[^\"\\])*\"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)",
-    re.DOTALL,
-)
-
-
-def masked_source(code: str) -> str:
-    # Keep offsets/newlines stable for matching function and loop bodies.
-    def mask(match):
-        value = "".join("\n" if c == "\n" else " " for c in match.group())
-        return ("L" + value[1:]) if match.lastgroup == "literal" else value
-    return _COMMENTS_LITERALS.sub(mask, code)
-
-
 def _close_brace(code: str, start: int) -> int:
     depth = 0
     for index in range(start, len(code)):
@@ -63,42 +50,6 @@ def _close_brace(code: str, start: int) -> int:
             depth -= 1
             if depth == 0: return index
     reject("INVALID_SYNTAX")
-
-
-def _python_interface(tree: ast.Module, template: str):
-    expected = ast.parse(template)
-    classes = [node for node in expected.body if isinstance(node, ast.ClassDef)]
-    actual = [node for node in tree.body if isinstance(node, ast.ClassDef)]
-    if [node.name for node in actual] != [node.name for node in classes]:
-        reject("CHANGED_CLASS")
-    methods = []
-    for want, got in zip(classes, actual):
-        if got.decorator_list or got.keywords: reject("CHANGED_CLASS")
-        if ast.dump(ast.Module(body=want.bases, type_ignores=[])) != ast.dump(ast.Module(body=got.bases, type_ignores=[])):
-            reject("CHANGED_CLASS")
-        required = {node.name: node for node in want.body if isinstance(node, ast.FunctionDef)}
-        found = [node for node in got.body if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))]
-        for name, original in required.items():
-            matches = [node for node in found if node.name == name]
-            if len(matches) != 1: reject("CHANGED_SIGNATURE")
-            node = matches[0]
-            if isinstance(node, ast.AsyncFunctionDef) or ast.dump(node.args) != ast.dump(original.args):
-                reject("CHANGED_SIGNATURE")
-            if (ast.dump(node.returns) if node.returns else None) != (ast.dump(original.returns) if original.returns else None):
-                reject("CHANGED_SIGNATURE")
-            if node.decorator_list: reject("CHANGED_SIGNATURE")
-            methods.append(node)
-        if any(node.name not in required and (not node.name.startswith("_") or node.name.startswith("__"))
-               for node in found):
-            reject("ADDITIONAL_PUBLIC_ENTRY_POINT")
-        if any(isinstance(node, (ast.Assign, ast.AnnAssign)) and any(
-                isinstance(child, ast.Name) and child.id in required for child in ast.walk(node))
-               for node in got.body):
-            reject("CHANGED_SIGNATURE")
-    if any(isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and not node.name.startswith("_")
-           for node in tree.body):
-        reject("ADDITIONAL_PUBLIC_ENTRY_POINT")
-    return methods
 
 
 def _is_raise(node):
@@ -166,64 +117,16 @@ def _python_paths(body):
     return reachable
 
 
-def _normalize(value):
-    return re.sub(r"\s+", "", value)
-
-
-def _function_name(signature):
-    assigned = re.search(r"(?:var|let|const)\s+(\w+)\s*=|\.prototype\.(\w+)\s*=", signature)
-    if assigned: return assigned.group(1) or assigned.group(2)
-    return re.findall(r"\b(\w+)\s*\(", signature)[-1]
-
-
 def _cf_interface(code: str, template: str, language: str):
-    active = masked_source(code)
-    required = [line.strip().rstrip(" {") for line in template.splitlines() if "(" in line]
-    # Match declarations, not call sites or text in comments/strings. Formatting
-    # whitespace may vary; names, argument order/types and modifiers may not.
+    required, helpers = match_methods(code, template, language, strict=True)
+    # Tree-sitter reports UTF-8 byte offsets. The control-flow checks index text.
+    raw = code.encode()
     spans = []
-    for signature in required:
-        pattern = r"\s*".join(re.escape(token) for token in re.findall(r"\w+|[^\w\s]", signature))
-        matches = list(re.finditer(r"(?<![\w.])" + pattern + r"\s*\{", active))
-        if len(matches) != 1: reject("CHANGED_SIGNATURE")
-        start = active.index("{", matches[0].start())
-        if language == "cpp":
-            access = list(re.finditer(r"\b(public|private|protected)\s*:", active[:start]))
-            if not access or access[-1].group(1) != "public": reject("CHANGED_SIGNATURE")
-        spans.append((signature, start, _close_brace(active, start)))
-    want_classes = re.findall(r"\bclass\s+(\w+)", masked_source(template))
-    if re.findall(r"\bclass\s+(\w+)", active) != want_classes:
-        reject("CHANGED_CLASS")
-    if language in {"java", "cpp"}:
-        # Additional private helpers are allowed, additional public methods or
-        # overloads are not. The curated C++ shells start in a public section.
-        declarations = re.finditer(
-            r"(?m)(?:^|(?<=[{};]))\s*((?:(?:public|private|protected|static|final|virtual|inline)\s+)*"
-            r"[\w:<>,?\[\]*& ]+?\s+\w+\s*\([^;{}]*\))\s*\{", active)
-        for match in declarations:
-            decl = match.group(1).strip()
-            if re.match(r"(?:if|for|while|switch|catch)\b", decl): continue
-            if any(_normalize(decl) == _normalize(want) for want in required): continue
-            if any(start < match.start() < end for _, start, end in spans): continue
-            private = bool(re.search(r"\bprivate\b", decl))
-            if language == "cpp":
-                sections = list(re.finditer(r"\b(public|private|protected)\s*:", active[:match.start()]))
-                private = bool(sections and sections[-1].group(1) == "private")
-            if not private: reject("ADDITIONAL_PUBLIC_ENTRY_POINT")
-            opening = active.index("{", match.start())
-            spans.append((decl, opening, _close_brace(active, opening)))
-    else:
-        if re.search(r"\b\w+\.prototype\s*=", active): reject("CHANGED_SIGNATURE")
-        declarations = re.finditer(
-            r"(?m)(?:^|(?<=[{};]))\s*((?:(?:var|let|const)\s+\w+|\w+\.prototype\.\w+)\s*=\s*function\s*\([^)]*\)|function\s+\w+\s*\([^)]*\))\s*\{", active)
-        for match in declarations:
-            if any(_normalize(match.group(1)) == _normalize(want) for want in required): continue
-            if any(start < match.start() < end for _, start, end in spans): continue
-            if not re.search(r"(?:function\s+_|prototype\._|(?:var|let|const)\s+_)", match.group(1)):
-                reject("ADDITIONAL_PUBLIC_ENTRY_POINT")
-            opening = active.index("{", match.start())
-            spans.append((match.group(1), opening, _close_brace(active, opening)))
-    return active, spans
+    for method in required + helpers:
+        start = len(raw[:method.body.start_byte].decode())
+        end = start + len(method.body.text.decode()) - 1
+        spans.append((method.name.split(".")[-1], start, end))
+    return masked_source(code), spans, len(required)
 
 
 _FAIL = re.compile(r"\bthrow\s+(?:new\s+(?:UnsupportedOperationException|Error)|(?:std::)?(?:logic_error|runtime_error))\s*\(")
@@ -340,7 +243,7 @@ def validate_level(code: Any, context: dict, language: str, level: int):
         reject("MISSING_MEANINGFUL_TODO")
     template = context["problem"]["submissionTemplate"]["code"]
     if language == "python":
-        methods = _python_interface(tree, template)
+        methods = python_methods(tree, template, strict=True)
         for loop in (node for node in ast.walk(tree) if isinstance(node, ast.While)):
             loop_text = "\n".join(code.splitlines()[loop.lineno - 1:loop.end_lineno])
             if re.search(r"\bTODO\b", loop_text, re.I) and not any(_is_raise(node) for node in ast.walk(loop)):
@@ -377,7 +280,7 @@ def validate_level(code: Any, context: dict, language: str, level: int):
                     for node in ast.walk(tree))
         design = set(re.findall(r"self\.(\w+)\s*=", active))
     else:
-        active, spans = _cf_interface(code, template, language)
+        active, spans, required_count = _cf_interface(code, template, language)
         if len(spans) > 32: reject("INVALID_STRUCTURE")
         if re.search(r"(?<![=!<>])=\s*;|\b(?:if|while|for)\s*\(\s*\)", active):
             reject("INVALID_SYNTAX")
@@ -390,17 +293,16 @@ def validate_level(code: Any, context: dict, language: str, level: int):
             if depth: reject("INVALID_SYNTAX")
         fails = _cf_paths(active, spans, code)
         if not fails: reject("MISSING_UNFINISHED_PLACEHOLDER")
-        unfinished = {_function_name(signature) for signature, start, end in spans
-                      if _FAIL.search(active[start:end])}
+        unfinished = {name for name, start, end in spans if _FAIL.search(active[start:end])}
         for _ in spans:
-            for signature, start, end in spans:
-                if any(re.search(rf"\b{re.escape(name)}\s*\(", active[start + 1:end]) for name in unfinished):
-                    unfinished.add(_function_name(signature))
-        required_count = sum("(" in line for line in template.splitlines())
-        if not any(_function_name(signature) in unfinished for signature, _, _ in spans[:required_count]):
+            for name, start, end in spans:
+                if any(re.search(rf"\b{re.escape(called)}\s*\(", active[start + 1:end])
+                       for called in unfinished):
+                    unfinished.add(name)
+        if not any(name in unfinished for name, _, _ in spans[:required_count]):
             reject("MISSING_UNFINISHED_PLACEHOLDER")
-        for signature, start, end in spans:
-            if re.search(r"\bTODO\b", code[start:end], re.I) and _function_name(signature) not in unfinished:
+        for name, start, end in spans:
+            if re.search(r"\bTODO\b", code[start:end], re.I) and name not in unfinished:
                 reject("SILENT_UNFINISHED_METHOD")
         score_code = re.sub(r"\bthrow\b[^;]*;", "", active)
         parens = 0
@@ -429,5 +331,6 @@ def validate_starter_batch(raw: Any, context: dict, language: str, *, check_comp
     if check_compilers:
         from app.llm.starter_syntax import check_syntax
         for code in codes:
-            if check_syntax(code, language)["status"] == "FAIL": reject("INVALID_SYNTAX")
+            if check_syntax(code, language, slug=context["problem"]["slug"])["status"] == "FAIL":
+                reject("INVALID_SYNTAX")
     return dict(zip(LEVEL_KEYS, codes))

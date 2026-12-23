@@ -5,7 +5,7 @@
     "difficulty": "Hard",
     "leetcodeNumber": 1830,
     "taskFacts": [
-      "An operation finds the longest nonincreasing suffix, swaps its preceding character with the largest smaller suffix character, then reverses the suffix. Count operations to reach the sorted string, modulo 10^9+7."
+      "While the string is not sorted, find its longest nondecreasing suffix. Swap the character just before the suffix with the rightmost character in the suffix that is strictly smaller than it, then reverse the suffix. Count the operations needed to reach sorted order, modulo 10^9 + 7."
     ],
     "descriptionSourceUrl": "https://leetcode.com/problems/minimum-number-of-operations-to-make-string-sorted/",
     "descriptionSourceType": "curated_restatement",

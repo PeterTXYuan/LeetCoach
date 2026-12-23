@@ -310,6 +310,7 @@ class GroqLLMProvider:
         try:
             content = response.choices[0].message.content
             parsed = json.loads(content)
-            return validate_solution(parsed, context["problem"]["submissionTemplate"]["code"], language)
+            return validate_solution(parsed, context["problem"]["submissionTemplate"]["code"],
+                                     language, slug=context["problem"]["slug"])
         except (AttributeError, IndexError, TypeError, ValueError, KeyError) as exc:
             raise ProviderOutputError("Invalid solution provider output") from exc
