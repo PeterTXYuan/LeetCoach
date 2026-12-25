@@ -19,7 +19,7 @@ PY
 mkdir "$dest"
 mkdir -p "$dest/app/llm" "$dest/app/services"
 cp requirements-linux.lock "$dest/"
-for name in __init__ main database models runtime beta; do
+for name in __init__ main database models runtime beta cost_control; do
     cp "app/$name.py" "$dest/app/"
 done
 for name in __init__ base groq_provider linked_guidance provider_factory solution_validation \

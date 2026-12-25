@@ -1,4 +1,5 @@
 """Private beta gates. Imported only by the beta server process."""
+from ipaddress import ip_address, ip_network
 import hashlib
 import json
 import logging
@@ -11,6 +12,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy.exc import SQLAlchemyError
 
+from app.cost_control import Ledger
 from app.llm.starter_diagnostics import starter_observer
 from app.runtime import BetaSettings
 
@@ -70,6 +72,9 @@ class ReleaseGate:
 
 def configure_beta(app, engine, settings: BetaSettings):
     gate = ReleaseGate(engine, settings)
+    if settings.limits:
+        app.state.ledger = Ledger(settings.limits)
+    traffic = TrafficGuard()
     if not gate.current():
         logger.error("Beta catalog failed verification. Check release and restart.")
 
@@ -93,6 +98,8 @@ def configure_beta(app, engine, settings: BetaSettings):
                 for key in ("promptTokens", "completionTokens", "totalTokens"):
                     if type(event.get(key)) is int:
                         metrics[key] = event[key]
+            if event["kind"] == "admission":
+                metrics["admission"] = event["reason"]
             if event["kind"] == "quality" and type(event.get("warnings")) is int:
                 metrics["warnings"] = event["warnings"]
             if event["kind"] == "failure":
@@ -104,6 +111,8 @@ def configure_beta(app, engine, settings: BetaSettings):
         token = starter_observer.set(record)
         try:
             denied = _reject_request(request, settings.origin, gate)
+            if denied is None and request.url.path not in ("/health", "/ready"):
+                denied = traffic.check(request, settings)
             response = denied if denied is not None else await call_next(request)
         except Exception:
             # No exception messages, tracebacks, paths, headers or generated content in service logs.
@@ -118,8 +127,49 @@ def configure_beta(app, engine, settings: BetaSettings):
         return response
 
     app.add_middleware(CORSMiddleware, allow_origins=[settings.origin],
-                       allow_methods=["GET", "POST"], allow_headers=["Content-Type"],
+                       allow_methods=["GET", "POST"], allow_headers=["Content-Type", "X-LeetCoach-Install"],
                        expose_headers=["Retry-After"])
+
+
+class TrafficGuard:
+    """Cheap per-worker flood protection, separate from durable AI accounting.
+
+    Accessed only by the async middleware, without an await between checks.
+    """
+    def __init__(self):
+        self.window = -1
+        self.counts = {}
+
+    def check(self, request, settings):
+        peer = request.client.host if request.client else ""
+        if settings.trusted_proxy and peer == settings.trusted_proxy:
+            addresses = request.headers.getlist("x-real-ip")
+            peer = addresses[0] if len(addresses) == 1 else ""
+        try:
+            address = ip_address(peer)
+        except ValueError:
+            return JSONResponse({"detail": "Client address unavailable"}, status_code=403)
+        if address.version == 6:
+            address = address.ipv4_mapped or ip_network((address, 64), strict=False).network_address
+        request.state.network = str(address)
+        static = request.method == "GET" and re.fullmatch(
+            r"/api/problems/[a-z0-9-]+(?:/related)?", request.url.path) is not None
+        now = int(monotonic())
+        if self.window != now // 60:
+            self.window = now // 60
+            self.counts.clear()
+        # Bound key growth even if a caller can change addresses.
+        key = (static, address)
+        if self.counts.get(static, 0) >= 1200 or self.counts.get(key, 0) >= 120:
+            return JSONResponse({"detail": {"reason": "REQUEST_LIMIT"}}, status_code=429,
+                                headers={"Retry-After": str(60 - now % 60)})
+        self.counts[static] = self.counts.get(static, 0) + 1
+        self.counts[key] = self.counts.get(key, 0) + 1
+        handles = request.headers.getlist("x-leetcoach-install")
+        if handles and (len(handles) != 1 or not re.fullmatch("[0-9a-f]{32}", handles[0])):
+            return JSONResponse({"detail": "Invalid client handle"}, status_code=400)
+        request.state.install = handles[0] if handles else None
+        return None
 
 
 def _reject_request(request, origin, gate):

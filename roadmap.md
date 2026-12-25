@@ -50,13 +50,19 @@ AI
 
 ---
 
+## Private beta AI controls · P0-06
+
+AI defaults to off. Both hint paths and linked guidance now require a durable reservation before beta provider work. One local SQLite ledger tracks rolling rates, per-client and global token and spend limits, and in-flight requests across restarts. The immutable 1,005-problem catalog stays separate. Static coaching remains available during AI cooldowns, outages and budget exhaustion.
+
+See the [cost control report](docs/prelaunch_cost_control_report.md) for offline verification, configuration, recovery and limits. Before enabling AI, approve prices and model bounds, client and global budgets, trusted ingress, persistent storage and alerts. Live quality evaluation and private host testing remain separate gates.
+
 ## Private beta deployment preparation · P0-05 and P0-09
 
 The Linux backend package includes a verified, read-only SQLite release at 1,005 problems. Startup checks its digest, migration and catalog counts. Readiness fails on catalog loss. Beta configuration disables development mocks, legacy routes, interactive docs and generated program execution. The service template uses a non-root account and a loopback listener behind private ingress. AI stays off for the first rehearsal.
 
 The extension now builds separately for local development and a single HTTPS API origin. Clean dependency installs, both extension builds and a timed local Linux restore passed. See the [deployment report and runbook](docs/prelaunch_deployment_readiness_report.md).
 
-Pending owner choices include private hosting and access, TLS and domain, extension identity, backup and alert destinations, and operating budget. Verify a clean Chrome profile against the chosen private endpoint. Exercise host recovery and alerts, and complete shared admission and cost controls before enabling billable routes.
+Pending owner choices include private hosting and access, TLS and domain, extension identity, backup and alert destinations, and operating budget. Verify a clean Chrome profile against the chosen private endpoint. Exercise host recovery, shared admission and cost alerts before enabling billable routes.
 
 ## Public beta preparation · P0-07 and P0-08
 

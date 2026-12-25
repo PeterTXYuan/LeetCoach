@@ -9,6 +9,7 @@ import unittest
 
 from db_test_support import BACKEND_DIR
 from app.release_catalog import build_release
+from app.cost_control import initialize
 from app.runtime import read_beta_settings
 
 
@@ -21,6 +22,11 @@ class BetaTests(unittest.TestCase):
     def test_configuration_fails_closed(self):
         config = self.environment(BACKEND_DIR / "missing.db", "a" * 64)
         self.assertIsNone(read_beta_settings({}))
+        self.assertEqual(read_beta_settings({k: v for k, v in config.items()
+                                            if k != "LEETCOACH_LLM_PROVIDER"}).provider, "off")
+        with self.assertRaisesRegex(ValueError, "AI_DB"):
+            read_beta_settings(dict(config, LEETCOACH_LLM_PROVIDER="groq",
+                                    GROQ_API_KEY="fake", LEETCOACH_LLM_MODEL="fake"))
         for key, value in (
             ("LEETCOACH_ENV", "prod"), ("LEETCOACH_LLM_PROVIDER", "mock"),
             ("LEETCOACH_LLM_PROVIDER", "groq"), ("LEETCOACH_LLM_PROVIDER", ""),
@@ -38,8 +44,98 @@ class BetaTests(unittest.TestCase):
             env = {k: v for k, v in os.environ.items()
                    if not k.startswith(("LEETCOACH_", "GROQ_", "PYTHONPATH"))}
             env.update(self.environment(path, hashlib.sha256(path.read_bytes()).hexdigest()))
+            ledger = Path(directory) / "usage.db"
+            initialize(ledger)
+            paid = {**env, "LEETCOACH_LLM_PROVIDER": "groq", "GROQ_API_KEY": "fake",
+                    "LEETCOACH_LLM_MODEL": "offline", "LEETCOACH_AI_DB": str(ledger)}
+            limits = dict(MAX_INPUT_TOKENS=30000, INPUT_MICROS_PER_MILLION=500000,
+                          OUTPUT_MICROS_PER_MILLION=1000000, DAILY_TOKENS=40035,
+                          DAILY_MICROS=50000, CLIENT_DAILY_TOKENS=50000, CLIENT_DAILY_MICROS=50000,
+                          RPM=30, CLIENT_RPM=10, CLIENT_DAILY_HINTS=1, CLIENT_DAILY_LINKED=1,
+                          CONCURRENCY=2)
+            paid.update({"LEETCOACH_AI_" + k: str(v) for k, v in limits.items()})
+            for phase in ("spend", "restart"):
+                subprocess.run([sys.executable, "-B", "-c", METER_PROBE, phase], env=paid,
+                               cwd=BACKEND_DIR, check=True, timeout=60)
             subprocess.run([sys.executable, "-B", "-c", BETA_PROBE], env=env,
                            cwd=BACKEND_DIR, check=True, timeout=60)
+
+
+# Exercise the beta app in two separate interpreters. Fake only the SDK transport.
+METER_PROBE = """
+from concurrent.futures import ThreadPoolExecutor
+from threading import Event
+from types import SimpleNamespace as Obj
+from unittest.mock import Mock, patch
+import json
+import sys
+from fastapi.testclient import TestClient
+from app.main import app, BETA
+from app.cost_control import transaction
+
+base = "/api/problems/two-sum"
+approach = base + "/approaches/hash-map"
+ledger = BETA.limits.db
+# Make the two-process check independent of real UTC midnight.
+app.state.ledger.clock = lambda: 200000
+started, release = Event(), Event()
+
+def send(**options):
+    if options["max_completion_tokens"] == 1500:
+        started.set()
+        assert release.wait(5)
+        content = json.dumps({"hints": ["What adds up?", "What value is missing?", "Which pair works?"]})
+        return Obj(choices=[Obj(finish_reason="stop", message=Obj(content=content))],
+                   usage=Obj(prompt_tokens=25, completion_tokens=10, total_tokens=35))
+    assert options["max_completion_tokens"] == 10000
+    raise TimeoutError("offline timeout")
+
+sdk = Mock()
+sdk.chat.completions.create.side_effect = send
+with (patch("groq.Groq", return_value=sdk),
+      TestClient(app, client=("192.0.2.1", 5010)) as first,
+      TestClient(app, client=("192.0.2.2", 5011)) as second):
+    assert first.get("/ready").json()["ai"] == "groq"
+    if sys.argv[1] == "spend":
+        headers = {"X-LeetCoach-Install": "a"*32}
+        assert first.post(approach + "/guidance", json={"language":"python", "extra":"x"}).status_code == 422
+        assert first.get(base + "/hints", headers={"X-LeetCoach-Install":"bad"}).status_code == 400
+        assert first.options(base + "/hints", headers={"Origin": BETA.origin,
+            "Access-Control-Request-Method":"GET", "Access-Control-Request-Headers":"x-leetcoach-install"}).is_success
+        with ThreadPoolExecutor(1) as pool:
+            pending = pool.submit(first.get, base + "/hints", headers=headers)
+            try:
+                assert started.wait(5)
+                duplicate = second.get(approach + "/hints")
+                assert duplicate.status_code == 429 and duplicate.json()["detail"]["reason"] == "AI_IN_FLIGHT"
+                assert first.get(base + "/related").status_code == 200
+            finally:
+                release.set()
+            assert pending.result().status_code == 200
+        denied = first.get(approach + "/hints", headers={"X-Forwarded-For":"192.0.2.88",
+            "X-Real-IP":"192.0.2.99", "X-LeetCoach-Install":"b"*32})
+        assert denied.status_code == 429 and denied.json()["detail"]["reason"] == "AI_DAILY_REQUESTS"
+        assert second.get(base + "/hints", headers=headers).status_code == 429
+        r = first.post(approach + "/guidance", json={"language":"python"})
+        assert r.status_code == 504, r.text
+        assert sdk.chat.completions.create.call_count == 2
+        with transaction(ledger) as db:
+            assert db.execute("SELECT tokens,micros,pending FROM attempts ORDER BY id").fetchall() == [
+                (35,23,0),(40000,25000,0)]
+    else:
+        for r in (second.get(base + "/hints"), second.get(approach + "/hints"),
+                  second.post(approach + "/guidance", json={"language":"java"})):
+            assert r.status_code == 429 and r.json()["detail"]["reason"] == "AI_DAILY_BUDGET"
+            assert 1 <= int(r.headers["retry-after"]) <= 86400
+        assert second.get(base).status_code == 200
+        with transaction(ledger) as db:
+            db.execute("UPDATE control SET paused=1")
+        assert second.get(base + "/hints").json()["detail"]["reason"] == "AI_PAUSED"
+        ledger.unlink()
+        assert second.get(base + "/hints").status_code == 503
+        assert second.get(base + "/related").status_code == 200 and not ledger.exists()
+        sdk.chat.completions.create.assert_not_called()
+"""
 
 
 BETA_PROBE = """
@@ -80,7 +176,7 @@ with engine.connect() as db:
 
 base = '/api/problems/two-sum'
 approach = base + '/approaches/hash-map'
-with TestClient(app) as client:
+with TestClient(app, client=("127.0.0.1", 54321)) as client:
     assert client.get('/ready').json() == {'status': 'ready', 'ai': 'off'}
     headers = {'Origin': BETA.origin}
     res = client.get(base, headers=headers)

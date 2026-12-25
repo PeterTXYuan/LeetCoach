@@ -3,7 +3,7 @@ import os
 import re
 from uuid import uuid4
 
-from fastapi import APIRouter, Depends, FastAPI, HTTPException
+from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
@@ -18,6 +18,7 @@ from app.llm.base import (
     validate_hints, validate_starter_code,
 )
 from app.llm.provider_factory import get_llm_provider
+from app.llm.groq_provider import guidance_messages
 from app.llm.starter_diagnostics import failure_metadata, observe
 from app.llm.solution_validation import validate_solution
 from app.llm.starter_batch import model_context, validate_starter_batch
@@ -42,6 +43,24 @@ else:
         allow_headers=["*"],
         expose_headers=["Retry-After"],
     )
+
+
+def billable(request: Request, context: dict, language: str | None, generate):
+    if not BETA:
+        return generate()
+    if BETA.provider == "off":
+        raise HTTPException(503, detail={"reason": "AI_DISABLED"})
+    slug, approach_id = context["problem"]["slug"], context["approach"]["id"]
+    # Reject obviously undersized operator bounds before reserving or sending.
+    # Budget the entire configured model input maximum, even for tiny prompts.
+    messages = guidance_messages(context, language)
+    if sum(len(m["content"].encode()) for m in messages) + 1024 > BETA.limits.max_input:
+        raise HTTPException(503, detail={"reason": "AI_INPUT_LIMIT"})
+    kind = "linked" if language else "hint"
+    # Both hint routes have the same canonical key after primary resolution.
+    key = "|".join((BETA.digest, os.environ["LEETCOACH_LLM_MODEL"], str(LINKED_GUIDANCE_POLICY_VERSION),
+                    kind, slug, approach_id, language or ""))
+    return request.app.state.ledger.run(request.state.network, request.state.install, key, kind, generate)
 
 
 def provider_error(exc: ProviderUnavailableError) -> HTTPException:
@@ -74,7 +93,7 @@ class StarterBatchRequest(BaseModel, extra="forbid"):
 
 @app.post("/api/problems/{slug}/approaches/{approach_id}/guidance")
 def generate_linked_guidance(
-    slug: str, approach_id: str, request: StarterBatchRequest,
+    http: Request, slug: str, approach_id: str, request: StarterBatchRequest,
     session: Session = Depends(get_session),
 ):
     analysis = find_problem_analysis(session, slug)
@@ -90,6 +109,11 @@ def generate_linked_guidance(
         raise HTTPException(status_code=404, detail="Submission template is not available.")
     # Context is plain data. Release the read connection before waiting for AI.
     session.close()
+    return billable(http, context, language,
+                    lambda: generate_bundle(slug, approach_id, context, language))
+
+
+def generate_bundle(slug, approach_id, context, language):
     try:
         model_context(context, language)
         provider = get_llm_provider()
@@ -126,8 +150,6 @@ def generate_linked_guidance(
     except (RecursionError, UnicodeError):
         raise HTTPException(status_code=502, detail={"reason": "INVALID_STRUCTURE"}) from None
     except ProviderConfigurationError:
-        if BETA and BETA.provider == "off":
-            raise HTTPException(503, detail={"reason": "AI_DISABLED"})
         raise HTTPException(status_code=503, detail="Guidance provider is not configured.")
     except (ProviderUnavailableError, ProviderOutputError) as exc:
         diagnostic = failure_metadata(exc)
@@ -163,14 +185,16 @@ def get_problem_analysis(slug: str, session: Session = Depends(get_session)):
     return analysis
 
 
-def generate_db_hints(problem_context: dict, approach: dict):
+def metered_hints(request, problem_context, approach):
     context = {"problem": problem_context["problem"], "approach": approach}
+    return billable(request, context, None, lambda: generate_db_hints(context))
+
+
+def generate_db_hints(context):
     try:
         provider = get_llm_provider()
         hints = validate_hints(provider.generate_hints(context))
     except ProviderConfigurationError:
-        if BETA and BETA.provider == "off":
-            raise HTTPException(503, detail={"reason": "AI_DISABLED"})
         raise HTTPException(status_code=503, detail="Hint provider is not configured.")
     except ProviderUnavailableError as exc:
         observe({"kind": "failure", "stage": "provider"})
@@ -179,15 +203,15 @@ def generate_db_hints(problem_context: dict, approach: dict):
         observe({"kind": "failure", "stage": "validation"})
         raise HTTPException(status_code=502, detail="Hint provider returned invalid hints.")
     return {
-        "slug": problem_context["problem"]["slug"],
-        "approachId": approach["id"],
+        "slug": context["problem"]["slug"],
+        "approachId": context["approach"]["id"],
         "hints": hints,
         "isAiGenerated": provider.is_ai_generated,
     }
 
 
 @app.get("/api/problems/{slug}/hints")
-def get_problem_hints(slug: str, session: Session = Depends(get_session)):
+def get_problem_hints(request: Request, slug: str, session: Session = Depends(get_session)):
     problem_context = find_hint_problem_context(session, slug)
     if problem_context is None:
         raise HTTPException(status_code=404, detail=UNAVAILABLE_DETAIL)
@@ -197,7 +221,7 @@ def get_problem_hints(slug: str, session: Session = Depends(get_session)):
     if approach is None:
         raise HTTPException(status_code=404, detail=APPROACH_UNAVAILABLE_DETAIL)
     session.close()
-    return generate_db_hints(problem_context, approach)
+    return metered_hints(request, problem_context, approach)
 
 
 @app.get("/api/problems/{slug}/related")
@@ -210,7 +234,7 @@ def get_problem_related(slug: str, session: Session = Depends(get_session)):
 
 @app.get("/api/problems/{slug}/approaches/{approach_id}/hints")
 def get_problem_approach_hints(
-    slug: str, approach_id: str, session: Session = Depends(get_session)
+    request: Request, slug: str, approach_id: str, session: Session = Depends(get_session)
 ):
     problem_context = find_hint_problem_context(session, slug)
     if problem_context is None:
@@ -221,7 +245,7 @@ def get_problem_approach_hints(
     if approach is None:
         raise HTTPException(status_code=404, detail=APPROACH_UNAVAILABLE_DETAIL)
     session.close()
-    return generate_db_hints(problem_context, approach)
+    return metered_hints(request, problem_context, approach)
 
 
 @legacy.post("/api/problems/{slug}/approaches/{approach_id}/solution")

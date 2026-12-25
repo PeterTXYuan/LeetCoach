@@ -6,7 +6,7 @@ import time
 from app.llm.base import (
     ProviderOutputError, ProviderUnavailableError, StarterOutputDiagnostic,
     StarterProviderDiagnostic, SHORT_FALLBACK_HINTS,
-    validate_hints, validate_starter_code,
+    validate_hints, validate_starter_code, HINT_OUTPUT_LIMIT, LINKED_OUTPUT_LIMIT,
 )
 from app.llm.starter_diagnostics import observe, provider_reason, starter_raw_capture
 from app.llm.starter_contract import assemble_starter_plan, starter_slots, trusted_starter
@@ -126,6 +126,12 @@ def _generation_metrics(response, started, content, finish_reason):
             "finishReason": finish_reason}
 
 
+def guidance_messages(context, language=None):
+    payload = model_context(context, language) if language else context
+    return [{"role": "system", "content": LINKED_GUIDANCE_PROMPT if language else SYSTEM_PROMPT},
+            {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}]
+
+
 class GroqLLMProvider:
     is_ai_generated = True
 
@@ -142,12 +148,9 @@ class GroqLLMProvider:
         try:
             response = self.client.chat.completions.create(
                 model=self.model,
-                messages=[
-                    {"role": "system", "content": SYSTEM_PROMPT},
-                    {"role": "user", "content": json.dumps(context, ensure_ascii=False)},
-                ],
+                messages=guidance_messages(context),
                 response_format={"type": "json_object"},
-                temperature=0.3, max_completion_tokens=1500,
+                temperature=0.3, max_completion_tokens=HINT_OUTPUT_LIMIT,
             )
         except Exception as exc:
             raise StarterProviderDiagnostic(provider_reason(exc), "Hint provider unavailable") from exc
@@ -244,16 +247,15 @@ class GroqLLMProvider:
         return validate_starter_batch(parsed, context, language, check_compilers=False)
 
     def generate_guidance_bundle(self, context: dict, language: str) -> dict:
-        payload = model_context(context, language)
+        messages = guidance_messages(context, language)
         started = time.perf_counter()
         observe({"kind": "request", "contract": "linked-guidance-v9"})
         try:
             response = self.client.chat.completions.create(
                 model=self.model,
-                messages=[{"role": "system", "content": LINKED_GUIDANCE_PROMPT},
-                          {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}],
+                messages=messages,
                 response_format={"type": "json_object"}, temperature=0.2,
-                max_completion_tokens=10000, timeout=30.0,
+                max_completion_tokens=LINKED_OUTPUT_LIMIT, timeout=30.0,
             )
         except Exception as exc:
             raise StarterProviderDiagnostic(provider_reason(exc)) from exc

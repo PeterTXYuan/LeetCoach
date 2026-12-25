@@ -4,6 +4,8 @@ Local FastAPI backend using SQLAlchemy 2.x and SQLite for stable editorial data.
 
 For private beta packaging, use the [deployment runbook](../docs/prelaunch_deployment_readiness_report.md). The beta service requires a separately verified, read-only catalog and explicit AI configuration. Keep the development environment file and database on the development machine.
 
+Beta AI defaults to off. For a future metered rollout, follow the [cost control runbook](../docs/prelaunch_cost_control_report.md). The writable accounting ledger must persist independently of the release directory. Keep the development server private since its local provider and legacy test routes are outside beta admission.
+
 ## Setup
 
 Create and activate a Python 3.11+ virtual environment, then install dependencies. The pinned Tree-sitter binding requires Python 3.11 or newer.

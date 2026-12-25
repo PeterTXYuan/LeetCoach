@@ -1,3 +1,24 @@
+import { betaBuild } from "./origin";
+
+// A daily random handle keeps an install in the same bucket across network changes.
+// Network and global accounting still apply when local storage is unavailable.
+const clientKey = "leetcoach-ai-client";
+let pendingHandle: Promise<string | undefined> | undefined;
+
+async function installHandle() {
+  try {
+    const day = Math.floor(Date.now() / 86400000);
+    const saved = (await chrome.storage.local.get(clientKey))[clientKey];
+    if (saved?.day === day && typeof saved.id === "string" && /^[0-9a-f]{32}$/.test(saved.id))
+      return saved.id as string;
+    const id = crypto.randomUUID().replace(/-/g, "");
+    await chrome.storage.local.set({ [clientKey]: { day, id } });
+    return id;
+  } catch {
+    return undefined;
+  }
+}
+
 /** Only locally authored messages may reach the panel. */
 export class AiRequestError extends Error {
   constructor(message: string, readonly retryAt?: number) {
@@ -20,6 +41,9 @@ function serviceError(response: Response, reason?: unknown) {
     const header = response.headers?.get("Retry-After")?.trim() ?? "";
     const delay = /^\d+$/.test(header) ? Number(header) * 1000 : Date.parse(header) - Date.now();
     const retryAt = Date.now() + (delay > 0 && delay <= 86400000 ? delay : status === 429 ? 60000 : 30000);
+    if (status === 429 && (reason === "AI_DAILY_BUDGET" || reason === "AI_DAILY_REQUESTS"))
+      return new AiRequestError("Daily AI allowance reached. Try again after " +
+        new Date(retryAt).toLocaleString() + ". Recognition Signals and Thinking Process are still available.", retryAt);
     const issue = status === 429 ? "AI request limit reached." : "AI guidance is temporarily unavailable.";
     return new AiRequestError(`${issue} Try again after ${new Date(retryAt).toLocaleTimeString()}.`, retryAt);
   }
@@ -47,6 +71,14 @@ export async function requestAiJson(url: string, options: RequestInit, timeoutMs
   async function read() {
     let response: Response;
     try {
+      if (betaBuild) {
+        pendingHandle ??= installHandle().finally(() => { pendingHandle = undefined; });
+        const id = await pendingHandle;
+        if (controller.signal.aborted) throw new DOMException("Cancelled", "AbortError");
+        const headers = new Headers(options.headers);
+        if (id) headers.set("X-LeetCoach-Install", id);
+        options = { ...options, headers };
+      }
       response = await fetch(url, { ...options, cache: "no-store", signal: controller.signal });
     } catch {
       throw new AiRequestError("Could not connect to the guidance service. Please try again.");
@@ -54,7 +86,7 @@ export async function requestAiJson(url: string, options: RequestInit, timeoutMs
     if (response.status === 404) return null;
     if (!response.ok) {
       let reason: unknown;
-      if (response.status === 502 || response.status === 503) {
+      if (response.status === 429 || response.status === 502 || response.status === 503) {
         try { reason = (await response.json())?.detail?.reason; } catch { /* Non-JSON gateway error. */ }
       }
       throw serviceError(response, reason);
