@@ -116,7 +116,7 @@ export function GenerateAnswer({
 
       {solutionState.status === "unsupported_language" && (
         <p className="analysis-message" role="alert">
-          This language is not supported by the local LeetCoach backend.
+          This language is not supported by the LeetCoach backend.
         </p>
       )}
 

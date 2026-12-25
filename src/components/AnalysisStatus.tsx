@@ -25,7 +25,7 @@ export function AnalysisStatus({
     return (
       <>
         <p className="analysis-message">
-          Unable to connect to the local LeetCoach backend.
+          Unable to connect to the LeetCoach backend.
         </p>
         <button className="secondary-action" type="button" onClick={onRetry}>
           Retry
@@ -41,7 +41,7 @@ export function AnalysisStatus({
   if (analysisState.analysis.approaches.length === 0) {
     return (
       <p className="analysis-message">
-        This problem does not have any approaches in the local LeetCoach dataset
+        This problem does not have any approaches in the LeetCoach dataset
         yet.
       </p>
     );

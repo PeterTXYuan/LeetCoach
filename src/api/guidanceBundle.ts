@@ -1,3 +1,4 @@
+import { backendBaseUrl, betaBuild } from "./origin";
 import { AiRequestError, failedAnswerMessage, requestAiJson } from "./aiRequest";
 import type { SolutionLanguage } from "./approachSolution";
 
@@ -31,7 +32,7 @@ export function normalizeGuidanceBundle(value: unknown): GuidanceBundle {
       typeof value.generationId !== "string" || !value.generationId.trim() ||
       typeof value.slug !== "string" || typeof value.approachId !== "string" ||
       !["python", "java", "javascript", "cpp"].includes(value.language as string) ||
-      !["linked", "starterOnlyMock"].includes(value.kind as string) ||
+      !["linked", "starterOnlyMock"].includes(value.kind as string) || (betaBuild && value.kind !== "linked") ||
       typeof value.isAiGenerated !== "boolean" || typeof value.notice !== "string" ||
       ![value.level1, value.level2, value.level3].every(
         (code) => typeof code === "string" && Boolean(code.trim()) && code.length <= 20000 && !code.includes("```")) ||
@@ -69,7 +70,7 @@ export function normalizeGuidanceBundle(value: unknown): GuidanceBundle {
 export async function fetchGuidanceBundle(slug: string, approachId: string,
   language: SolutionLanguage, signal?: AbortSignal): Promise<GuidanceBundle | null> {
   const response = await requestAiJson(
-    `http://localhost:8000/api/problems/${encodeURIComponent(slug)}/approaches/${encodeURIComponent(approachId)}/guidance`,
+    `${backendBaseUrl}/api/problems/${encodeURIComponent(slug)}/approaches/${encodeURIComponent(approachId)}/guidance`,
     { method: "POST", cache: "no-store", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ language }), signal }, 35000
   );

@@ -1,0 +1,24 @@
+[Unit]
+Description=LeetCoach private beta API
+After=network.target
+
+[Service]
+User=leetcoach
+Group=leetcoach
+WorkingDirectory=/opt/leetcoach/current
+EnvironmentFile=/etc/leetcoach/beta.env
+ExecStart=/usr/bin/env LEETCOACH_ENV=beta /opt/leetcoach/current/.venv/bin/python -B -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1 --no-access-log --no-proxy-headers --ws none --limit-concurrency 48 --backlog 64 --timeout-keep-alive 5 --timeout-graceful-shutdown 45
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=55
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectHome=yes
+ProtectSystem=strict
+RestrictSUIDSGID=yes
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

@@ -10,10 +10,12 @@
     "service_worker": "background.js",
     "type": "module"
   },
-  "permissions": ["sidePanel", "tabs", "storage"],
+  "permissions": [
+    "sidePanel",
+    "storage"
+  ],
   "host_permissions": [
-    "https://leetcode.com/problems/*",
-    "http://localhost:8000/*"
+    "https://leetcode.com/*"
   ],
   "side_panel": {
     "default_path": "sidePanel.html"

@@ -1,3 +1,4 @@
+import { backendBaseUrl, betaBuild } from "./origin";
 import type { SolutionLanguage } from "./approachSolution";
 
 export type GuidanceLevel = 1 | 2 | 3;
@@ -18,8 +19,9 @@ export type StarterCodeBatchResponse = {
 export async function fetchStarterCodeBatch(
   slug: string, approachId: string, language: SolutionLanguage, signal?: AbortSignal
 ): Promise<StarterCodeBatchResponse | null> {
+  if (betaBuild) throw new Error("Only linked guidance is available in beta.");
   const response = await fetch(
-    `http://localhost:8000/api/problems/${encodeURIComponent(slug)}/approaches/${encodeURIComponent(approachId)}/starter-code/batch`,
+    `${backendBaseUrl}/api/problems/${encodeURIComponent(slug)}/approaches/${encodeURIComponent(approachId)}/starter-code/batch`,
     { method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ language }), signal }
   );

@@ -24,11 +24,11 @@ The catalog stores problem specifications, submission templates, approaches, rec
 | SQLAlchemy + SQLite + Alembic | Store the 1,005-problem curated catalog; migrations define the schema, the seed loads the original 40, and the reviewed JSON importer loads the next 965. |
 | Groq or mock provider | Generate guidance from one selected approach and the requested language's submission template; mock mode works offline. |
 
-The side panel calls `http://localhost:8000` directly. It does not currently connect to a hosted backend. The browser extension requests access to LeetCode problem pages, local backend requests, tabs, side-panel controls, and local storage; see [the manifest](public/manifest.json) for the exact permissions.
+The local build calls `http://localhost:8000`. A separate private beta build requires an explicit HTTPS API origin. Vite adds that build's API host and connection policy to the [manifest template](public/manifest.json). Both builds use side-panel and storage permissions plus host access to LeetCode and their configured API. See the [deployment report and runbook](docs/prelaunch_deployment_readiness_report.md) for the tested configuration, release checks and outstanding hosting decisions.
 
 ## Run locally
 
-Use a recent Chrome version with side-panel support, Node.js/npm, and Python 3.11 or newer. Run the backend and extension in separate terminals. The [release catalog workflow](backend/README.md#clean-release-catalog) builds a separate verified database for beta testing.
+Use a recent Chrome version with side-panel support, Node.js 22.13+ with npm, and Python 3.11 or newer. Run the backend and extension in separate terminals. The [release catalog workflow](backend/README.md#clean-release-catalog) builds a separate verified database for beta testing.
 
 1. From `backend/`, copy `.env.example` to `.env` if you need a new local configuration. It explicitly selects offline mock guidance. Install and initialize the backend:
 
@@ -46,7 +46,7 @@ Use a recent Chrome version with side-panel support, Node.js/npm, and Python 3.1
 2. In another terminal, install and build the extension from the repository root:
 
    ```bash
-   npm install
+   npm ci
    npm run build
    ```
 

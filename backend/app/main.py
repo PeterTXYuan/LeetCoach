@@ -3,12 +3,13 @@ import os
 import re
 from uuid import uuid4
 
-from fastapi import Depends, FastAPI, HTTPException
+from fastapi import APIRouter, Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
-from app.database import get_session
+from app.database import engine, get_session
+from app.runtime import BETA
 from app.llm.base import (
     ProviderConfigurationError, ProviderOutputError, ProviderUnavailableError, StarterOutputDiagnostic,
     STARTER_CODE_POLICY_VERSION, LEGACY_STARTER_CODE_POLICY_VERSION,
@@ -17,7 +18,6 @@ from app.llm.base import (
     validate_hints, validate_starter_code,
 )
 from app.llm.provider_factory import get_llm_provider
-from app.llm.mock_provider import MockLLMProvider
 from app.llm.starter_diagnostics import failure_metadata, observe
 from app.llm.solution_validation import validate_solution
 from app.llm.starter_batch import model_context, validate_starter_batch
@@ -25,18 +25,23 @@ from app.llm.linked_guidance import validate_linked_bundle, check_linked_correct
 from app.services.problem_repository import (
     find_hint_problem_context, find_problem_analysis, find_problem_context, find_related_problems,
 )
-from app.services.solution_service import CURATED_MOCK_WARNING
 
-app = FastAPI(title="LeetCoach API")
+app = FastAPI(title="LeetCoach API", openapi_url=None if BETA else "/openapi.json",
+              redirect_slashes=not BETA)
+legacy = APIRouter()
 logger = logging.getLogger(__name__)
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origin_regex=r"^(chrome-extension://.*|http://localhost(:[0-9]+)?|http://127\.0\.0\.1(:[0-9]+)?)$",
-    allow_methods=["GET", "POST"],
-    allow_headers=["*"],
-    expose_headers=["Retry-After"],
-)
+if BETA:
+    from app.beta import configure_beta
+    configure_beta(app, engine, BETA)
+else:
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origin_regex=r"^(chrome-extension://.*|http://localhost(:[0-9]+)?|http://127\.0\.0\.1(:[0-9]+)?)$",
+        allow_methods=["GET", "POST"],
+        allow_headers=["*"],
+        expose_headers=["Retry-After"],
+    )
 
 
 def provider_error(exc: ProviderUnavailableError) -> HTTPException:
@@ -63,8 +68,8 @@ class StarterCodeRequest(BaseModel):
     level: int = Field(strict=True, ge=1, le=3)
 
 
-class StarterBatchRequest(BaseModel):
-    language: str
+class StarterBatchRequest(BaseModel, extra="forbid"):
+    language: str = Field(max_length=16)
 
 
 @app.post("/api/problems/{slug}/approaches/{approach_id}/guidance")
@@ -74,7 +79,7 @@ def generate_linked_guidance(
 ):
     analysis = find_problem_analysis(session, slug)
     if analysis is None:
-        raise HTTPException(status_code=404, detail="This problem is not available in the local LeetCoach dataset yet.")
+        raise HTTPException(status_code=404, detail="This problem is not available in the LeetCoach catalog yet.")
     if not any(item["id"] == approach_id for item in analysis["approaches"]):
         raise HTTPException(status_code=404, detail="This approach is not available for the requested LeetCoach problem.")
     language = request.language.lower()
@@ -93,14 +98,17 @@ def generate_linked_guidance(
             if not isinstance(generated, dict) or "output" not in generated:
                 raise StarterOutputDiagnostic("Invalid provider envelope", "INVALID_BATCH_FIELDS")
             bundle = validate_linked_bundle(generated["output"], context, language)
+            observe({"kind": "quality", "warnings": len(bundle["warnings"])})
             verification = check_linked_correctness(slug, language, bundle["solution"]["code"])
             if isinstance(verification, dict) and verification.get("status") == "FAIL":
+                observe({"kind": "verification", "status": "FAIL"})
                 raise StarterOutputDiagnostic("Answer failed checks", "CORRECTNESS_FIXTURE_FAILED",
                                               "verification")
             if (not isinstance(verification, dict) or verification.get("status") not in ("PASS", "NOT_RUN")
                     or not isinstance(verification.get("summary"), str) or not verification["summary"].strip()):
                 raise StarterOutputDiagnostic("Invalid verification result", "INVALID_VERIFICATION",
                                               "verification")
+            observe({"kind": "verification", "status": verification["status"]})
             kind = "linked"
             usage = generated.get("usage")
         else:
@@ -118,12 +126,13 @@ def generate_linked_guidance(
     except (RecursionError, UnicodeError):
         raise HTTPException(status_code=502, detail={"reason": "INVALID_STRUCTURE"}) from None
     except ProviderConfigurationError:
+        if BETA and BETA.provider == "off":
+            raise HTTPException(503, detail={"reason": "AI_DISABLED"})
         raise HTTPException(status_code=503, detail="Guidance provider is not configured.")
     except (ProviderUnavailableError, ProviderOutputError) as exc:
         diagnostic = failure_metadata(exc)
         observe({"kind": "failure", **diagnostic})
-        logger.warning("Linked guidance rejected slug=%s approach=%s language=%s reason=%s",
-                       slug, approach_id, language, diagnostic["reason"])
+        logger.warning("Linked guidance rejected reason=%s", diagnostic["reason"])
         if isinstance(exc, ProviderUnavailableError):
             raise provider_error(exc) from None
         raise HTTPException(status_code=502, detail=diagnostic) from None
@@ -135,7 +144,7 @@ def generate_linked_guidance(
             "verification": verification, "usage": usage, **bundle}
 
 
-UNAVAILABLE_DETAIL = "This problem is not available in the local LeetCoach dataset yet."
+UNAVAILABLE_DETAIL = "This problem is not available in the LeetCoach catalog yet."
 APPROACH_UNAVAILABLE_DETAIL = (
     "This approach is not available for the requested LeetCoach problem."
 )
@@ -160,10 +169,14 @@ def generate_db_hints(problem_context: dict, approach: dict):
         provider = get_llm_provider()
         hints = validate_hints(provider.generate_hints(context))
     except ProviderConfigurationError:
+        if BETA and BETA.provider == "off":
+            raise HTTPException(503, detail={"reason": "AI_DISABLED"})
         raise HTTPException(status_code=503, detail="Hint provider is not configured.")
     except ProviderUnavailableError as exc:
+        observe({"kind": "failure", "stage": "provider"})
         raise provider_error(exc) from None
     except ProviderOutputError:
+        observe({"kind": "failure", "stage": "validation"})
         raise HTTPException(status_code=502, detail="Hint provider returned invalid hints.")
     return {
         "slug": problem_context["problem"]["slug"],
@@ -211,7 +224,7 @@ def get_problem_approach_hints(
     return generate_db_hints(problem_context, approach)
 
 
-@app.post("/api/problems/{slug}/approaches/{approach_id}/solution")
+@legacy.post("/api/problems/{slug}/approaches/{approach_id}/solution")
 def generate_problem_approach_solution(
     slug: str, approach_id: str, request: SolutionRequest,
     session: Session = Depends(get_session),
@@ -255,7 +268,7 @@ def generate_problem_approach_solution(
     }
 
 
-@app.post("/api/problems/{slug}/approaches/{approach_id}/starter-code")
+@legacy.post("/api/problems/{slug}/approaches/{approach_id}/starter-code")
 def get_problem_starter_code(
     slug: str, approach_id: str, request: StarterCodeRequest,
     session: Session = Depends(get_session),
@@ -328,7 +341,7 @@ def get_problem_starter_code(
     return result
 
 
-@app.post("/api/problems/{slug}/approaches/{approach_id}/starter-code/batch")
+@legacy.post("/api/problems/{slug}/approaches/{approach_id}/starter-code/batch")
 def get_problem_starter_batch(
     slug: str, approach_id: str, request: StarterBatchRequest,
     session: Session = Depends(get_session),
@@ -373,3 +386,9 @@ def get_problem_starter_batch(
                        if provider.is_ai_generated else
                        "Offline mock starter code. Complete the TODOs before running."),
             **batch}
+
+
+if not BETA:
+    from app.llm.mock_provider import MockLLMProvider
+    from app.services.solution_service import CURATED_MOCK_WARNING
+    app.include_router(legacy)

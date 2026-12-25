@@ -8,6 +8,7 @@
     "test": "vitest run",
     "dev": "vite",
     "build": "tsc && vite build",
+    "build:beta": "tsc && tsc -p tsconfig.node.json --noEmit && vite build --mode beta",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -20,9 +21,10 @@
   "devDependencies": {
     "@testing-library/react": "^16.3.3",
     "@types/chrome": "^0.0.287",
+    "@types/node": "^22.20.8",
     "@types/react": "^19.0.2",
     "@types/react-dom": "^19.0.2",
-    "jsdom": "^26.1.0",
-    "vitest": "^3.2.7"
+    "jsdom": "^29.1.1",
+    "vitest": "^4.1.12"
   }
 }

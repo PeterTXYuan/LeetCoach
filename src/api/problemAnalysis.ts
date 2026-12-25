@@ -1,3 +1,4 @@
+import { backendBaseUrl } from "./origin";
 export type ProblemAnalysis = {
   slug: string;
   approaches: ProblemApproach[];
@@ -20,9 +21,7 @@ export type ProblemApproach = {
 };
 
 export const unavailableProblemMessage =
-  "This problem is not available in the local LeetCoach dataset yet.";
-
-const backendBaseUrl = "http://localhost:8000";
+  "This problem is not available in the LeetCoach dataset yet.";
 
 export async function fetchProblemAnalysis(
   slug: string,

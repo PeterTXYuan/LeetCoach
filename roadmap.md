@@ -50,6 +50,14 @@ AI
 
 ---
 
+## Private beta deployment preparation · P0-05 and P0-09
+
+The Linux backend package includes a verified, read-only SQLite release at 1,005 problems. Startup checks its digest, migration and catalog counts. Readiness fails on catalog loss. Beta configuration disables development mocks, legacy routes, interactive docs and generated program execution. The service template uses a non-root account and a loopback listener behind private ingress. AI stays off for the first rehearsal.
+
+The extension now builds separately for local development and a single HTTPS API origin. Clean dependency installs, both extension builds and a timed local Linux restore passed. See the [deployment report and runbook](docs/prelaunch_deployment_readiness_report.md).
+
+Pending owner choices include private hosting and access, TLS and domain, extension identity, backup and alert destinations, and operating budget. Verify a clean Chrome profile against the chosen private endpoint. Exercise host recovery and alerts, and complete shared admission and cost controls before enabling billable routes.
+
 ## Public beta preparation · P0-07 and P0-08
 
 Policy 9 still generates one linked bundle and reveals the answer only on request. The API uses parsers only and reports execution as `NOT_RUN`. A failed verification or explicit unfinished answer rejects the whole replacement. Starter teaching warnings remain advisory. Failed cached answers are excluded on restore. Choose `LEETCOACH_LLM_PROVIDER=mock` explicitly for offline development.

@@ -1,3 +1,4 @@
+import { backendBaseUrl, betaBuild } from "./origin";
 import { requestAiJson } from "./aiRequest";
 
 export type ApproachHintsResponse = {
@@ -6,8 +7,6 @@ export type ApproachHintsResponse = {
   approachId: string;
   hints: string[];
 };
-
-const backendBaseUrl = "http://localhost:8000";
 
 export async function fetchPrimaryApproachHints(
   slug: string,
@@ -45,7 +44,7 @@ function normalizeApproachHintsResponse(rawResponse: unknown) {
     !isRecord(rawResponse) ||
     typeof rawResponse.slug !== "string" ||
     typeof rawResponse.approachId !== "string" ||
-    typeof rawResponse.isAiGenerated !== "boolean" ||
+    typeof rawResponse.isAiGenerated !== "boolean" || (betaBuild && !rawResponse.isAiGenerated) ||
     !Array.isArray(rawResponse.hints) || rawResponse.hints.length !== 3 ||
     !rawResponse.hints.every((hint) => typeof hint === "string" && hint.trim() && hint.length <= 120)
   ) {

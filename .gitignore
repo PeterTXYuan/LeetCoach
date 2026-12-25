@@ -1,5 +1,7 @@
 node_modules/
 dist/
+dist-beta/
+artifacts/
 .env
 .env.*
 !.env.example

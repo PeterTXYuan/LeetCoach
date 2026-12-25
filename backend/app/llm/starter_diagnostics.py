@@ -7,7 +7,7 @@ from groq import APIConnectionError, APIStatusError, APITimeoutError, RateLimitE
 from app.llm.base import ProviderOutputError, ProviderUnavailableError
 
 
-# Only the local evaluation harness installs an observer. Production never retains raw text.
+# Beta observes bounded metrics. Only local evaluation opts into raw capture.
 starter_observer: ContextVar[Callable[[dict], None] | None] = ContextVar(
     "starter_observer", default=None
 )

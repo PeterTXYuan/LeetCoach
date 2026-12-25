@@ -6,6 +6,8 @@ from sqlalchemy import create_engine, event
 from sqlalchemy.engine import URL, make_url
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
+from app.runtime import BETA
+
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 
 
@@ -14,6 +16,10 @@ class Base(DeclarativeBase):
 
 
 def get_database_url():
+    if BETA:
+        # Versioned standalone artifacts only. No SQLite create/write fallback.
+        return URL.create("sqlite", database=BETA.catalog.as_uri(),
+                          query={"uri": "true", "mode": "ro", "immutable": "1"})
     configured = os.environ.get("LEETCOACH_DATABASE_URL")
     url = make_url(configured) if configured else URL.create(
         "sqlite", database=str(BACKEND_DIR / "leetcoach.db")

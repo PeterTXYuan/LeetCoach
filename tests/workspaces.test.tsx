@@ -322,6 +322,17 @@ describe("persistent Coach workspaces", () => {
     expect(storedWorkspace("two-sum").guidanceByApproach["hash-map"].python.generationId).not.toBe("late");
   });
 
+  it("keeps editorial guidance available when beta AI is deliberately disabled", async () => {
+    await mount();
+    click("Approach 2");
+    fetchMock.mockResolvedValueOnce({ status: 503, ok: false,
+      json: async () => ({ detail: { reason: "AI_DISABLED" } }) });
+    click("Generate answer in Python");
+    expect(await screen.findByText(/AI is switched off/)).toBeTruthy();
+    click("Show thinking process");
+    expect(screen.getByRole("button", { name: "Hide thinking process" })).toBeTruthy();
+  });
+
   it("bounds hint waiting and keeps previously revealed hints on an outage or invalid refresh", async () => {
     await mount();
     vi.useFakeTimers();

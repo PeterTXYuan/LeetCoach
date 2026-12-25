@@ -127,7 +127,7 @@ export function useApproachSolution({ slug, approachId, disclosureRevision, save
             : error.status === 503
               ? "The full solution provider is unavailable. Check its configuration and retry."
               : "Unable to load the full solution. Please retry."
-          : "Unable to connect to the local LeetCoach backend.";
+          : "Unable to connect to the LeetCoach backend.";
         if (forceFresh) setRegeneration({ key: requestKey, status: "error",
           message: `${message} Your previous answer is still available.` });
         else setTransient({ key: requestKey, state: { status: "error", message } });

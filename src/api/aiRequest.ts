@@ -14,6 +14,8 @@ export const failedAnswerMessage = "The new answer failed its checks. The entire
 
 function serviceError(response: Response, reason?: unknown) {
   const status = response.status;
+  if (status === 503 && reason === "AI_DISABLED")
+    return new AiRequestError("AI is switched off for this beta. You can still use Recognition Signals and Thinking Process.");
   if (status === 429 || status === 503) {
     const header = response.headers?.get("Retry-After")?.trim() ?? "";
     const delay = /^\d+$/.test(header) ? Number(header) * 1000 : Date.parse(header) - Date.now();
@@ -52,7 +54,7 @@ export async function requestAiJson(url: string, options: RequestInit, timeoutMs
     if (response.status === 404) return null;
     if (!response.ok) {
       let reason: unknown;
-      if (response.status === 502) {
+      if (response.status === 502 || response.status === 503) {
         try { reason = (await response.json())?.detail?.reason; } catch { /* Non-JSON gateway error. */ }
       }
       throw serviceError(response, reason);

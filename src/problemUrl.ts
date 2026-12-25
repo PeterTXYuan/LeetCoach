@@ -23,7 +23,7 @@ export function parseLeetCodeProblemUrl(rawUrl?: string): ProblemPageMatch {
       url.protocol !== "https:" ||
       url.hostname !== "leetcode.com" ||
       problemsSegment !== "problems" ||
-      !slug
+      !slug || slug.length > 255 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)
     ) {
       return { isSupported: false };
     }

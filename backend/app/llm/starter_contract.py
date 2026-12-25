@@ -7,7 +7,6 @@ slot; it cannot replace or remove any trusted source line.
 import re
 
 from app.llm.base import StarterOutputDiagnostic, validate_starter_code
-from app.llm.mock_provider import MockLLMProvider
 from app.llm.starter_diagnostics import observe
 
 
@@ -30,6 +29,7 @@ _DIRECT_GUIDANCE = re.compile(r"\b(?:return|store|insert|update|lookup|look up|p
 
 def trusted_starter(context: dict, language: str, level: int) -> str:
     """Use the existing validated offline progression as the immutable baseline."""
+    from app.llm.mock_provider import MockLLMProvider
     return MockLLMProvider().generate_starter_code(context, language, level)
 
 

@@ -133,7 +133,7 @@ export function StarterCode({ slug, approachId, approachNumber, saved, onSave,
           <legend className="field-label">Guidance level</legend>
           <div className="starter-level-options">
             {levels.map((option) => (
-              <button key={option.value} type="button" aria-pressed={level === option.value}
+              <button key={option.value} type="button" aria-label={`Level ${option.value} ${option.label}`} aria-pressed={level === option.value}
                 className={level === option.value ? "starter-level selected" : "starter-level"}
                 onClick={() => chooseLevel(option.value)}>
                 <span>Level {option.value}</span>

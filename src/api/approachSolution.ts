@@ -1,3 +1,4 @@
+import { backendBaseUrl, betaBuild } from "./origin";
 export type SolutionLanguage = "python" | "java" | "javascript" | "cpp";
 
 export type ApproachSolutionResponse = {
@@ -11,8 +12,6 @@ export type ApproachSolutionResponse = {
   timeComplexity: string;
   spaceComplexity: string;
 };
-
-const backendBaseUrl = "http://localhost:8000";
 
 export class UnsupportedLanguageRequestError extends Error {
   constructor() {
@@ -38,6 +37,7 @@ export async function fetchApproachSolution(
   language: SolutionLanguage,
   signal?: AbortSignal
 ) {
+  if (betaBuild) throw new Error("Only linked guidance is available in beta.");
   const response = await fetch(
     `${backendBaseUrl}/api/problems/${encodeURIComponent(
       slug
