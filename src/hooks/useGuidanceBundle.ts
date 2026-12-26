@@ -7,7 +7,7 @@ import { emptySolution, emptyStarter, type CoachWorkspace } from "../coachWorksp
 export type BundleStatus = { status: "idle" | "loading" | "error" | "not_found";
   message?: string; retryAt?: number; stage?: "starter" | "answer" | "both" };
 type Stage = "starter" | "answer";
-type Entry = { promise: Promise<GuidanceBundle | null>; controller: AbortController; sequence: number };
+type Entry = { release?: string | null; promise: Promise<GuidanceBundle | null>; controller: AbortController; sequence: number };
 const requestKey = (slug: string, approachId: string, language: SolutionLanguage) =>
   JSON.stringify([slug, approachId, language]);
 
@@ -48,6 +48,7 @@ export function useGuidanceBundle(workspace: CoachWorkspace | undefined,
     updateWorkspace(slug, (current) => {
       if ((disclosureTokens.current.get(tokenKey(slug, approachId, language, stage)) ?? 0) !== token ||
           current.disclosureRevision !== revision ||
+          !current.guidanceByApproach?.[approachId]?.[language] ||
           (stage === "answer" && (current.selectedApproachId !== approachId ||
             (current.solutionByApproach[approachId] ?? emptySolution()).language !== language)) ||
           (stage === "starter" && (current.starterByApproach[approachId] ?? emptyStarter()).language !== language))
@@ -75,7 +76,12 @@ export function useGuidanceBundle(workspace: CoachWorkspace | undefined,
       } else reveal(slug, approachId, language, stage, revision, token);
       return;
     }
+    const release = workspaceRef.current?.revision;
     let entry = inFlight.current.get(key);
+    if (entry && entry.release !== release) {
+      entry.controller.abort();
+      entry = undefined;
+    }
     if (!entry) {
       const controller = new AbortController();
       const sequence = (sequences.current.get(key) ?? 0) + 1;
@@ -87,7 +93,7 @@ export function useGuidanceBundle(workspace: CoachWorkspace | undefined,
           if (cached && (!bundle || (cached.kind === "linked" && bundle.kind !== "linked") ||
               (cached.solution && !bundle.solution)))
             throw new AiRequestError("No matching replacement was available.");
-          if (bundle) updateWorkspace(slug, (current) => ({ ...current,
+          if (bundle) updateWorkspace(slug, (current) => current.revision !== release ? current : ({ ...current,
             guidanceByApproach: { ...current.guidanceByApproach,
               [approachId]: { ...current.guidanceByApproach?.[approachId], [language]: bundle } }
           }));
@@ -103,7 +109,7 @@ export function useGuidanceBundle(workspace: CoachWorkspace | undefined,
         }).finally(() => {
           if (inFlight.current.get(key)?.sequence === sequence) inFlight.current.delete(key);
         });
-      entry = { promise, controller, sequence };
+      entry = { release, promise, controller, sequence };
       inFlight.current.set(key, entry);
     } else {
       setStatuses((current) => ({ ...current, [key]: { status: "loading", stage: "both" } }));

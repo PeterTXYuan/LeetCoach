@@ -1,18 +1,19 @@
+import { readLocal, writeLocal } from "../localData";
+import { allowed, clientKey, localOperation, readChoice, serviceFetch } from "../privacy";
 import { betaBuild } from "./origin";
 
 // A daily random handle keeps an install in the same bucket across network changes.
 // Network and global accounting still apply when local storage is unavailable.
-const clientKey = "leetcoach-ai-client";
-let pendingHandle: Promise<string | undefined> | undefined;
 
-async function installHandle() {
+async function installHandle(choice: string) {
   try {
     const day = Math.floor(Date.now() / 86400000);
-    const saved = (await chrome.storage.local.get(clientKey))[clientKey];
-    if (saved?.day === day && typeof saved.id === "string" && /^[0-9a-f]{32}$/.test(saved.id))
+    const { value: saved, legacy } = await readLocal(chrome.storage.local, clientKey);
+    if (!legacy && saved?.day === day && typeof saved.id === "string" && /^[0-9a-f]{32}$/.test(saved.id))
       return saved.id as string;
+    if (readChoice() !== choice) return undefined;
     const id = crypto.randomUUID().replace(/-/g, "");
-    await chrome.storage.local.set({ [clientKey]: { day, id } });
+    await writeLocal(chrome.storage.local, clientKey, { day, id });
     return id;
   } catch {
     return undefined;
@@ -72,14 +73,15 @@ export async function requestAiJson(url: string, options: RequestInit, timeoutMs
     let response: Response;
     try {
       if (betaBuild) {
-        pendingHandle ??= installHandle().finally(() => { pendingHandle = undefined; });
-        const id = await pendingHandle;
-        if (controller.signal.aborted) throw new DOMException("Cancelled", "AbortError");
+        const choice = readChoice();
+        if (!allowed(choice)) throw new Error("Sharing unavailable");
+        const id = await localOperation(() => installHandle(choice));
+        if (readChoice() !== choice || controller.signal.aborted) throw new DOMException("Cancelled", "AbortError");
         const headers = new Headers(options.headers);
         if (id) headers.set("X-LeetCoach-Install", id);
         options = { ...options, headers };
       }
-      response = await fetch(url, { ...options, cache: "no-store", signal: controller.signal });
+      response = await serviceFetch(url, { ...options, cache: "no-store", signal: controller.signal });
     } catch {
       throw new AiRequestError("Could not connect to the guidance service. Please try again.");
     }

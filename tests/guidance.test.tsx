@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { chooseSharing } from "../src/privacy";
 import React from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
@@ -30,6 +31,7 @@ const json = (data: unknown) => ({ ok: true, status: 200, json: async () => data
 const fetchMock = vi.fn();
 
 beforeEach(() => {
+  chooseSharing(true);
   localStorage.setItem("leetcoach-theme", "light");
   const event = { addListener: vi.fn(), removeListener: vi.fn() };
   vi.stubGlobal("chrome", { tabs: {

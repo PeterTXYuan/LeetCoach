@@ -178,7 +178,7 @@ class Ledger:
                     db.execute("UPDATE attempts SET tokens=?, micros=? WHERE id=? AND pending=1",
                                (total, limits.charge(prompt, completion), attempt_id))
             # Missing or inconsistent metering, including timeouts, keeps the full charge.
-            if db.execute("UPDATE attempts SET pending=0 WHERE id=? AND pending=1",
+            if db.execute("UPDATE attempts SET pending=0, request_key=X'' WHERE id=? AND pending=1",
                           (attempt_id,)).rowcount != 1:
                 raise sqlite3.DatabaseError("Reservation missing")
             if failed:
@@ -233,7 +233,7 @@ if __name__ == "__main__":
         if args.action == "recover-drained":
             if connection.execute("SELECT paused FROM control").fetchone() != (1,):
                 parser.error("Pause AI and drain all workers first")
-            connection.execute("UPDATE attempts SET pending=0")
+            connection.execute("UPDATE attempts SET pending=0, request_key=X'' WHERE pending=1")
         print("paused, retry_at:", connection.execute("SELECT paused,retry_at FROM control").fetchone())
         print("pending:", connection.execute("SELECT count(*) FROM attempts WHERE pending=1").fetchone()[0])
         print("UTC day attempts, tokens, microUSD:", connection.execute(

@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { chooseSharing } from "../src/privacy";
 import React from "react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
@@ -11,6 +12,7 @@ const json = (data: unknown, status = 200) => ({ ok: status === 200, status, jso
 const fetchMock = vi.fn();
 
 beforeEach(() => {
+  chooseSharing(true);
   fetchMock.mockReset().mockResolvedValue(json(related()));
   vi.stubGlobal("fetch", fetchMock);
 });

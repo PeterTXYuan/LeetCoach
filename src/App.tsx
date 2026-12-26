@@ -1,3 +1,7 @@
+import { backendBaseUrl } from "./api/origin";
+import { allowed, choiceKey, chooseSharing, clientKey, localOperation, readChoice, themeKey } from "./privacy";
+import { PrivacyPanel, type PrivacyAction } from "./components/PrivacyPanel";
+import { readLocal, writeLocal, removeLocalKey } from "./localData";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnalysisStatus } from "./components/AnalysisStatus";
 import { ApproachDetails } from "./components/ApproachDetails";
@@ -14,12 +18,12 @@ import { useApproachHints } from "./hooks/useApproachHints";
 import { useRetryCooldown } from "./hooks/useRetryCooldown";
 import { useGuidanceBundle } from "./hooks/useGuidanceBundle";
 import { useCoachWorkspaces } from "./hooks/useCoachWorkspaces";
-import { collapseWorkspaceDisclosure, emptySolution, emptyStarter } from "./coachWorkspaceStorage";
+import { collapseWorkspaceDisclosure, emptySolution, emptyStarter, workspaceStorageKey } from "./coachWorkspaceStorage";
 import { useActiveProblem, type ActiveProblemState } from "./useActiveProblem";
 import { useProblemAnalysis, type ProblemAnalysisState } from "./useProblemAnalysis";
 
 const leetCodeProblemsUrl = "https://leetcode.com/problemset/";
-const themeStorageKey = "leetcoach-theme";
+
 
 const globalSections: SectionOption[] = [
   { id: "progress", label: "Progress" },
@@ -35,13 +39,14 @@ type Theme = "light" | "dark";
 type DetectedProblem = Extract<ActiveProblemState, { status: "detected" }>;
 
 function getInitialTheme(): Theme {
-  const savedTheme = window.localStorage.getItem(themeStorageKey);
+  let savedTheme: string | null = null;
+  try { savedTheme = localStorage.getItem(themeKey); } catch { /* Use system theme. */ }
 
   if (savedTheme === "light" || savedTheme === "dark") {
     return savedTheme;
   }
 
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
+  return window.matchMedia?.("(prefers-color-scheme: dark)").matches
     ? "dark"
     : "light";
 }
@@ -57,11 +62,157 @@ function openLeetCode() {
 
 export default function App() {
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
+  const [choice, setChoice] = useState(readChoice);
+  const [checked, setChecked] = useState(false);
+  const [showPrivacy, setShowPrivacy] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  const [problem, setProblem] = useState<string>();
+  const active = allowed(choice) && checked && !busy;
+  const decision = useRef(0);
+  const origins = ["https://leetcode.com/*", backendBaseUrl + "/*"];
+
+  const changeTheme = (next: Theme) => {
+    setTheme(next);
+    try { localStorage.setItem(themeKey, next); }
+    catch { setMessage("Could not save this theme."); }
+  };
+
+  const decide = async (action: PrivacyAction) => {
+    const attempt = ++decision.current;
+    setBusy(true);
+    setMessage("");
+    setShowPrivacy(false);
+    try {
+      if (action === "allow") {
+        if (typeof chrome !== "undefined" && chrome.permissions?.contains &&
+            !(await chrome.permissions.contains({ origins }))) {
+          setMessage("Restore LeetCoach site access in Chrome, then try again.");
+          return;
+        }
+        if (decision.current === attempt) setChoice(chooseSharing(true));
+        return;
+      }
+
+      // Invalidate the old grant synchronously, before waiting for queued disk writes.
+      setChoice("");
+      setProblem(undefined);
+      const pending = "clearing|" + crypto.randomUUID();
+      if (action === "forget") {
+        if (!problem || readChoice() !== choice) throw new Error();
+        localStorage.setItem(choiceKey, pending);
+      } else if (action === "erase") {
+        localStorage.removeItem(choiceKey);
+        localStorage.removeItem(themeKey);
+        setTheme(getInitialTheme());
+      } else {
+        localStorage.removeItem(choiceKey);
+        chooseSharing(false);
+        setChoice("declined");
+      }
+      await localOperation(async () => {
+        const storage = typeof chrome !== "undefined" ? chrome.storage?.local : undefined;
+        if (action === "forget" && problem) {
+          if (!storage) throw new Error();
+          const saved = (await readLocal(storage, workspaceStorageKey)).value ?? {};
+          delete saved[problem];
+          await writeLocal(storage, workspaceStorageKey, saved);
+        } else if (action === "erase") {
+          if (!storage) throw new Error();
+          await storage.remove([workspaceStorageKey, clientKey]);
+          await removeLocalKey();
+        } else if (storage) {
+          await storage.remove(clientKey);
+        }
+      });
+      if (action === "forget" && decision.current === attempt && localStorage.getItem(choiceKey) === pending) {
+        setChoice(chooseSharing(true));
+        setMessage("This problem’s workspace was deleted.");
+      } else if (action === "erase") setMessage("Local LeetCoach data deleted.");
+    } catch {
+      setMessage(action === "allow" ? "Could not save consent. Sharing stays off."
+        : "Sharing stopped in this panel. Local changes could not be confirmed. Retry or clear extension data in Chrome.");
+    } finally {
+      if (decision.current === attempt) setBusy(false);
+    }
+  };
+
+  useEffect(() => {
+    const refresh = () => {
+      setChoice(readChoice());
+      setShowPrivacy(false);
+      setTheme(getInitialTheme());
+    };
+    const removed = () => { void decide("decline"); };
+    window.addEventListener("storage", refreshChoice);
+    function refreshChoice(event: StorageEvent) {
+      if (!event.key || event.key === choiceKey) refresh();
+      else if (event.key === themeKey) setTheme(getInitialTheme());
+    }
+    const permissions = typeof chrome !== "undefined" ? chrome.permissions : undefined;
+    permissions?.onRemoved?.addListener(removed);
+    let mounted = true;
+    if (allowed(readChoice()) && permissions?.contains) {
+      void permissions.contains({ origins }).catch(() => false).then((ok) => {
+        if (!mounted) return;
+        if (!ok) removed();
+        setChecked(true);
+      });
+    } else setChecked(true);
+    return () => {
+      mounted = false;
+      window.removeEventListener("storage", refreshChoice);
+      // The installed Chrome typings only declare addListener on this event.
+      (permissions?.onRemoved as chrome.events.Event<typeof removed> | undefined)?.removeListener(removed);
+    };
+  }, []);
+
+  return (
+    <main className="app-shell" data-theme={theme}>
+      <header className="top-bar" aria-label="LeetCoach controls">
+        <span className="brand-mark">LeetCoach</span>
+        {active && <button className="privacy-link" aria-expanded={showPrivacy}
+          onClick={() => { setShowPrivacy(!showPrivacy); setMessage(""); }}>
+          {showPrivacy ? "Back" : "Privacy"}
+        </button>}
+        <div className="theme-toggle" aria-label="Theme selector">
+          <button
+            className={theme === "light" ? "theme-option active" : "theme-option"}
+            type="button"
+            onClick={() => changeTheme("light")}
+          >
+            Light
+          </button>
+          <button
+            className={theme === "dark" ? "theme-option active" : "theme-option"}
+            type="button"
+            onClick={() => changeTheme("dark")}
+          >
+            Dark
+          </button>
+        </div>
+      </header>
+
+      {message && <p className="storage-warning" role="status">{message}</p>}
+      {!checked || busy ? <p role="status">Checking privacy settings...</p> :
+        (!active || showPrivacy) && <PrivacyPanel key={problem} active={active}
+          declined={choice === "declined"} problem={problem} disabled={busy} onAction={decide} />}
+      {active && <div className="coaching-session" hidden={showPrivacy}>
+        <CoachingSession key={choice} choice={choice} onProblem={setProblem} />
+      </div>}
+    </main>
+  );
+}
+
+function CoachingSession({ choice, onProblem }: { choice: string; onProblem: (slug?: string) => void }) {
   const activeProblem = useActiveProblem();
+  useEffect(() => {
+    onProblem(activeProblem.status === "detected" ? activeProblem.slug : undefined);
+  }, [activeProblem, onProblem]);
   const hasProblem = activeProblem.status === "detected";
   const [lastDetectedProblem, setLastDetectedProblem] = useState<DetectedProblem | null>(null);
   const [awaySection, setAwaySection] = useState<"progress" | "about" | null>(null);
-  const { ready: workspaceReady, workspaceFor, updateWorkspace, updateHints } = useCoachWorkspaces();
+  const { ready: workspaceReady, persistence, workspaceFor, updateWorkspace, updateHints, reconcile } = useCoachWorkspaces(choice);
   const handledNavigationRevision = useRef(0);
 
   useEffect(() => {
@@ -80,7 +231,8 @@ export default function App() {
       slugs.add(lastDetectedProblem.slug);
     }
     if (activeProblem.status === "detected") slugs.add(activeProblem.slug);
-    for (const slug of slugs) updateWorkspace(slug, collapseWorkspaceDisclosure);
+    for (const slug of slugs) updateWorkspace(slug, (current) =>
+      current.expiresAt ? collapseWorkspaceDisclosure(current) : current);
   }, [activeProblem, lastDetectedProblem, updateWorkspace, workspaceReady]);
 
   const workspaceProblem = activeProblem.status === "detected"
@@ -105,7 +257,7 @@ export default function App() {
   };
 
   const { analysisState: problemAnalysis, retry: retryProblemAnalysis } =
-    useProblemAnalysis(workspaceSlug);
+    useProblemAnalysis(workspaceReady ? workspaceSlug : undefined, reconcile);
   const visibleProblemAnalysis: ProblemAnalysisState =
     problemAnalysis.status === "success" && problemAnalysis.analysis.slug !== workspaceSlug
       ? { status: "loading" }
@@ -204,10 +356,6 @@ export default function App() {
     );
   }, [visibleProblemAnalysis, selectedApproachId]);
 
-  useEffect(() => {
-    window.localStorage.setItem(themeStorageKey, theme);
-  }, [theme]);
-
   const clearSelectedApproach = () => {
     if (workspaceSlug) updateWorkspace(workspaceSlug, (current) => ({
       ...collapseWorkspaceDisclosure(current), selectedApproachId: null
@@ -226,27 +374,12 @@ export default function App() {
   };
 
   return (
-    <main className="app-shell" data-theme={theme}>
-      <header className="top-bar" aria-label="LeetCoach controls">
-        <span className="brand-mark">LeetCoach</span>
-        <div className="theme-toggle" aria-label="Theme selector">
-          <button
-            className={theme === "light" ? "theme-option active" : "theme-option"}
-            type="button"
-            onClick={() => setTheme("light")}
-          >
-            Light
-          </button>
-          <button
-            className={theme === "dark" ? "theme-option active" : "theme-option"}
-            type="button"
-            onClick={() => setTheme("dark")}
-          >
-            Dark
-          </button>
-        </div>
-      </header>
-
+    <>
+      {persistence !== "saved" && <p className="storage-warning" role="status">
+        {persistence === "memory"
+          ? "Storage unavailable. Changes stay in this panel only."
+          : "Storage is limited. Only settings are saved. Guidance stays in this panel."}
+      </p>}
       {(activeProblem.status === "checking" || (hasProblem && !workspaceReady))
         ? <p className="analysis-message" role="status">
             {hasProblem ? "Restoring Coach workspace..." : "Checking the active tab..."}
@@ -409,8 +542,8 @@ export default function App() {
           <li>Explore approaches and their thinking process.</li>
           <li>View a full answer when you are ready.</li>
         </ul>
-        <p>Guidance and related practice problems are currently curated for a small set of problems. Progress tracking is coming soon.</p>
+        <p>LeetCoach covers 1,005 problems. Open Privacy to manage problem sharing and local data.</p>
       </section>
-    </main>
+    </>
   );
 }

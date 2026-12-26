@@ -96,6 +96,10 @@ with (patch("groq.Groq", return_value=sdk),
       TestClient(app, client=("192.0.2.1", 5010)) as first,
       TestClient(app, client=("192.0.2.2", 5011)) as second):
     assert first.get("/ready").json()["ai"] == "groq"
+    revision = first.get(base).headers["x-leetcoach-revision"]
+    with patch.dict("os.environ", LEETCOACH_LLM_MODEL="different"):
+        assert first.get(base).headers["x-leetcoach-revision"] != revision
+    assert first.get(base).headers["x-leetcoach-revision"] == revision
     if sys.argv[1] == "spend":
         headers = {"X-LeetCoach-Install": "a"*32}
         assert first.post(approach + "/guidance", json={"language":"python", "extra":"x"}).status_code == 422
@@ -181,6 +185,8 @@ with TestClient(app, client=("127.0.0.1", 54321)) as client:
     headers = {'Origin': BETA.origin}
     res = client.get(base, headers=headers)
     assert res.json()['slug'] == 'two-sum'
+    assert len(res.headers['x-leetcoach-revision']) == 64
+    assert 'X-LeetCoach-Revision' in res.headers['access-control-expose-headers']
     assert res.headers['access-control-allow-origin'] == BETA.origin
     assert res.headers['cache-control'] == 'no-store'
     assert client.get(base + '/related').status_code == 200

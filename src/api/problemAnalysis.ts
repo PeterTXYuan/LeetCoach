@@ -1,3 +1,4 @@
+import { serviceFetch } from "../privacy";
 import { backendBaseUrl } from "./origin";
 export type ProblemAnalysis = {
   slug: string;
@@ -26,8 +27,8 @@ export const unavailableProblemMessage =
 export async function fetchProblemAnalysis(
   slug: string,
   signal?: AbortSignal
-): Promise<ProblemAnalysis | null> {
-  const response = await fetch(
+): Promise<(ProblemAnalysis & { revision: string | null }) | null> {
+  const response = await serviceFetch(
     `${backendBaseUrl}/api/problems/${encodeURIComponent(slug)}`,
     { signal }
   );
@@ -40,7 +41,11 @@ export async function fetchProblemAnalysis(
     throw new Error(`Problem analysis request failed: ${response.status}`);
   }
 
-  return normalizeProblemAnalysis(await response.json());
+  const analysis = normalizeProblemAnalysis(await response.json());
+  if (analysis.slug !== slug) throw new Error("Wrong problem");
+  const revision = response.headers?.get("X-LeetCoach-Revision");
+  return { ...analysis, revision: revision && /^[a-f0-9]{64}$/.test(revision)
+    ? backendBaseUrl + "|" + revision : null };
 }
 
 export function normalizeProblemAnalysis(rawAnalysis: unknown): ProblemAnalysis {

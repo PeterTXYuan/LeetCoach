@@ -1,11 +1,21 @@
 // @vitest-environment jsdom
+import { choiceKey, chooseSharing, clientKey, readChoice, themeKey } from "../src/privacy";
 import React from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import App from "../src/App";
-import { parseWorkspaces, solutionPolicyVersion, workspaceStorageKey } from "../src/coachWorkspaceStorage";
+import { emptyWorkspace, parseWorkspaces, solutionPolicyVersion, workspaceStorageKey } from "../src/coachWorkspaceStorage";
 
-const json = (data: unknown) => ({ ok: true, status: 200, json: async () => data } as Response);
+// Inspect the logical records here. privacyStorage exercises the encrypted disk format.
+vi.mock("../src/localData", () => ({
+  readLocal: async (area: chrome.storage.StorageArea, key: string) => ({ value: (await area.get(key))[key] }),
+  writeLocal: (area: chrome.storage.StorageArea, key: string, value: unknown) => area.set({ [key]: value }),
+  removeLocalKey: vi.fn()
+}));
+
+const revision = "a".repeat(64);
+const fresh = () => ({ revision: "http://localhost:8000|" + revision, expiresAt: Date.now() + 86400000 });
+const json = (data: unknown) => ({ headers: new Headers({ "X-LeetCoach-Revision": revision }), ok: true, status: 200, json: async () => data } as Response);
 const fetchMock = vi.fn();
 let disk: Record<string, unknown>;
 let currentUrl: string;
@@ -64,6 +74,7 @@ function storedWorkspace(slug: string) {
 }
 
 beforeEach(() => {
+  chooseSharing(true);
   localStorage.setItem("leetcoach-theme", "light");
   disk = {};
   currentUrl = "https://leetcode.com/problems/two-sum/";
@@ -84,7 +95,10 @@ beforeEach(() => {
       }]),
       onActivated: activated, onUpdated: updated
     },
-    storage: { local: { get: storageGet, set: storageSet } }
+    storage: { local: { get: storageGet, set: storageSet,
+      remove: vi.fn(async (keys: string | string[]) => {
+        for (const key of [keys].flat()) delete disk[key];
+      }) } }
   });
   fetchMock.mockReset().mockImplementation(async (url: string) => {
     const path = new URL(url).pathname;
@@ -264,7 +278,7 @@ describe("persistent Coach workspaces", () => {
   });
 
   it("drops failed and inconsistent historical bundles individually on hydration", async () => {
-    disk[workspaceStorageKey] = { "two-sum": {
+    disk[workspaceStorageKey] = { "two-sum": { ...fresh(),
       selectedApproachId: "hash-map", activeSection: "coach", isThinkingExpanded: false,
       hintsByApproach: {}, guidanceByApproach: { "hash-map": {
         python: { ...bundle("two-sum", "hash-map", "python"), verification: { status: "FAIL", summary: "bad" } },
@@ -516,10 +530,10 @@ describe("persistent Coach workspaces", () => {
 
   it("invalidates old independent caches while retaining hints, selection, and preferences", async () => {
     const original = {
-      ...parseWorkspaces({})["two-sum"],
+      ...fresh(),
       selectedApproachId: "hash-map", isThinkingExpanded: false, activeSection: "coach",
       hintsByApproach: { "hash-map": { response: { slug: "two-sum", approachId: "hash-map",
-        hints: ["Saved hint"] }, visibleHintCount: 1 } },
+        isAiGenerated: true, hints: ["Saved hint"] }, visibleHintCount: 1 } },
       starterByApproach: { "hash-map": { language: "java", level: 2, isExpanded: true,
         isVisible: true, batches: { "java:8": starter("two-sum", "hash-map", "java") } } },
       solutionByApproach: { "hash-map": { policyVersion: solutionPolicyVersion, language: "cpp",
@@ -534,7 +548,7 @@ describe("persistent Coach workspaces", () => {
   });
 
   it("hydrates only complete Policy 9 bundles and never reveals them on remount", async () => {
-    disk[workspaceStorageKey] = { "two-sum": {
+    disk[workspaceStorageKey] = { "two-sum": { ...fresh(),
       selectedApproachId: "hash-map", isThinkingExpanded: false, activeSection: "coach",
       hintsByApproach: {}, starterByApproach: { "hash-map": { language: "python", level: 1,
         isExpanded: true, isVisible: true, batches: {} } },
@@ -801,10 +815,10 @@ describe("persistent Coach workspaces", () => {
     storageGet.mockImplementationOnce(() => new Promise((resolve) => { resolveGet = resolve; }));
     const saved = {
       "two-sum": {
-        selectedApproachId: "brute-force", isThinkingExpanded: true,
+        ...fresh(), selectedApproachId: "brute-force", isThinkingExpanded: true,
         activeSection: "coach", hintsByApproach: {
           "brute-force": {
-            response: { slug: "two-sum", approachId: "brute-force", hints: ["Saved first", "Saved second"] },
+            response: { slug: "two-sum", approachId: "brute-force", isAiGenerated: true, hints: ["Saved first", "Saved second"] },
             visibleHintCount: 2
           }
         }
@@ -849,13 +863,14 @@ describe("persistent Coach workspaces", () => {
   it("does not erase saved data when the storage read fails", async () => {
     const saved = {
       "two-sum": {
-        selectedApproachId: "brute-force", isThinkingExpanded: true,
+        ...fresh(), selectedApproachId: "brute-force", isThinkingExpanded: true,
         activeSection: "practice", hintsByApproach: {}
       }
     };
     disk[workspaceStorageKey] = structuredClone(saved);
     storageGet.mockRejectedValueOnce(new Error("Storage unavailable"));
     await mount();
+    expect(screen.getByText(/Changes stay in this panel only/)).toBeTruthy();
     click("Get first hint");
     expect(await screen.findByText("two-sum hash-map hint 1")).toBeTruthy();
     expect(hintRequests()).toBe(1);
@@ -884,5 +899,172 @@ describe("persistent Coach workspaces", () => {
     click("Show next hint");
     expect(screen.getByText("two-sum hash-map hint 2")).toBeTruthy();
     expect(hintRequests()).toBe(1);
+  });
+});
+
+describe("privacy controls", () => {
+  it.each([null, "v0|http://localhost:8000|" + crypto.randomUUID(),
+    "v1|https://other.test|" + crypto.randomUUID()])("requires opt-in for a new grant %s", async (old) => {
+    localStorage.removeItem(choiceKey);
+    if (old) localStorage.setItem(choiceKey, old);
+    currentUrl = "https://leetcode.com/problems/two-sum/description/?secret=private#editor";
+    const panel = render(<App />);
+    click("Decline");
+    await screen.findByText("Problem sharing is off");
+    panel.unmount();
+    render(<App />);
+    await screen.findByText("Problem sharing is off");
+    expect(chrome.tabs.query).not.toHaveBeenCalled();
+    expect(storageGet).not.toHaveBeenCalled();
+    expect(fetchMock).not.toHaveBeenCalled();
+    click("Allow problem sharing");
+    await screen.findByText("Approach 1");
+    expect(fetchMock.mock.calls).toHaveLength(1);
+    expect(fetchMock.mock.calls[0]).toEqual(["http://localhost:8000/api/problems/two-sum",
+      expect.objectContaining({ cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer", redirect: "error" })]);
+    expect(storageSet).not.toHaveBeenCalled();
+    click("Approach 1");
+    click("Generate answer in Python");
+    await waitFor(() => expect(storedWorkspace("two-sum")?.guidanceByApproach["brute-force"]).toBeTruthy());
+    expect(JSON.parse(fetchMock.mock.lastCall![1].body)).toEqual({ language: "python" });
+    expect(JSON.stringify([disk, fetchMock.mock.calls])).not.toMatch(/secret|#editor|LeetCode/);
+  });
+
+  it("stops pending requests on revocation, removes the daily ID and retains saved settings", async () => {
+    disk[clientKey] = { id: "daily" };
+    await mount();
+    click("Approach 2");
+    await waitFor(() => expect(storedWorkspace("two-sum")?.selectedApproachId).toBe("hash-map"));
+    let finish!: (response: Response) => void;
+    fetchMock.mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }));
+    click("Generate answer in Python");
+    const signal = fetchMock.mock.lastCall![1].signal;
+    click("Privacy");
+    click("Stop sharing");
+    await screen.findByText("Problem sharing is off");
+    expect(signal.aborted).toBe(true);
+    expect(disk[clientKey]).toBeUndefined();
+    await act(async () => finish(json(bundle("two-sum", "hash-map", "python"))));
+    expect(storedWorkspace("two-sum").selectedApproachId).toBe("hash-map");
+    expect(storedWorkspace("two-sum").guidanceByApproach).toEqual({});
+    expect(readChoice()).toBe("declined");
+  });
+
+  it("checks site permissions before tab access and stops on permission loss", async () => {
+    const onRemoved = { addListener: vi.fn(), removeListener: vi.fn() };
+    const contains = vi.fn().mockResolvedValueOnce(false).mockResolvedValue(true);
+    vi.stubGlobal("chrome", { ...chrome, permissions: { onRemoved, contains } });
+    render(<App />);
+    await screen.findByText("Problem sharing is off");
+    expect(chrome.tabs.query).not.toHaveBeenCalled();
+    expect(fetchMock).not.toHaveBeenCalled();
+    click("Allow problem sharing");
+    await screen.findByText("Approach 1");
+    await act(async () => onRemoved.addListener.mock.calls[0][0]());
+    await screen.findByText("Problem sharing is off");
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("clears local data after an outstanding write and stays empty after reopening", async () => {
+    disk[clientKey] = { id: "daily" };
+    const view = await mount();
+    let release!: () => void;
+    storageSet.mockImplementationOnce((items) => new Promise<void>(resolve => {
+      release = () => { Object.assign(disk, items); resolve(); };
+    }));
+    click("Approach 1");
+    await waitFor(() => expect(release).toBeTypeOf("function"));
+    click("Privacy");
+    click("Delete all local data");
+    click("Confirm deletion");
+    await act(async () => release());
+    await screen.findByText("Local LeetCoach data deleted.");
+    expect(disk).toEqual({});
+    expect(localStorage.getItem(themeKey)).toBeNull();
+    expect(readChoice()).toBe("");
+    view.unmount();
+    render(<App />);
+    await screen.findByText("Allow problem sharing");
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    click("Allow problem sharing");
+    await screen.findByText("Approach 1");
+    expect(screen.queryByText("Brute Force")).toBeNull();
+    expect(disk).toEqual({});
+  });
+
+  it("forgets just this problem and keeps the rest collapsed", async () => {
+    disk[workspaceStorageKey] = { "valid-parentheses": { ...emptyWorkspace(), ...fresh(), selectedApproachId: "stack" } };
+    await mount();
+    click("Approach 1");
+    await waitFor(() => expect(storedWorkspace("two-sum")).toBeTruthy());
+    click("Privacy");
+    click("Forget this problem");
+    click("Confirm deletion");
+    await screen.findByText("Approach 1");
+    expect(screen.queryByText("Brute Force")).toBeNull();
+    expect(storedWorkspace("two-sum")).toBeUndefined();
+    expect(storedWorkspace("valid-parentheses").selectedApproachId).toBe("stack");
+  });
+
+  it("never renews consent when another panel revoked during deletion", async () => {
+    await mount();
+    storageGet.mockImplementationOnce(async () => {
+      chooseSharing(false);
+      window.dispatchEvent(new StorageEvent("storage", { key: choiceKey }));
+      return {};
+    });
+    click("Privacy");
+    click("Forget this problem");
+    click("Confirm deletion");
+    await screen.findByText("Problem sharing is off");
+    expect(readChoice()).toBe("declined");
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("reports an unsuccessful deletion and keeps requests disabled", async () => {
+    await mount();
+    vi.mocked(chrome.storage.local.remove).mockRejectedValueOnce(new Error("denied"));
+    click("Privacy");
+    click("Delete all local data");
+    click("Confirm deletion");
+    await screen.findByText(/could not be confirmed/);
+    expect(screen.queryByText("Local LeetCoach data deleted.")).toBeNull();
+    expect(readChoice()).toBe("");
+  });
+
+  it("retains choices but discards cached hints and linked answers on a release change", async () => {
+    const view = await mount();
+    click("Approach 1");
+    click("Get first hint");
+    await screen.findByText("two-sum brute-force hint 1");
+    click("Generate answer in Python");
+    await waitFor(() => expect(storedWorkspace("two-sum")?.guidanceByApproach["brute-force"]).toBeTruthy());
+    view.unmount();
+    storedWorkspace("two-sum").revision = "http://localhost:8000|" + "b".repeat(64);
+    await mount();
+    await waitFor(() => expect(storedWorkspace("two-sum").guidanceByApproach).toEqual({}));
+    expect(storedWorkspace("two-sum").hintsByApproach).toEqual({});
+    expect(screen.getByRole("heading", { name: "Brute Force" })).toBeTruthy();
+    click("Generate answer in Python");
+    click("Get first hint");
+    await screen.findByText("two-sum brute-force hint 1");
+    expect(solutionRequests()).toBe(2);
+    expect(hintRequests()).toBe(2);
+  });
+
+  it("saves choices only on quota failure and keeps the revealed answer available in memory", async () => {
+    await mount();
+    click("Approach 1");
+    await waitFor(() => expect(storedWorkspace("two-sum")).toBeTruthy());
+    storageSet.mockRejectedValueOnce(new Error("QUOTA_BYTES"));
+    click("Generate answer in Python");
+    await screen.findByText(/Only settings are saved/);
+    expect(screen.getByText("two-sum brute-force python full solution")).toBeTruthy();
+    expect(storedWorkspace("two-sum").guidanceByApproach).toEqual({});
+    expect(storedWorkspace("two-sum").selectedApproachId).toBe("brute-force");
+    storageSet.mockRejectedValueOnce(new Error("Still full"));
+    click("Approach 2");
+    await screen.findByText(/Changes stay in this panel only/);
+    expect(screen.getByRole("heading", { name: "Hash Map" })).toBeTruthy();
   });
 });

@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { chooseSharing } from "../src/privacy";
 import React from "react";
 import { afterEach, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
@@ -17,6 +18,7 @@ afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 const click = (name: string) => fireEvent.click(screen.getByRole("button", { name, exact: true }));
 
 it("is absent without a selection, follows canonical IDs, sits between Summary and Generate Answer, and resets on switch or close", async () => {
+  chooseSharing(true);
   localStorage.setItem("leetcoach-theme", "light");
   const events = { addListener: vi.fn(), removeListener: vi.fn() };
   vi.stubGlobal("chrome", { tabs: { query: vi.fn().mockResolvedValue([{ url: "https://leetcode.com/problems/two-sum/" }]), onActivated: events, onUpdated: events } });

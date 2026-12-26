@@ -50,6 +50,12 @@ AI
 
 ---
 
+## Private beta privacy and storage (P0-10 and P0-11)
+
+Implemented for PM review. The panel waits for explicit permission before reading the active tab or sending a problem slug. Privacy provides decline, revocation, single-problem deletion and complete local reset. Encrypted workspaces expire after 30 days and share a 50-problem, 4 MiB limit. The extension keeps valid preferences when generated content becomes stale and shows degraded storage status. Policy 9 remains linked with deliberate answer disclosure.
+
+See the [implementation and checks](docs/prelaunch_privacy_storage_report.md), [privacy policy draft](docs/privacy_policy_draft.md) and [Store disclosure draft](docs/chrome_web_store_disclosure_draft.md). Before inviting testers, approve retention and processor settings, supply operator details and a public policy, and verify actual Chrome and ingress traffic. No policy or Store submission has been published.
+
 ## Private beta AI controls · P0-06
 
 AI defaults to off. Both hint paths and linked guidance now require a durable reservation before beta provider work. One local SQLite ledger tracks rolling rates, per-client and global token and spend limits, and in-flight requests across restarts. The immutable 1,005-problem catalog stays separate. Static coaching remains available during AI cooldowns, outages and budget exhaustion.
@@ -166,7 +172,7 @@ Offline verification: **130 backend tests, 99 frontend tests, production build, 
 
 The extension waits for storage hydration before showing a detected problem's Coach controls or writing defaults, so a saved workspace is not overwritten during startup. Stored shapes and slug/approach keys are validated; missing, obsolete, corrupt, or unavailable storage falls back to a clean in-memory workspace. A failed storage read disables writes for that panel session so a temporary outage cannot erase previously saved data. Stale selected IDs are discarded after the current DB-backed analysis loads. Whole-map writes are serialized to keep later state from being overwritten by a slower earlier write. The Manifest V3 `storage` permission was added. Theme remains in its existing `localStorage` key.
 
-Changing or closing an approach, same-tab navigation/reload, and panel remount collapse all optional guidance without deleting cached responses. Switching extension sections or Chrome tabs in the same open panel preserves each problem's runtime disclosure, including Recognition Signals; two Chrome tabs with the same slug share that slug's workspace. Pending hint, Starter Code, and Full Solution requests are aborted or ignored after a collapse. Older v1 records with saved reveal flags hydrate collapsed while preserving valid content and choices. Corrupt or obsolete-policy cache entries are discarded individually. Loaded Practice cards remain session-only.
+Changing or closing an approach, same-tab navigation/reload, and panel remount collapse all optional guidance without deleting cached responses. Switching extension sections or Chrome tabs in the same open panel preserves each problem's runtime disclosure, including Recognition Signals; two Chrome tabs with the same slug share that slug's workspace. Pending hint, Starter Code, and Full Solution requests are aborted or ignored after a collapse. Older records without release metadata now restore valid choices only. Corrupt or obsolete-policy cache entries are discarded individually. Loaded Practice cards remain session-only.
 
 ---
 

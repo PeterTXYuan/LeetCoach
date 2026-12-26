@@ -1,3 +1,4 @@
+import { serviceFetch } from "../privacy";
 import { backendBaseUrl } from "./origin";
 export type RelatedProblem = {
   slug: string;
@@ -36,7 +37,7 @@ function normalizeGroup(value: unknown): RelatedProblem[] {
 }
 
 export async function fetchRelatedProblems(slug: string, signal?: AbortSignal): Promise<RelatedProblemsResponse | null> {
-  const response = await fetch(`${backendBaseUrl}/api/problems/${encodeURIComponent(slug)}/related`, { signal });
+  const response = await serviceFetch(`${backendBaseUrl}/api/problems/${encodeURIComponent(slug)}/related`, { signal });
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`Related problems request failed: ${response.status}`);
   const data: unknown = await response.json();

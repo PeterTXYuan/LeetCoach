@@ -234,7 +234,10 @@ class ProviderTests(unittest.TestCase):
 
         client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
         provider = GroqLLMProvider("test-only-key", "configured-model", client=client)
-        context = {"problem": {"slug": "two-sum"}, "approach": {"id": "hash-map"}}
+        context = {"problem": {"slug": "two-sum", "title": "Two Sum", "description": "Find a pair.",
+                               "descriptionSourceUrl": "private-url", "editor": "private-student-code",
+                               "descriptionVerifiedAt": "private-time", "submissionTemplate": "private-template"},
+                   "approach": {"id": "hash-map", "name": "Hash Map", "metadata": "private-id"}}
         self.assertEqual(provider.generate_hints(context), [
             "What matters?", "What could help?", "What could you check?"
         ])
@@ -242,7 +245,11 @@ class ProviderTests(unittest.TestCase):
         self.assertEqual(calls[0]["model"], "configured-model")
         self.assertEqual(calls[0]["max_completion_tokens"], 1500)
         self.assertEqual(calls[0]["response_format"], {"type": "json_object"})
-        self.assertEqual(json.loads(calls[0]["messages"][1]["content"]), context)
+        self.assertEqual(json.loads(calls[0]["messages"][1]["content"]), {
+            "problem": {"title": "Two Sum", "description": "Find a pair."},
+            "approach": {"name": "Hash Map"},
+        })
+        self.assertNotIn("private-", str(calls))
         self.assertNotIn("test-only-key", str(calls[0]))
         self.assertIn("at most 18 words and 120 characters", SYSTEM_PROMPT)
         self.assertIn("Hint 1: at most 10 words", SYSTEM_PROMPT)

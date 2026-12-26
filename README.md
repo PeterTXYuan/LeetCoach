@@ -4,6 +4,12 @@ LeetCoach is a Chrome side-panel extension for practicing *how* to solve LeetCod
 
 This is a local development project, not a hosted extension or a LeetCode integration. Open a supported `leetcode.com/problems/...` page with the backend running, then open LeetCoach from the Chrome toolbar.
 
+## Privacy and local data
+
+On first use the panel asks before checking your active tab. If you allow sharing, the panel automatically sends the LeetCode problem slug to the configured API to load coaching. It never reads your editor code. With AI enabled, requested hints or code use Groq and curated catalog content. The beta service sees the client IP and uses a daily pseudonymous ID on AI requests for abuse controls.
+
+Open **Privacy** to stop sharing, forget the current problem or delete all local data. Encrypted workspaces expire after 30 days and the panel limits them to 50 problems and 4 MiB. Local deletion cannot recall remote requests. See the [draft privacy policy](docs/privacy_policy_draft.md) and [beta review checklist](docs/prelaunch_privacy_storage_report.md).
+
 ## What it does
 
 - **Coach:** Select a canonical approach, reveal short hints one at a time, inspect recognition signals and thinking steps, and request three levels of starter code. A full answer stays hidden until requested.
@@ -50,7 +56,7 @@ Use a recent Chrome version with side-panel support, Node.js 22.13+ with npm, an
    npm run build
    ```
 
-3. Open `chrome://extensions`, enable **Developer mode**, choose **Load unpacked**, and select this repository's `dist/` directory. Open a supported LeetCode problem page and click the LeetCoach toolbar icon to open the side panel. After frontend changes, rebuild and reload the unpacked extension.
+3. Open `chrome://extensions`, enable **Developer mode**, choose **Load unpacked**, and select this repository's `dist/` directory. Open a supported LeetCode problem page and click the LeetCoach toolbar icon to open the side panel. Choose **Allow problem sharing** to connect to the local service. After frontend changes, rebuild and reload the unpacked extension.
 
 Use `LEETCOACH_LLM_PROVIDER=mock` for offline development without an API key. Without an explicit provider, AI routes return 503 and the static catalog remains available. For live generation, set `LEETCOACH_LLM_PROVIDER=groq`, `LEETCOACH_LLM_MODEL`, and `GROQ_API_KEY`, then restart the backend. Shell environment variables take precedence. Keep `backend/.env` private; it is Git-ignored. Groq mode sends the selected problem context and language template to the provider and may be subject to that provider's limits. See [backend setup and API details](backend/README.md).
 

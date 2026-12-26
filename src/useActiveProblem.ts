@@ -9,7 +9,6 @@ export type ActiveProblemState =
       status: "detected";
       slug: string;
       title: string;
-      url: string;
       tabId?: number;
       navigationRevision: number;
     }
@@ -20,7 +19,7 @@ export type ActiveProblemState =
     };
 
 type TabProblemState =
-  | { status: "detected"; slug: string; title: string; url: string; tabId?: number }
+  | { status: "detected"; slug: string; title: string; tabId?: number }
   | { status: "unsupported"; tabId?: number };
 
 function canReadActiveTab() {
@@ -38,7 +37,6 @@ function problemStateForUrl(rawUrl?: string, title?: string, tabId?: number): Ta
     status: "detected",
     slug: match.slug,
     title: getProblemDisplayTitle(match.slug, title),
-    url: match.url,
     tabId
   };
 }

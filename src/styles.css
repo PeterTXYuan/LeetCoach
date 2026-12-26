@@ -69,6 +69,7 @@ button {
 
 .top-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
@@ -921,4 +922,70 @@ h2 {
   .reveal-motion {
     animation: none;
   }
+}
+
+.coaching-session:not([hidden]) {
+  display: contents;
+}
+
+.privacy-link {
+  margin-left: auto;
+  margin-right: 10px;
+  border: 0;
+  padding: 6px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.privacy-link:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.privacy-card {
+  overflow-wrap: anywhere;
+}
+
+.privacy-card p {
+  margin: 10px 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.privacy-card hr {
+  margin: 20px 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+.privacy-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.privacy-actions button {
+  width: auto;
+  flex: 1 1 auto;
+  margin-top: 0;
+  padding: 10px 12px;
+}
+
+.privacy-actions .danger {
+  color: #b42318;
+}
+
+[data-theme="dark"] .privacy-actions .danger {
+  color: #ff928b;
+}
+
+.storage-warning {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--text);
 }

@@ -1,3 +1,4 @@
+import { serviceFetch } from "../privacy";
 import { backendBaseUrl, betaBuild } from "./origin";
 import type { SolutionLanguage } from "./approachSolution";
 
@@ -20,7 +21,7 @@ export async function fetchStarterCodeBatch(
   slug: string, approachId: string, language: SolutionLanguage, signal?: AbortSignal
 ): Promise<StarterCodeBatchResponse | null> {
   if (betaBuild) throw new Error("Only linked guidance is available in beta.");
-  const response = await fetch(
+  const response = await serviceFetch(
     `${backendBaseUrl}/api/problems/${encodeURIComponent(slug)}/approaches/${encodeURIComponent(approachId)}/starter-code/batch`,
     { method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ language }), signal }

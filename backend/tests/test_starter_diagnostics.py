@@ -125,6 +125,8 @@ class StarterDiagnosticsTests(DatabaseTestCase):
         self.assertEqual(events[1]["reason"], "INVALID_JSON")
         self.assertNotIn("INVALID_JSON", response.text)
         self.assertIn("reason=INVALID_JSON", captured_logs.output[0])
+        self.assertNotIn("slug=", captured_logs.output[0])
+        self.assertNotIn("approach=", captured_logs.output[0])
         self.assertNotIn("private model text", captured_logs.output[0])
         self.assertNotIn("secret-test-key", captured_logs.output[0])
 

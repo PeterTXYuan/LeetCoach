@@ -1,3 +1,5 @@
+import { readLocal, writeLocal } from "./localData";
+import { localOperation, readChoice } from "./privacy";
 import type { ApproachHintsResponse } from "./api/approachHints";
 import { starterCodePolicyVersion, type GuidanceLevel, type StarterCodeBatchResponse } from "./api/starterCode";
 import { type ApproachSolutionResponse, type SolutionLanguage } from "./api/approachSolution";
@@ -40,7 +42,14 @@ export function emptySolution(): SavedSolution {
   return { policyVersion: solutionPolicyVersion, language: "python", visibleByLanguage: {}, responses: {} };
 }
 
+export const workspaceLifetime = 30 * 86400000;
+export const workspaceLimit = 50;
+export const workspaceBytes = 4 * 1024 * 1024;
+
 export type CoachWorkspace = {
+  updatedAt?: number;
+  expiresAt?: number;
+  revision?: string | null;
   selectedApproachId: string | null;
   isThinkingExpanded: boolean;
   activeSection: SectionId;
@@ -54,7 +63,7 @@ export type CoachWorkspace = {
 
 export type CoachWorkspaces = Record<string, CoachWorkspace>;
 
-const canonicalKey = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const canonicalKey = /^(?!constructor$)(?=.{1,255}$)[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const sections: readonly SectionId[] = ["coach", "practice", "progress", "about"];
 
 export function emptyWorkspace(): CoachWorkspace {
@@ -98,7 +107,7 @@ function parseSavedHints(value: unknown, slug: string, approachId: string): Save
   if (!isRecord(value) || !isRecord(value.response)) return null;
   const response = value.response;
   if (
-    (response.isAiGenerated !== undefined && response.isAiGenerated !== true) ||
+    response.isAiGenerated !== true ||
     response.slug !== slug || response.approachId !== approachId ||
     !Array.isArray(response.hints) || response.hints.length === 0 ||
     response.hints.length > 3 ||
@@ -186,14 +195,22 @@ function parseWorkspace(value: unknown, slug: string): CoachWorkspace | null {
       if (Object.keys(valid).length) guidanceByApproach[approachId] = valid;
     }
   }
+  const now = Date.now();
+  const fresh = typeof value.expiresAt === "number" && value.expiresAt > now &&
+    value.expiresAt <= now + workspaceLifetime;
+  if (value.expiresAt !== undefined && !fresh) return null;
+  const revision = fresh && typeof value.revision === "string" ? value.revision : null;
   return {
+    updatedAt: typeof value.updatedAt === "number" && value.updatedAt <= now ? value.updatedAt : now,
+    expiresAt: fresh ? value.expiresAt as number : now + workspaceLifetime,
+    revision,
     selectedApproachId: value.selectedApproachId as string | null,
     isThinkingExpanded: false,
     activeSection: value.activeSection as SectionId,
-    hintsByApproach,
+    hintsByApproach: revision ? hintsByApproach : {},
     starterByApproach,
     solutionByApproach,
-    guidanceByApproach,
+    guidanceByApproach: revision ? guidanceByApproach : {},
     recognitionRevealedByApproach: {},
     disclosureRevision: 0
   };
@@ -210,43 +227,72 @@ export function parseWorkspaces(value: unknown): CoachWorkspaces {
   return workspaces;
 }
 
-function storageArea() {
+export function preferencesOnly(workspace: CoachWorkspace): CoachWorkspace {
+  return { ...collapseWorkspaceDisclosure(workspace), hintsByApproach: {}, guidanceByApproach: {} };
+}
+
+// Collapse before measuring, keep recent settings first, then fit whole guidance groups.
+export function boundedSnapshot(workspaces: CoachWorkspaces, settingsOnly = false) {
+  const now = Date.now();
+  const entries = Object.entries(workspaces)
+    .filter(([, w]) => (w.expiresAt ?? 0) > now)
+    .sort((a, b) => (b[1].updatedAt ?? 0) - (a[1].updatedAt ?? 0)).slice(0, workspaceLimit);
+  const encoder = new TextEncoder();
+  const size = (item: unknown) => encoder.encode(JSON.stringify(item)).length;
+  const result: CoachWorkspaces = {};
+  // Include Base64 growth, IV, authentication tag, format and JSON overhead.
+  let remaining = Math.floor(workspaceBytes * 3 / 4) - 128;
+  for (const [slug, w] of entries) {
+    const settings = { ...preferencesOnly(w), disclosureRevision: 0 };
+    const bytes = size({ [slug]: settings }) + 1;
+    if (bytes > remaining) continue;
+    result[slug] = settings;
+    remaining -= bytes;
+  }
+  if (!settingsOnly) for (const [slug, w] of entries) {
+    if (!result[slug] || !w.revision) continue;
+    const full = parseWorkspace(w, slug);
+    if (!full) continue;
+    const extra = size(full) - size(result[slug]);
+    if (extra > remaining) continue;
+    result[slug] = full;
+    remaining -= extra;
+  }
+  return result;
+}
+
+export type Persistence = "saved" | "preferences" | "memory";
+
+async function persist(storage: chrome.storage.StorageArea, workspaces: CoachWorkspaces, choice: string,
+  settingsOnly: boolean): Promise<Persistence> {
+  if (readChoice() !== choice) return "memory";
   try {
-    return typeof chrome !== "undefined" ? chrome.storage?.local : undefined;
+    await writeLocal(storage, workspaceStorageKey, boundedSnapshot(workspaces, settingsOnly));
+    return settingsOnly ? "preferences" : "saved";
   } catch {
-    return undefined;
+    if (settingsOnly) return "memory";
+    return persist(storage, workspaces, choice, true);
   }
 }
 
-export type WorkspaceLoad = { workspaces: CoachWorkspaces; canPersist: boolean };
-
-export async function loadWorkspaces(): Promise<WorkspaceLoad> {
-  const storage = storageArea();
-  if (!storage) return { workspaces: {}, canPersist: false };
-  try {
-    await pendingWrite.catch(() => {});
-    const result = await storage.get(workspaceStorageKey);
-    return { workspaces: parseWorkspaces(result[workspaceStorageKey]), canPersist: true };
-  } catch {
-    return { workspaces: {}, canPersist: false };
-  }
-}
-
-let pendingWrite: Promise<void> = Promise.resolve();
-
-export function saveWorkspaces(workspaces: CoachWorkspaces): void {
-  const storage = storageArea();
-  if (!storage) return;
-  // Persist content and choices, never the open panel's disclosure state.
-  const persistent = Object.fromEntries(Object.entries(workspaces).map(([slug, workspace]) => {
-    const collapsed = collapseWorkspaceDisclosure(workspace);
-    const { recognitionRevealedByApproach: _recognition, disclosureRevision: _revision,
-      ...saved } = collapsed;
-    return [slug, saved];
-  }));
-  // Serialize whole-map writes so a slower older write cannot replace newer state.
-  pendingWrite = pendingWrite.catch(() => {}).then(async () => {
-    await storage.set({ [workspaceStorageKey]: persistent });
+export function loadWorkspaces(choice: string) {
+  return localOperation(async () => {
+    const storage = chrome.storage.local;
+    const { value: stored, legacy } = await readLocal(storage, workspaceStorageKey);
+    const snapshot = boundedSnapshot(parseWorkspaces(stored));
+    let persistence: Persistence = "saved";
+    if (legacy || (stored && JSON.stringify(snapshot) !== JSON.stringify(stored)))
+      persistence = await persist(storage, snapshot, choice, false);
+    return { workspaces: parseWorkspaces(snapshot), persistence };
   });
-  void pendingWrite.catch(() => {});
+}
+
+export function saveWorkspaces(changes: CoachWorkspaces, choice: string, settingsOnly: boolean) {
+  return localOperation(async () => {
+    if (readChoice() !== choice) return "memory" as const;
+    const storage = chrome.storage.local;
+    const previous = parseWorkspaces((await readLocal(storage, workspaceStorageKey)).value);
+    // Include only locally changed slugs so one panel cannot overwrite unrelated work.
+    return persist(storage, { ...previous, ...changes }, choice, settingsOnly);
+  });
 }

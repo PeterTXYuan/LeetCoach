@@ -2,7 +2,6 @@ export type ProblemPageMatch =
   | {
       isSupported: true;
       slug: string;
-      url: string;
     }
   | {
       isSupported: false;
@@ -21,7 +20,7 @@ export function parseLeetCodeProblemUrl(rawUrl?: string): ProblemPageMatch {
 
     if (
       url.protocol !== "https:" ||
-      url.hostname !== "leetcode.com" ||
+      url.host !== "leetcode.com" || url.username || url.password ||
       problemsSegment !== "problems" ||
       !slug || slug.length > 255 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)
     ) {
@@ -30,8 +29,7 @@ export function parseLeetCodeProblemUrl(rawUrl?: string): ProblemPageMatch {
 
     return {
       isSupported: true,
-      slug,
-      url: url.toString()
+      slug
     };
   } catch {
     return { isSupported: false };

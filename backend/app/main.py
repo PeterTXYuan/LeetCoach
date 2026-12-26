@@ -1,9 +1,10 @@
+import hashlib
 import logging
 import os
 import re
 from uuid import uuid4
 
-from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request
+from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
@@ -41,7 +42,7 @@ else:
         allow_origin_regex=r"^(chrome-extension://.*|http://localhost(:[0-9]+)?|http://127\.0\.0\.1(:[0-9]+)?)$",
         allow_methods=["GET", "POST"],
         allow_headers=["*"],
-        expose_headers=["Retry-After"],
+        expose_headers=["Retry-After", "X-LeetCoach-Revision"],
     )
 
 
@@ -178,10 +179,26 @@ def health_check():
 
 
 @app.get("/api/problems/{slug}")
-def get_problem_analysis(slug: str, session: Session = Depends(get_session)):
+def get_problem_analysis(slug: str, response: Response, session: Session = Depends(get_session)):
     analysis = find_problem_analysis(session, slug)
     if analysis is None:
         raise HTTPException(status_code=404, detail=UNAVAILABLE_DETAIL)
+    # Scope cached coaching to release, provider and teaching contract, without
+    # exposing deployment configuration. Bump the contract for prompt changes.
+    if BETA:
+        catalog, provider = BETA.digest, BETA.provider
+        model = os.environ.get("LEETCOACH_LLM_MODEL") if provider == "groq" else None
+    else:
+        from dotenv import dotenv_values
+        from app.database import BACKEND_DIR
+        local = dotenv_values(BACKEND_DIR / ".env")
+        catalog = repr(analysis)
+        provider = os.environ.get("LEETCOACH_LLM_PROVIDER", local.get("LEETCOACH_LLM_PROVIDER"))
+        model = os.environ.get("LEETCOACH_LLM_MODEL", local.get("LEETCOACH_LLM_MODEL"))
+    revision = (catalog, provider, model,
+                LINKED_GUIDANCE_POLICY_VERSION, "coaching-v2")
+    response.headers["X-LeetCoach-Revision"] = hashlib.sha256(repr(revision).encode()).hexdigest()
+    response.headers["Cache-Control"] = "no-store"
     return analysis
 
 
@@ -335,9 +352,7 @@ def get_problem_starter_code(
         # A provider can return HTTP 200 but still produce unusable code. Keep
         # the student moving without accepting a changed signature or answer.
         diagnostic = failure_metadata(exc)
-        logger.warning("Groq starter code rejected slug=%s approach=%s language=%s level=%s "
-                       "failure_stage=%s reason=%s fallback_used=true",
-                       slug, approach_id, language, request.level,
+        logger.warning("Groq starter code rejected failure_stage=%s reason=%s fallback_used=true",
                        diagnostic["stage"], diagnostic["reason"])
         observe({"kind": "failure", **diagnostic})
         try:
@@ -394,8 +409,8 @@ def get_problem_starter_batch(
     except (ProviderUnavailableError, ProviderOutputError) as exc:
         diagnostic = failure_metadata(exc)
         observe({"kind": "failure", **diagnostic})
-        logger.warning("Starter batch rejected slug=%s approach=%s language=%s stage=%s reason=%s",
-                       slug, approach_id, language, diagnostic["stage"], diagnostic["reason"])
+        logger.warning("Starter batch rejected stage=%s reason=%s",
+                       diagnostic["stage"], diagnostic["reason"])
         status = 503 if isinstance(exc, ProviderUnavailableError) else 502
         if diagnostic["stage"] == "context": status = 409
         raise HTTPException(status_code=status, detail={

@@ -120,6 +120,8 @@ class CostControlTests(unittest.TestCase):
                         {"promptTokens": 5, "completionTokens": 10, "totalTokens": 2}):
             self.ledger().settle(self.ledger().reserve("a", None, "one", "hint"), invalid, False)
         self.assertEqual(self.rows(), [(12, 5, 0)] + [(2000, 1230, 0)] * 3)
+        with transaction(self.db) as db:
+            self.assertEqual(db.execute("SELECT max(length(request_key)) FROM attempts").fetchone(), (0,))
 
     def test_independent_daily_money_and_token_caps_reset_at_utc_midnight(self):
         for field, cap in (("daily_micros", 1230), ("daily_tokens", 2000),

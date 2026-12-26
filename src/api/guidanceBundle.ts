@@ -29,16 +29,16 @@ export function normalizeGuidanceBundle(value: unknown): GuidanceBundle {
         isRecord(warning) && warning.code === "CORRECTNESS_FIXTURE_FAILED"))))
     throw new AiRequestError(failedAnswerMessage);
   if (!isRecord(value) || value.policyVersion !== linkedGuidancePolicyVersion ||
-      typeof value.generationId !== "string" || !value.generationId.trim() ||
+      typeof value.generationId !== "string" || !value.generationId.trim() || value.generationId.length > 128 ||
       typeof value.slug !== "string" || typeof value.approachId !== "string" ||
       !["python", "java", "javascript", "cpp"].includes(value.language as string) ||
       !["linked", "starterOnlyMock"].includes(value.kind as string) || (betaBuild && value.kind !== "linked") ||
-      typeof value.isAiGenerated !== "boolean" || typeof value.notice !== "string" ||
+      typeof value.isAiGenerated !== "boolean" || typeof value.notice !== "string" || value.notice.length > 1000 ||
       ![value.level1, value.level2, value.level3].every(
         (code) => typeof code === "string" && Boolean(code.trim()) && code.length <= 20000 && !code.includes("```")) ||
       !isRecord(value.verification) ||
       !["PASS", "NOT_RUN"].includes(value.verification.status as string) ||
-      typeof value.verification.summary !== "string" || !value.verification.summary.trim()) throw new Error("Invalid linked guidance bundle.");
+      typeof value.verification.summary !== "string" || !value.verification.summary.trim() || value.verification.summary.length > 1000) throw new Error("Invalid linked guidance bundle.");
   if (value.kind === "starterOnlyMock" && (value.isAiGenerated || value.verification.status !== "NOT_RUN"))
     throw new Error("Invalid offline provenance.");
   if (value.kind === "linked" && (!isRecord(value.solution) || !value.isAiGenerated))
@@ -61,10 +61,16 @@ export function normalizeGuidanceBundle(value: unknown): GuidanceBundle {
       value.warnings.length > 32 || value.warnings.some((warning) =>
         !isRecord(warning) ||
         !["level1", "level2", "level3", "solution", "bundle"].includes(warning.scope as string) ||
-        typeof warning.code !== "string" || !warning.code ||
+        typeof warning.code !== "string" || !warning.code || warning.code.length > 128 ||
         typeof warning.message !== "string" || !warning.message || warning.message.length > 300)))
     throw new Error("Invalid guidance warnings.");
-  return { ...value, solution } as GuidanceBundle;
+  // Persist only the fields used by Coach, excluding usage and arbitrary provider metadata.
+  const { slug, approachId, language, policyVersion, generationId, kind, isAiGenerated, notice,
+    level1, level2, level3, verification, warnings } = value;
+  return { slug, approachId, language, policyVersion, generationId, kind, isAiGenerated, notice,
+    level1, level2, level3, solution, verification: { status: verification.status, summary: verification.summary },
+    warnings: (warnings as GuidanceWarning[] | undefined)?.map(({ scope, code, message }) =>
+      ({ scope, code, message })) } as GuidanceBundle;
 }
 
 export async function fetchGuidanceBundle(slug: string, approachId: string,

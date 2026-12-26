@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { chooseSharing } from "../src/privacy";
 import React from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
@@ -20,6 +21,7 @@ const click = (name: string | RegExp) => fireEvent.click(screen.getByRole("butto
 const chooseLanguage = (language: string) => fireEvent.change(screen.getByLabelText("Starter language"), { target: { value: language } });
 
 beforeEach(() => {
+  chooseSharing(true);
   fetchMock.mockReset().mockImplementation(async (_url: string, options: RequestInit) => {
     const body = JSON.parse(options.body as string);
     return json(response({ ...body, ...Object.fromEntries([1, 2, 3].map(

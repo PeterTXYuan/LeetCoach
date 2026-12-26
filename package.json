@@ -2,7 +2,7 @@
   "name": "leetcoach",
   "version": "0.1.0",
   "private": true,
-  "description": "A Chrome extension that teaches LeetCode problem-solving patterns without giving away final answers.",
+  "description": "Practice LeetCode with hints, progressive starter code and answers you choose to reveal.",
   "type": "module",
   "scripts": {
     "test": "vitest run",
@@ -24,6 +24,7 @@
     "@types/node": "^22.20.8",
     "@types/react": "^19.0.2",
     "@types/react-dom": "^19.0.2",
+    "fake-indexeddb": "^6.2.9",
     "jsdom": "^29.1.1",
     "vitest": "^4.1.12"
   }

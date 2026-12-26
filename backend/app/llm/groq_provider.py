@@ -127,7 +127,19 @@ def _generation_metrics(response, started, content, finish_reason):
 
 
 def guidance_messages(context, language=None):
-    payload = model_context(context, language) if language else context
+    if language:
+        payload = model_context(context, language)
+    else:
+        # Explicit catalog fields only. Never serialize the entire DB context.
+        payload = {
+            "problem": {k: context["problem"][k] for k in (
+                "title", "description", "examples", "constraints",
+                "timeComplexityInstruction", "spaceComplexityInstruction",
+            ) if context.get("problem", {}).get(k)},
+            "approach": {k: context["approach"][k] for k in (
+                "name", "pattern", "summary", "thinkingSteps",
+            ) if context.get("approach", {}).get(k)},
+        }
     return [{"role": "system", "content": LINKED_GUIDANCE_PROMPT if language else SYSTEM_PROMPT},
             {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}]
 

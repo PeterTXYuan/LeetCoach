@@ -128,7 +128,7 @@ def configure_beta(app, engine, settings: BetaSettings):
 
     app.add_middleware(CORSMiddleware, allow_origins=[settings.origin],
                        allow_methods=["GET", "POST"], allow_headers=["Content-Type", "X-LeetCoach-Install"],
-                       expose_headers=["Retry-After"])
+                       expose_headers=["Retry-After", "X-LeetCoach-Revision"])
 
 
 class TrafficGuard:

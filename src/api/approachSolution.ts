@@ -1,3 +1,4 @@
+import { serviceFetch } from "../privacy";
 import { backendBaseUrl, betaBuild } from "./origin";
 export type SolutionLanguage = "python" | "java" | "javascript" | "cpp";
 
@@ -38,7 +39,7 @@ export async function fetchApproachSolution(
   signal?: AbortSignal
 ) {
   if (betaBuild) throw new Error("Only linked guidance is available in beta.");
-  const response = await fetch(
+  const response = await serviceFetch(
     `${backendBaseUrl}/api/problems/${encodeURIComponent(
       slug
     )}/approaches/${encodeURIComponent(approachId)}/solution`,
