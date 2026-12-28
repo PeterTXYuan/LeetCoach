@@ -38,7 +38,9 @@ export function localOperation<T>(operation: () => Promise<T>): Promise<T> {
 }
 
 export function serviceFetch(url: string, options: RequestInit) {
-  if (!allowed(readChoice()) || !url.startsWith(backendBaseUrl + "/api/problems/") ||
+  const availability = backendBaseUrl + "/api/ai/availability";
+  if (!allowed(readChoice()) || (!url.startsWith(backendBaseUrl + "/api/problems/") &&
+      url !== availability && url !== availability + "?quota=true") ||
       options.signal?.aborted) throw new DOMException("Sharing unavailable", "AbortError");
   return fetch(url, { ...options, cache: "no-store", credentials: "omit",
     redirect: "error", referrerPolicy: "no-referrer" });

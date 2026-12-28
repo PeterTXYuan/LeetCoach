@@ -2,9 +2,9 @@
 import { IDBFactory } from "fake-indexeddb";
 import { webcrypto } from "node:crypto";
 import { beforeEach } from "vitest";
-import { chooseSharing } from "../src/privacy";
+import { chooseSharing, serviceFetch } from "../src/privacy";
 import { afterEach, expect, it, vi } from "vitest";
-import { requestAiJson } from "../src/api/aiRequest";
+import { fetchAvailability, requestAiJson } from "../src/api/aiRequest";
 
 beforeEach(() => {
   vi.stubGlobal("indexedDB", new IDBFactory());
@@ -47,6 +47,35 @@ it("uses one daily pseudonymous handle for hints and guidance and respects a dai
   expect(send).toHaveBeenCalledTimes(3);
   await hint();
   expect(id(3)).not.toBe(id(0));
+});
+
+it("keeps probes internal and only reuses the current daily ID for an explicit quota check", async () => {
+  chooseSharing(true);
+  const saved = {};
+  const set = vi.fn(async value => Object.assign(saved, value));
+  vi.stubGlobal("chrome", { storage: { local: { get: async () => saved, set } } });
+  const send = vi.fn().mockImplementation(async () => new Response("{}"));
+  vi.stubGlobal("fetch", send);
+  const signal = new AbortController().signal;
+  for (const probe of ["ready", "health"]) {
+    expect(() => serviceFetch("https://api.example.test/" + probe, {})).toThrow();
+  }
+  await fetchAvailability(false, signal);
+  expect(send.mock.calls[0][1].headers).toBeUndefined();
+  expect(set).not.toHaveBeenCalled();
+  await requestAiJson("https://api.example.test/api/problems/two-sum/hints", {}, 25000);
+  const handle = send.mock.calls[1][1].headers.get("X-LeetCoach-Install");
+  await fetchAvailability(true, signal);
+  expect(send.mock.calls[2]).toEqual(["https://api.example.test/api/ai/availability?quota=true", {
+    headers: { "X-LeetCoach-Install": handle }, signal, credentials: "omit", cache: "no-store",
+    redirect: "error", referrerPolicy: "no-referrer"
+  }]);
+  await fetchAvailability(false, signal);
+  expect(send.mock.calls[3][1].headers).toBeUndefined();
+  expect(set).toHaveBeenCalledTimes(1);
+  chooseSharing(false);
+  await expect(fetchAvailability(true, signal)).rejects.toThrow();
+  expect(send).toHaveBeenCalledTimes(4);
 });
 
 it("fences an AI request waiting for its identifier if consent is revoked", async () => {

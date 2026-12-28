@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeetCoach · Alpha walkthrough</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f7f8;color:#202626;font:16px/1.5 "Segoe UI",system-ui,sans-serif;margin:0}
+main{max-width:1270px;margin:auto;padding:24px}header{padding:28px 0 16px}
+nav{display:flex;flex-wrap:wrap;gap:10px}nav a{background:white;border:1px solid #dfe4e2;border-radius:9px;padding:6px 12px}
+a{color:#166043;text-decoration:none}a:hover{text-decoration:underline}
+section{padding:28px 0;border-top:1px solid #dce1dd;margin-top:26px}
+h1,h2{line-height:1.2;letter-spacing:-.035em;margin:0}h1{font-size:36px}h2{font-size:28px}
+b{color:#087340;margin-right:12px;font-size:16px}p{color:#505858;margin:9px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px}
+figure{margin:0;text-align:center;min-width:0}figcaption{margin-bottom:12px;font-weight:600;font-size:15px}
+img{box-shadow:0 2px 9px #14362814;outline:1px solid #dce1dd;border-radius:10px;max-width:100%;height:auto;vertical-align:top}
+</style><main><header><h1>LeetCoach · Alpha walkthrough</h1>
+<p>Local Chrome captures with simulated tabs and responses. Select any screenshot to open it at full size. Code and AI status are fixtures.</p>
+<nav><a href="#s01">01 &nbsp; First visit</a><a href="#s02">02 &nbsp; Choose your next step</a><a href="#s03">03 &nbsp; Read the whole title</a><a href="#s04">04 &nbsp; Keep learning during an outage</a><a href="#s05">05 &nbsp; Reveal only what you need</a><a href="#s06">06 &nbsp; Think before revealing</a><a href="#s07">07 &nbsp; A useful second pass</a><a href="#s08">08 &nbsp; Local controls</a><a href="#s09">09 &nbsp; Keyboard and continuity</a></nav></header>
+<section id="s01"><h2><b>01</b>First visit</h2><p>The automatic lookup and the choices stay together. Privacy remains available after a decline.</p>
+<div class="grid"><figure><figcaption>Before · first use</figcaption><a href="before-consent.png"><img width="380" alt="First visit / Before · first use" src="before-consent.png"></a></figure>
+<figure><figcaption>Alpha · first use</figcaption><a href="consent.png"><img width="380" alt="First visit / Alpha · first use" src="consent.png"></a></figure>
+<figure><figcaption>Alpha · no problem open</figcaption><a href="home.png"><img width="380" alt="First visit / Alpha · no problem open" src="home.png"></a></figure></div></section>
+<section id="s02"><h2><b>02</b>Choose your next step</h2><p>Two Sum opens with one primary action. You can still start with code or jump directly to a strategy.</p>
+<div class="grid"><figure><figcaption>Before · Coach</figcaption><a href="../alpha_ux/current-coach.png"><img width="380" alt="Choose your next step / Before · Coach" src="../alpha_ux/current-coach.png"></a></figure>
+<figure><figcaption>Alpha · dark</figcaption><a href="coach.png"><img width="380" alt="Choose your next step / Alpha · dark" src="coach.png"></a></figure>
+<figure><figcaption>Alpha · light</figcaption><a href="coach-light.png"><img width="380" alt="Choose your next step / Alpha · light" src="coach-light.png"></a></figure></div></section>
+<section id="s03"><h2><b>03</b>Read the whole title</h2><p>At 320 px the strategy now fits in the first viewport. The green dot appears only after a guide loads.</p>
+<div class="grid"><figure><figcaption>Before · 320 px</figcaption><a href="../alpha_ux/current-long.png"><img width="320" alt="Read the whole title / Before · 320 px" src="../alpha_ux/current-long.png"></a></figure>
+<figure><figcaption>Alpha · 320 px</figcaption><a href="long.png"><img width="320" alt="Read the whole title / Alpha · 320 px" src="long.png"></a></figure>
+<figure><figcaption>Alpha · missing guide</figcaption><a href="unsupported.png"><img width="320" alt="Read the whole title / Alpha · missing guide" src="unsupported.png"></a></figure></div></section>
+<section id="s04"><h2><b>04</b>Keep learning during an outage</h2><p>A confirmed shutdown leads to a visible warning, then to a self-check and the strategy. Cached work remains available.</p>
+<div class="grid"><figure><figcaption>Before the switch</figcaption><a href="notice.png"><img width="380" alt="Keep learning during an outage / Before the switch" src="notice.png"></a></figure>
+<figure><figcaption>AI off · no saved work</figcaption><a href="off.png"><img width="380" alt="Keep learning during an outage / AI off · no saved work" src="off.png"></a></figure>
+<figure><figcaption>Recovery · no generation</figcaption><a href="restored.png"><img width="380" alt="Keep learning during an outage / Recovery · no generation" src="restored.png"></a></figure></div></section>
+<section id="s05"><h2><b>05</b>Reveal only what you need</h2><p>Change the level locally. Copy only the visible snippet. Horizontal scrolling stays inside the code area.</p>
+<div class="grid"><figure><figcaption>Before · 320 px</figcaption><a href="../alpha_ux/current-starter320.png"><img width="320" alt="Reveal only what you need / Before · 320 px" src="../alpha_ux/current-starter320.png"></a></figure>
+<figure><figcaption>Alpha · 320 px</figcaption><a href="starter320.png"><img width="320" alt="Reveal only what you need / Alpha · 320 px" src="starter320.png"></a></figure>
+<figure><figcaption>Alpha · next hint</figcaption><a href="hint.png"><img width="380" alt="Reveal only what you need / Alpha · next hint" src="hint.png"></a></figure></div></section>
+<section id="s06"><h2><b>06</b>Think before revealing</h2><p>The thought process appears before a neutral full-answer action. Execution status and warnings precede the code.</p>
+<div class="grid"><figure><figcaption>Before · Two Sum</figcaption><a href="../alpha_ux/current-strategy.png"><img width="380" alt="Think before revealing / Before · Two Sum" src="../alpha_ux/current-strategy.png"></a></figure>
+<figure><figcaption>Alpha · one step open</figcaption><a href="strategy.png"><img width="380" alt="Think before revealing / Alpha · one step open" src="strategy.png"></a></figure>
+<figure><figcaption>Alpha · answer revealed</figcaption><a href="answer.png"><img width="380" alt="Think before revealing / Alpha · answer revealed" src="answer.png"></a></figure></div></section>
+<section id="s07"><h2><b>07</b>A useful second pass</h2><p>Empty categories disappear. Practice adapts to zero, one or several destinations.</p>
+<div class="grid"><figure><figcaption>No match · Brick Wall</figcaption><a href="empty.png"><img width="380" alt="A useful second pass / No match · Brick Wall" src="empty.png"></a></figure>
+<figure><figcaption>One match · Path Sum</figcaption><a href="one.png"><img width="380" alt="A useful second pass / One match · Path Sum" src="one.png"></a></figure>
+<figure><figcaption>Several · Two Sum</figcaption><a href="practice.png"><img width="380" alt="A useful second pass / Several · Two Sum" src="practice.png"></a></figure></div></section>
+<section id="s08"><h2><b>08</b>Local controls</h2><p>The panel explains local storage, distinguishes temporary from saved work and asks before replacing linked code.</p>
+<div class="grid"><figure><figcaption>Sharing declined</figcaption><a href="declined.png"><img width="320" alt="Local controls / Sharing declined" src="declined.png"></a></figure>
+<figure><figcaption>Privacy controls</figcaption><a href="privacy.png"><img width="320" alt="Local controls / Privacy controls" src="privacy.png"></a></figure>
+<figure><figcaption>Replace linked work</figcaption><a href="confirmation.png"><img width="380" alt="Local controls / Replace linked work" src="confirmation.png"></a></figure></div></section>
+<section id="s09"><h2><b>09</b>Keyboard and continuity</h2><p>A visible focus ring, incremental steps and a saved answer during an AI pause.</p>
+<div class="grid"><figure><figcaption>Keyboard navigation</figcaption><a href="focus.png"><img width="380" alt="Keyboard and continuity / Keyboard navigation" src="focus.png"></a></figure>
+<figure><figcaption>Strategy and signals</figcaption><a href="steps.png"><img width="320" alt="Keyboard and continuity / Strategy and signals" src="steps.png"></a></figure>
+<figure><figcaption>Existing work · AI off</figcaption><a href="saved-off.png"><img width="380" alt="Keyboard and continuity / Existing work · AI off" src="saved-off.png"></a></figure></div></section>
+</main></html>

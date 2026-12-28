@@ -31,8 +31,8 @@ it("is absent without a selection, follows canonical IDs, sits between Summary a
   const card = screen.getByRole("region", { name: "Recognition Signals" });
   expect(card.parentElement).toBe(screen.getByRole("region", { name: "Solution strategies" }));
   expect(card.previousElementSibling?.classList.contains("selected-approach")).toBe(true);
-  expect(card.nextElementSibling?.classList.contains("generate-answer")).toBe(true);
-  expect(card.querySelector(".recognition-icon")).not.toBeNull();
+  expect(card.nextElementSibling?.classList.contains("thinking-process")).toBe(true);
+  expect(card.querySelector(".icon")).not.toBeNull();
   expect(card.querySelector(".hint-approach-badge")).toBeNull();
   expect(screen.queryByText("A simple clue.")).toBeNull();
   expect(screen.queryByText(/A statement excerpt/)).toBeNull();

@@ -47,7 +47,11 @@ class DatabaseTests(DatabaseTestCase):
                 self.assertEqual(response.json(), public_problem_analysis(problem))
                 response = self.client.get(f"/api/problems/{slug}/related")
                 self.assertEqual(response.status_code, 200)
-                self.assertEqual(response.json(), {"slug": slug, **CURATED_RELATED_PROBLEMS[slug]})
+                expected = {
+                    group: [dict(card, hasGuide=card["slug"] in CURATED_PROBLEMS) for card in cards]
+                    for group, cards in CURATED_RELATED_PROBLEMS[slug].items()
+                }
+                self.assertEqual(response.json(), {"slug": slug, **expected})
 
     def test_seed_repeats_preserve_counts_ids_and_restore_curated_content(self):
         before = self.snapshot_ids()

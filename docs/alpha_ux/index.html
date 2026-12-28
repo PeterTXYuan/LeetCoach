@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>LeetCoach · Alpha design review</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file:">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eeefec;color:#20322e;font:15px/1.5 "Segoe UI",sans-serif}
+nav,footer{padding:16px 4vw;background:#20372d;color:white}
+nav{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;position:sticky;top:0}
+b{margin-right:18px}a{color:inherit}nav a{border-radius:8px;padding:6px 10px;text-decoration:none;font-weight:500}
+nav a:hover,nav a:focus-visible{background:#d9f1db;color:#20372d}
+main,aside{margin:auto;max-width:1320px}figure{margin:0}figure>a,img{display:block;width:100%}
+section,aside{scroll-margin-top:84px}section{border-bottom:1px solid #bcc5bd;padding-bottom:18px}
+aside{padding:36px 4vw}h1{font-size:26px;letter-spacing:-.7px}p{max-width:80ch}article{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:30px 16px;margin-top:28px}
+figcaption{margin-bottom:10px;font-weight:600}article img{border:1px solid #cbd0cc;border-radius:10px}
+@media(max-width:910px){nav{position:static}section{overflow-x:auto}section img{width:1060px}section,aside{scroll-margin-top:0}}
+@media print{nav,footer{display:none}section{break-after:page}figure{break-inside:avoid}section img{width:auto;margin:auto;max-width:100%;max-height:94vh}article{grid-template-columns:repeat(4,1fr)}@page{size:landscape;margin:8mm}}
+</style>
+<nav aria-label="Review boards"><b>LeetCoach · Alpha</b>
+<a href="#b0">01 First launch</a>
+<a href="#b1">02 Narrow sidebar</a>
+<a href="#b2">03 AI off</a>
+<a href="#b3">04 Hints & starter</a>
+<a href="#b4">05 Answer reveal</a>
+<a href="#b5">06 Practice</a>
+<a href="#captures">More screenshots</a></nav>
+<main>
+<section id="b0" aria-label="First launch"><a href="01-sharing.png" title="Open board at full size"><img src="01-sharing.png" alt="The current consent screen beside a grouped consent notice and an actionable home screen."></a></section>
+<section id="b1" aria-label="Narrow sidebar"><a href="02-narrow.png" title="Open board at full size"><img src="02-narrow.png" alt="Brick Wall beside a single-strategy invitation and an unsupported-problem page."></a></section>
+<section id="b2" aria-label="AI off"><a href="03-coaching.png" title="Open board at full size"><img src="03-coaching.png" alt="A disabled hint error beside a no-AI coaching path and one revealed thinking step."></a></section>
+<section id="b3" aria-label="Hints & starter"><a href="04-hints.png" title="Open board at full size"><img src="04-hints.png" alt="A simulated hint beside the proposed progressive hint and starter code states."></a></section>
+<section id="b4" aria-label="Answer reveal"><a href="05-disclosure.png" title="Open board at full size"><img src="05-disclosure.png" alt="The current full-answer button above reasoning beside proposed hidden and explicitly revealed answers."></a></section>
+<section id="b5" aria-label="Practice"><a href="06-practice.png" title="Open board at full size"><img src="06-practice.png" alt="Three empty practice groups beside a self-practice prompt and one relevant follow-up."></a></section>
+</main>
+<aside id="captures"><h1>Current build · additional screenshots</h1>
+<p>Open any image to inspect the full capture. These are local headless renders of the existing panel. Tab, storage and network responses were simulated. Static guidance came from the release catalog. Hint and code examples are fixtures. Board controls are illustrations.</p>
+<article>
+<figure><figcaption>Consent · 320 px</figcaption><a href="current-consent320.png"><img src="current-consent320.png" alt="Consent · 320 px"></a></figure>
+<figure><figcaption>After consent · no problem</figcaption><a href="current-home.png"><img src="current-home.png" alt="After consent · no problem"></a></figure>
+<figure><figcaption>Long title · 320 px</figcaption><a href="current-long.png"><img src="current-long.png" alt="Long title · 320 px"></a></figure>
+<figure><figcaption>Unsupported problem</figcaption><a href="current-unsupported.png"><img src="current-unsupported.png" alt="Unsupported problem"></a></figure>
+<figure><figcaption>Two Sum · first view</figcaption><a href="current-coach.png"><img src="current-coach.png" alt="Two Sum · first view"></a></figure>
+<figure><figcaption>Selected approach · full page</figcaption><a href="current-strategy.png"><img src="current-strategy.png" alt="Selected approach · full page"></a></figure>
+<figure><figcaption>Starter code · simulated · 320 px</figcaption><a href="current-starter320.png"><img src="current-starter320.png" alt="Starter code · simulated · 320 px"></a></figure>
+<figure><figcaption>Practice · three groups</figcaption><a href="current-practice.png"><img src="current-practice.png" alt="Practice · three groups"></a></figure>
+</article></aside>
+<footer>LeetCoach &nbsp; / &nbsp; Design proposal only &nbsp; · &nbsp; <a href="../alpha_ux_proposal.md">Written review</a> &nbsp; · &nbsp; <a href="#b0">Back to start</a></footer></html>

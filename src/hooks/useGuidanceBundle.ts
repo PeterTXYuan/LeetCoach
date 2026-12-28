@@ -1,18 +1,19 @@
 import { useEffect, useRef, useState } from "react";
 import { aiFailure, AiRequestError } from "../api/aiRequest";
 import { fetchGuidanceBundle, type GuidanceBundle } from "../api/guidanceBundle";
+import type { Quota } from "./useAiAvailability";
 import type { SolutionLanguage } from "../api/approachSolution";
 import { emptySolution, emptyStarter, type CoachWorkspace } from "../coachWorkspaceStorage";
 
 export type BundleStatus = { status: "idle" | "loading" | "error" | "not_found";
-  message?: string; retryAt?: number; stage?: "starter" | "answer" | "both" };
+  message?: string; retryAt?: number; daily?: boolean; stage?: "starter" | "answer" | "both" };
 type Stage = "starter" | "answer";
 type Entry = { release?: string | null; promise: Promise<GuidanceBundle | null>; controller: AbortController; sequence: number };
 const requestKey = (slug: string, approachId: string, language: SolutionLanguage) =>
   JSON.stringify([slug, approachId, language]);
 
 export function useGuidanceBundle(workspace: CoachWorkspace | undefined,
-  updateWorkspace: (slug: string, update: (current: CoachWorkspace) => CoachWorkspace) => void) {
+  updateWorkspace: (slug: string, update: (current: CoachWorkspace) => CoachWorkspace) => void, onDisabled: () => void, quota: Quota) {
   const workspaceRef = useRef(workspace);
   workspaceRef.current = workspace;
   const inFlight = useRef(new Map<string, Entry>());
@@ -26,8 +27,9 @@ export function useGuidanceBundle(workspace: CoachWorkspace | undefined,
 
   const statusFor = (slug: string, approachId: string | null, language: SolutionLanguage,
     stage?: Stage): BundleStatus => {
-    const status = approachId ? statuses[requestKey(slug, approachId, language)] : undefined;
-    if (!status) return { status: "idle" };
+    const last = approachId ? statuses[requestKey(slug, approachId, language)] : undefined;
+    if (!last) return { status: "idle" };
+    const status = last.daily ? { ...last, retryAt: quota.until } : last;
     if (!stage || !status.stage || status.stage === stage || status.stage === "both") return status;
     // The cooldown covers the shared request. The error belongs to the stage that requested it.
     return { status: "idle", retryAt: status.retryAt };
@@ -101,10 +103,16 @@ export function useGuidanceBundle(workspace: CoachWorkspace | undefined,
           return bundle;
         }).catch((error: unknown) => {
           const failure = aiFailure(error);
-          if (!controller.signal.aborted && sequences.current.get(key) === sequence)
-            setStatuses((current) => ({ ...current, [key]: { status: "error",
+          if (controller.signal.aborted || sequences.current.get(key) !== sequence) return null;
+          if (failure.disabled) {
+            onDisabled();
+            setStatuses(current => ({ ...current, [key]: { status: "idle" } }));
+          } else {
+            if (failure.daily && failure.retryAt) quota.denied(failure.retryAt);
+            setStatuses((current) => ({ ...current, [key]: { status: "error", daily: failure.daily,
               stage: current[key]?.stage, retryAt: failure.retryAt,
               message: failure.message + (cached ? " Your previous guidance is still available." : "") } }));
+          }
           return null;
         }).finally(() => {
           if (inFlight.current.get(key)?.sequence === sequence) inFlight.current.delete(key);

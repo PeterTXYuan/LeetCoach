@@ -27,12 +27,22 @@ it("fetches only when active, renders all groups, and reuses loaded data on retu
   for (const [group, title] of [["Easier", "Running Sum of 1d Array"], ["Similar", "Contains Duplicate"], ["Harder", "3Sum"]]) {
     const region = screen.getByRole("region", { name: group });
     expect(within(region).getByRole("article", { name: title })).toBeTruthy();
-    expect(within(region).getByRole("button", { name: `Open Problem: ${title}` })).toBeTruthy();
+    expect(within(region).getByRole("button", { name: `Open on LeetCode: ${title}` })).toBeTruthy();
   }
   expect(fetchMock.mock.lastCall![0]).toBe("http://localhost:8000/api/problems/two-sum/related");
   view.rerender(<PracticePanel slug="two-sum" isActive={false} />);
   view.rerender(<PracticePanel slug="two-sum" isActive />);
   expect(fetchMock).toHaveBeenCalledTimes(1);
+});
+
+it.each([true, false])("shows a single destination with actual guide coverage (%s)", async hasGuide => {
+  fetchMock.mockResolvedValueOnce(json({ slug: "two-sum", easier: [], similar: [{ ...problem, hasGuide }], harder: [] }));
+  render(<PracticePanel slug="two-sum" isActive />);
+  await screen.findByRole("article", { name: problem.title });
+  expect(screen.getAllByRole("article")).toHaveLength(1);
+  expect(screen.queryByText(/Easier|Harder|Before you switch/)).toBeNull();
+  expect(screen.getByText(hasGuide ? /Coach guide available/ : /No Coach guide/)).toBeTruthy();
+  expect(screen.getByText(/Opens in a new tab/)).toBeTruthy();
 });
 
 it("clears old cards on problem change and waits for Practice activation to fetch", async () => {
@@ -43,7 +53,7 @@ it("clears old cards on problem change and waits for Practice activation to fetc
   expect(fetchMock).toHaveBeenCalledTimes(1);
   fetchMock.mockResolvedValueOnce(json({ slug: "valid-parentheses", easier: [], similar: [], harder: [] }));
   view.rerender(<PracticePanel slug="valid-parentheses" isActive />);
-  await screen.findByText("No easier problems listed yet.");
+  await screen.findByText(/No related problems yet/);
   expect(fetchMock.mock.lastCall![0]).toContain("/valid-parentheses/related");
 });
 
@@ -81,9 +91,9 @@ it("retries failed requests and renders empty groups without failing", async () 
   await screen.findByRole("alert");
   fetchMock.mockResolvedValueOnce(json({ slug: "two-sum", easier: [], similar: [], harder: [] }));
   fireEvent.click(screen.getByRole("button", { name: "Retry related problems" }));
-  await screen.findByText("No easier problems listed yet.");
-  expect(screen.getByText("No similar problems listed yet.")).toBeTruthy();
-  expect(screen.getByText("No harder problems listed yet.")).toBeTruthy();
+  await screen.findByText(/No related problems yet/);
+  expect(screen.queryByText(/No similar problems/)).toBeNull();
+  expect(screen.queryByText(/No harder problems/)).toBeNull();
   expect(fetchMock).toHaveBeenCalledTimes(2);
 });
 
@@ -92,7 +102,7 @@ it.each([true, false])("opens the canonical LeetCode URL (Chrome API available: 
   vi.stubGlobal("chrome", hasChrome ? { tabs: { create } } : undefined);
   const open = vi.spyOn(window, "open").mockReturnValue(null);
   render(<PracticePanel slug="two-sum" isActive />);
-  fireEvent.click(await screen.findByRole("button", { name: "Open Problem: 3Sum" }));
+  fireEvent.click(await screen.findByRole("button", { name: "Open on LeetCode: 3Sum" }));
   if (hasChrome) {
     expect(create).toHaveBeenCalledWith({ url: "https://leetcode.com/problems/3sum/" });
     expect(open).not.toHaveBeenCalled();

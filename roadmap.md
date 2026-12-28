@@ -5,12 +5,12 @@
 Don't give me the answer.
 Teach me how to discover it.
 
-## UI Baseline (User-approved September 13, 2026)
+## UI baseline · Alpha owner decisions
 
-Preserve this visual format for future UI work unless the user explicitly asks otherwise:
+Use the [Alpha implementation report](docs/alpha_ux_implementation_report.md) and [screen comparisons](docs/alpha_ux_implementation/index.html) for the current owner-directed baseline. The implementation awaits final owner review.
 - Separate Hints and Solution strategies cards, white on neutral gray in light mode and charcoal in dark mode.
 - LeetCode-style system fonts, 14px body text, restrained weights, compact rounded controls, and subtle borders/shadows.
-- Centered green problem-status dot and red selected-approach Close button.
+- Compact, full problem titles with a green dot only for a loaded guide. Use quiet controls for reversible actions and reserve red for errors and destructive choices.
 - New controls and badges should fit this style rather than introduce a new visual system.
 
 ---
@@ -50,9 +50,26 @@ AI
 
 ---
 
+## Small-scale Alpha · UI and coaching
+
+Implemented the 21 accepted items and the modified theme requirement from the [design review](docs/alpha_ux_proposal.md). Keep the current LeetCoach name and 1,005 problems. The separate Practice reflection card remains deferred.
+
+- Group consent disclosures, offer useful home actions and keep away-tab navigation independent. Hide Progress during Alpha and retain workspaces.
+- Prioritize hints, reversible reveals, anonymous strategy choices and one thinking step at a time. Keep linked replacement explicit and complete answers hidden on language changes.
+- Warn before switching to static guidance. Retain valid local work, recheck provider availability without generation and respect quota timers. Use actual catalog coverage in Practice.
+- Next owner check — try a fresh install and a returning workspace in Chrome, including AI off and recovery. Keep publication and live AI separate from this UI review.
+
+## Content rights and distribution · P0-02
+
+The [content rights audit](docs/prelaunch_content_rights_audit.md) has been reviewed. The owner deferred content remediation and rebranding for the small non-commercial Alpha. **Keep P0-02 open and hold external distribution of the current catalog.** The repository is already public. The owner should decide immediately whether to restrict access while preserving the evidence. No visibility change has been made.
+
+The audit covered 1,005 problems, 1,400 approaches and 4,020 submission templates. Editorial acceptance establishes no distribution permission. Priority work includes documenting actual sources and permitted channels, reviewing 2,276 matching example pairs and 64 quotations, separating necessary interfaces from copied documentation, and clearing AI transfers. Resolve the product name and include third-party notices before packaging.
+
+Keep expansion frozen and AI disabled. The recommended interim demo uses independently authored exercises in a clean export. Before offering mapped coaching, require evidence for every included content class and channel, exclude unresolved material, and verify non-affiliation, practice-only and AI disclosures. The current catalog and release baseline remain intact.
+
 ## Private beta privacy and storage (P0-10 and P0-11)
 
-Implemented for PM review. The panel waits for explicit permission before reading the active tab or sending a problem slug. Privacy provides decline, revocation, single-problem deletion and complete local reset. Encrypted workspaces expire after 30 days and share a 50-problem, 4 MiB limit. The extension keeps valid preferences when generated content becomes stale and shows degraded storage status. Policy 9 remains linked with deliberate answer disclosure.
+Approved and pushed in `73b1336`. The panel waits for explicit permission before reading the active tab or sending a problem slug. Privacy provides decline, revocation, single-problem deletion and complete local reset. Encrypted workspaces expire after 30 days and share a 50-problem, 4 MiB limit. The extension keeps valid preferences when generated content becomes stale and shows degraded storage status. Policy 9 remains linked with deliberate answer disclosure.
 
 See the [implementation and checks](docs/prelaunch_privacy_storage_report.md), [privacy policy draft](docs/privacy_policy_draft.md) and [Store disclosure draft](docs/chrome_web_store_disclosure_draft.md). Before inviting testers, approve retention and processor settings, supply operator details and a public policy, and verify actual Chrome and ingress traffic. No policy or Store submission has been published.
 

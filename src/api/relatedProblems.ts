@@ -5,6 +5,7 @@ export type RelatedProblem = {
   title: string;
   difficulty: "Easy" | "Medium" | "Hard";
   reason?: string;
+  hasGuide?: boolean;
 };
 
 export type RelatedProblemsResponse = {
@@ -31,6 +32,7 @@ function normalizeGroup(value: unknown): RelatedProblem[] {
     return {
       slug: problem.slug, title: problem.title,
       difficulty: problem.difficulty as RelatedProblem["difficulty"],
+      ...(typeof problem.hasGuide === "boolean" ? { hasGuide: problem.hasGuide } : {}),
       ...(problem.reason !== undefined ? { reason: problem.reason as string } : {})
     };
   });

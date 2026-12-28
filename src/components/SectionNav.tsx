@@ -1,6 +1,6 @@
 import { useRef } from "react";
 
-export type SectionId = "coach" | "practice" | "progress" | "about";
+export type SectionId = "coach" | "practice" | "progress" | "about" | "home";
 export type SectionOption = { id: SectionId; label: string };
 
 type SectionNavProps = {

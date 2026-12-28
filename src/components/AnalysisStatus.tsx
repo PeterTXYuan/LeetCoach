@@ -1,3 +1,4 @@
+import { openProblem } from "./Controls";
 import type { ReactNode } from "react";
 import { unavailableProblemMessage } from "../api/problemAnalysis";
 import type { ProblemAnalysisState } from "../useProblemAnalysis";
@@ -18,14 +19,21 @@ export function AnalysisStatus({
   }
 
   if (analysisState.status === "not_found") {
-    return <p className="analysis-message">{unavailableProblemMessage}</p>;
+    return <div role="status">
+      <h2>No Coach guide yet</h2>
+      <p>{unavailableProblemMessage}</p>
+      <div className="soft"><strong>Try this on your own</strong>
+        <p>Describe the smallest valid input. What would the answer be? Change one value and try again.</p>
+      </div>
+      <button className="text-action" onClick={() => openProblem("two-sum")}>Try Two Sum in a new tab</button>
+    </div>;
   }
 
   if (analysisState.status === "error") {
     return (
       <>
         <p className="analysis-message">
-          Unable to connect to the LeetCoach backend.
+          Unable to load this guide. Check your connection and try again.
         </p>
         <button className="secondary-action" type="button" onClick={onRetry}>
           Retry

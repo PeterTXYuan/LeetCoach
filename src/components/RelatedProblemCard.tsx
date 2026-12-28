@@ -1,24 +1,17 @@
+import { mathText } from "../mathText";
 import type { RelatedProblem } from "../api/relatedProblems";
+import { Icon, openProblem } from "./Controls";
 
-export function RelatedProblemCard({ problem }: { problem: RelatedProblem }) {
-  const openProblem = () => {
-    const url = `https://leetcode.com/problems/${encodeURIComponent(problem.slug)}/`;
-    if (typeof chrome !== "undefined" && chrome.tabs?.create) {
-      void chrome.tabs.create({ url });
-    } else {
-      window.open(url, "_blank", "noopener,noreferrer");
-    }
-  };
-
-  return (
-    <article className="related-problem-card" aria-label={problem.title}>
-      <div className="related-problem-heading">
-        <h4>{problem.title}</h4>
-        <span className={`problem-difficulty difficulty-${problem.difficulty.toLowerCase()}`}>{problem.difficulty}</span>
-      </div>
-      {problem.reason && <p>{problem.reason}</p>}
-      <button className="secondary-action related-open" type="button"
-        aria-label={`Open Problem: ${problem.title}`} onClick={openProblem}>Open Problem</button>
-    </article>
-  );
+export function RelatedProblemCard({ problem, single }: { problem: RelatedProblem; single: boolean }) {
+  return <article className={single ? "related" : "related soft"} aria-label={problem.title}>
+    <h4>{problem.title}</h4>
+    <div className="small"><strong className={"difficulty-" + problem.difficulty}>{problem.difficulty}</strong>
+      {" · "}{problem.hasGuide === true ? "Coach guide available" : problem.hasGuide === false
+        ? "No Coach guide" : "Coach coverage unknown"}</div>
+    {problem.reason && <p>{mathText(problem.reason)}</p>}
+    <button className={single ? "primary-action" : "secondary-action"} type="button"
+      aria-label={"Open on LeetCode: " + problem.title} onClick={() => openProblem(problem.slug)}>
+      Open on LeetCode <Icon name="external"/>
+    </button>
+  </article>;
 }

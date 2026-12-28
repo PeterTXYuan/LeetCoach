@@ -57,7 +57,8 @@ describe("starter code generation", () => {
       click(new RegExp(`Level ${level}`));
       expect(fetchMock).toHaveBeenCalledTimes(level === 1 ? 0 : 1);
       if (level === 1) expect(screen.queryByRole("article")).toBeNull();
-      click("Generate Starter Code");
+      if (level === 1) click("Generate Starter Code");
+      else expect(screen.queryByRole("button", { name: "Generate Starter Code" })).toBeNull();
       await screen.findByText(`// TODO: ${language} level ${level}`);
       expect(fetchMock).toHaveBeenCalledTimes(1);
       expect(fetchMock.mock.lastCall![0]).toBe("http://localhost:8000/api/problems/two-sum/approaches/hash-map/starter-code/batch");
@@ -134,6 +135,7 @@ describe("starter code generation", () => {
     expect(fetchMock).toHaveBeenCalledTimes(2);
     fetchMock.mockResolvedValueOnce(json(response({ level3: "" })));
     click("Regenerate starter code");
+    click("Confirm replacement");
     await screen.findByText(/Unable to regenerate/);
     for (const level of [1, 2, 3]) {
       click(new RegExp(`Level ${level}`));
@@ -173,6 +175,7 @@ describe("starter code generation", () => {
     await screen.findByText("// TODO: python level 1");
     fetchMock.mockResolvedValueOnce(json(response({ policyVersion: 7, level1: "Old Policy 7 code" })));
     click("Regenerate starter code");
+    click("Confirm replacement");
     await screen.findByText(/Unable to regenerate/);
     expect(screen.queryByText("Old Policy 7 code")).toBeNull();
     for (const level of [1, 2, 3]) {
@@ -216,6 +219,7 @@ describe("starter code generation", () => {
     await screen.findByText("# TODO: offline scaffold");
     expect(screen.getByText(/Offline mock starter code/)).toBeTruthy();
     click("Regenerate starter code");
+    click("Confirm replacement");
     await screen.findByText("// TODO: python level 1");
     expect(fetchMock).toHaveBeenCalledTimes(2);
     expect(screen.queryByRole("button", { name: "Try AI generation again" })).toBeNull();
@@ -252,7 +256,7 @@ it("places Starter Code between Hints and Solution strategies and uses canonical
   render(<App />);
   await screen.findByRole("heading", { name: "Starter Code" });
   const cards = document.querySelector(".analysis-stack")!.children;
-  expect(Array.from(cards).map((e) => e.className)).toEqual(["hint-panel", "starter-card", "strategy-card"]);
+  expect(Array.from(cards).map((e) => e.classList[0])).toEqual(["hint-panel", "starter-card", "strategy-card"]);
   expect(screen.getByLabelText("Starter code for Approach 1")).toBeTruthy();
   expect(fetchMock).toHaveBeenCalledTimes(1);
   click("Get starter code");
@@ -274,7 +278,7 @@ it("places Starter Code between Hints and Solution strategies and uses canonical
   click(/^Approach 2$/);
   expect(screen.queryByRole("article", { name: "Generated starter code" })).toBeNull();
   click("Get starter code");
-  click("Generate Starter Code");
+  click("Show code");
   expect(screen.getByRole("article", { name: "Generated starter code" })).toBeTruthy();
   expect(fetchMock.mock.calls.filter(([url]) => String(url).endsWith("/guidance")).length).toBe(requestsBeforeReturn);
   click("Close selected approach");

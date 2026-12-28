@@ -68,6 +68,22 @@ class CostControlTests(unittest.TestCase):
         self.assertEqual(guard.check(request("127.0.0.1", rotated), settings).status_code, 429)
         self.assertIsNone(guard.check(request("127.0.0.1", rotated, "/api/problems/two-sum"), settings))
 
+    def test_read_only_quota_recovers_on_settlement_and_checks_both_clients(self):
+        ledger = self.ledger(daily_tokens=11000, hints=1)
+        ticket = ledger.reserve("a", "x", "one", "hint")
+        self.denied("AI_DAILY_BUDGET", lambda: ledger.reserve("b", "y", "two", "linked"))
+        self.assertEqual(ledger.availability("b", "y"), {"hint": True, "linked": False})
+        ledger.settle(ticket, {"promptTokens": 50, "completionTokens": 50, "totalTokens": 100}, False)
+        before = self.db.read_bytes()
+        self.now += 1
+        self.assertEqual(ledger.availability("b", "y"), {"hint": True, "linked": True})
+        for network, install in (("a", None), ("b", "x")):
+            self.assertEqual(ledger.availability(network, install), {"hint": False, "linked": True})
+        self.assertEqual(self.db.read_bytes(), before)
+        # Positive status neither reserves capacity nor overrides a later denial.
+        ledger.reserve("b", "y", "two", "linked")
+        self.denied("AI_DAILY_BUDGET", lambda: ledger.reserve("c", "z", "three", "linked"))
+
     def test_simultaneous_budget_race_across_independent_workers(self):
         start = Barrier(12)
         calls = []

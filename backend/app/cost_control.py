@@ -97,57 +97,81 @@ class Ledger:
         self.limits = limits
         self.clock = clock
 
-    def reserve(self, network, install, key, kind):
+    def _admission(self, db, network, install, kind, key=None):
+        # Same snapshot rules for a read-only estimate and the authoritative
+        # writer. Only the latter has a particular request to deduplicate.
         limits = self.limits
         output = HINT_OUTPUT_LIMIT if kind == "hint" else LINKED_OUTPUT_LIMIT
         tokens = limits.max_input + output
         cost = limits.charge(limits.max_input, output)
+        now = int(self.clock())
+        day = now - now % DAY
+        reset = day + DAY - now
+        secret, paused, retry_at, last = db.execute(
+            "SELECT secret, paused, retry_at, last_seen FROM control WHERE id=1").fetchone()
+        if paused or now < last:
+            deny("AI_PAUSED", 60, 503)
+        if retry_at > now:
+            deny("AI_COOLDOWN", retry_at - now, 503)
+
+        def digest(text):
+            return hmac.digest(secret, text.encode(), "sha256")
+
+        # No raw addresses, install IDs, prompts, slugs or answers on disk.
+        peer = digest("network:" + network)
+        client = digest("install:" + install) if install else None
+        fingerprint = digest("request:" + key) if key is not None else None
+        active = db.execute("""SELECT count(*), max(network=? OR install=?), max(request_key=?)
+                               FROM attempts WHERE pending=1""", (peer, client, fingerprint)).fetchone()
+        if active[2]:
+            deny("AI_IN_FLIGHT", 5)
+        if active[1] or active[0] >= limits.concurrency:
+            deny("AI_BUSY", 5)
+
+        def check(scope, value, rpm, token_cap, spend_cap):
+            # Only fixed SQL fragments supplied below, never client input.
+            recent, oldest = db.execute(
+                f"SELECT count(*), min(started) FROM attempts WHERE started>? AND {scope}",
+                (now - 60, value)).fetchone()
+            if recent >= rpm:
+                deny("AI_RATE_LIMIT", oldest + 60 - now)
+            used, spent, calls = db.execute(
+                f"""SELECT coalesce(sum(tokens),0), coalesce(sum(micros),0),
+                           coalesce(sum(kind=?),0) FROM attempts WHERE started>=? AND {scope}""",
+                (kind, day, value)).fetchone()
+            if scope != "1=?" and calls >= (limits.hints if kind == "hint" else limits.linked):
+                deny("AI_DAILY_REQUESTS", reset)
+            if used + tokens > token_cap or spent + cost > spend_cap:
+                deny("AI_DAILY_BUDGET", reset)
+            return used, spent
+
+        used, spent = check("1=?", 1, limits.rpm, limits.daily_tokens, limits.daily_micros)
+        check("network=?", peer, limits.client_rpm, limits.client_tokens, limits.client_micros)
+        if client:
+            check("install=?", client, limits.client_rpm, limits.client_tokens, limits.client_micros)
+        return now, day, peer, client, fingerprint, output, tokens, cost, used, spent
+
+    def availability(self, network, install):
+        """Advisory only. A failed ledger read must never signal new capacity."""
+        try:
+            with closing(sqlite3.connect(self.limits.db.as_uri() + "?mode=ro", uri=True, timeout=0.25)) as db:
+                db.execute("BEGIN")
+                result = {}
+                for kind in ("hint", "linked"):
+                    try:
+                        self._admission(db, network, install, kind)
+                        result[kind] = True
+                    except HTTPException:
+                        result[kind] = False
+                return result
+        except (sqlite3.Error, OSError, TypeError):
+            return None
+
+    def reserve(self, network, install, key, kind):
+        limits = self.limits
         with transaction(limits.db) as db:
-            now = int(self.clock())
-            day = now - now % DAY
-            reset = day + DAY - now
-            secret, paused, retry_at, last = db.execute(
-                "SELECT secret, paused, retry_at, last_seen FROM control WHERE id=1").fetchone()
-            if paused or now < last:
-                deny("AI_PAUSED", 60, 503)
-            if retry_at > now:
-                deny("AI_COOLDOWN", retry_at - now, 503)
-
-            def digest(text):
-                return hmac.digest(secret, text.encode(), "sha256")
-
-            # No raw addresses, install IDs, prompts, slugs or answers on disk.
-            peer = digest("network:" + network)
-            client = digest("install:" + install) if install else None
-            fingerprint = digest("request:" + key)
-            active = db.execute("""SELECT count(*), max(network=? OR install=?), max(request_key=?)
-                                   FROM attempts WHERE pending=1""", (peer, client, fingerprint)).fetchone()
-            if active[2]:
-                deny("AI_IN_FLIGHT", 5)
-            if active[1] or active[0] >= limits.concurrency:
-                deny("AI_BUSY", 5)
-
-            def check(scope, value, rpm, token_cap, spend_cap):
-                # Only fixed SQL fragments supplied below, never client input.
-                recent, oldest = db.execute(
-                    f"SELECT count(*), min(started) FROM attempts WHERE started>? AND {scope}",
-                    (now - 60, value)).fetchone()
-                if recent >= rpm:
-                    deny("AI_RATE_LIMIT", oldest + 60 - now)
-                used, spent, calls = db.execute(
-                    f"""SELECT coalesce(sum(tokens),0), coalesce(sum(micros),0),
-                               coalesce(sum(kind=?),0) FROM attempts WHERE started>=? AND {scope}""",
-                    (kind, day, value)).fetchone()
-                if scope != "1=?" and calls >= (limits.hints if kind == "hint" else limits.linked):
-                    deny("AI_DAILY_REQUESTS", reset)
-                if used + tokens > token_cap or spent + cost > spend_cap:
-                    deny("AI_DAILY_BUDGET", reset)
-                return used, spent
-
-            used, spent = check("1=?", 1, limits.rpm, limits.daily_tokens, limits.daily_micros)
-            check("network=?", peer, limits.client_rpm, limits.client_tokens, limits.client_micros)
-            if client:
-                check("install=?", client, limits.client_rpm, limits.client_tokens, limits.client_micros)
+            now, day, peer, client, fingerprint, output, tokens, cost, used, spent = self._admission(
+                db, network, install, kind, key)
             db.execute("DELETE FROM attempts WHERE started<? AND pending=0", (day - DAY,))
             db.execute("UPDATE control SET last_seen=?", (now,))
             row = db.execute("INSERT INTO attempts VALUES(NULL,?,?,?,?,?,?,?,1)",

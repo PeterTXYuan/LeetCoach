@@ -1,17 +1,18 @@
 type ProblemHeaderProps = {
   title: string;
   titleId?: string;
+  loaded: boolean;
 };
 
-export function ProblemHeader({ title, titleId = "problem-title" }: ProblemHeaderProps) {
+export function ProblemHeader({ title, loaded, titleId = "problem-title" }: ProblemHeaderProps) {
   return (
     <section className="problem-card detected" aria-labelledby={titleId}>
       <div className="problem-heading-row">
-        <div
+        {loaded && <div
           className="status-dot"
-          aria-label="LeetCode problem page detected"
+          aria-label="Coach guide available"
           role="img"
-        />
+        />}
         <h2 id={titleId} className="problem-title">
           {title}
         </h2>

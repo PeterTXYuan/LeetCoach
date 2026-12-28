@@ -1,3 +1,5 @@
+import { mathText } from "../mathText";
+import { Icon } from "./Controls";
 import { useId } from "react";
 import type { RecognitionSignalsData } from "../api/problemAnalysis";
 
@@ -13,16 +15,10 @@ export function RecognitionSignals({ signals, slug, isRevealed, onToggle }: Reco
 
   return (
     <section className="recognition-section" aria-labelledby={`${id}-title`}>
-      <div className="hint-title-row">
-        <svg className="recognition-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M9 18h6M10 21h4M8 14a6 6 0 1 1 8 0c-1 1-1 2-1 2H9s0-1-1-2Z" />
-        </svg>
-        <h2 id={`${id}-title`}>Recognition Signals</h2>
-      </div>
-      <button className="secondary-action" type="button" aria-expanded={isRevealed}
-        aria-controls={`${id}-content`} onClick={onToggle}>
-        {isRevealed ? "Hide recognition signals" : "Reveal recognition signals"}
+      <button className="disclosure" type="button" aria-expanded={isRevealed}
+        aria-controls={id + "-content"} onClick={onToggle}
+        aria-label={isRevealed ? "Hide recognition signals" : "Reveal recognition signals"}>
+        <span id={id + "-title"}><Icon name="bulb"/>Recognition Signals</span><Icon name="down"/>
       </button>
       <div id={`${id}-content`} hidden={!isRevealed}>
         {isRevealed && (
@@ -33,7 +29,7 @@ export function RecognitionSignals({ signals, slug, isRevealed, onToggle }: Reco
               </blockquote>
             )}
             <ul className="recognition-list">
-              {signals.bullets.map((bullet, index) => <li key={index}>{bullet}</li>)}
+              {signals.bullets.map((bullet, index) => <li key={index}>{mathText(bullet)}</li>)}
             </ul>
           </div>
         )}

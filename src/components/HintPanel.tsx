@@ -1,9 +1,16 @@
+import { mathText } from "../mathText";
+import { useRef } from "react";
+import { ApproachBadge, Icon, ReplaceAction } from "./Controls";
 import type { ApproachHintsState } from "../hooks/useApproachHints";
 
 type HintPanelProps = {
+  blocked?: boolean;
+  transitioning?: boolean;
+  persisted?: boolean;
   approachNumber?: number;
   hintState: ApproachHintsState;
   failureMessage?: string;
+  retryReady?: boolean;
   coolingDown?: boolean;
   onRequestFirstHint: () => void;
   onResetHints: () => void;
@@ -15,9 +22,10 @@ type HintPanelProps = {
 };
 
 export function HintPanel({
-  approachNumber,
+  approachNumber, blocked, transitioning, persisted,
   hintState,
   failureMessage,
+  retryReady,
   coolingDown,
   onRequestFirstHint,
   onResetHints,
@@ -27,157 +35,54 @@ export function HintPanel({
   onShowNextHint,
   visibleHintCount
 }: HintPanelProps) {
-  const hasVisibleHints =
-    hintState.status === "success" && visibleHintCount > 0;
-  const totalHints =
-    hintState.status === "success" ? hintState.response.hints.length : 0;
-  const visibleHints =
-    hintState.status === "success"
-      ? hintState.response.hints.slice(0, visibleHintCount)
-      : [];
-  const hasMoreHints =
-    hasVisibleHints && visibleHintCount < totalHints;
-
-  return (
-    <section className="hint-panel" aria-labelledby="hint-panel-title">
-      <div className="section-heading-row">
-        <div>
-          <p className="section-kicker">Progressive guidance</p>
-          <div className="hint-title-row">
-            <h2 id="hint-panel-title">Hints</h2>
-            {approachNumber !== undefined && (
-              <span className="hint-approach-badge" aria-label={`Hints for Approach ${approachNumber}`}>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <circle cx="6" cy="5" r="2" />
-                  <circle cx="6" cy="19" r="2" />
-                  <circle cx="18" cy="5" r="2" />
-                  <path d="M6 7v10M18 7a6 6 0 0 1-6 6H6" />
-                </svg>
-                Approach {approachNumber}
-              </span>
-            )}
-          </div>
-        </div>
-        {hasVisibleHints && (
-          <button
-            aria-label="Reset revealed hints"
-            className="text-action"
-            type="button"
-            onClick={onResetHints}
-          >
-            Reset hints
-          </button>
-        )}
+  const focus = useRef<HTMLHeadingElement>(null);
+  const saved = hintState.status === "success" ? hintState.response : null;
+  const visible = saved?.hints.slice(0, visibleHintCount) ?? [];
+  const more = saved && visible.length < saved.hints.length;
+  const busy = regenerationStatus === "loading";
+  const retry = hintState.status === "not_found" || hintState.status === "error";
+  if (blocked && !saved) return null;
+  return <section className="hint-panel card" aria-labelledby="hint-panel-title">
+    <div className="row">
+      <div className="line"><h2 id="hint-panel-title" ref={focus} tabIndex={-1}>Hints</h2>
+        <ApproachBadge number={approachNumber} label="Hints"/></div>
+      {visible.length > 0 && <button className="text-action" onClick={() => {
+        onResetHints(); focus.current?.focus();
+      }}>Hide hints</button>}
+    </div>
+    {hintState.status === "loading" ? <p role="status">Loading hints…</p> :
+      retry ? <>
+        {retryReady ? <p className="retry-ready" role="status">You can try again now.</p>
+          : <p role="alert">{failureMessage ?? "Hints are not available for this approach yet."}</p>}
+        <button className="secondary-action" disabled={coolingDown || transitioning} onClick={onRetryHints}>Retry loading hints</button>
+      </> : !visible.length ? <>
+        <p>Start with one small question. The next clue stays hidden.</p>
+        <button className="primary-action" disabled={transitioning && !saved} onClick={() => {
+          onRequestFirstHint(); focus.current?.focus();
+        }}>{saved ? persisted ? "Show saved hint" : "Show first hint" : "Get first hint"} <Icon name="arrow"/></button>
+        <p className="small">AI hints can be mistaken.</p>
+      </> : null}
+    <ol className="hint-list" aria-live="polite" aria-relevant="additions">
+      {visible.map((hint, i) => <li className="nudge reveal-motion" key={i + hint}>
+        <strong>Hint {i + 1} of {saved?.hints.length}</strong><div>{mathText(hint)}</div>
+      </li>)}
+    </ol>
+    {!!visible.length && saved && <>
+      <p className="small">{saved.isAiGenerated === false ? "Offline example hints." : saved.isAiGenerated
+        ? "AI hints can be mistaken." : "Saved hints from an earlier version. Source unknown."}</p>
+      <p className="reflection">{more ? "What can you try with this clue?" : "All hints revealed. What will you try next?"}</p>
+      <div className="actions">
+        {more && <button className="primary-action" disabled={busy} onClick={() => {
+          onShowNextHint();
+          if (visible.length + 1 === saved.hints.length) focus.current?.focus();
+        }}>Show hint {visible.length + 1} <Icon name="arrow"/></button>}
+        {!blocked && <ReplaceAction label="New hint set" onConfirm={onRegenerateHints}
+          impact="Replace all three hints for this approach and start again at hint 1?" disabled={busy || !!coolingDown || !!transitioning}/>}
       </div>
-
-      {hintState.status === "idle" && (
-        <button
-          aria-label="Get first hint"
-          className="secondary-action"
-          type="button"
-          onClick={onRequestFirstHint}
-        >
-          Get first hint
-        </button>
-      )}
-
-      {hintState.status === "loading" && (
-        <p className="analysis-message">Loading hint...</p>
-      )}
-
-      {hintState.status === "not_found" && (
-        <>
-          <p className="analysis-message">
-            Hints are not available for this approach yet.
-          </p>
-          <button
-            aria-label="Retry loading hints"
-            className="secondary-action"
-            type="button"
-            disabled={coolingDown}
-            onClick={onRetryHints}
-          >
-            Retry
-          </button>
-        </>
-      )}
-
-      {hintState.status === "error" && (
-        <>
-          <p className="analysis-message" role="alert">
-            {failureMessage ?? "Unable to load hints. Please try again."}
-          </p>
-          <button
-            aria-label="Retry loading hints"
-            className="secondary-action"
-            type="button"
-            disabled={coolingDown}
-            onClick={onRetryHints}
-          >
-            Retry
-          </button>
-        </>
-      )}
-
-      {hasVisibleHints && hintState.status === "success" && (
-        <p className="section-copy" role="note">{hintState.response.isAiGenerated === false
-          ? "Offline example hints." : hintState.response.isAiGenerated
-            ? "AI hints can be mistaken." : "Saved hints from an earlier version. Source unknown."}</p>
-      )}
-      {hasVisibleHints && (
-        <ol className="hint-list">
-          {visibleHints.map((hint, index) => (
-            <li className="reveal-motion" key={`${index}-${hint}`}>
-              <span className="hint-count">
-                Hint {index + 1} of {totalHints}
-              </span>
-              <p>{hint}</p>
-            </li>
-          ))}
-        </ol>
-      )}
-
-      {hintState.status === "success" && visibleHintCount === 0 && (
-        <button
-          aria-label="Get first hint"
-          className="secondary-action"
-          type="button"
-          onClick={onRequestFirstHint}
-        >
-          Get first hint
-        </button>
-      )}
-
-      {hasMoreHints && (
-        <button
-          aria-label="Show next hint"
-          className="secondary-action"
-          type="button"
-          onClick={onShowNextHint}
-          disabled={regenerationStatus === "loading"}
-        >
-          Show next hint
-        </button>
-      )}
-
-      {hasVisibleHints && (
-        <button className="secondary-action" type="button" onClick={onRegenerateHints}
-          disabled={regenerationStatus === "loading" || coolingDown}>
-          {regenerationStatus === "loading" ? "Regenerating hints..." : "Regenerate hints"}
-        </button>
-      )}
-      {regenerationStatus === "loading" && (
-        <p className="analysis-message" role="status">Generating new hints...</p>
-      )}
-      {regenerationStatus === "error" && (
-        <p className="analysis-message" role="alert">Could not regenerate hints. {failureMessage} Your previous hints are still available.</p>
-      )}
-
-      {hintState.status === "success" &&
-        totalHints > 0 &&
-        visibleHintCount === totalHints && (
-          <p className="all-hints-revealed">All hints revealed</p>
-        )}
-    </section>
-  );
+      {busy && <p role="status">Generating new hints…</p>}
+      {regenerationStatus === "error" && (retryReady
+        ? <p className="retry-ready" role="status">You can request new hints again.</p>
+        : <p role="alert">Could not regenerate hints. {failureMessage} Your previous hints are still available.</p>)}
+    </>}
+  </section>;
 }

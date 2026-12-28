@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import {
   type ApproachHintsResponse,
   fetchPrimaryApproachHints,
@@ -6,6 +6,7 @@ import {
 } from "../api/approachHints";
 import { useRetryCooldown } from "./useRetryCooldown";
 import { aiFailure, AiRequestError } from "../api/aiRequest";
+import type { Quota } from "./useAiAvailability";
 import type { SavedHints } from "../coachWorkspaceStorage";
 
 export type ApproachHintsState =
@@ -21,13 +22,15 @@ type UseApproachHintsOptions = {
   primaryApproachId: string | null;
   hintsByApproach?: Record<string, SavedHints>;
   disclosureRevision: number;
+  onDisabled?: () => void;
+  quota: Quota;
   updateHints: (
     slug: string, approachId: string,
     update: (current: SavedHints | undefined) => SavedHints | undefined
   ) => void;
 };
 
-type RequestState = { message?: string; retryAt?: number; contextKey: string; status: "idle" | "loading" | "not_found" | "error" };
+type RequestState = { daily?: boolean; message?: string; retryAt?: number; contextKey: string; status: "idle" | "loading" | "not_found" | "error" };
 
 export function useApproachHints({
   slug,
@@ -35,7 +38,9 @@ export function useApproachHints({
   primaryApproachId,
   hintsByApproach,
   updateHints,
-  disclosureRevision
+  disclosureRevision,
+  quota,
+  onDisabled
 }: UseApproachHintsOptions) {
   const approachId = selectedApproachId ?? primaryApproachId;
   const contextKey = JSON.stringify([slug, approachId, disclosureRevision]);
@@ -50,7 +55,9 @@ export function useApproachHints({
   const abortRef = useRef<AbortController | null>(null);
   const saved = approachId ? hintsByApproach?.[approachId] : undefined;
 
-  useEffect(() => {
+  // Retire the old context before its replacement can receive a click.
+  // A passive reset can otherwise cancel the new problem's first hint.
+  useLayoutEffect(() => {
     setRequestState({ contextKey, status: "idle" });
     setRegenerationState({ contextKey, status: "idle" });
     return () => abortRef.current?.abort();
@@ -89,10 +96,17 @@ export function useApproachHints({
     } catch (error) {
       if (!controller.signal.aborted && currentContextKey.current === contextKey) {
         const failure = aiFailure(error);
-        setStatus({ contextKey, status: "error", message: failure.message, retryAt: failure.retryAt });
+        if (failure.disabled) {
+          onDisabled?.();
+          setStatus({ contextKey, status: "idle" });
+        } else {
+          if (failure.daily && failure.retryAt) quota.denied(failure.retryAt);
+          setStatus({ contextKey, status: "error", message: failure.message,
+            retryAt: failure.retryAt, daily: failure.daily });
+        }
       }
     }
-  }, [slug, approachId, saved, selectedApproachId, contextKey, updateHints]);
+  }, [slug, approachId, saved, selectedApproachId, contextKey, updateHints, onDisabled, quota]);
   const requestFirstHint = useCallback(() => void requestHints(false), [requestHints]);
   const regenerateHints = useCallback(() => void requestHints(true), [requestHints]);
 
@@ -122,9 +136,10 @@ export function useApproachHints({
 
   const latest = saved ? regenerationState : requestState;
   const failure = latest.contextKey === contextKey ? latest : undefined;
-  const coolingDown = useRetryCooldown(failure?.retryAt);
+  const coolingDown = useRetryCooldown(failure?.daily ? quota.until : failure?.retryAt);
   return {
     hintState,
+    retryReady: !!failure?.retryAt && !coolingDown,
     failureMessage: failure?.message,
     coolingDown,
     visibleHintCount: saved?.visibleHintCount ?? 0,

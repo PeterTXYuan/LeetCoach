@@ -1,17 +1,17 @@
 import { readLocal, writeLocal } from "../localData";
 import { allowed, clientKey, localOperation, readChoice, serviceFetch } from "../privacy";
-import { betaBuild } from "./origin";
+import { backendBaseUrl, betaBuild } from "./origin";
 
 // A daily random handle keeps an install in the same bucket across network changes.
 // Network and global accounting still apply when local storage is unavailable.
 
-async function installHandle(choice: string) {
+async function installHandle(choice: string, create = true) {
   try {
     const day = Math.floor(Date.now() / 86400000);
     const { value: saved, legacy } = await readLocal(chrome.storage.local, clientKey);
     if (!legacy && saved?.day === day && typeof saved.id === "string" && /^[0-9a-f]{32}$/.test(saved.id))
       return saved.id as string;
-    if (readChoice() !== choice) return undefined;
+    if (!create || readChoice() !== choice) return undefined;
     const id = crypto.randomUUID().replace(/-/g, "");
     await writeLocal(chrome.storage.local, clientKey, { day, id });
     return id;
@@ -20,9 +20,22 @@ async function installHandle(choice: string) {
   }
 }
 
+// Only a daily denial warrants checking the existing client bucket. Never
+// mint an identifier for background traffic, or send problem information.
+export async function fetchAvailability(quota: boolean, signal: AbortSignal) {
+  const choice = readChoice();
+  const url = backendBaseUrl + "/api/ai/availability";
+  if (!allowed(choice) || signal.aborted) throw new DOMException("Cancelled", "AbortError");
+  const id = quota && betaBuild ? await localOperation(() => installHandle(choice, false)) : undefined;
+  if (readChoice() !== choice) throw new DOMException("Cancelled", "AbortError");
+  return serviceFetch(url + (quota ? "?quota=true" : ""), {
+    signal, headers: id ? { "X-LeetCoach-Install": id } : undefined
+  });
+}
+
 /** Only locally authored messages may reach the panel. */
 export class AiRequestError extends Error {
-  constructor(message: string, readonly retryAt?: number) {
+  constructor(message: string, readonly retryAt?: number, readonly disabled = false, readonly daily = false) {
     super(message);
   }
 }
@@ -37,14 +50,14 @@ export const failedAnswerMessage = "The new answer failed its checks. The entire
 function serviceError(response: Response, reason?: unknown) {
   const status = response.status;
   if (status === 503 && reason === "AI_DISABLED")
-    return new AiRequestError("AI is switched off for this beta. You can still use Recognition Signals and Thinking Process.");
+    return new AiRequestError("AI is switched off.", undefined, true);
   if (status === 429 || status === 503) {
     const header = response.headers?.get("Retry-After")?.trim() ?? "";
     const delay = /^\d+$/.test(header) ? Number(header) * 1000 : Date.parse(header) - Date.now();
     const retryAt = Date.now() + (delay > 0 && delay <= 86400000 ? delay : status === 429 ? 60000 : 30000);
     if (status === 429 && (reason === "AI_DAILY_BUDGET" || reason === "AI_DAILY_REQUESTS"))
       return new AiRequestError("Daily AI allowance reached. Try again after " +
-        new Date(retryAt).toLocaleString() + ". Recognition Signals and Thinking Process are still available.", retryAt);
+        new Date(retryAt).toLocaleString() + ". Recognition Signals and Thinking Process are still available.", retryAt, false, true);
     const issue = status === 429 ? "AI request limit reached." : "AI guidance is temporarily unavailable.";
     return new AiRequestError(`${issue} Try again after ${new Date(retryAt).toLocaleTimeString()}.`, retryAt);
   }

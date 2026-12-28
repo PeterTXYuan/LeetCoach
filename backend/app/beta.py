@@ -3,16 +3,18 @@ from ipaddress import ip_address, ip_network
 import hashlib
 import json
 import logging
+import os
 import re
 from time import monotonic
 
-from fastapi import Request
+from fastapi import Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy.exc import SQLAlchemyError
 
 from app.cost_control import Ledger
+from app.llm.base import LINKED_GUIDANCE_POLICY_VERSION
 from app.llm.starter_diagnostics import starter_observer
 from app.runtime import BetaSettings
 
@@ -70,6 +72,16 @@ class ReleaseGate:
             return False
 
 
+def coaching_headers(response, settings):
+    # An off deployment may omit the model. The independent contract digest
+    # lets clients retain previously verified guidance for this same release.
+    contract = (settings.digest, LINKED_GUIDANCE_POLICY_VERSION, "coaching-v2")
+    revision = (settings.digest, "groq", os.environ.get("LEETCOACH_LLM_MODEL"), *contract[1:])
+    response.headers["X-LeetCoach-Revision"] = hashlib.sha256(repr(revision).encode()).hexdigest()
+    response.headers["X-LeetCoach-Contract"] = hashlib.sha256(repr(contract).encode()).hexdigest()
+    response.headers["X-LeetCoach-AI"] = settings.provider
+
+
 def configure_beta(app, engine, settings: BetaSettings):
     gate = ReleaseGate(engine, settings)
     if settings.limits:
@@ -83,6 +95,16 @@ def configure_beta(app, engine, settings: BetaSettings):
         if not gate.ready():
             return JSONResponse({"status": "unavailable"}, status_code=503)
         return {"status": "ready", "ai": settings.provider}
+
+    @app.get("/api/ai/availability")
+    def ai_availability(request: Request, response: Response, quota: bool = False):
+        # Private application traffic, subject to the normal origin, catalog
+        # and network gates. Ordinary provider checks need no ledger access.
+        coaching_headers(response, settings)
+        result = {"ai": settings.provider}
+        if quota and settings.provider == "groq":
+            result["quota"] = app.state.ledger.availability(request.state.network, request.state.install)
+        return result
 
     @app.exception_handler(RequestValidationError)
     async def invalid_request(request, exc):
@@ -128,7 +150,8 @@ def configure_beta(app, engine, settings: BetaSettings):
 
     app.add_middleware(CORSMiddleware, allow_origins=[settings.origin],
                        allow_methods=["GET", "POST"], allow_headers=["Content-Type", "X-LeetCoach-Install"],
-                       expose_headers=["Retry-After", "X-LeetCoach-Revision"])
+                       expose_headers=["Retry-After", "X-LeetCoach-Revision",
+                                       "X-LeetCoach-Contract", "X-LeetCoach-AI"])
 
 
 class TrafficGuard:

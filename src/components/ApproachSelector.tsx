@@ -1,40 +1,40 @@
 import type { ProblemApproach } from "../api/problemAnalysis";
+import { Icon } from "./Controls";
 
-type ApproachSelectorProps = {
+type Props = {
   approaches: ProblemApproach[];
-  onSelectApproach: (approachId: string) => void;
   selectedApproachId: string | null;
+  onSelectApproach: (approachId: string) => void;
+  currentNumber?: number;
 };
 
-export function ApproachSelector({
-  approaches,
-  onSelectApproach,
-  selectedApproachId
-}: ApproachSelectorProps) {
-  return (
-    <section className="approach-selector" aria-labelledby="approach-selector-title">
-      <p className="section-kicker">Solution strategies</p>
-      <h2 id="approach-selector-title">Solutions</h2>
-      <p className="section-copy compact">
-        Pick a path to explore. Names and patterns stay hidden until you choose.
-      </p>
-      <div className="approach-button-group" aria-label="Available approaches">
-        {approaches.map((approach, index) => (
-          <button
-            aria-pressed={selectedApproachId === approach.id}
-            className={
-              selectedApproachId === approach.id
-                ? "approach-button selected"
-                : "approach-button"
-            }
-            key={approach.id}
-            type="button"
-            onClick={() => onSelectApproach(approach.id)}
-          >
-            Approach {index + 1}
-          </button>
-        ))}
-      </div>
-    </section>
-  );
+export function ApproachSelector({ approaches, selectedApproachId, onSelectApproach, currentNumber }: Props) {
+  const single = approaches.length === 1;
+  return <div className="approach-selector" id="strategies" tabIndex={-1}>
+    <div className="row">
+      <h2>{single ? "Strategy" : "Strategies"}</h2>
+      {selectedApproachId && <button className="text-action" aria-label="Close selected approach"
+        onClick={() => {
+          onSelectApproach(selectedApproachId);
+          document.getElementById("strategies")?.focus();
+        }}>Close</button>}
+    </div>
+    {!selectedApproachId && <p>{single
+      ? "Reveal the pattern and main idea, then choose which steps to see."
+      : "Choose a path to reveal its name and main idea."}
+      {currentNumber && !single && " Hints currently use Approach " + currentNumber + "."}</p>}
+    {!(single && selectedApproachId) && <div className="approach-button-group">
+      {approaches.map((approach, index) => {
+        const active = selectedApproachId === approach.id;
+        return <button key={approach.id} aria-pressed={active} className="approach-button"
+          onClick={() => {
+            onSelectApproach(approach.id);
+            if (single) document.getElementById("strategies")?.focus();
+          }}>
+          {active && <Icon name="check"/>}{single ? "Reveal strategy" : "Approach " + (index + 1)}
+        </button>;
+      })}
+    </div>}
+    {!single && <p className="small">Switching hides open guidance. Saved work stays available.</p>}
+  </div>;
 }

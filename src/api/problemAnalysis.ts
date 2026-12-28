@@ -24,10 +24,19 @@ export type ProblemApproach = {
 export const unavailableProblemMessage =
   "This problem is not available in the LeetCoach dataset yet.";
 
+export function coachingStatus(headers?: Headers) {
+  const id = headers?.get("X-LeetCoach-Revision");
+  const contract = headers?.get("X-LeetCoach-Contract");
+  const mode = headers?.get("X-LeetCoach-AI");
+  const revision = id && /^[a-f0-9]{64}$/.test(id)
+    ? backendBaseUrl + "|" + id + (contract && /^[a-f0-9]{64}$/.test(contract) ? "|" + contract : "") : null;
+  return { revision, ai: mode === "off" || mode === "groq" ? mode : null };
+}
+
 export async function fetchProblemAnalysis(
   slug: string,
   signal?: AbortSignal
-): Promise<(ProblemAnalysis & { revision: string | null }) | null> {
+): Promise<(ProblemAnalysis & ReturnType<typeof coachingStatus>) | null> {
   const response = await serviceFetch(
     `${backendBaseUrl}/api/problems/${encodeURIComponent(slug)}`,
     { signal }
@@ -43,9 +52,7 @@ export async function fetchProblemAnalysis(
 
   const analysis = normalizeProblemAnalysis(await response.json());
   if (analysis.slug !== slug) throw new Error("Wrong problem");
-  const revision = response.headers?.get("X-LeetCoach-Revision");
-  return { ...analysis, revision: revision && /^[a-f0-9]{64}$/.test(revision)
-    ? backendBaseUrl + "|" + revision : null };
+  return { ...analysis, ...coachingStatus(response.headers) };
 }
 
 export function normalizeProblemAnalysis(rawAnalysis: unknown): ProblemAnalysis {

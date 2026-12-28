@@ -52,6 +52,7 @@ export type CoachWorkspace = {
   revision?: string | null;
   selectedApproachId: string | null;
   isThinkingExpanded: boolean;
+  thinkingCount?: number;
   activeSection: SectionId;
   hintsByApproach: Record<string, SavedHints>;
   starterByApproach: Record<string, SavedStarter>;
@@ -70,6 +71,7 @@ export function emptyWorkspace(): CoachWorkspace {
   return {
     selectedApproachId: null,
     isThinkingExpanded: false,
+    thinkingCount: 0,
     activeSection: "coach",
     hintsByApproach: {},
     starterByApproach: {},
@@ -85,6 +87,7 @@ export function collapseWorkspaceDisclosure(workspace: CoachWorkspace): CoachWor
   return {
     ...workspace,
     isThinkingExpanded: false,
+    thinkingCount: 0,
     hintsByApproach: Object.fromEntries(Object.entries(workspace.hintsByApproach).map(
       ([id, saved]) => [id, { ...saved, visibleHintCount: 0 }]
     )),
@@ -206,7 +209,8 @@ function parseWorkspace(value: unknown, slug: string): CoachWorkspace | null {
     revision,
     selectedApproachId: value.selectedApproachId as string | null,
     isThinkingExpanded: false,
-    activeSection: value.activeSection as SectionId,
+    thinkingCount: 0,
+    activeSection: value.activeSection === "progress" ? "coach" : value.activeSection as SectionId,
     hintsByApproach: revision ? hintsByApproach : {},
     starterByApproach,
     solutionByApproach,
@@ -264,14 +268,16 @@ export function boundedSnapshot(workspaces: CoachWorkspaces, settingsOnly = fals
 export type Persistence = "saved" | "preferences" | "memory";
 
 async function persist(storage: chrome.storage.StorageArea, workspaces: CoachWorkspaces, choice: string,
-  settingsOnly: boolean): Promise<Persistence> {
+  settingsOnly: boolean, onSaved?: (snapshot: CoachWorkspaces) => void): Promise<Persistence> {
   if (readChoice() !== choice) return "memory";
   try {
-    await writeLocal(storage, workspaceStorageKey, boundedSnapshot(workspaces, settingsOnly));
+    const snapshot = boundedSnapshot(workspaces, settingsOnly);
+    await writeLocal(storage, workspaceStorageKey, snapshot);
+    onSaved?.(snapshot);
     return settingsOnly ? "preferences" : "saved";
   } catch {
     if (settingsOnly) return "memory";
-    return persist(storage, workspaces, choice, true);
+    return persist(storage, workspaces, choice, true, onSaved);
   }
 }
 
@@ -287,12 +293,13 @@ export function loadWorkspaces(choice: string) {
   });
 }
 
-export function saveWorkspaces(changes: CoachWorkspaces, choice: string, settingsOnly: boolean) {
+export function saveWorkspaces(changes: CoachWorkspaces, choice: string, settingsOnly: boolean,
+  onSaved?: (snapshot: CoachWorkspaces) => void) {
   return localOperation(async () => {
     if (readChoice() !== choice) return "memory" as const;
     const storage = chrome.storage.local;
     const previous = parseWorkspaces((await readLocal(storage, workspaceStorageKey)).value);
     // Include only locally changed slugs so one panel cannot overwrite unrelated work.
-    return persist(storage, { ...previous, ...changes }, choice, settingsOnly);
+    return persist(storage, { ...previous, ...changes }, choice, settingsOnly, onSaved);
   });
 }

@@ -22,7 +22,7 @@ export type ProblemAnalysisState =
       status: "error";
     };
 
-export function useProblemAnalysis(slug: string | undefined, reconcile: (slug: string, revision: string | null) => void) {
+export function useProblemAnalysis(slug: string | undefined, reconcile: (slug: string, revision: string | null, mode: string | null) => void, refresh = 0) {
   const [analysisState, setAnalysisState] = useState<ProblemAnalysisState>({
     status: "idle"
   });
@@ -49,7 +49,7 @@ export function useProblemAnalysis(slug: string | undefined, reconcile: (slug: s
           return;
         }
 
-        reconcile(slug, analysis?.revision ?? null);
+        reconcile(slug, analysis?.revision ?? null, analysis?.ai ?? null);
         setAnalysisState(
           analysis
             ? { status: "success", analysis }
@@ -67,7 +67,7 @@ export function useProblemAnalysis(slug: string | undefined, reconcile: (slug: s
     return () => {
       abortController.abort();
     };
-  }, [slug, retryAttempt, reconcile]);
+  }, [slug, retryAttempt, reconcile, refresh]);
 
   return {
     analysisState,

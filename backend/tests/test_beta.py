@@ -96,12 +96,24 @@ with (patch("groq.Groq", return_value=sdk),
       TestClient(app, client=("192.0.2.1", 5010)) as first,
       TestClient(app, client=("192.0.2.2", 5011)) as second):
     assert first.get("/ready").json()["ai"] == "groq"
+    availability = "/api/ai/availability"
+    quota = availability + "?quota=true"
+    status = first.get(availability)
+    assert status.json() == {"ai": "groq"}
+    assert status.headers["cache-control"] == "no-store"
+    assert first.get(availability, headers={"Origin":"https://other.test"}).status_code == 403
+    assert first.get(quota, headers={"X-LeetCoach-Install":"bad"}).status_code == 400
+    assert status.headers["x-leetcoach-ai"] == "groq"
+    assert status.headers["x-leetcoach-contract"] == first.get(base).headers["x-leetcoach-contract"]
+    assert not sdk.chat.completions.create.called
     revision = first.get(base).headers["x-leetcoach-revision"]
     with patch.dict("os.environ", LEETCOACH_LLM_MODEL="different"):
         assert first.get(base).headers["x-leetcoach-revision"] != revision
+        assert first.get(availability).headers["x-leetcoach-contract"] == status.headers["x-leetcoach-contract"]
     assert first.get(base).headers["x-leetcoach-revision"] == revision
     if sys.argv[1] == "spend":
         headers = {"X-LeetCoach-Install": "a"*32}
+        assert first.get(quota, headers=headers).json() == {"ai":"groq", "quota":{"hint":True, "linked":True}}
         assert first.post(approach + "/guidance", json={"language":"python", "extra":"x"}).status_code == 422
         assert first.get(base + "/hints", headers={"X-LeetCoach-Install":"bad"}).status_code == 400
         assert first.options(base + "/hints", headers={"Origin": BETA.origin,
@@ -119,6 +131,8 @@ with (patch("groq.Groq", return_value=sdk),
         denied = first.get(approach + "/hints", headers={"X-Forwarded-For":"192.0.2.88",
             "X-Real-IP":"192.0.2.99", "X-LeetCoach-Install":"b"*32})
         assert denied.status_code == 429 and denied.json()["detail"]["reason"] == "AI_DAILY_REQUESTS"
+        assert second.get(quota, headers=headers).json()["quota"] == {"hint":False,"linked":True}
+        assert second.get(quota).json()["quota"]["hint"] is True
         assert second.get(base + "/hints", headers=headers).status_code == 429
         r = first.post(approach + "/guidance", json={"language":"python"})
         assert r.status_code == 504, r.text
@@ -135,7 +149,9 @@ with (patch("groq.Groq", return_value=sdk),
         with transaction(ledger) as db:
             db.execute("UPDATE control SET paused=1")
         assert second.get(base + "/hints").json()["detail"]["reason"] == "AI_PAUSED"
+        assert second.get(quota).json()["quota"] == {"hint":False, "linked":False}
         ledger.unlink()
+        assert second.get(quota).json()["quota"] is None and not ledger.exists()
         assert second.get(base + "/hints").status_code == 503
         assert second.get(base + "/related").status_code == 200 and not ledger.exists()
         sdk.chat.completions.create.assert_not_called()
@@ -186,6 +202,12 @@ with TestClient(app, client=("127.0.0.1", 54321)) as client:
     res = client.get(base, headers=headers)
     assert res.json()['slug'] == 'two-sum'
     assert len(res.headers['x-leetcoach-revision']) == 64
+    assert res.headers['x-leetcoach-ai'] == 'off'
+    assert 'X-LeetCoach-AI' in res.headers['access-control-expose-headers']
+    available = client.get('/api/ai/availability?quota=true', headers=headers)
+    assert available.json() == {'ai':'off'}
+    assert res.headers['x-leetcoach-contract'] == available.headers['x-leetcoach-contract']
+    assert available.headers['access-control-allow-origin'] == BETA.origin
     assert 'X-LeetCoach-Revision' in res.headers['access-control-expose-headers']
     assert res.headers['access-control-allow-origin'] == BETA.origin
     assert res.headers['cache-control'] == 'no-store'

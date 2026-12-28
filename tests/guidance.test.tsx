@@ -73,14 +73,14 @@ describe("global section navigation", () => {
 
   it("preserves expanded Coach guidance across extension and browser tab switches", async () => {
     await mount();
-    expect(screen.getAllByRole("tab").map((tab) => tab.textContent)).toEqual(["Coach", "Practice", "Progress", "About"]);
+    expect(screen.getAllByRole("tab").map((tab) => tab.textContent)).toEqual(["Coach", "Practice", "About"]);
     expect(screen.getByRole("tab", { name: "Coach" }).getAttribute("aria-selected")).toBe("true");
     click("Approach 1");
     click("Get first hint");
     await screen.findByText("brute-force hint 1");
     click("Show thinking process");
     chooseLanguage("java");
-    click("Generate answer in Java");
+    click("Generate and reveal answer in Java");
     await screen.findByText("java example code");
     click("Get starter code");
     fireEvent.change(screen.getByLabelText("Starter language"), { target: { value: "cpp" } });
@@ -90,9 +90,9 @@ describe("global section navigation", () => {
     click("Reveal recognition signals");
     const coach = screen.getByRole("tabpanel", { name: "Coach" });
     const requestCount = fetchMock.mock.calls.length;
-    for (const section of ["Practice", "Progress", "About"]) {
+    for (const section of ["Practice", "About"]) {
       selectTab(section);
-      if (section === "Practice") await screen.findByRole("heading", { name: "Easier" });
+      if (section === "Practice") await screen.findByText(/No related problems yet/);
       expect(screen.queryByRole("tabpanel", { name: "Coach" })).toBeNull();
       expect(coach.isConnected).toBe(true);
       expect(screen.getByRole("tabpanel", { name: section })).toBeTruthy();
@@ -115,7 +115,7 @@ describe("global section navigation", () => {
 
     const requestsBeforeBrowserSwitch = fetchMock.mock.calls.length;
     await activateBrowserTab("https://example.com/");
-    await screen.findByText("Open a LeetCode problem to use Coach and Practice.");
+    await screen.findByText("Open a problem to begin");
     expect(coach.isConnected).toBe(true);
     await activateBrowserTab("https://leetcode.com/problems/two-sum/", "Two Sum - LeetCode");
     await waitFor(() => expect(screen.getByRole("tab", { name: "Coach" }).getAttribute("aria-selected")).toBe("true"));
@@ -128,35 +128,35 @@ describe("global section navigation", () => {
     expect(fetchMock).toHaveBeenCalledTimes(requestsBeforeBrowserSwitch);
   });
 
-  it.each(["Coach", "Practice", "Progress", "About"])("restores %s after returning to the same problem", async (section) => {
+  it.each(["Coach", "Practice", "About"])("restores %s after returning to the same problem", async (section) => {
     await mount();
     if (section !== "Coach") selectTab(section);
-    if (section === "Practice") await screen.findByRole("heading", { name: "Easier" });
+    if (section === "Practice") await screen.findByText(/No related problems yet/);
     const relatedRequests = () => fetchMock.mock.calls.filter(([url]) => url.endsWith("/related")).length;
     const beforeLeaving = relatedRequests();
 
     await activateBrowserTab("https://example.com/");
-    await screen.findByText("Open a LeetCode problem to use Coach and Practice.");
-    expect(screen.getAllByRole("tab").map((tab) => tab.textContent)).toEqual(["Progress", "About"]);
-    expect(screen.getByRole("tab", { name: section === "About" ? "About" : "Progress" }).getAttribute("aria-selected")).toBe("true");
+    await screen.findByText("Open a problem to begin");
+    expect(screen.getAllByRole("tab").map((tab) => tab.textContent)).toEqual(["Home", "About"]);
+    expect(screen.getByRole("tab", { name: "Home" }).getAttribute("aria-selected")).toBe("true");
 
     await activateBrowserTab("https://leetcode.com/problems/two-sum/", "Two Sum - LeetCode");
     await waitFor(() => expect(screen.getByRole("tab", { name: section }).getAttribute("aria-selected")).toBe("true"));
     if (section === "Practice") {
-      await screen.findByRole("heading", { name: "Easier" });
+      await screen.findByText(/No related problems yet/);
       expect(relatedRequests()).toBe(beforeLeaving);
     }
   });
 
-  it("uses a deliberate global selection made while away", async () => {
+  it("keeps Practice when About was selected on another browser tab", async () => {
     await mount();
     selectTab("Practice");
-    await screen.findByRole("heading", { name: "Easier" });
+    await screen.findByText(/No related problems yet/);
     await activateBrowserTab("https://example.com/");
-    await screen.findByText("Open a LeetCode problem to use Coach and Practice.");
+    await screen.findByText("Open a problem to begin");
     selectTab("About");
     await activateBrowserTab("https://leetcode.com/problems/two-sum/", "Two Sum - LeetCode");
-    await waitFor(() => expect(screen.getByRole("tab", { name: "About" }).getAttribute("aria-selected")).toBe("true"));
+    await waitFor(() => expect(screen.getByRole("tab", { name: "Practice" }).getAttribute("aria-selected")).toBe("true"));
   });
 
   it("starts a different problem at Coach and resets problem-specific state", async () => {
@@ -165,7 +165,7 @@ describe("global section navigation", () => {
     click("Get first hint");
     await screen.findByText("brute-force hint 1");
     selectTab("Practice");
-    await screen.findByRole("heading", { name: "Easier" });
+    await screen.findByText(/No related problems yet/);
 
     await activateBrowserTab(
       "https://leetcode.com/problems/valid-parentheses/",
@@ -182,10 +182,10 @@ describe("global section navigation", () => {
     click("Approach 1");
     let resolve!: (value: Response) => void;
     fetchMock.mockImplementationOnce(() => new Promise((yes) => { resolve = yes; }));
-    click("Generate answer in Python");
+    click("Generate and reveal answer in Python");
     const signal = fetchMock.mock.lastCall![1].signal;
     await activateBrowserTab("https://example.com/");
-    await screen.findByText("Open a LeetCode problem to use Coach and Practice.");
+    await screen.findByText("Open a problem to begin");
     expect(signal.aborted).toBe(false);
     await act(async () => resolve(json(guidanceBundle("python"))));
     await activateBrowserTab("https://leetcode.com/problems/two-sum/", "Two Sum - LeetCode");
@@ -197,8 +197,8 @@ describe("global section navigation", () => {
   it("shows only global tabs without a problem and defaults to Coach when one appears", async () => {
     vi.mocked(chrome.tabs.query).mockResolvedValue([{ url: "https://example.com" }] as chrome.tabs.Tab[]);
     render(<App />);
-    await screen.findByText("Open a LeetCode problem to use Coach and Practice.");
-    expect(screen.getAllByRole("tab").map((tab) => tab.textContent)).toEqual(["Progress", "About"]);
+    await screen.findByText("Open a problem to begin");
+    expect(screen.getAllByRole("tab").map((tab) => tab.textContent)).toEqual(["Home", "About"]);
     expect(fetchMock).not.toHaveBeenCalled();
     selectTab("About");
     expect(screen.getByRole("heading", { name: "About LeetCoach" })).toBeTruthy();
@@ -210,8 +210,8 @@ describe("global section navigation", () => {
     selectTab("Practice");
     vi.mocked(chrome.tabs.query).mockResolvedValue([{ url: "https://example.com" }] as chrome.tabs.Tab[]);
     await act(async () => refresh({ tabId: 2, windowId: 1 }));
-    expect(screen.getAllByRole("tab").map((tab) => tab.textContent)).toEqual(["Progress", "About"]);
-    expect(screen.getByRole("tabpanel", { name: "Progress" })).toBeTruthy();
+    expect(screen.getAllByRole("tab").map((tab) => tab.textContent)).toEqual(["Home", "About"]);
+    expect(screen.getByRole("tabpanel", { name: "Home" })).toBeTruthy();
   });
 
   it("supports arrow and Home/End navigation with one tab stop", async () => {
@@ -247,7 +247,7 @@ describe("canonical hint disclosure", () => {
     click("Approach 2");
     expect(screen.queryByText("hash-map hint 1")).toBeNull();
     expect(fetchMock).toHaveBeenCalledTimes(2);
-    click("Get first hint");
+    click("Show first hint");
     expect(screen.getByText("hash-map hint 1")).toBeTruthy();
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
@@ -260,7 +260,7 @@ describe("canonical hint disclosure", () => {
     await screen.findByText("brute-force hint 1");
     click("Close selected approach");
     expect(screen.queryByText("brute-force hint 1")).toBeNull();
-    expect(screen.queryByRole("button", { name: "Show next hint" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Show hint 2" })).toBeNull();
     expect(screen.getByLabelText("Hints for Approach 2")).toBeTruthy();
     click("Get first hint");
     await screen.findByText("hash-map hint 1");
@@ -291,27 +291,44 @@ describe("canonical hint disclosure", () => {
     await mount();
     click("Get first hint");
     await screen.findByText("hash-map hint 1");
-    click("Show next hint");
-    click("Reset revealed hints");
-    expect(screen.queryByRole("button", { name: "Show next hint" })).toBeNull();
-    click("Get first hint");
+    click("Show hint 2");
+    click("Hide hints");
+    expect(screen.queryByRole("button", { name: "Show hint 2" })).toBeNull();
+    click("Show first hint");
     await screen.findByText("hash-map hint 1");
     expect(screen.queryByText("hash-map hint 2")).toBeNull();
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 });
 
+it("formats answer prose without changing program text or the linked response", async () => {
+  await mount();
+  click("Approach 1");
+  const bundle = guidanceBundle("python");
+  const raw = String.raw`\(\frac{n(n-1)}{2}\)`;
+  bundle.solution.code = "# O(n^2) " + raw;
+  bundle.solution.explanation = "Compare " + raw + " pairs.";
+  bundle.solution.spaceComplexity = String.raw`\(O(1)\)`;
+  fetchMock.mockResolvedValueOnce(json(bundle));
+  click("Generate and reveal answer in Python");
+  await screen.findByText("Compare n(n-1) / 2 pairs.");
+  expect(screen.getByText("O(n²)")).toBeTruthy();
+  expect(screen.getByText("O(1)")).toBeTruthy();
+  expect(document.querySelector("pre code")?.textContent).toBe("# O(n^2) " + raw);
+  expect(bundle.solution.explanation).toContain(raw);
+});
+
 describe("solution language changes", () => {
   it("clears the old code, waits for an explicit request, and labels the new answer", async () => {
     await mount();
     click("Approach 1");
-    click("Generate answer in Python");
+    click("Generate and reveal answer in Python");
     await screen.findByText("python example code");
     expect(document.querySelector(".code-language")?.textContent).toBe("Python");
     chooseLanguage("java");
     expect(screen.queryByText("python example code")).toBeNull();
     expect(fetchMock).toHaveBeenCalledTimes(2);
-    click("Generate answer in Java");
+    click("Generate and reveal answer in Java");
     await screen.findByText("java example code");
     expect(document.querySelector(".code-language")?.textContent).toBe("Java");
   });
@@ -321,13 +338,13 @@ describe("solution language changes", () => {
     click("Approach 1");
     let resolve!: (value: Response) => void;
     fetchMock.mockImplementationOnce(() => new Promise((yes) => { resolve = yes; }));
-    click("Generate answer in Python");
+    click("Generate and reveal answer in Python");
     const signal = fetchMock.mock.lastCall![1].signal;
     chooseLanguage("javascript");
     expect(signal.aborted).toBe(false);
     await act(async () => resolve(json(guidanceBundle("python"))));
     expect(screen.queryByText("python example code")).toBeNull();
-    click("Generate answer in JavaScript");
+    click("Generate and reveal answer in JavaScript");
     await screen.findByText("javascript example code");
   });
 
@@ -335,11 +352,11 @@ describe("solution language changes", () => {
     await mount();
     click("Approach 1");
     fetchMock.mockRejectedValueOnce(new Error("Offline"));
-    click("Generate answer in Python");
+    click("Generate and reveal answer in Python");
     await screen.findByRole("button", { name: "Retry", exact: true });
     chooseLanguage("cpp");
     expect(screen.queryByRole("button", { name: "Retry", exact: true })).toBeNull();
-    click("Generate answer in C++");
+    click("Generate and reveal answer in C++");
     await screen.findByText("cpp example code");
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(3));
   });

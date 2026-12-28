@@ -34,7 +34,7 @@ legacy = APIRouter()
 logger = logging.getLogger(__name__)
 
 if BETA:
-    from app.beta import configure_beta
+    from app.beta import coaching_headers, configure_beta
     configure_beta(app, engine, BETA)
 else:
     app.add_middleware(
@@ -186,8 +186,7 @@ def get_problem_analysis(slug: str, response: Response, session: Session = Depen
     # Scope cached coaching to release, provider and teaching contract, without
     # exposing deployment configuration. Bump the contract for prompt changes.
     if BETA:
-        catalog, provider = BETA.digest, BETA.provider
-        model = os.environ.get("LEETCOACH_LLM_MODEL") if provider == "groq" else None
+        coaching_headers(response, BETA)
     else:
         from dotenv import dotenv_values
         from app.database import BACKEND_DIR
@@ -195,9 +194,8 @@ def get_problem_analysis(slug: str, response: Response, session: Session = Depen
         catalog = repr(analysis)
         provider = os.environ.get("LEETCOACH_LLM_PROVIDER", local.get("LEETCOACH_LLM_PROVIDER"))
         model = os.environ.get("LEETCOACH_LLM_MODEL", local.get("LEETCOACH_LLM_MODEL"))
-    revision = (catalog, provider, model,
-                LINKED_GUIDANCE_POLICY_VERSION, "coaching-v2")
-    response.headers["X-LeetCoach-Revision"] = hashlib.sha256(repr(revision).encode()).hexdigest()
+        revision = (catalog, provider, model, LINKED_GUIDANCE_POLICY_VERSION, "coaching-v2")
+        response.headers["X-LeetCoach-Revision"] = hashlib.sha256(repr(revision).encode()).hexdigest()
     response.headers["Cache-Control"] = "no-store"
     return analysis
 

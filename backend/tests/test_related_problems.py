@@ -28,6 +28,7 @@ class RelatedProblemTests(DatabaseTestCase):
                             self.assertRegex(problem["slug"], r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
                             self.assertNotIn(problem["slug"], seen)
                             seen.add(problem["slug"])
+                            self.assertEqual(problem["hasGuide"], problem["slug"] in CURATED_PROBLEMS)
                             self.assertTrue(problem["title"].strip())
                             self.assertIn(problem["difficulty"], {"Easy", "Medium", "Hard"})
                             if "reason" in problem:

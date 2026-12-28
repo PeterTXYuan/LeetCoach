@@ -48,6 +48,12 @@ def find_related_problems(session: Session, slug: str):
         if related.reason is not None:
             card["reason"] = related.reason
         result[related.category].append(card)
+    cards = result["easier"] + result["similar"] + result["harder"]
+    if cards:
+        covered = set(session.scalars(select(Problem.slug).where(
+            Problem.slug.in_([card["slug"] for card in cards]))))
+        for card in cards:
+            card["hasGuide"] = card["slug"] in covered
     return result
 
 

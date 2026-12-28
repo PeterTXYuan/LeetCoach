@@ -1,11 +1,20 @@
+import { mathText } from "../mathText";
+import { ApproachBadge, CodeBlock, Icon, LanguageSelect, languageNames, ReplaceAction } from "./Controls";
 import type { SolutionLanguage } from "../api/approachSolution";
 import type { GuidanceWarning } from "../api/guidanceBundle";
 import type { ApproachSolutionState } from "../hooks/useApproachSolution";
 
 type GenerateAnswerProps = {
   solutionState: ApproachSolutionState;
+  approachNumber?: number;
   coolingDown?: boolean;
+  retryReady?: boolean;
   language: SolutionLanguage;
+  blocked?: boolean;
+  transitioning?: boolean;
+  persisted?: boolean;
+  cached?: boolean;
+  storedLanguages?: string[];
   onGenerate: () => void;
   onRetry: () => void;
   onRegenerate: () => void;
@@ -16,174 +25,65 @@ type GenerateAnswerProps = {
   warnings?: GuidanceWarning[];
 };
 
-const languageOptions: Array<{
-  value: SolutionLanguage;
-  label: string;
-}> = [
-  { value: "python", label: "Python" },
-  { value: "java", label: "Java" },
-  { value: "javascript", label: "JavaScript" },
-  { value: "cpp", label: "C++" }
-];
-
 export function GenerateAnswer({
-  solutionState,
-  coolingDown,
-  language,
-  onGenerate,
-  onRetry,
-  onRegenerate,
-  regenerationStatus,
-  onLanguageChange,
-  onHide,
-  verification,
-  warnings
+  solutionState, approachNumber, language, onLanguageChange, onGenerate, onRetry, onRegenerate,
+  regenerationStatus, onHide, verification, warnings, coolingDown, retryReady, blocked, transitioning, persisted, cached, storedLanguages
 }: GenerateAnswerProps) {
-  const isLoading = solutionState.status === "loading" || regenerationStatus?.status === "loading";
-  const visibleWarnings = warnings?.filter((warning) =>
-    warning.scope === "solution" || warning.scope === "bundle") ?? [];
-
-  return (
-    <section className="generate-answer" aria-labelledby="generate-answer-title">
-      <div className="section-heading-row">
-        <h2 id="generate-answer-title">Generate Answer</h2>
-        {solutionState.status === "success" && (
-          <button className="text-action" type="button" onClick={onHide}>Hide answer</button>
-        )}
+  const busy = solutionState.status === "loading" || regenerationStatus?.status === "loading";
+  const label = languageNames[language];
+  const visibleWarnings = warnings?.filter(w => w.scope === "solution" || w.scope === "bundle") ?? [];
+  const answer = solutionState.status === "success" ? solutionState.response : null;
+  if (blocked && !storedLanguages?.length) return null;
+  return <section className="card generate-answer" aria-labelledby="generate-answer-title">
+    <div className="row">
+      <div className="line">
+        <h2 id="generate-answer-title">Full answer</h2>
+        <ApproachBadge number={approachNumber} label="Full answer"/>
       </div>
-      <p className="section-copy">
-        Reveal the complete solution for the selected approach when you are ready.
-      </p>
-
-      <label className="field-label" htmlFor="solution-language">
-        Language
-      </label>
-      <div className="language-select-control">
-        <select
-          id="solution-language"
-          className="language-select"
-          value={language}
-          onChange={(event) => {
-            onLanguageChange(event.target.value as SolutionLanguage);
-          }}
-        >
-          {languageOptions.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </select>
-        <svg
-          className="language-select-chevron"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.75"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="m6 9 6 6 6-6" />
-        </svg>
+      {answer && <button className="text-action" onClick={onHide}>Hide answer</button>}
+    </div>
+    <LanguageSelect value={language} onChange={onLanguageChange}/>
+    {!answer && !busy && (cached || !blocked) && <>
+      <p className="small">{cached ? "This reveals the entire " + label + " solution without a new request." :
+        "This reveals the entire solution. AI also creates the three matching starter levels."}</p>
+      {(cached || solutionState.status === "idle") &&
+        <button className="secondary-action full" disabled={(coolingDown || transitioning) && !cached}
+          onClick={onGenerate}><Icon name="lock"/>{cached ? persisted ? "Reveal saved answer" : "Reveal answer" :
+            "Generate and reveal answer"} in {label}</button>}
+    </>}
+    {blocked && !cached && <p>Available languages here: {storedLanguages?.join(", ")}.</p>}
+    {coolingDown && solutionState.status !== "error" && !regenerationStatus &&
+      <p>Starter Code and answers share a cooldown. Please wait to generate again.</p>}
+    {busy && <p role="status">{answer ? "Generating a new answer..." : "Generating answer..."}</p>}
+    {solutionState.status === "not_found" && <p role="alert">A full answer is unavailable for this approach and language.</p>}
+    {solutionState.status === "unsupported_language" && <p role="alert">This language is not supported by the LeetCoach backend.</p>}
+    {solutionState.status === "error" && !blocked && <div>
+      {retryReady ? <p className="retry-ready" role="status">You can try again now.</p>
+        : <p role="alert">{solutionState.message}</p>}
+      {!cached && <button className="secondary-action" onClick={onRetry} disabled={coolingDown || transitioning}>Retry</button>}
+    </div>}
+    {answer && <article className="generated-answer reveal-motion" aria-label="Generated answer">
+      <div className="nudge" role="note">
+        <strong>{answer.isAiGenerated ? "AI-generated" : "Offline example"} · {verification?.status === "PASS" ?
+          "Representative checks passed" : "Not tested"}</strong>
+        <p>{answer.warning}</p>
+        {verification && <p className="small">{verification.summary}</p>}
       </div>
-
-      <button
-        className="primary-action generate-button"
-        type="button"
-        disabled={isLoading || (coolingDown && !verification)}
-        aria-label={`Generate answer in ${getLanguageLabel(language)}`}
-        onClick={onGenerate}
-      >
-        {isLoading ? "Generating answer..." : "Generate answer"}
-      </button>
-
-      {coolingDown && solutionState.status !== "error" && !regenerationStatus && (
-        <p className="analysis-message">Starter Code and answers share a cooldown. Please wait to generate again.</p>
-      )}
-      {solutionState.status === "loading" && (
-        <p className="analysis-message" role="status">
-          Generating approach-specific answer...
-        </p>
-      )}
-
-      {solutionState.status === "not_found" && (
-        <p className="analysis-message" role="alert">
-          A full answer is unavailable for this approach and language.
-        </p>
-      )}
-
-      {solutionState.status === "unsupported_language" && (
-        <p className="analysis-message" role="alert">
-          This language is not supported by the LeetCoach backend.
-        </p>
-      )}
-
-      {solutionState.status === "error" && (
-        <div className="answer-error" role="alert">
-          <p>{solutionState.message}</p>
-          <button className="secondary-action" type="button" onClick={onRetry} disabled={coolingDown}>
-            Retry
-          </button>
-        </div>
-      )}
-
-      {solutionState.status === "success" && (
-        <article
-          className="generated-answer reveal-motion"
-          aria-label="Generated answer"
-        >
-          <p className="answer-warning" role="note">
-            {solutionState.response.warning}
-          </p>
-          {visibleWarnings.length > 0 && (
-            <div className="guidance-feedback" role="note" aria-label="Full answer warnings">
-              <strong>Review this generated answer before using it.</strong>
-              <ul>{visibleWarnings.map((warning) =>
-                <li key={`${warning.scope}:${warning.code}`}>{warning.message}</li>)}</ul>
-            </div>
-          )}
-          {verification && <p className="section-copy" role="note">
-            Representative checks: {verification.status === "PASS" ? "passed" : "not tested"}. {verification.summary}
-          </p>}
-          <pre className="code-block">
-            <span className="code-language">{getLanguageLabel(solutionState.response.language)}</span>
-            <code>{solutionState.response.code}</code>
-          </pre>
-          <dl className="solution-details">
-            <div>
-              <dt>Explanation</dt>
-              <dd>{solutionState.response.explanation}</dd>
-            </div>
-            <div>
-              <dt>Time Complexity</dt>
-              <dd>{solutionState.response.timeComplexity}</dd>
-            </div>
-            <div>
-              <dt>Space Complexity</dt>
-              <dd>{solutionState.response.spaceComplexity}</dd>
-            </div>
-          </dl>
-          <button className="secondary-action" type="button" onClick={onRegenerate} disabled={isLoading || coolingDown}>
-            {regenerationStatus?.status === "loading" ? "Regenerating answer..." : "Regenerate answer"}
-          </button>
-          {verification && <p className="section-copy">Regenerating refreshes the full answer and all three Starter Code levels together.</p>}
-          {regenerationStatus?.status === "loading" && (
-            <p className="analysis-message" role="status">Generating a new answer...</p>
-          )}
-          {regenerationStatus?.status === "error" && (
-            <p className="analysis-message" role="alert">{regenerationStatus.message}</p>
-          )}
-        </article>
-      )}
-    </section>
-  );
-}
-
-function getLanguageLabel(language: SolutionLanguage) {
-  return (
-    languageOptions.find((option) => option.value === language)?.label ??
-    language
-  );
+      {!!visibleWarnings.length && <div className="nudge" role="note" aria-label="Full answer warnings">
+        <strong>Review this generated answer before using it.</strong>
+        <ul>{visibleWarnings.map(w => <li key={w.scope + w.code}>{mathText(w.message)}</li>)}</ul>
+      </div>}
+      <CodeBlock label={label} code={answer.code} key={answer.code}/>
+      <dl className="solution-details">
+        <dt>Explanation</dt><dd>{mathText(answer.explanation)}</dd>
+        <dt>Time Complexity</dt><dd>{mathText(answer.timeComplexity)}</dd>
+        <dt>Space Complexity</dt><dd>{mathText(answer.spaceComplexity)}</dd>
+      </dl>
+      {!blocked && <ReplaceAction key={"replace:" + answer.code} label="Regenerate answer" disabled={busy || !!coolingDown || !!transitioning}
+        impact={"Replace the " + label + " answer and all three matching starter levels together?"} onConfirm={onRegenerate}/>}
+      {regenerationStatus?.status === "error" && (retryReady
+        ? <p className="retry-ready" role="status">You can regenerate this answer again.</p>
+        : <p role="alert">{regenerationStatus.message}</p>)}
+    </article>}
+  </section>;
 }
