@@ -1,5 +1,7 @@
 # LeetCoach Alpha · UI implementation review
 
+**Owner approved.** The owner completed manual review of the Alpha UI, [refinements](alpha_ux_refinement_report.md) and [typography fixes](alpha_typography_report.md). Final offline verification of `8ddba0e1a8ac0be92c6358539bdec9f087e083dc` on 2026-12-28 UTC passed all 194 backend and 166 frontend tests, plus both extension builds. The beta build used `https://api.example.test`. This approval covers the UI only. Hosted access and distribution remain separate decisions.
+
 **Original Alpha implementation.** See the [follow-up refinements](alpha_ux_refinement_report.md) for updated typography, answer identification, quota recovery and private deployment behavior. Implemented the 21 accepted decisions and the modified theme decision. The standalone “Before you switch” Practice card remains deferred. The owner’s decision file takes precedence over the [proposal](alpha_ux_proposal.md). LeetCoach retains its name, 1,005 problems, linked Policy 9 generation and existing permissions.
 
 [Open the nine-part screenshot walkthrough](alpha_ux_implementation/index.html) · [First visit](alpha_ux_implementation/consent.png) · [320 px coaching](alpha_ux_implementation/long.png) · [AI off with saved work](alpha_ux_implementation/saved-off.png) · [Replacement confirmation](alpha_ux_implementation/confirmation.png)
@@ -51,4 +53,4 @@ The light palette uses white cards on neutral gray, near-black text, gray contro
 
 The [walkthrough](alpha_ux_implementation/index.html) uses headless Chrome 159 with simulated extension APIs and fixture responses, including the visible AI labels and code. The before views are existing review captures. The after views render the built panel. No live Groq call, public deployment, extension publication or catalog change took place.
 
-**Owner review still needed.** Try the installed side panel with real Chrome permissions, the intended private service origin, delayed or blocked clipboard access, screen readers and OS-level text scaling. The captures do not establish installed-extension behavior, real provider uptime, generated solution correctness or distribution clearance. Content rights and branding decisions remain deferred as recorded in the [audit](prelaunch_content_rights_audit.md).
+**Before tester distribution.** Check real Chrome permissions, the intended private service origin, delayed or blocked clipboard access, screen readers and OS-level text scaling on the release package. The captures do not establish real provider uptime, generated solution correctness or distribution clearance. Content rights and branding decisions remain deferred as recorded in the [audit](prelaunch_content_rights_audit.md).

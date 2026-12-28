@@ -17,3 +17,4 @@ __pycache__/
 .venv/
 backend/evaluation_runs/
 backend/catalog/drafts/
+/docs/alpha_ux.zip
