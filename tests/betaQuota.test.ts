@@ -34,6 +34,10 @@ it("uses one daily pseudonymous handle for hints and guidance and respects a dai
   const id = (n: number) => send.mock.calls[n][1].headers.get("X-LeetCoach-Install");
   expect(id(0)).toMatch(/^[0-9a-f]{32}$/);
   expect(id(1)).toBe(id(0));
+  expect(send.mock.calls[0][1].method).toBe("POST");
+  const action = (n: number) => send.mock.calls[n][1].headers.get("X-LeetCoach-Action");
+  expect(action(0)).toMatch(/^[0-9a-f]{32}$/);
+  expect(action(1)).not.toBe(action(0));
   expect(JSON.stringify(saved)).not.toContain(id(0));
   expect(set).toHaveBeenCalledTimes(1);
   expect(send.mock.calls[1][1].headers.get("content-type")).toBe("application/json");

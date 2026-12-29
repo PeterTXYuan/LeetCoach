@@ -1,6 +1,7 @@
 import { readLocal, writeLocal } from "../localData";
 import { allowed, clientKey, localOperation, readChoice, serviceFetch } from "../privacy";
 import { backendBaseUrl, betaBuild } from "./origin";
+import { ensureWarm, needsWarmup } from "./serviceWake";
 
 // A daily random handle keeps an install in the same bucket across network changes.
 // Network and global accounting still apply when local storage is unavailable.
@@ -28,7 +29,7 @@ export async function fetchAvailability(quota: boolean, signal: AbortSignal) {
   if (!allowed(choice) || signal.aborted) throw new DOMException("Cancelled", "AbortError");
   const id = quota && betaBuild ? await localOperation(() => installHandle(choice, false)) : undefined;
   if (readChoice() !== choice) throw new DOMException("Cancelled", "AbortError");
-  return serviceFetch(url + (quota ? "?quota=true" : ""), {
+  return serviceFetch(url + (quota && (!betaBuild || id) ? "?quota=true" : ""), {
     signal, headers: id ? { "X-LeetCoach-Install": id } : undefined
   });
 }
@@ -72,11 +73,15 @@ function serviceError(response: Response, reason?: unknown) {
 
 /** One attempt. Bound the entire wait, including body reads and transports ignoring abort. */
 export async function requestAiJson(url: string, options: RequestInit, timeoutMs: number): Promise<unknown> {
+  if (needsWarmup()) {
+    try { await ensureWarm(options.signal ?? undefined); }
+    catch { throw new AiRequestError("Could not connect to the guidance service. Please try again."); }
+  }
   const controller = new AbortController();
   const cancel = () => controller.abort();
   if (options.signal?.aborted) throw new DOMException("Cancelled", "AbortError");
   options.signal?.addEventListener("abort", cancel, { once: true });
-  const timer = setTimeout(cancel, timeoutMs);
+  const timer = setTimeout(cancel, timeoutMs + (betaBuild ? 10000 : 0));
   const cancelled = new Promise<never>((_, reject) => {
     controller.signal.addEventListener("abort", () => reject(options.signal?.aborted
       ? new DOMException("Cancelled", "AbortError")
@@ -91,8 +96,10 @@ export async function requestAiJson(url: string, options: RequestInit, timeoutMs
         const id = await localOperation(() => installHandle(choice));
         if (readChoice() !== choice || controller.signal.aborted) throw new DOMException("Cancelled", "AbortError");
         const headers = new Headers(options.headers);
-        if (id) headers.set("X-LeetCoach-Install", id);
-        options = { ...options, headers };
+        if (!id) throw new Error("Daily handle unavailable");
+        headers.set("X-LeetCoach-Install", id);
+        headers.set("X-LeetCoach-Action", crypto.randomUUID().replace(/-/g, ""));
+        options = { ...options, method: "POST", headers };
       }
       response = await serviceFetch(url, { ...options, cache: "no-store", signal: controller.signal });
     } catch {

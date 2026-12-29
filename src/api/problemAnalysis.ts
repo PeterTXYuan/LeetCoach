@@ -1,5 +1,6 @@
 import { serviceFetch } from "../privacy";
-import { backendBaseUrl } from "./origin";
+import { ensureWarm } from "./serviceWake";
+import { backendBaseUrl, betaBuild } from "./origin";
 export type ProblemAnalysis = {
   slug: string;
   approaches: ProblemApproach[];
@@ -37,6 +38,11 @@ export async function fetchProblemAnalysis(
   slug: string,
   signal?: AbortSignal
 ): Promise<(ProblemAnalysis & ReturnType<typeof coachingStatus>) | null> {
+  if (betaBuild) {
+    await ensureWarm(signal);
+    const deadline = AbortSignal.timeout(15000);
+    signal = signal ? AbortSignal.any([signal, deadline]) : deadline;
+  }
   const response = await serviceFetch(
     `${backendBaseUrl}/api/problems/${encodeURIComponent(slug)}`,
     { signal }

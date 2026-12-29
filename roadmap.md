@@ -5,9 +5,17 @@
 Don't give me the answer.
 Teach me how to discover it.
 
+## Anonymous Alpha · offline hosting implementation
+
+- Target one Render Free worker with the verified immutable SQLite release. Keep 1,005 problems, 1,400 approaches and 4,020 submission templates. No account, invitation, login or VPN gate.
+- After consent, share one safe startup check across panel requests. Preserve explicit hints, Policy 9 disclosure, static guides, saved work and local deletion. Pause idle polling.
+- The hosted AI path requires a separately initialized Neon PostgreSQL ledger, per-action replay protection and global limits alongside the daily anonymous handle. AI defaults off. Keep SQLite accounting for single-host beta deployments.
+- Hosted builds renew consent for the Render disclosure. Groq processes explicit generation requests only when AI is enabled. Neon accounts for admitted AI requests. The [first deployment](docs/alpha_render_deployment_checklist.md) leaves both services off.
+- Before rollout, review [offline evidence and setup](docs/alpha_render_implementation_report.md). Confirm cost and privacy settings, test actual proxy behavior and cold starts, and separately authorize hosting, AI qualification and tester distribution. No infrastructure is live from this milestone.
+
 ## UI baseline · Alpha owner decisions
 
-Use the [Alpha implementation report](docs/alpha_ux_implementation_report.md) and [screen comparisons](docs/alpha_ux_implementation/index.html) for the current owner-directed baseline. The implementation awaits final owner review.
+Use the [Alpha implementation report](docs/alpha_ux_implementation_report.md) and [screen comparisons](docs/alpha_ux_implementation/index.html) for the owner-approved baseline.
 - Separate Hints and Solution strategies cards, white on neutral gray in light mode and charcoal in dark mode.
 - LeetCode-style system fonts, 14px body text, restrained weights, compact rounded controls, and subtle borders/shadows.
 - Compact, full problem titles with a green dot only for a loaded guide. Use quiet controls for reversible actions and reserve red for errors and destructive choices.

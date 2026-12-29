@@ -1,4 +1,4 @@
-"""Private beta gates. Imported only by the beta server process."""
+"""Release gates for private beta and anonymous public Alpha."""
 from ipaddress import ip_address, ip_network
 import hashlib
 import json
@@ -84,8 +84,14 @@ def coaching_headers(response, settings):
 
 def configure_beta(app, engine, settings: BetaSettings):
     gate = ReleaseGate(engine, settings)
+    if settings.hosted and not gate.ready():
+        raise RuntimeError("Refusing to serve an invalid release")
     if settings.limits:
-        app.state.ledger = Ledger(settings.limits)
+        if settings.hosted:
+            from app.postgres_ledger import PostgresLedger
+            app.state.ledger = PostgresLedger(settings.limits, settings.postgres_url, settings.ledger_digest)
+        else:
+            app.state.ledger = Ledger(settings.limits)
     traffic = TrafficGuard()
     if not gate.current():
         logger.error("Beta catalog failed verification. Check release and restart.")
@@ -98,11 +104,10 @@ def configure_beta(app, engine, settings: BetaSettings):
 
     @app.get("/api/ai/availability")
     def ai_availability(request: Request, response: Response, quota: bool = False):
-        # Private application traffic, subject to the normal origin, catalog
-        # and network gates. Ordinary provider checks need no ledger access.
+        # Ordinary provider checks need no ledger access.
         coaching_headers(response, settings)
         result = {"ai": settings.provider}
-        if quota and settings.provider == "groq":
+        if quota and settings.provider == "groq" and (not settings.hosted or request.state.install):
             result["quota"] = app.state.ledger.availability(request.state.network, request.state.install)
         return result
 
@@ -132,8 +137,10 @@ def configure_beta(app, engine, settings: BetaSettings):
 
         token = starter_observer.set(record)
         try:
-            denied = _reject_request(request, settings.origin, gate)
-            if denied is None and request.url.path not in ("/health", "/ready"):
+            denied = traffic.check_hosted(request) if settings.hosted else None
+            if denied is None:
+                denied = _reject_request(request, settings.origin, gate)
+            if denied is None and not settings.hosted and request.url.path not in ("/health", "/ready"):
                 denied = traffic.check(request, settings)
             response = denied if denied is not None else await call_next(request)
         except Exception:
@@ -149,7 +156,8 @@ def configure_beta(app, engine, settings: BetaSettings):
         return response
 
     app.add_middleware(CORSMiddleware, allow_origins=[settings.origin],
-                       allow_methods=["GET", "POST"], allow_headers=["Content-Type", "X-LeetCoach-Install"],
+                       allow_methods=["GET", "POST"],
+                       allow_headers=["Content-Type", "X-LeetCoach-Install", "X-LeetCoach-Action"],
                        expose_headers=["Retry-After", "X-LeetCoach-Revision",
                                        "X-LeetCoach-Contract", "X-LeetCoach-AI"])
 
@@ -162,6 +170,51 @@ class TrafficGuard:
     def __init__(self):
         self.window = -1
         self.counts = {}
+
+    def check_hosted(self, request):
+        # Public HTTPS ingress. Never use unverified forwarded IPs to grant capacity.
+        # Separate static, availability and metered traffic even under handle rotation.
+        now = int(monotonic())
+        if self.window != now // 60:
+            self.window = now // 60
+            self.counts.clear()
+
+        def limited(bucket, maximum):
+            if self.counts.get(bucket, 0) >= maximum:
+                return JSONResponse({"detail": {"reason": "REQUEST_LIMIT"}}, status_code=429,
+                                    headers={"Retry-After": str(60 - now % 60)})
+            self.counts[bucket] = self.counts.get(bucket, 0) + 1
+            return None
+
+        path = request.url.path
+        probe = path == "/api/ai/availability"
+        static = re.fullmatch(r"/api/problems/[a-z0-9-]+(?:/related)?", path)
+        ai = re.fullmatch(r"/api/problems/[a-z0-9-]+(?:/approaches/[a-z0-9-]+)?/hints"
+                          r"|/api/problems/[a-z0-9-]+/approaches/[a-z0-9-]+/guidance", path)
+        query = request.scope["query_string"]
+        if (not (probe or static or ai) or (query and not (probe and query == b"quota=true"))
+                or request.method != ("POST" if ai else "GET")):
+            return Response(status_code=404)
+        bucket, maximum = (("static", 180) if static else ("ai", 20) if ai
+                           else ("quota", 24) if query else ("status", 90))
+        denied = limited(bucket, maximum)
+        if denied is not None:
+            return denied
+        headers = request.headers
+        lengths = headers.getlist("content-length")
+        if ("transfer-encoding" in headers or "content-encoding" in headers or len(lengths) > 1
+                or ((not ai or path.endswith("/hints")) and lengths not in ([], ["0"]))):
+            return Response(status_code=413)
+        request.state.network = "shared-ingress"
+        request.state.install = None
+        if ai or query:
+            for field in (("install", "action") if ai else ("install",)):
+                values = headers.getlist("x-leetcoach-" + field)
+                if len(values) != 1 or not re.fullmatch("[0-9a-f]{32}", values[0]):
+                    return Response(status_code=400)
+                setattr(request.state, field, values[0])
+            return limited((bucket, request.state.install), 4)
+        return None
 
     def check(self, request, settings):
         peer = request.client.host if request.client else ""

@@ -37,6 +37,26 @@ class BetaTests(unittest.TestCase):
             with self.subTest(key=key, value=value), self.assertRaises(ValueError):
                 read_beta_settings({**config, key: value})
 
+    def test_render_settings_forbid_ephemeral_ledgers_and_unsafe_overrides(self):
+        config = self.environment(BACKEND_DIR / "example.db", "e" * 64)
+        from dotenv import dotenv_values
+        settings = dotenv_values(BACKEND_DIR / "deploy" / "render.env.example")
+        config = dict(settings, **config, LEETCOACH_HOSTING="render")
+        self.assertTrue(read_beta_settings(config).hosted)
+        config.update(LEETCOACH_LLM_PROVIDER="groq", GROQ_API_KEY="offline",
+                      LEETCOACH_AI_POSTGRES_URL="postgresql://private@example.invalid/db",
+                      LEETCOACH_AI_LEDGER_SHA256="f" * 64)
+        hosted = read_beta_settings(config)
+        self.assertNotIn("private@", repr(hosted))
+        self.assertIsNone(hosted.limits.db)
+        for k, v in (("LEETCOACH_AI_DB", "/tmp/local.db"), ("LEETCOACH_AI_POSTGRES_URL", ""),
+                     ("LEETCOACH_AI_LEDGER_SHA256", ""), ("LEETCOACH_ENV", "development"),
+                     ("LEETCOACH_TRUSTED_PROXY_IP", "127.0.0.1"), ("LEETCOACH_AI_CONCURRENCY", "2"),
+                     ("LEETCOACH_AI_DAILY_REQUESTS", "101"), ("LEETCOACH_AI_DAILY_TOKENS", "200001"),
+                     ("LEETCOACH_AI_RPM", "11"), ("LEETCOACH_LLM_MODEL", "other")):
+            with self.subTest(k=k), self.assertRaises(ValueError):
+                read_beta_settings({**config, k: v})
+
     def test_immutable_catalog_and_private_routes(self):
         with TemporaryDirectory() as directory:
             path = Path(directory) / "release catalog.db"
@@ -57,8 +77,42 @@ class BetaTests(unittest.TestCase):
             for phase in ("spend", "restart"):
                 subprocess.run([sys.executable, "-B", "-c", METER_PROBE, phase], env=paid,
                                cwd=BACKEND_DIR, check=True, timeout=60)
+            subprocess.run([sys.executable, "-B", "-c", HOSTED_PROBE],
+                           env=dict(env, LEETCOACH_HOSTING="render"), cwd=BACKEND_DIR, check=True, timeout=60)
             subprocess.run([sys.executable, "-B", "-c", BETA_PROBE], env=env,
                            cwd=BACKEND_DIR, check=True, timeout=60)
+
+
+HOSTED_PROBE = """
+from fastapi.testclient import TestClient
+from app.main import app, BETA
+
+base = "/api/problems/two-sum"
+approach = base + "/approaches/hash-map"
+headers = {"X-LeetCoach-Install":"a"*32, "X-LeetCoach-Action":"b"*32}
+import app.beta as boundary
+boundary.monotonic = lambda: 100
+with TestClient(app) as client:
+    for path in ("/ready", "/health", "/docs", base + "/hints", approach + "/hints"):
+        assert client.get(path).status_code == 404
+    assert client.get("/api/ai/availability").json() == {"ai":"off"}
+    assert client.get("/api/ai/availability?quota=1").status_code == 404
+    assert client.get(base, headers={"Origin":"https://bad.test"}).status_code == 403
+    assert client.options(base + "/hints", headers={"Origin":BETA.origin,
+        "Access-Control-Request-Method":"POST",
+        "Access-Control-Request-Headers":"x-leetcoach-install,x-leetcoach-action"}).is_success
+    assert client.post(base + "/hints").status_code == 400
+    assert client.post(base + "/hints", content="bad", headers=headers).status_code == 413
+    for url in (base + "/hints", approach + "/hints", approach + "/guidance"):
+        result = client.post(url, headers=headers, json={"language":"python"} if url.endswith("guidance") else None)
+        assert result.json()["detail"]["reason"] == "AI_DISABLED"
+    # Even many different handles, addresses and forged forwarding headers hit one cheap ingress cap.
+    for n in range(21):
+        result = client.post(base + "/hints", headers={**headers, "X-LeetCoach-Install": f"{n:032x}",
+                             "X-Forwarded-For":f"192.0.2.{n}", "X-Real-IP":f"192.0.2.{n}"})
+    assert result.status_code == 429 and "retry-after" in result.headers
+    assert client.get(base).status_code == client.get(base + "/related").status_code == 200
+"""
 
 
 # Exercise the beta app in two separate interpreters. Fake only the SDK transport.

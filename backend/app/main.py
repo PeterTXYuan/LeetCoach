@@ -61,7 +61,8 @@ def billable(request: Request, context: dict, language: str | None, generate):
     # Both hint routes have the same canonical key after primary resolution.
     key = "|".join((BETA.digest, os.environ["LEETCOACH_LLM_MODEL"], str(LINKED_GUIDANCE_POLICY_VERSION),
                     kind, slug, approach_id, language or ""))
-    return request.app.state.ledger.run(request.state.network, request.state.install, key, kind, generate)
+    return request.app.state.ledger.run(request.state.network, request.state.install, key, kind, generate,
+                                        getattr(request.state, "action", None))
 
 
 def provider_error(exc: ProviderUnavailableError) -> HTTPException:
@@ -225,6 +226,7 @@ def generate_db_hints(context):
     }
 
 
+@app.post("/api/problems/{slug}/hints")
 @app.get("/api/problems/{slug}/hints")
 def get_problem_hints(request: Request, slug: str, session: Session = Depends(get_session)):
     problem_context = find_hint_problem_context(session, slug)
@@ -247,6 +249,7 @@ def get_problem_related(slug: str, session: Session = Depends(get_session)):
     return related
 
 
+@app.post("/api/problems/{slug}/approaches/{approach_id}/hints")
 @app.get("/api/problems/{slug}/approaches/{approach_id}/hints")
 def get_problem_approach_hints(
     request: Request, slug: str, approach_id: str, session: Session = Depends(get_session)

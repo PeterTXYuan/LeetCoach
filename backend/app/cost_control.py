@@ -1,4 +1,4 @@
-"""Single-host beta accounting. Never create a replacement ledger on a request."""
+"""Shared accounting. Never create a replacement ledger on a request."""
 import argparse
 from contextlib import closing, contextmanager
 from dataclasses import dataclass
@@ -22,7 +22,7 @@ DAY = 86400
 
 @dataclass(frozen=True)
 class Limits:
-    db: Path
+    db: Path | None
     max_input: int
     input_price: int
     output_price: int
@@ -35,9 +35,11 @@ class Limits:
     hints: int
     linked: int
     concurrency: int
+    daily_requests: int | None = None
+    minute_tokens: int | None = None
 
     @classmethod
-    def from_env(cls, env):
+    def from_env(cls, env, *, hosted=False):
         def number(name, maximum=10**12):
             key = "LEETCOACH_AI_" + name
             value = env.get(key, "")
@@ -45,8 +47,8 @@ class Limits:
                 raise ValueError(f"Missing or invalid positive limit {key}")
             return int(value)
 
-        db = Path(env.get("LEETCOACH_AI_DB", ""))
-        if not db.is_absolute():
+        db = None if hosted else Path(env.get("LEETCOACH_AI_DB", ""))
+        if db is not None and not db.is_absolute():
             raise ValueError("An absolute LEETCOACH_AI_DB is required")
         return cls(db, number("MAX_INPUT_TOKENS", 10**7),
                    number("INPUT_MICROS_PER_MILLION", 10**9),
@@ -54,7 +56,9 @@ class Limits:
                    number("DAILY_TOKENS"), number("DAILY_MICROS"),
                    number("CLIENT_DAILY_TOKENS"), number("CLIENT_DAILY_MICROS"),
                    number("RPM"), number("CLIENT_RPM"), number("CLIENT_DAILY_HINTS"),
-                   number("CLIENT_DAILY_LINKED"), number("CONCURRENCY", 2))
+                   number("CLIENT_DAILY_LINKED"), number("CONCURRENCY", 1 if hosted else 2),
+                   number("DAILY_REQUESTS", 100) if hosted else None,
+                   number("MINUTE_TOKENS", 8000) if hosted else None)
 
     def charge(self, prompt, completion):
         # Prices and budgets are integer millionths of a dollar. Round each call up.
@@ -97,14 +101,24 @@ class Ledger:
         self.limits = limits
         self.clock = clock
 
-    def _admission(self, db, network, install, kind, key=None):
+    @contextmanager
+    def _transaction(self, *, read=False, settling=False):
+        if read:
+            with closing(sqlite3.connect(self.limits.db.as_uri() + "?mode=ro", uri=True, timeout=0.25)) as db:
+                db.execute("BEGIN")
+                yield db, int(self.clock())
+        else:
+            with transaction(self.limits.db) as db:
+                yield db, int(self.clock())
+
+    def _admission(self, db, now, network, install, kind, key=None):
         # Same snapshot rules for a read-only estimate and the authoritative
         # writer. Only the latter has a particular request to deduplicate.
         limits = self.limits
         output = HINT_OUTPUT_LIMIT if kind == "hint" else LINKED_OUTPUT_LIMIT
         tokens = limits.max_input + output
         cost = limits.charge(limits.max_input, output)
-        now = int(self.clock())
+
         day = now - now % DAY
         reset = day + DAY - now
         secret, paused, retry_at, last = db.execute(
@@ -121,7 +135,8 @@ class Ledger:
         peer = digest("network:" + network)
         client = digest("install:" + install) if install else None
         fingerprint = digest("request:" + key) if key is not None else None
-        active = db.execute("""SELECT count(*), max(network=? OR install=?), max(request_key=?)
+        active = db.execute("""SELECT count(*), count(CASE WHEN network=? OR install=? THEN 1 END),
+                                      count(CASE WHEN request_key=? THEN 1 END)
                                FROM attempts WHERE pending=1""", (peer, client, fingerprint)).fetchone()
         if active[2]:
             deny("AI_IN_FLIGHT", 5)
@@ -130,15 +145,19 @@ class Ledger:
 
         def check(scope, value, rpm, token_cap, spend_cap):
             # Only fixed SQL fragments supplied below, never client input.
-            recent, oldest = db.execute(
-                f"SELECT count(*), min(started) FROM attempts WHERE started>? AND {scope}",
+            recent, oldest, recent_tokens = db.execute(
+                f"SELECT count(*), min(started), coalesce(sum(tokens),0) FROM attempts WHERE started>? AND {scope}",
                 (now - 60, value)).fetchone()
-            if recent >= rpm:
+            # Slow down after measured usage reaches the free minute allowance.
+            # A single bundle may exceed it. The provider remains authoritative.
+            if recent >= rpm or (limits.minute_tokens and recent_tokens >= limits.minute_tokens):
                 deny("AI_RATE_LIMIT", oldest + 60 - now)
-            used, spent, calls = db.execute(
+            used, spent, calls, total = db.execute(
                 f"""SELECT coalesce(sum(tokens),0), coalesce(sum(micros),0),
-                           coalesce(sum(kind=?),0) FROM attempts WHERE started>=? AND {scope}""",
+                           count(CASE WHEN kind=? THEN 1 END), count(*) FROM attempts WHERE started>=? AND {scope}""",
                 (kind, day, value)).fetchone()
+            if scope == "1=?" and limits.daily_requests and total >= limits.daily_requests:
+                deny("AI_DAILY_REQUESTS", reset)
             if scope != "1=?" and calls >= (limits.hints if kind == "hint" else limits.linked):
                 deny("AI_DAILY_REQUESTS", reset)
             if used + tokens > token_cap or spent + cost > spend_cap:
@@ -146,7 +165,9 @@ class Ledger:
             return used, spent
 
         used, spent = check("1=?", 1, limits.rpm, limits.daily_tokens, limits.daily_micros)
-        check("network=?", peer, limits.client_rpm, limits.client_tokens, limits.client_micros)
+        # Render's shared ingress gets the global bucket above plus individual install budgets.
+        if network != "shared-ingress":
+            check("network=?", peer, limits.client_rpm, limits.client_tokens, limits.client_micros)
         if client:
             check("install=?", client, limits.client_rpm, limits.client_tokens, limits.client_micros)
         return now, day, peer, client, fingerprint, output, tokens, cost, used, spent
@@ -154,12 +175,11 @@ class Ledger:
     def availability(self, network, install):
         """Advisory only. A failed ledger read must never signal new capacity."""
         try:
-            with closing(sqlite3.connect(self.limits.db.as_uri() + "?mode=ro", uri=True, timeout=0.25)) as db:
-                db.execute("BEGIN")
+            with self._transaction(read=True) as (db, now):
                 result = {}
                 for kind in ("hint", "linked"):
                     try:
-                        self._admission(db, network, install, kind)
+                        self._admission(db, now, network, install, kind)
                         result[kind] = True
                     except HTTPException:
                         result[kind] = False
@@ -167,54 +187,68 @@ class Ledger:
         except (sqlite3.Error, OSError, TypeError):
             return None
 
-    def reserve(self, network, install, key, kind):
+    def reserve(self, network, install, key, kind, action=None):
         limits = self.limits
-        with transaction(limits.db) as db:
+        with self._transaction() as (db, now):
             now, day, peer, client, fingerprint, output, tokens, cost, used, spent = self._admission(
-                db, network, install, kind, key)
+                db, now, network, install, kind, key)
             db.execute("DELETE FROM attempts WHERE started<? AND pending=0", (day - DAY,))
             db.execute("UPDATE control SET last_seen=?", (now,))
-            row = db.execute("INSERT INTO attempts VALUES(NULL,?,?,?,?,?,?,?,1)",
-                             (now, peer, client, fingerprint, kind, tokens, cost))
-            attempt_id = row.lastrowid
+            attempt_id = db.execute("""INSERT INTO attempts
+                (started, network, install, request_key, kind, tokens, micros, pending)
+                VALUES(?,?,?,?,?,?,?,1) RETURNING id""",
+                (now, peer, client, fingerprint, kind, tokens, cost)).fetchone()[0]
+            if limits.db is None:
+                if not action or not install:
+                    deny("AI_CLIENT_REQUIRED", 60)
+                digest = hashlib.sha256(action.encode()).digest()
+                if db.execute("SELECT 1 FROM attempts WHERE action=?", (digest,)).fetchone():
+                    deny("AI_IN_FLIGHT", 60)
+                db.execute("UPDATE attempts SET action=? WHERE id=?", (digest, attempt_id))
         for percent in (50, 80, 95):
             if (used * 100 < limits.daily_tokens * percent <= (used + tokens) * 100 or
                     spent * 100 < limits.daily_micros * percent <= (spent + cost) * 100):
                 logger.warning("AI reserved budget crossed %s%%", percent)
         return attempt_id, output
 
-    def settle(self, ticket, usage, failed):
+    def settle(self, ticket, usage, failed, cooldown=0):
         attempt_id, output = ticket
         limits = self.limits
         prompt, completion, total = (usage.get(k) for k in ("promptTokens", "completionTokens", "totalTokens"))
         measured = (all(type(v) is int and 0 <= v <= 10**8 for v in (prompt, completion, total))
                     and prompt > 0 and prompt + completion == total)
-        with transaction(limits.db) as db:
+        with self._transaction(settling=True) as (db, now):
             if measured:
                 if prompt > limits.max_input or completion > output:
                     # Never release funds on a broken provider/configuration assumption.
                     db.execute("UPDATE control SET paused=1")
                     logger.error("AI usage exceeded reservation. AI paused.")
-                    db.execute("""UPDATE attempts SET tokens=max(tokens,?), micros=max(micros,?)
+                    db.execute("""UPDATE attempts SET tokens=?, micros=?
                                   WHERE id=? AND pending=1""",
-                               (total, limits.charge(prompt, completion), attempt_id))
+                               (max(total, limits.max_input + output),
+                                max(limits.charge(prompt, completion), limits.charge(limits.max_input, output)),
+                                attempt_id))
                 else:
                     db.execute("UPDATE attempts SET tokens=?, micros=? WHERE id=? AND pending=1",
                                (total, limits.charge(prompt, completion), attempt_id))
             # Missing or inconsistent metering, including timeouts, keeps the full charge.
-            if db.execute("UPDATE attempts SET pending=0, request_key=X'' WHERE id=? AND pending=1",
-                          (attempt_id,)).rowcount != 1:
+            if db.execute("UPDATE attempts SET pending=0, request_key=? WHERE id=? AND pending=1",
+                          (b"", attempt_id)).rowcount != 1:
                 raise sqlite3.DatabaseError("Reservation missing")
             if failed:
                 db.execute("UPDATE control SET failures=failures+1")
-                db.execute("UPDATE control SET retry_at=?, failures=0 WHERE failures>=3",
-                           (int(self.clock()) + 60,))
+                if cooldown:
+                    db.execute("UPDATE control SET retry_at=?, failures=0 WHERE retry_at<?",
+                               (now + cooldown, now + cooldown))
+                else:
+                    db.execute("UPDATE control SET retry_at=?, failures=0 WHERE failures>=3",
+                               (now + 60,))
             else:
                 db.execute("UPDATE control SET failures=0")
 
-    def run(self, network, install, key, kind, generate):
+    def run(self, network, install, key, kind, generate, action=None):
         try:
-            ticket = self.reserve(network, install, key, kind)
+            ticket = self.reserve(network, install, key, kind, action)
         except (sqlite3.Error, OSError, TypeError):
             deny("AI_METER_UNAVAILABLE", 30, 503)
 
@@ -229,14 +263,20 @@ class Ledger:
 
         token = starter_observer.set(record)
         failed = True
+        cooldown = 0
         try:
             response = generate()
             failed = False
             return response
+        except HTTPException as exc:
+            if exc.status_code == 429:
+                hint = (exc.headers or {}).get("Retry-After", "")
+                cooldown = min(86400, max(1, int(hint))) if hint.isdecimal() and len(hint) <= 5 else 60
+            raise
         finally:
             starter_observer.reset(token)
             try:
-                self.settle(ticket, usage, failed)
+                self.settle(ticket, usage, failed, cooldown)
             except (sqlite3.Error, OSError):
                 # The committed reservation stays fully charged and occupies a slot.
                 logger.error("AI settlement failed. Check the ledger before recovery.")

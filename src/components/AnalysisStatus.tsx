@@ -1,5 +1,6 @@
 import { openProblem } from "./Controls";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { betaBuild } from "../api/origin";
 import { unavailableProblemMessage } from "../api/problemAnalysis";
 import type { ProblemAnalysisState } from "../useProblemAnalysis";
 
@@ -9,13 +10,25 @@ type AnalysisStatusProps = {
   onRetry: () => void;
 };
 
+export function LoadingMessage({ children }: { children: ReactNode }) {
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    if (!betaBuild) return;
+    const timer = setTimeout(() => setSlow(true), 4000);
+    return () => clearTimeout(timer);
+  }, []);
+  return <p className="analysis-message" role="status">
+    {slow ? "Starting LeetCoach. The first visit can take about a minute." : children}
+  </p>;
+}
+
 export function AnalysisStatus({
   analysisState,
   children,
   onRetry
 }: AnalysisStatusProps) {
   if (analysisState.status === "loading") {
-    return <p className="analysis-message">Loading pattern analysis...</p>;
+    return <LoadingMessage>Loading pattern analysis...</LoadingMessage>;
   }
 
   if (analysisState.status === "not_found") {

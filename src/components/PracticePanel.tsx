@@ -1,5 +1,6 @@
 import { useRelatedProblems } from "../hooks/useRelatedProblems";
 import { RelatedProblemCard } from "./RelatedProblemCard";
+import { LoadingMessage } from "./AnalysisStatus";
 
 const groups = [
   { key: "easier", label: "Easier" },
@@ -14,7 +15,7 @@ export function PracticePanel({ slug, isActive, onReturn }: {
   const count = state.status === "success" ? groups.reduce((n, g) => n + state.response[g.key].length, 0) : 0;
   return <section className="card practice" aria-labelledby="related-problems-title">
     <h2 id="related-problems-title">Related problems</h2>
-    {(state.status === "idle" || state.status === "loading") && <p role="status">Loading related problems...</p>}
+    {(state.status === "idle" || state.status === "loading") && <LoadingMessage>Loading related problems...</LoadingMessage>}
     {state.status === "not_found" && <p>Related problems are not available for this problem yet.</p>}
     {state.status === "error" && <div role="alert">
       <p>Unable to load related problems. Please try again.</p>

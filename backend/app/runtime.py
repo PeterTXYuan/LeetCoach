@@ -1,5 +1,5 @@
 """Read deployment configuration before database or provider initialization."""
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from ipaddress import ip_address
 import os
 from pathlib import Path
@@ -18,10 +18,16 @@ class BetaSettings:
     provider: str
     limits: "Limits | None" = None
     trusted_proxy: str | None = None
+    hosted: bool = False
+    postgres_url: str = field(default="", repr=False)
+    ledger_digest: str = ""
 
 
 def read_beta_settings(env) -> BetaSettings | None:
     mode = env.get("LEETCOACH_ENV", "development")
+    hosted = env.get("LEETCOACH_HOSTING") == "render" or env.get("RENDER") == "true"
+    if env.get("LEETCOACH_HOSTING", "") not in ("", "render") or (hosted and mode != "beta"):
+        raise ValueError("Render requires the beta runtime")
     if mode == "development":
         return None
     if mode != "beta":
@@ -43,14 +49,28 @@ def read_beta_settings(env) -> BetaSettings | None:
     if provider == "groq" and not all(env.get(k, "").strip() for k in ("GROQ_API_KEY", "LEETCOACH_LLM_MODEL")):
         raise ValueError("Beta AI requires a model and provider credential")
     proxy = env.get("LEETCOACH_TRUSTED_PROXY_IP")
+    dsn = env.get("LEETCOACH_AI_POSTGRES_URL", "")
+    identity = env.get("LEETCOACH_AI_LEDGER_SHA256", "")
+    if hosted and (proxy or env.get("LEETCOACH_AI_DB") or env.get("GROQ_BASE_URL")):
+        raise ValueError("Render forbids proxy overrides, local accounting and provider overrides")
+    if not hosted and (dsn or identity):
+        raise ValueError("Hosted accounting requires LEETCOACH_HOSTING=render")
     limits = None
     if provider == "groq":
+        if hosted:
+            if env.get("LEETCOACH_LLM_MODEL") != "openai/gpt-oss-120b":
+                raise ValueError("Unexpected Alpha model")
+            if not dsn.startswith(("postgresql://", "postgres://")) or not re.fullmatch("[0-9a-f]{64}", identity):
+                raise ValueError("Render AI requires a pinned PostgreSQL ledger")
         from app.cost_control import Limits
-        limits = Limits.from_env(env)
-        if limits.db.resolve() == catalog.resolve():
+        limits = Limits.from_env(env, hosted=hosted)
+        if hosted and (limits.rpm > 10 or limits.daily_tokens > 200000
+                       or limits.input_price < 330000 or limits.output_price < 710000):
+            raise ValueError("Alpha budgets exceed free limits or understate shadow prices")
+        if limits.db and limits.db.resolve() == catalog.resolve():
             raise ValueError("AI accounting requires separate writable storage")
     return BetaSettings(catalog, digest, "chrome-extension://" + extension, provider, limits,
-                        str(ip_address(proxy)) if proxy else None)
+                        str(ip_address(proxy)) if proxy else None, hosted, dsn, identity)
 
 
 BETA = read_beta_settings(os.environ)

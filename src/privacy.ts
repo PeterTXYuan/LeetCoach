@@ -1,9 +1,10 @@
-import { backendBaseUrl } from "./api/origin";
+import { backendBaseUrl, betaBuild } from "./api/origin";
 
 export const choiceKey = "leetcoach-sharing";
 export const themeKey = "leetcoach-theme";
 export const clientKey = "leetcoach-ai-client";
-const scope = "v1|" + backendBaseUrl + "|";
+// Prior hosted grants predate the Render and Neon disclosures. Keep declines and local data.
+const scope = (betaBuild ? "v2|" : "v1|") + backendBaseUrl + "|";
 
 export function readChoice(): string {
   try {

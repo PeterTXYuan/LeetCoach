@@ -66,7 +66,7 @@ export function useAiAvailability(slug: string | undefined, visible: boolean,
       resume.current = mode === "off" || mode === "available";
       return;
     }
-    if (!betaBuild && mode === "unknown" && !checkQuota) return;
+    if (mode === "unknown" && !checkQuota) return;
     const activeSlug = slug;
     let pending: AbortController | undefined;
     async function check(manual = false) {
@@ -107,8 +107,24 @@ export function useAiAvailability(slug: string | undefined, visible: boolean,
         pending = undefined;
       }
     }
-    const checkOnReturn = () => { if (!document.hidden) void check(); };
-    const timer = setInterval(() => void check(), mode === "off" || checkQuota ? 15000 : 60000);
+    // A panel left open overnight must let both free services sleep.
+    let activeUntil = Date.now() + 180000;
+    let checks = 0;
+    const active = () => {
+      const idle = Date.now() >= activeUntil;
+      activeUntil = Date.now() + 180000;
+      if (idle) { checks = 0; void check(); }
+    };
+    const checkOnReturn = () => { active(); void check(); };
+    const timer = setInterval(() => {
+      if (betaBuild && Date.now() >= activeUntil) return;
+      // Probe early recovery promptly, then at most once per minute.
+      if (betaBuild && checkQuota && ++checks > 2 && checks % 4 !== 0) return;
+      void check();
+    }, mode === "off" || checkQuota ? 15000 : 60000);
+    window.addEventListener("pointerdown", active);
+    window.addEventListener("keydown", active);
+    window.addEventListener("wheel", active);
     window.addEventListener("focus", checkOnReturn);
     window.addEventListener("online", checkOnReturn);
     if (checkedAttempt.current !== attempt) {
@@ -118,6 +134,9 @@ export function useAiAvailability(slug: string | undefined, visible: boolean,
     resume.current = false;
     return () => {
       clearInterval(timer);
+      window.removeEventListener("pointerdown", active);
+      window.removeEventListener("keydown", active);
+      window.removeEventListener("wheel", active);
       pending?.abort();
       window.removeEventListener("focus", checkOnReturn);
       window.removeEventListener("online", checkOnReturn);

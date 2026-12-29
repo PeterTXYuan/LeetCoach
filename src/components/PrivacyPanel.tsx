@@ -29,14 +29,20 @@ export function PrivacyPanel({ active, declined, problem, disabled, onAction }: 
         </>}
         <h2 id="privacy-title">{active ? "Privacy & storage" : "Allow problem sharing?"}</h2>
         <div className="fact"><Icon name="external"/><div><strong>Automatic lookup</strong>
-          <p>While this panel is open, we check the active tab and automatically send problem IDs from LeetCode URLs
-            like <b>two-sum</b> to <b>{new URL(backendBaseUrl).host}</b> for coaching and practice. The service sees your IP.</p></div></div>
+          <p>While this panel is open, we check the active tab and automatically send the LeetCode problem ID,
+            such as <b>two-sum</b>, to <b>{new URL(backendBaseUrl).host}</b> for coaching and practice.
+            {betaBuild ? " Render hosts the service and can see your IP address and which problem you’re viewing."
+              : " The service sees your IP address."}</p></div></div>
         <div className="fact"><Icon name="shield"/><div><strong>Your editor stays private</strong>
           <p>We never read your editor code or send the full URL or tab title. No ads or third-party analytics.</p></div></div>
         <div className="fact"><Icon name="bulb"/><div><strong>AI only when you ask</strong>
-          <p>AI requests send your approach and, for code, your language.{betaBuild &&
-            " AI requests and quota checks use a random daily ID. We use protected identifiers and usage counts to limit abuse."} If enabled,
-            Groq processes catalog details and may retain them for safety. Starter code includes a hidden full answer.</p></div></div>
+          <p>Groq processes catalog details only when AI is enabled and you ask for AI help.
+            These include your chosen approach and, for code, your language. Groq may retain them for safety. Starter code includes a
+            full answer that stays hidden until you reveal it.</p>
+          {betaBuild && <p>When AI is enabled, AI requests and quota checks use a random daily ID.
+            Each generation request also has its own ID. Neon stores protected versions of these IDs and
+            usage counts for accepted requests to limit abuse and cost. With AI off, we use neither Groq nor Neon.</p>}
+        </div></div>
         <div className="fact"><Icon name="lock"/><div><strong>You’re in control</strong>
           <p>Encrypted local workspaces, including hidden answers, expire 30 days after first save.
             Stop sharing or delete data in Privacy.</p></div></div>

@@ -1,5 +1,6 @@
 import { serviceFetch } from "../privacy";
-import { backendBaseUrl } from "./origin";
+import { ensureWarm } from "./serviceWake";
+import { backendBaseUrl, betaBuild } from "./origin";
 export type RelatedProblem = {
   slug: string;
   title: string;
@@ -39,6 +40,11 @@ function normalizeGroup(value: unknown): RelatedProblem[] {
 }
 
 export async function fetchRelatedProblems(slug: string, signal?: AbortSignal): Promise<RelatedProblemsResponse | null> {
+  if (betaBuild) {
+    await ensureWarm(signal);
+    const deadline = AbortSignal.timeout(15000);
+    signal = signal ? AbortSignal.any([signal, deadline]) : deadline;
+  }
   const response = await serviceFetch(`${backendBaseUrl}/api/problems/${encodeURIComponent(slug)}/related`, { signal });
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`Related problems request failed: ${response.status}`);
