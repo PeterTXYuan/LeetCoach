@@ -18,6 +18,10 @@ from app.llm.starter_diagnostics import observe, starter_observer
 
 logger = logging.getLogger("uvicorn.error")
 DAY = 86400
+# Render's immutable prompt corpus is checked when building the release.
+# The largest content is 1,174 Harmony tokens. Allow 826 more for framing.
+HOSTED_PROMPT_TOKENS = 2000
+MIN_LINKED_COMPLETION = 4096
 
 
 @dataclass(frozen=True)
@@ -37,6 +41,11 @@ class Limits:
     concurrency: int
     daily_requests: int | None = None
     minute_tokens: int | None = None
+
+    @property
+    def prompt_reserve(self):
+        # max_input remains the independent bytes + envelope guard in billable().
+        return HOSTED_PROMPT_TOKENS if self.minute_tokens is not None else self.max_input
 
     @classmethod
     def from_env(cls, env, *, hosted=False):
@@ -116,8 +125,6 @@ class Ledger:
         # writer. Only the latter has a particular request to deduplicate.
         limits = self.limits
         output = HINT_OUTPUT_LIMIT if kind == "hint" else LINKED_OUTPUT_LIMIT
-        tokens = limits.max_input + output
-        cost = limits.charge(limits.max_input, output)
 
         day = now - now % DAY
         reset = day + DAY - now
@@ -143,14 +150,26 @@ class Ledger:
         if active[1] or active[0] >= limits.concurrency:
             deny("AI_BUSY", 5)
 
+        if limits.minute_tokens is not None:
+            # Compute the dispatch cap under the same global lock as the reservation.
+            # Wait for a useful answer rather than truncating to a tiny remainder.
+            recent_tokens, oldest = db.execute(
+                "SELECT coalesce(sum(tokens),0), min(started) FROM attempts WHERE started>?",
+                (now - 60,)).fetchone()
+            remaining = limits.minute_tokens - int(recent_tokens) - limits.prompt_reserve
+            minimum = HINT_OUTPUT_LIMIT if kind == "hint" else MIN_LINKED_COMPLETION
+            if remaining < minimum:
+                deny("AI_RATE_LIMIT", oldest + 60 - now if oldest is not None else 60)
+            output = min(output, remaining)
+        tokens = limits.prompt_reserve + output
+        cost = limits.charge(limits.prompt_reserve, output)
+
         def check(scope, value, rpm, token_cap, spend_cap):
             # Only fixed SQL fragments supplied below, never client input.
-            recent, oldest, recent_tokens = db.execute(
-                f"SELECT count(*), min(started), coalesce(sum(tokens),0) FROM attempts WHERE started>? AND {scope}",
+            recent, oldest = db.execute(
+                f"SELECT count(*), min(started) FROM attempts WHERE started>? AND {scope}",
                 (now - 60, value)).fetchone()
-            # Slow down after measured usage reaches the free minute allowance.
-            # A single bundle may exceed it. The provider remains authoritative.
-            if recent >= rpm or (limits.minute_tokens and recent_tokens >= limits.minute_tokens):
+            if recent >= rpm:
                 deny("AI_RATE_LIMIT", oldest + 60 - now)
             used, spent, calls, total = db.execute(
                 f"""SELECT coalesce(sum(tokens),0), coalesce(sum(micros),0),
@@ -219,14 +238,14 @@ class Ledger:
                     and prompt > 0 and prompt + completion == total)
         with self._transaction(settling=True) as (db, now):
             if measured:
-                if prompt > limits.max_input or completion > output:
+                if prompt > limits.prompt_reserve or completion > output:
                     # Never release funds on a broken provider/configuration assumption.
                     db.execute("UPDATE control SET paused=1")
                     logger.error("AI usage exceeded reservation. AI paused.")
                     db.execute("""UPDATE attempts SET tokens=?, micros=?
                                   WHERE id=? AND pending=1""",
-                               (max(total, limits.max_input + output),
-                                max(limits.charge(prompt, completion), limits.charge(limits.max_input, output)),
+                               (max(total, limits.prompt_reserve + output),
+                                max(limits.charge(prompt, completion), limits.charge(limits.prompt_reserve, output)),
                                 attempt_id))
                 else:
                     db.execute("UPDATE attempts SET tokens=?, micros=? WHERE id=? AND pending=1",
@@ -265,7 +284,7 @@ class Ledger:
         failed = True
         cooldown = 0
         try:
-            response = generate()
+            response = generate(ticket[1])
             failed = False
             return response
         except HTTPException as exc:

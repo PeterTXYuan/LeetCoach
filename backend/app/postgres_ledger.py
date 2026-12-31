@@ -5,6 +5,7 @@ import hashlib
 import hmac
 import os
 import secrets
+import ssl
 from threading import BoundedSemaphore
 
 import psycopg
@@ -13,8 +14,10 @@ from app.cost_control import DAY, Ledger
 
 
 def connect(dsn):
-    # Use a direct Neon endpoint. Ignore weaker TLS preferences in copied URLs.
-    return psycopg.connect(dsn, sslmode="verify-full", sslrootcert="system",
+    # Binary psycopg can bundle an OpenSSL whose compiled trust paths don't
+    # exist on the host. Pass the OS bundle resolved by Python when available.
+    roots = ssl.get_default_verify_paths().cafile or "system"
+    return psycopg.connect(dsn, sslmode="verify-full", sslrootcert=roots,
                            channel_binding="require", connect_timeout=4,
                            tcp_user_timeout=5000, prepare_threshold=None)
 

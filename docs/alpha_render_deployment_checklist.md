@@ -54,9 +54,27 @@ $env:LEETCOACH_API_ORIGIN = $origin
 npm.cmd run build:beta
 ```
 
+## Neon preparation with AI disabled
+
+7. **Prepare the meter first.** Follow the [Neon setup guide](alpha_neon_setup.md) once. The helper wraps the existing initializer, applies restricted grants and starts paused. Keep the owner URL off Render. Store the restricted connection and ledger fingerprint privately. Leave Render unchanged. [Neon connection requirements](https://neon.com/docs/connect/connect-securely)
+
+## Stage Render settings after Neon verification
+
+8. **Keep both switches off.** After the restricted login and ledger pin check passes, keep the ledger paused and `LEETCOACH_LLM_PROVIDER=off`. In [Render](https://dashboard.render.com/) open **leetcoach-alpha → Environment → Environment Variables → Edit**. Preserve the extension ID and catalog digest. Use service-specific variables. Do not paste secrets into chat, Git, a shell command or the Chrome build.
+9. **Add two values privately.** Set `LEETCOACH_AI_POSTGRES_URL` to the verified direct URI for `leetcoach_app` on the same branch and database. Use the full URI without shell quoting, a `psql` prefix or a pooler. Set `LEETCOACH_AI_LEDGER_SHA256` to the ledger's 64 lowercase hex characters alone. Never substitute the SQLite digest or set `LEETCOACH_DATABASE_URL`. Leave `GROQ_API_KEY` absent.
+10. **Prepare the model and proposed limits.** The following PowerShell command from the repo root prints just the 15 non-secret defaults from the tracked [example](../backend/deploy/render.env.example). Review them before staging. Add these lines using **Add variable → Import from .env** or enter the pairs manually. Never import the entire example, which includes blank release fields.
+
+```powershell
+git show HEAD:backend/deploy/render.env.example | Select-String '^LEETCOACH_LLM_MODEL=|^LEETCOACH_AI_[A-Z_]+=[0-9]+$' | ForEach-Object { $_.Line }
+```
+
+11. **Choose Save only** from the save dropdown. This stages configuration for the next deploy and leaves the running service unchanged. Confirm the two Neon variable names, 15 defaults and three original variables appear once. Leave auto-deploy off. The [Render save options](https://render.com/docs/configure-environment-variables) differ. Do not select either deploy option. Keep secrets out of Dockerfile build arguments and build logs. [Docker environment handling](https://render.com/docs/docker)
+12. **Check the provider account without making a request.** Confirm a dedicated Groq Free organization, the [actual limits](https://console.groq.com/settings/limits) for `openai/gpt-oss-120b` and the organization's [data controls](https://console.groq.com/settings/data-controls). Prefer zero data retention for this workload. Record RPM, RPD, TPM, TPD and any input/output split privately. No new key is needed yet. The [hosted token budget](alpha_groq_preparation.md) limits linked completions to the available minute capacity. Provider throttling still applies. See [Groq limits](https://console.groq.com/docs/rate-limits).
+
+The proposed daily 100,000 microUSD is a local accounting ceiling equivalent to $0.10 at reference prices. It cannot enforce a $0 provider bill. Stay on Free plans, avoid paid overages and check [Render bandwidth and build limits](https://render.com/docs/free). The application requires positive numeric limits. Use the provider switch to disable AI.
+
 ## Later, only after separate AI approval
 
-7. **Prepare the meter first.** Choose a dedicated Neon Free database. Use its direct TLS URL and a separate schema owner to initialize the ledger once. Follow [operator steps 3–5 and grants](alpha_render_implementation_report.md#setup-after-separate-authorization). Keep the owner URL off Render. Retain the resulting identity pin. [Neon connection requirements](https://neon.com/docs/connect/connect-securely)
-8. **Enable AI last.** Enter the restricted role URL as `LEETCOACH_AI_POSTGRES_URL`, the initialization fingerprint as `LEETCOACH_AI_LEDGER_SHA256` and a dedicated Free organization's `GROQ_API_KEY` in service settings. Copy the model and **all** numeric values from [render.env.example](../backend/deploy/render.env.example) after approving them. Preserve the catalog digest and Chrome ID. Verify the actual [Groq limits](https://console.groq.com/docs/rate-limits) and billing tier. Change `LEETCOACH_LLM_PROVIDER` to `groq` only with explicit authorization to run live tests.
+13. **Review before activation.** The image must include the PostgreSQL CA bundle fix in `app/postgres_ledger.py`. Review and deploy that version with AI off first. An off status never validates Neon connectivity. Confirm the current catalog digest, restricted role, ledger pin, actual free quotas, privacy settings and owner-approved limits before authorizing a separate ledger resume, server-only Groq credential and controlled activation test. Keep the owner connection off Render throughout.
 
 **Fallback.** If accounting, privacy or cost checks fail, switch the provider to `off` and redeploy. For a broken catalog, restore the last trusted image and its matching catalog digest. Keep the ledger intact. [Recovery procedure](alpha_render_implementation_report.md#failure-and-recovery)

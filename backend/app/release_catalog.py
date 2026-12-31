@@ -1,5 +1,7 @@
 """Build a new, verified catalog file without opening the development DB."""
 import argparse
+import hashlib
+import json
 import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -12,11 +14,32 @@ from sqlalchemy.orm import Session
 
 from app.catalog_import import apply_catalog, load_catalog, plan_catalog
 from app.database import BACKEND_DIR, create_database_engine, get_database_url
+from app.llm.groq_provider import guidance_messages
 from app.llm.starter_batch import model_context
 from app.models import Problem
 from app.seed import seed_data
-from app.services.problem_repository import find_problem_context
+from app.services.problem_repository import find_problem_context, serialize_approach, serialize_problem_context
 from app.stable_data import CURATED_PROBLEMS, CURATED_PROBLEM_SPECS, CURATED_RELATED_PROBLEMS
+
+
+def release_prompts(session):
+    """Every hosted request uses a fixed catalog approach and, for code, one template."""
+    for problem in session.scalars(select(Problem).order_by(Problem.slug)):
+        facts = serialize_problem_context(problem)
+        for approach in sorted(problem.approaches, key=lambda a: a.approach_key):
+            context = {"problem": facts, "approach": serialize_approach(approach)}
+            yield guidance_messages(context)
+            for template in sorted(problem.submission_templates, key=lambda t: t.language):
+                signature = {"language": template.language, "code": template.code}
+                yield guidance_messages({**context, "problem": {**facts, "submissionTemplate": signature}},
+                                        template.language)
+
+
+def prompt_digest(messages):
+    digest = hashlib.sha256()
+    for pair in messages:
+        digest.update(json.dumps(pair, ensure_ascii=False).encode() + b"\n")
+    return digest.hexdigest()
 
 
 def verify_release(session, approved):
@@ -52,6 +75,9 @@ def verify_release(session, approved):
             contexts += 1
     if (approaches, contexts) != (1400, 4020):
         raise ValueError(f"Unexpected totals: {approaches} approaches, {contexts} contexts")
+    # Freeze the measured inputs without downloading a tokenizer on Render.
+    if prompt_digest(release_prompts(session)) != "fc8d13010f53b2e03a938a8d3ca8948678312280b3dd776f77a44faccbd56238":
+        raise ValueError("Hosted prompts changed. Re-measure Harmony tokens before releasing.")
 
 
 def build_release(output: Path):

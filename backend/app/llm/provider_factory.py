@@ -5,11 +5,11 @@ from dotenv import load_dotenv
 
 from app.database import BACKEND_DIR
 from app.runtime import BETA
-from app.llm.base import LLMProvider, ProviderConfigurationError
+from app.llm.base import LINKED_OUTPUT_LIMIT, LLMProvider, ProviderConfigurationError
 from app.llm.groq_provider import GroqLLMProvider
 
 
-def get_llm_provider() -> LLMProvider:
+def get_llm_provider(*, linked_limit=LINKED_OUTPUT_LIMIT) -> LLMProvider:
     if BETA:
         provider = BETA.provider
         if provider == "off":
@@ -27,5 +27,5 @@ def get_llm_provider() -> LLMProvider:
             raise ProviderConfigurationError("GROQ_API_KEY is required for the Groq provider")
         if not model:
             raise ProviderConfigurationError("LEETCOACH_LLM_MODEL is required for the Groq provider")
-        return GroqLLMProvider(api_key=api_key, model=model)
+        return GroqLLMProvider(api_key=api_key, model=model, linked_limit=linked_limit)
     raise ProviderConfigurationError("Unknown LEETCOACH_LLM_PROVIDER")

@@ -218,7 +218,7 @@ class ProviderTests(unittest.TestCase):
                 with patch("app.llm.provider_factory.GroqLLMProvider") as provider_class:
                     self.assertIs(get_llm_provider(), provider_class.return_value)
                     provider_class.assert_called_once_with(
-                        api_key="test-only-key", model="test-model"
+                        api_key="test-only-key", model="test-model", linked_limit=10000
                     )
 
     def test_groq_provider_makes_one_structured_call_and_validates_output(self):

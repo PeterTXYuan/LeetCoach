@@ -62,8 +62,11 @@ def read_beta_settings(env) -> BetaSettings | None:
                 raise ValueError("Unexpected Alpha model")
             if not dsn.startswith(("postgresql://", "postgres://")) or not re.fullmatch("[0-9a-f]{64}", identity):
                 raise ValueError("Render AI requires a pinned PostgreSQL ledger")
-        from app.cost_control import Limits
+        from app.cost_control import Limits, MIN_LINKED_COMPLETION
         limits = Limits.from_env(env, hosted=hosted)
+        if hosted and (limits.max_input < limits.prompt_reserve
+                       or limits.minute_tokens < limits.prompt_reserve + MIN_LINKED_COMPLETION):
+            raise ValueError("Alpha limits must accommodate a complete linked request")
         if hosted and (limits.rpm > 10 or limits.daily_tokens > 200000
                        or limits.input_price < 330000 or limits.output_price < 710000):
             raise ValueError("Alpha budgets exceed free limits or understate shadow prices")

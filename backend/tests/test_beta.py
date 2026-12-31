@@ -53,6 +53,7 @@ class BetaTests(unittest.TestCase):
                      ("LEETCOACH_AI_LEDGER_SHA256", ""), ("LEETCOACH_ENV", "development"),
                      ("LEETCOACH_TRUSTED_PROXY_IP", "127.0.0.1"), ("LEETCOACH_AI_CONCURRENCY", "2"),
                      ("LEETCOACH_AI_DAILY_REQUESTS", "101"), ("LEETCOACH_AI_DAILY_TOKENS", "200001"),
+                     ("LEETCOACH_AI_MINUTE_TOKENS", "8001"), ("LEETCOACH_AI_MINUTE_TOKENS", "6095"),
                      ("LEETCOACH_AI_RPM", "11"), ("LEETCOACH_LLM_MODEL", "other")):
             with self.subTest(k=k), self.assertRaises(ValueError):
                 read_beta_settings({**config, k: v})

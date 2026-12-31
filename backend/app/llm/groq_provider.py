@@ -147,8 +147,9 @@ def guidance_messages(context, language=None):
 class GroqLLMProvider:
     is_ai_generated = True
 
-    def __init__(self, api_key: str, model: str, client=None):
+    def __init__(self, api_key: str, model: str, client=None, *, linked_limit=LINKED_OUTPUT_LIMIT):
         self.model = model
+        self.linked_limit = linked_limit
         if client is None:
             from groq import Groq
             client = Groq(api_key=api_key, max_retries=0, timeout=20.0)
@@ -267,7 +268,7 @@ class GroqLLMProvider:
                 model=self.model,
                 messages=messages,
                 response_format={"type": "json_object"}, temperature=0.2,
-                max_completion_tokens=LINKED_OUTPUT_LIMIT, timeout=30.0,
+                max_completion_tokens=self.linked_limit, timeout=30.0,
             )
         except Exception as exc:
             raise StarterProviderDiagnostic(provider_reason(exc)) from exc

@@ -43,6 +43,49 @@ class LinkedGuidanceTests(DatabaseTestCase):
     def payload(self):
         return {**deepcopy(TWO_SUM), "solution": deepcopy(ANSWER)}
 
+    def test_hosted_reservation_reaches_the_single_sdk_call(self):
+        from app.main import billable, generate_bundle
+        from app.llm.provider_factory import get_llm_provider
+        from app.cost_control import Ledger, initialize
+        from app.runtime import read_beta_settings
+        from dotenv import dotenv_values
+        from tempfile import TemporaryDirectory
+
+        context = self.context()
+        config = dict(dotenv_values(Path(__file__).parents[1] / "deploy/render.env.example"))
+        config.update(LEETCOACH_ENV="beta", LEETCOACH_HOSTING="render", LEETCOACH_EXTENSION_ID="a"*32,
+                      LEETCOACH_RELEASE_DB=str(Path(__file__).resolve()), LEETCOACH_RELEASE_SHA256="e"*64,
+                      LEETCOACH_LLM_PROVIDER="groq", GROQ_API_KEY="offline",
+                      LEETCOACH_AI_POSTGRES_URL="postgresql://example.invalid/test", LEETCOACH_AI_LEDGER_SHA256="f"*64)
+        beta = read_beta_settings(config)
+        sdk = Mock()
+        sdk.chat.completions.create.return_value = SimpleNamespace(
+            choices=[SimpleNamespace(finish_reason="stop", message=SimpleNamespace(content=json.dumps(self.payload())))],
+            usage=SimpleNamespace(prompt_tokens=700, completion_tokens=3000, total_tokens=3700))
+        with (TemporaryDirectory() as tmp, patch.dict(os.environ, config), patch("app.main.BETA", beta),
+              patch("app.main.get_llm_provider", get_llm_provider),
+              patch("app.llm.provider_factory.BETA", beta), patch("groq.Groq", return_value=sdk) as factory):
+            # Exercise the same admission SQL offline. PostgreSQL locking is covered separately.
+            from dataclasses import replace
+            limits = replace(beta.limits, db=Path(tmp) / "meter.db")
+            initialize(limits.db)
+            ledger = Ledger(limits, lambda: 123456)
+            first = ledger.reserve("shared-ingress", "other", "one", "hint")
+            ledger.settle(first, dict(promptTokens=700, completionTokens=300, totalTokens=1000), False)
+            request = SimpleNamespace(app=SimpleNamespace(state=SimpleNamespace(ledger=ledger)),
+                                      state=SimpleNamespace(network="shared-ingress", install="test"))
+            bundle = billable(request, context, "python", lambda limit: generate_bundle(
+                "two-sum", "hash-map", context, "python", limit))
+            self.assertEqual(bundle["policyVersion"], 9)
+            self.assertEqual(bundle["solution"]["code"], ANSWER["code"])
+            factory.assert_called_once()
+            self.assertEqual(factory.call_args.kwargs["max_retries"], 0)
+            sdk.chat.completions.create.assert_called_once()
+            call = sdk.chat.completions.create.call_args.kwargs
+            self.assertEqual(call["max_completion_tokens"], 5000)
+            self.assertEqual(call["model"], "openai/gpt-oss-120b")
+            self.assertIn(context["problem"]["description"], call["messages"][1]["content"])
+
     def test_one_provider_call_four_validated_outputs_and_policy9(self):
         output = self.payload()
         calls = []

@@ -48,12 +48,12 @@ else:
 
 def billable(request: Request, context: dict, language: str | None, generate):
     if not BETA:
-        return generate()
+        return generate(None)
     if BETA.provider == "off":
         raise HTTPException(503, detail={"reason": "AI_DISABLED"})
     slug, approach_id = context["problem"]["slug"], context["approach"]["id"]
     # Reject obviously undersized operator bounds before reserving or sending.
-    # Budget the entire configured model input maximum, even for tiny prompts.
+    # This byte guard is independent of the audited hosted token reservation.
     messages = guidance_messages(context, language)
     if sum(len(m["content"].encode()) for m in messages) + 1024 > BETA.limits.max_input:
         raise HTTPException(503, detail={"reason": "AI_INPUT_LIMIT"})
@@ -112,13 +112,13 @@ def generate_linked_guidance(
     # Context is plain data. Release the read connection before waiting for AI.
     session.close()
     return billable(http, context, language,
-                    lambda: generate_bundle(slug, approach_id, context, language))
+                    lambda limit: generate_bundle(slug, approach_id, context, language, limit))
 
 
-def generate_bundle(slug, approach_id, context, language):
+def generate_bundle(slug, approach_id, context, language, limit=None):
     try:
         model_context(context, language)
-        provider = get_llm_provider()
+        provider = get_llm_provider(linked_limit=limit) if limit is not None else get_llm_provider()
         if provider.is_ai_generated:
             generated = provider.generate_guidance_bundle(context, language)
             if not isinstance(generated, dict) or "output" not in generated:
@@ -203,7 +203,7 @@ def get_problem_analysis(slug: str, response: Response, session: Session = Depen
 
 def metered_hints(request, problem_context, approach):
     context = {"problem": problem_context["problem"], "approach": approach}
-    return billable(request, context, None, lambda: generate_db_hints(context))
+    return billable(request, context, None, lambda _: generate_db_hints(context))
 
 
 def generate_db_hints(context):

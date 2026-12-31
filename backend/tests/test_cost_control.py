@@ -92,7 +92,7 @@ class CostControlTests(unittest.TestCase):
             ledger = self.ledger(daily_tokens=2000)
             start.wait()
             try:
-                ledger.run(str(n), str(n), str(n), "hint", lambda: calls.append(n))
+                ledger.run(str(n), str(n), str(n), "hint", lambda _limit: calls.append(n))
                 return 200
             except HTTPException as exc:
                 return exc.status_code
@@ -106,7 +106,7 @@ class CostControlTests(unittest.TestCase):
     def test_duplicate_network_install_and_global_inflight_limits(self):
         waiting, release = Event(), Event()
 
-        def hold():
+        def hold(_limit):
             waiting.set()
             return release.wait(timeout=5)
 
@@ -126,7 +126,7 @@ class CostControlTests(unittest.TestCase):
         self.assertEqual(len(self.rows()), 2)
 
     def test_actual_usage_rounds_up_missing_and_invalid_usage_keep_maximum(self):
-        def measured():
+        def measured(_limit):
             observe({"kind": "hint_usage", "promptTokens": 11, "completionTokens": 1, "totalTokens": 12})
             raise ValueError("invalid response after billing")
 
@@ -144,7 +144,7 @@ class CostControlTests(unittest.TestCase):
                            ("client_micros", 1230), ("client_tokens", 2000)):
             with self.subTest(field=field):
                 limits = {field: cap}
-                self.ledger(**limits).run("a", "x", "one", "hint", lambda: None)
+                self.ledger(**limits).run("a", "x", "one", "hint", lambda _limit: None)
                 peer = "b" if field.startswith("daily") else "a"
                 delay = self.denied("AI_DAILY_BUDGET",
                                     lambda: self.ledger(**limits).reserve(peer, "y", "two", "hint"))
@@ -157,13 +157,13 @@ class CostControlTests(unittest.TestCase):
             self.ledger().settle(self.ledger().reserve("a", None, "one", "hint"), {}, True)
         self.denied("AI_COOLDOWN", lambda: self.ledger().reserve("b", None, "two", "linked"))
         self.now += 60
-        self.ledger().run("a", "x", "one", "hint", lambda: None)
+        self.ledger().run("a", "x", "one", "hint", lambda _limit: None)
         self.now += 35
         for config, peer in (({"client_rpm": 1}, "a"), ({"rpm": 1}, "b")):
             delay = self.denied("AI_RATE_LIMIT", lambda: self.ledger(**config).reserve(peer, None, "k", "hint"))
             self.assertEqual(delay, 25)
         self.now += 25
-        self.ledger(rpm=1).run("a", None, "k", "hint", lambda: None)
+        self.ledger(rpm=1).run("a", None, "k", "hint", lambda _limit: None)
 
     def test_crash_keeps_reserve_and_slot_until_operator_recovers(self):
         self.ledger().reserve("address", "install-id-private", "secret-slug", "linked")
