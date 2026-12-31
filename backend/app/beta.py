@@ -129,6 +129,8 @@ def configure_beta(app, engine, settings: BetaSettings):
                 metrics["admission"] = event["reason"]
             if event["kind"] == "quality" and type(event.get("warnings")) is int:
                 metrics["warnings"] = event["warnings"]
+            if event["kind"] == "linked_decoding":
+                metrics["extraJsonLayer"] = True
             if event["kind"] == "failure":
                 stage = event.get("stage")
                 metrics["failure"] = stage if stage in ("provider", "response", "validation", "verification") else "other"

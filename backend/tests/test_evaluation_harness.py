@@ -248,6 +248,28 @@ class EvaluationHarnessTests(DatabaseTestCase):
             self.assertEqual(len(calls), 2)
             self.assertEqual(resumed["metrics"]["real_generation_requests"], 2)
 
+    def test_islands_oracle_catches_depth_failure_after_small_cases_pass(self):
+        ready, reason = probe_sandbox()
+        if not ready:
+            self.skipTest(reason)
+        recursive = """class Solution:
+    def numIslands(self, grid):
+        def visit(i, j):
+            if not (0 <= i < len(grid) and 0 <= j < len(grid[0])) or grid[i][j] == '0':
+                return 0
+            grid[i][j] = '0'
+            visit(i+1, j)
+            visit(i-1, j)
+            visit(i, j+1)
+            visit(i, j-1)
+            return 1
+        return sum(visit(i, j) for i in range(len(grid)) for j in range(len(grid[0])))
+"""
+        with tempfile.TemporaryDirectory() as temporary:
+            result = execute_solution("number-of-islands", "python", recursive, Path(temporary), ready)
+        self.assertEqual([c["status"] for c in result["cases"]], ["PASS", "PASS", "FAIL"])
+        self.assertIn("RecursionError", result["cases"][-1]["error"])
+
     def test_independent_python_oracle_isolated_when_sandbox_available(self):
         ready, _ = probe_sandbox()
         if not ready:

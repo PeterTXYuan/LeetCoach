@@ -50,6 +50,12 @@ FIXTURES = {
         {"input": [[1, 3, 5], 5], "expected": 2},
         {"input": [[], 3], "expected": -1},
     ],
+    "number-of-islands": [
+        {"rows": ["10", "01"], "expected": 2},
+        {"rows": ["000", "000"], "expected": 0},
+        # A single component can require more than 1,000 recursive DFS calls.
+        {"rows": ["1" * 50] * 50, "expected": 1},
+    ],
     "min-stack": [
         {"operations": [["push", -2], ["push", 0], ["push", -3], ["getMin", -3],
                          ["pop"], ["top", 0], ["getMin", -2], ["push", -2],
@@ -97,6 +103,9 @@ for _case in _cases:
         elif SLUG == "binary-search":
             _nums, _target = _case["input"]
             _got = Solution().search(_nums[:], _target)
+            _valid = type(_got) is int and _got == _case["expected"]
+        elif SLUG == "number-of-islands":
+            _got = Solution().numIslands([list(row) for row in _case["rows"]])
             _valid = type(_got) is int and _got == _case["expected"]
         elif SLUG == "min-stack":
             _stack = MinStack()

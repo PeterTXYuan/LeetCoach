@@ -1,12 +1,17 @@
 """Policy 9: validate one progressively completed implementation as a unit."""
 import ast
+import json
 import re
 from typing import Any
 
 from app.llm.base import StarterOutputDiagnostic
 from app.llm.starter_batch import LEVEL_KEYS, validate_level, masked_source
+from app.llm.starter_diagnostics import observe
 from app.llm.starter_syntax import check_syntax
 from app.llm.submission_interface import validate_interface
+
+
+_INVALID_CHARACTER = re.compile(r"[\x00\ud800-\udfff]")
 
 
 WARNING_MESSAGES = {
@@ -36,14 +41,23 @@ def _submission_code(value: Any, template: str, language: str, scope: str,
                      warnings: list[dict[str, str]], *, max_length: int, slug: str = "") -> str:
     """Only malformed, wrong-entry-point, or demonstrably invalid code blocks the response."""
     if not isinstance(value, str) or not value.strip() or len(value) > max_length or "```" in value:
-        raise StarterOutputDiagnostic("Invalid linked guidance source", "INVALID_STRUCTURE")
-    code = value.strip()
-    methods = validate_interface(code, template, language)
+        raise StarterOutputDiagnostic("Invalid linked guidance source", "INVALID_STRUCTURE", scope=scope)
+    code = value.removeprefix("\ufeff").strip()
+    if invalid := _INVALID_CHARACTER.search(code):
+        raise StarterOutputDiagnostic("Invalid source characters", "INVALID_SYNTAX",
+                                      scope=scope, category="invalid_character",
+                                      line=code.count("\n", 0, invalid.start()) + 1)
+    try:
+        methods = validate_interface(code, template, language)
+    except StarterOutputDiagnostic as exc:
+        exc.scope = scope
+        raise
     if scope == "solution" and _has_explicit_stub(code, language, methods):
-        raise StarterOutputDiagnostic("Full solution contains an explicit stub", "UNFINISHED_SOLUTION")
+        raise StarterOutputDiagnostic("Full solution contains an explicit stub", "UNFINISHED_SOLUTION", scope=scope)
     syntax = check_syntax(code, language, slug=slug)
     if syntax["status"] == "FAIL":
-        raise StarterOutputDiagnostic("Invalid linked guidance syntax", "INVALID_SYNTAX")
+        raise StarterOutputDiagnostic("Invalid linked guidance syntax", "INVALID_SYNTAX", scope=scope,
+                                      category=syntax.get("category", "parse_error"), line=syntax.get("line"))
     if syntax["status"] == "NOT_RUN":
         warnings.append(_warning(scope, "SYNTAX_NOT_CHECKED", syntax["summary"]))
     return code
@@ -117,9 +131,48 @@ def _design_names(code: str, language: str) -> set[str]:
     return set(re.findall(r"\b(?:this\.)?([A-Za-z_]\w{2,})\s*(?==|(?:\[.*?\])?\s*=)", source))
 
 
+def _decode_extra_json_layer(raw: dict) -> dict | None:
+    """Some batches encode all four source strings twice. Never unescape fragments."""
+    if not isinstance(raw.get("solution"), dict):
+        return None
+    decoded = {}
+    for field in (*LEVEL_KEYS, "solution"):
+        value = raw["solution"].get("code") if field == "solution" else raw.get(field)
+        if (not isinstance(value, str) or len(value) > (30000 if field == "solution" else 20000)
+                or "\n" in value or "\r" in value or value.count("\\n") < 2):
+            return None
+        try:
+            code = json.loads('"' + value + '"')
+        except ValueError:
+            return None
+        if (not isinstance(code, str) or code.count("\n") < 2
+                or json.dumps(code, ensure_ascii=False)[1:-1] != value):
+            return None
+        decoded[field] = code
+    return {**raw, **decoded, "solution": {**raw["solution"], "code": decoded["solution"]}}
+
+
 def validate_linked_bundle(raw: Any, context: dict, language: str) -> dict:
-    if not isinstance(raw, dict) or not {*LEVEL_KEYS, "solution"} <= set(raw):
+    try:
+        return _validate_linked_bundle(raw, context, language)
+    except StarterOutputDiagnostic as exc:
+        if exc.reason != "INVALID_SYNTAX" or exc.category != "parse_error":
+            raise
+        decoded = _decode_extra_json_layer(raw)
+        if decoded is None:
+            raise
+    # One local decoding pass only. Every normal rejection still applies.
+    observe({"kind": "linked_decoding"})
+    return _validate_linked_bundle(decoded, context, language)
+
+
+def _validate_linked_bundle(raw: Any, context: dict, language: str) -> dict:
+    if not isinstance(raw, dict):
         raise StarterOutputDiagnostic("Invalid linked guidance fields", "INVALID_BATCH_FIELDS", "parsing")
+    for key in (*LEVEL_KEYS, "solution"):
+        if key not in raw:
+            raise StarterOutputDiagnostic("Missing linked guidance field", "INVALID_BATCH_FIELDS",
+                                          "parsing", scope=key)
     template = context["problem"]["submissionTemplate"]["code"]
     warnings: list[dict[str, str]] = []
     slug = context["problem"]["slug"]
@@ -137,10 +190,11 @@ def validate_linked_bundle(raw: Any, context: dict, language: str) -> dict:
     source = raw["solution"]
     if not isinstance(source, dict) or any(
         not isinstance(source.get(field), str) or not source[field].strip() or len(source[field]) > limit
+        or (field != "code" and _INVALID_CHARACTER.search(source[field]))
         for field, limit in (("code", 30000), ("explanation", 5000),
                              ("timeComplexity", 500), ("spaceComplexity", 500))
     ):
-        raise StarterOutputDiagnostic("Invalid linked answer fields", "INVALID_FULL_SOLUTION")
+        raise StarterOutputDiagnostic("Invalid linked answer fields", "INVALID_FULL_SOLUTION", scope="solution")
     solution = {field: source[field].strip() for field in
                 ("code", "explanation", "timeComplexity", "spaceComplexity")}
     solution["code"] = _submission_code(solution["code"], template, language, "solution",

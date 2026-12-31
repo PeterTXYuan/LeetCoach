@@ -20,7 +20,7 @@ from app.llm.base import (
 )
 from app.llm.provider_factory import get_llm_provider
 from app.llm.groq_provider import guidance_messages
-from app.llm.starter_diagnostics import failure_metadata, observe
+from app.llm.starter_diagnostics import failure_metadata, linked_log_fields, observe
 from app.llm.solution_validation import validate_solution
 from app.llm.starter_batch import model_context, validate_starter_batch
 from app.llm.linked_guidance import validate_linked_bundle, check_linked_correctness
@@ -129,11 +129,11 @@ def generate_bundle(slug, approach_id, context, language, limit=None):
             if isinstance(verification, dict) and verification.get("status") == "FAIL":
                 observe({"kind": "verification", "status": "FAIL"})
                 raise StarterOutputDiagnostic("Answer failed checks", "CORRECTNESS_FIXTURE_FAILED",
-                                              "verification")
+                                              "verification", scope="solution")
             if (not isinstance(verification, dict) or verification.get("status") not in ("PASS", "NOT_RUN")
                     or not isinstance(verification.get("summary"), str) or not verification["summary"].strip()):
                 raise StarterOutputDiagnostic("Invalid verification result", "INVALID_VERIFICATION",
-                                              "verification")
+                                              "verification", scope="solution")
             observe({"kind": "verification", "status": verification["status"]})
             kind = "linked"
             usage = generated.get("usage")
@@ -155,8 +155,10 @@ def generate_bundle(slug, approach_id, context, language, limit=None):
         raise HTTPException(status_code=503, detail="Guidance provider is not configured.")
     except (ProviderUnavailableError, ProviderOutputError) as exc:
         diagnostic = failure_metadata(exc)
-        observe({"kind": "failure", **diagnostic})
-        logger.warning("Linked guidance rejected reason=%s", diagnostic["reason"])
+        details = linked_log_fields(exc, language)
+        observe({"kind": "failure", **diagnostic, **details})
+        logger.warning("Linked guidance rejected reason=%s %s", diagnostic["reason"],
+                       " ".join(f"{key}={value}" for key, value in details.items()))
         if isinstance(exc, ProviderUnavailableError):
             raise provider_error(exc) from None
         raise HTTPException(status_code=502, detail=diagnostic) from None

@@ -43,6 +43,113 @@ class LinkedGuidanceTests(DatabaseTestCase):
     def payload(self):
         return {**deepcopy(TWO_SUM), "solution": deepcopy(ANSWER)}
 
+    def test_python_replay_requires_the_contract_used_for_generation(self):
+        from app.llm.groq_provider import guidance_messages
+
+        current = self.context()
+        prior = deepcopy(current)
+        template = prior["problem"]["submissionTemplate"]
+        template["code"] = template["code"].replace("list[int]", "List[int]")
+        for ctx in (prior, current):
+            prompt, message = guidance_messages(ctx, "python")
+            self.assertEqual(json.loads(message["content"])["submissionTemplate"],
+                             ctx["problem"]["submissionTemplate"]["code"])
+            self.assertIn("recursion limit", prompt["content"])
+
+        for encoded in (False, True):
+            with self.subTest(encoded=encoded):
+                data = self.payload()
+                for key in ("level1", "level2", "level3", "solution"):
+                    target, field = (data["solution"], "code") if key == "solution" else (data, key)
+                    code = target[field].replace("list[int]", "List[int]")
+                    target[field] = json.dumps(code)[1:-1] if encoded else code
+                validate_linked_bundle(data, prior, "python")
+                with self.assertRaises(StarterOutputDiagnostic) as error:
+                    validate_linked_bundle(data, current, "python")
+                self.assertEqual(error.exception.reason, "CHANGED_SIGNATURE")
+
+    def test_private_syntax_diagnostics_do_not_leak_into_http_or_logs(self):
+        for key in ("level1", "level2", "level3", "solution"):
+            with self.subTest(key=key):
+                output = self.payload()
+                target = output["solution"] if key == "solution" else output
+                target["code" if key == "solution" else key] = (
+                    "class Solution:\n    def f(self):\n        private_marker = (\n")
+                sdk = Mock()
+                sdk.chat.completions.create.return_value = SimpleNamespace(choices=[SimpleNamespace(
+                    message=SimpleNamespace(content=json.dumps(output)), finish_reason="stop")],
+                    usage=SimpleNamespace(prompt_tokens=731, completion_tokens=1560, total_tokens=2291))
+                provider = GroqLLMProvider("secret-test-key", "model", client=sdk)
+                events = []
+                token = starter_observer.set(events.append)
+                try:
+                    with (patch("app.main.get_llm_provider", return_value=provider),
+                          self.assertLogs("app.main", level="WARNING") as logs):
+                        response = self.client.post("/api/problems/two-sum/approaches/hash-map/guidance",
+                                                    json={"language": "python"})
+                finally:
+                    starter_observer.reset(token)
+                sdk.chat.completions.create.assert_called_once()
+                self.assertEqual(response.status_code, 502)
+                self.assertEqual(response.json(), {"detail": {
+                    "reason": "INVALID_SYNTAX", "stage": "validation", "certainty": "confirmed"}})
+                self.assertEqual(next(e for e in events if e["kind"] == "linked_usage")["totalTokens"], 2291)
+                failure = next(e for e in events if e["kind"] == "failure")
+                self.assertEqual((failure["output"], failure["sourceLine"]), (key, 3))
+                log = " ".join(logs.output)
+                self.assertIn("language=python output=" + key, log)
+                self.assertIn("syntaxCategory=delimiter sourceLine=3", log)
+                for secret in ("private_marker", "secret-test-key", "class Solution", "two-sum",
+                               "hash-map", "never closed", "Store earlier indices"):
+                    self.assertNotIn(secret, log + response.text + str(events))
+
+    def test_malformed_json_and_invalid_characters_fail_closed(self):
+        sdk = Mock()
+        provider = GroqLLMProvider("unused", "model", client=sdk)
+        for content in ('{"level1":"first","level1":"second"}', '{"solution":{"code":"a","code":"b"}}',
+                        '{"level1":"missing close', 'not json'):
+            sdk.chat.completions.create.return_value = SimpleNamespace(choices=[SimpleNamespace(
+                message=SimpleNamespace(content=content), finish_reason="stop")])
+            with self.assertRaises(StarterOutputDiagnostic) as error:
+                provider.generate_guidance_bundle(self.context(), "python")
+            self.assertEqual(error.exception.reason, "INVALID_JSON")
+        for character in ("\ud800", "\0"):
+            data = self.payload()
+            data["level3"] += "\n# " + character
+            with self.assertRaises(StarterOutputDiagnostic) as error:
+                validate_linked_bundle(data, self.context(), "python")
+            self.assertEqual((error.exception.scope, error.exception.category), ("level3", "invalid_character"))
+            data = self.payload()
+            data["solution"]["explanation"] += character
+            with self.assertRaises(StarterOutputDiagnostic) as error:
+                validate_linked_bundle(data, self.context(), "python")
+            self.assertEqual(error.exception.reason, "INVALID_FULL_SOLUTION")
+
+    def test_double_encoding_recovery_never_repairs_mixed_or_malformed_code(self):
+        context = self.context()
+        good = self.payload()
+        good["level2"] += '\n        # Preserve Unicode → and literal escapes: "\\n"'
+        def encoded(output):
+            data = deepcopy(output)
+            for target, key in [(data, k) for k in TWO_SUM] + [(data["solution"], "code")]:
+                target[key] = json.dumps(target[key], ensure_ascii=False)[1:-1]
+            return data
+        self.assertEqual(validate_linked_bundle(encoded(good), context, "python"),
+                         validate_linked_bundle(good, context, "python"))
+        mixed = encoded(good)
+        mixed["level3"] = good["level3"]
+        for bad in (mixed, encoded(encoded(good))):
+            with self.assertRaises(StarterOutputDiagnostic):
+                validate_linked_bundle(bad, context, "python")
+        for code, reason in ((ANSWER["code"] + "\nif (", "INVALID_SYNTAX"),
+                             (ANSWER["code"].replace("twoSum", "wrong"), "CHANGED_SIGNATURE"),
+                             (TWO_SUM["level1"], "UNFINISHED_SOLUTION")):
+            bad = self.payload()
+            bad["solution"]["code"] = code
+            with self.assertRaises(StarterOutputDiagnostic) as error:
+                validate_linked_bundle(encoded(bad), context, "python")
+            self.assertEqual((error.exception.reason, error.exception.scope), (reason, "solution"))
+
     def test_hosted_reservation_reaches_the_single_sdk_call(self):
         from app.main import billable, generate_bundle
         from app.llm.provider_factory import get_llm_provider
@@ -221,6 +328,51 @@ class LinkedGuidanceTests(DatabaseTestCase):
                 with self.assertRaises(StarterOutputDiagnostic) as error:
                     _submission_code(code, template, language, "solution", [], max_length=20000)
                 self.assertEqual(error.exception.reason, "UNFINISHED_SOLUTION")
+
+    def test_four_language_prompts_and_escaped_sources(self):
+        from app.llm.groq_provider import guidance_messages
+        for language, header, body, end, placeholder in [
+            ("python", "class Solution:\n    def f(self):", "        return 1", "", "raise NotImplementedError()"),
+            ("java", "class Solution {\n public int f(){", " return 1;", " }\n}", "throw new UnsupportedOperationException();"),
+            ("cpp", "class Solution {\n public: int f(){", " return 1;", " }\n};", "throw std::logic_error"),
+            ("javascript", "var f = function() {\n // comment", " return 1;", "};", "throw new Error"),
+        ]:
+            with self.subTest(language=language):
+                template = "\n".join([header, body, end]).strip()
+                ctx = self.context()
+                ctx["problem"]["submissionTemplate"] = {"code": template, "language": language}
+                prompt, payload = guidance_messages(ctx, language)
+                self.assertIn(placeholder, prompt["content"])
+                self.assertEqual(json.loads(payload["content"])["submissionTemplate"], template)
+                def escaped(code):
+                    return json.dumps(code)[1:-1]
+                data = {k: escaped(template) for k in TWO_SUM}
+                data["solution"] = dict(ANSWER, code=escaped(template))
+                result = validate_linked_bundle(data, ctx, language)
+                self.assertEqual(result["solution"]["code"], template)
+                self.assertTrue(result["warnings"])  # Decoding cannot suppress normal quality checks.
+                data["level2"] = escaped(template.replace(body, "        private_marker = ;"))
+                with self.assertRaises(StarterOutputDiagnostic) as error:
+                    validate_linked_bundle(data, ctx, language)
+                self.assertEqual((error.exception.reason, error.exception.scope, error.exception.line),
+                                 ("INVALID_SYNTAX", "level2", 3))
+
+    def test_cpp_directive_comments_and_javascript_factory(self):
+        from app.llm.linked_guidance import _submission_code
+        cpp = "class Solution { public: int f() { return 1; } };"
+        for suffix in (" // a vector", " /* storage */"):
+            source = "#include <vector>" + suffix + "\n" + cpp
+            self.assertEqual(_submission_code(source, cpp, "cpp", "solution", [], max_length=500), source)
+        for directive in ('#include "local.h"', '#define TOKEN 1', '#include <vector> /* ok */ TOKEN /* x */',
+                          '#include <vector> // continued\\'):
+            with self.assertRaises(StarterOutputDiagnostic):
+                _submission_code(directive + "\n" + cpp, cpp, "cpp", "solution", [], max_length=500)
+        js = "var solution = function(isBadVersion) { return function(n) { return n; }; };"
+        valid = js.replace("}; };", "} /* explanation */; };")
+        self.assertEqual(_submission_code(valid, js, "javascript", "solution", [], max_length=500), valid)
+        with self.assertRaises(StarterOutputDiagnostic):
+            _submission_code(valid.replace("function(n)", "function()"), js, "javascript",
+                             "solution", [], max_length=500)
 
     def test_empty_constructor_is_valid_but_empty_required_mutator_is_not(self):
         from app.llm.linked_guidance import _submission_code

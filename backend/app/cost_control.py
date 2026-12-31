@@ -19,7 +19,7 @@ from app.llm.starter_diagnostics import observe, starter_observer
 logger = logging.getLogger("uvicorn.error")
 DAY = 86400
 # Render's immutable prompt corpus is checked when building the release.
-# The largest content is 1,174 Harmony tokens. Allow 826 more for framing.
+# The largest content is 1,241 Harmony tokens. Allow 759 more for framing.
 HOSTED_PROMPT_TOKENS = 2000
 MIN_LINKED_COMPLETION = 4096
 

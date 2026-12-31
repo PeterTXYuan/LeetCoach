@@ -4,7 +4,7 @@ from typing import Callable
 
 from groq import APIConnectionError, APIStatusError, APITimeoutError, RateLimitError
 
-from app.llm.base import ProviderOutputError, ProviderUnavailableError
+from app.llm.base import ProviderOutputError, ProviderUnavailableError, SUPPORTED_STARTER_LANGUAGES
 
 
 # Beta observes bounded metrics. Only local evaluation opts into raw capture.
@@ -18,6 +18,24 @@ def observe(event: dict) -> None:
     observer = starter_observer.get()
     if observer is not None:
         observer(event)
+
+
+def linked_log_fields(exc: Exception, language: str) -> dict:
+    """Server only. Never serialize an exception, parser text, node or provider payload."""
+    fields = {}
+    if language in SUPPORTED_STARTER_LANGUAGES:
+        fields["language"] = language
+    if getattr(exc, "scope", None) in ("level1", "level2", "level3", "solution"):
+        fields["output"] = exc.scope
+    if getattr(exc, "category", None) in (
+        "indentation", "nesting_limit", "delimiter", "unterminated_string",
+        "invalid_character", "missing_token", "parse_error", "preprocessor",
+    ):
+        fields["syntaxCategory"] = exc.category
+    line = getattr(exc, "line", None)
+    if type(line) is int and 1 <= line <= 30001:
+        fields["sourceLine"] = line
+    return fields
 
 
 def provider_reason(exc: Exception) -> str:

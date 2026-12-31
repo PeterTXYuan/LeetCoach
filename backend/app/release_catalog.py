@@ -76,7 +76,7 @@ def verify_release(session, approved):
     if (approaches, contexts) != (1400, 4020):
         raise ValueError(f"Unexpected totals: {approaches} approaches, {contexts} contexts")
     # Freeze the measured inputs without downloading a tokenizer on Render.
-    if prompt_digest(release_prompts(session)) != "fc8d13010f53b2e03a938a8d3ca8948678312280b3dd776f77a44faccbd56238":
+    if prompt_digest(release_prompts(session)) != "40d3b9447a0ccc5ba2086169cb29b6330e3ad9d4ccb3a81ea686702a127c5a6b":
         raise ValueError("Hosted prompts changed. Re-measure Harmony tokens before releasing.")
 
 

@@ -79,6 +79,35 @@ non-progressing loop, or complete algorithm in comments. The full solution has n
 placeholder, unfinished branch, or exception used as a placeholder. Give correct code and
 brief complexity explanations for the selected approach. Return JSON only, no code fences."""
 
+_SOURCE_RULES = {
+    "python": ("Keep parameter names and annotations exactly as supplied. Do not redefine judge types. "
+               "Use four spaces per indent. A comment cannot fill a block. "
+               "Put raise NotImplementedError() on its own indented line in unfinished blocks. "
+               "If depth can exceed Python's recursion limit, use an explicit stack throughout."),
+    "java": ("Use braces and semicolons. Use throw new UnsupportedOperationException(); "
+             "in unfinished blocks. Do not place statements after an unconditional throw."),
+    "javascript": ("Keep the template's function and prototype declarations. "
+                   "Use throw new Error('TODO'); in unfinished blocks. Keep return and its expression together."),
+    "cpp": ("Preserve public access, references and qualifiers. Use throw std::logic_error(\"TODO\"); "
+            "with <stdexcept> in unfinished blocks. End each class with a semicolon."),
+}
+
+
+def _linked_prompt(language):
+    return (LINKED_GUIDANCE_PROMPT +
+            "\nEach code string must parse independently. Copy declarations, replace stub bodies. "
+            "Use comments for TODOs, never blank expressions or missing conditions. "
+            "Escape quotes, backslashes and newlines for JSON exactly once. "
+            + _SOURCE_RULES[language])
+
+
+def _unique_fields(pairs):
+    # Never silently select the last of two conflicting levels or answers.
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise ValueError("Duplicate JSON field")
+    return result
+
 
 def _starter_design(context: dict) -> str | None:
     if context["problem"]["slug"] != "min-stack":
@@ -140,7 +169,7 @@ def guidance_messages(context, language=None):
                 "name", "pattern", "summary", "thinkingSteps",
             ) if context.get("approach", {}).get(k)},
         }
-    return [{"role": "system", "content": LINKED_GUIDANCE_PROMPT if language else SYSTEM_PROMPT},
+    return [{"role": "system", "content": _linked_prompt(language) if language else SYSTEM_PROMPT},
             {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}]
 
 
@@ -289,7 +318,7 @@ class GroqLLMProvider:
         if starter_raw_capture.get():
             observe({"kind": "raw_response", "content": content})
         try:
-            parsed = json.loads(content)
+            parsed = json.loads(content.removeprefix("\ufeff"), object_pairs_hook=_unique_fields)
         except (TypeError, ValueError, RecursionError) as exc:
             raise StarterOutputDiagnostic("Invalid linked guidance JSON", "INVALID_JSON", "parsing") from exc
         return {"output": parsed, "usage": metrics}

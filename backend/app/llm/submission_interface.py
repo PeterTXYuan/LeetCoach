@@ -174,11 +174,12 @@ def _javascript_methods(root):
             # First Bad Version takes an API callback and returns the judged function.
             if name == "solution" and b"isBadVersion" in header:
                 returned = [n for n in body.named_children if n.type == "return_statement"]
-                if len(returned) != 1 or not returned[0].named_children:
+                if len(returned) != 1:
                     _reject()
-                inner = returned[0].named_children[-1]
-                if inner.type != "function_expression":
+                values = [child for child in returned[0].named_children if not child.is_extra]
+                if len(values) != 1 or values[0].type != "function_expression":
                     _reject()
+                inner = values[0]
                 header += _header(inner, inner.child_by_field_name("body"))
             methods.append(Method(name, header, body, not name.split(".")[-1].startswith("_")))
     return None, (), methods
@@ -187,7 +188,17 @@ def _javascript_methods(root):
 def _parse(code, language, expected_name=None):
     root = Parser(_GRAMMARS[language]).parse(code.encode()).root_node
     if root.has_error:
-        _reject("INVALID_SYNTAX")
+        # Descend through the first error-bearing subtree. Never log node text.
+        node = root
+        while not (node.is_missing or node.is_error):
+            child = next((n for n in node.children if n.has_error), None)
+            if child is None:
+                break
+            node = child
+        raise StarterOutputDiagnostic(
+            "Invalid submission syntax", "INVALID_SYNTAX",
+            category="missing_token" if node.is_missing else "parse_error",
+            line=node.start_point.row + 1)
     if language == "javascript":
         return _javascript_methods(root)
     return _class_methods(root, language, expected_name)
@@ -221,8 +232,20 @@ def match_methods(code: str, template: str, language: str, *, strict=False):
 def validate_interface(code: str, template: str, language: str):
     if language == "python":
         try:
-            python_methods(ast.parse(code), template)
+            tree = ast.parse(code)
         except (SyntaxError, ValueError, RecursionError) as exc:
-            raise StarterOutputDiagnostic("Invalid Python syntax", "INVALID_SYNTAX") from exc
+            category = "parse_error"
+            if isinstance(exc, IndentationError):
+                category = "indentation"
+            elif isinstance(exc, RecursionError):
+                category = "nesting_limit"
+            elif isinstance(exc, SyntaxError):
+                if "unterminated string" in exc.msg or "unterminated triple-quoted" in exc.msg:
+                    category = "unterminated_string"
+                elif "never closed" in exc.msg or "unmatched" in exc.msg or "does not match" in exc.msg:
+                    category = "delimiter"
+            raise StarterOutputDiagnostic("Invalid Python syntax", "INVALID_SYNTAX",
+                                          category=category, line=getattr(exc, "lineno", None)) from None
+        python_methods(tree, template)
         return []
     return match_methods(code, template, language)[0]

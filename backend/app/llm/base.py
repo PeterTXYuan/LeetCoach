@@ -21,10 +21,15 @@ class ProviderOutputError(Exception):
 class StarterOutputDiagnostic(ProviderOutputError):
     """A rejected starter response with a stable, safe reason code."""
 
-    def __init__(self, message: str, reason: str, stage: str = "validation"):
+    def __init__(self, message: str, reason: str, stage: str = "validation", *,
+                 scope=None, category=None, line=None):
         super().__init__(message)
         self.reason = reason
         self.stage = stage
+        # Internal parser diagnostics. Keep these out of the public error response.
+        self.scope = scope
+        self.category = category
+        self.line = line
 
 
 class StarterProviderDiagnostic(ProviderUnavailableError):
