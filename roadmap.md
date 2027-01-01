@@ -11,8 +11,8 @@ Teach me how to discover it.
 - After consent, share one safe startup check across panel requests. Preserve explicit hints, Policy 9 disclosure, static guides, saved work and local deletion. Pause idle polling.
 - The hosted AI path requires a separately initialized Neon PostgreSQL ledger, per-action replay protection and global limits alongside the daily anonymous handle. AI defaults off. Keep SQLite accounting for single-host beta deployments.
 - Hosted builds renew consent for the Render disclosure. Groq processes explicit generation requests only when AI is enabled. Neon accounts for admitted AI requests. The [first deployment](docs/alpha_render_deployment_checklist.md) leaves both services off.
-- Static Alpha is live on Render with AI off. The owner verified the paused Neon ledger and saved the Render configuration. Keep the restricted URL private.
-- Review [Groq preparation and verification](docs/alpha_groq_preparation.md). The pending release fixes PostgreSQL trust-root discovery and budgets the complete request against the rolling 8,000-token allowance. Review, deployment, AI activation and distribution remain separate decisions.
+- Static Alpha is live on Render. The second controlled trial ended with both Python requests settled and the Neon ledger paused. Keep the restricted URL private.
+- The [Alpha rate limits and Level 1 refinement](docs/alpha_limits_and_guidance.md) await PM review. Production settings are unchanged. Chrome Web Store Unlisted preparation follows review.
 
 ## UI baseline · Alpha owner decisions
 

@@ -19,9 +19,10 @@ from app.llm.starter_diagnostics import observe, starter_observer
 logger = logging.getLogger("uvicorn.error")
 DAY = 86400
 # Render's immutable prompt corpus is checked when building the release.
-# The largest content is 1,241 Harmony tokens. Allow 759 more for framing.
-HOSTED_PROMPT_TOKENS = 2000
+# The largest content is 1,241 Harmony tokens. Allow 359 more for framing.
+HOSTED_PROMPT_TOKENS = 1600
 MIN_LINKED_COMPLETION = 4096
+MAX_HOSTED_LINKED_COMPLETION = 6000
 
 
 @dataclass(frozen=True)
@@ -157,6 +158,8 @@ class Ledger:
                 "SELECT coalesce(sum(tokens),0), min(started) FROM attempts WHERE started>?",
                 (now - 60,)).fetchone()
             remaining = limits.minute_tokens - int(recent_tokens) - limits.prompt_reserve
+            if kind == "linked":
+                output = min(output, MAX_HOSTED_LINKED_COMPLETION)
             minimum = HINT_OUTPUT_LIMIT if kind == "hint" else MIN_LINKED_COMPLETION
             if remaining < minimum:
                 deny("AI_RATE_LIMIT", oldest + 60 - now if oldest is not None else 60)

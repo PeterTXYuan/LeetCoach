@@ -227,7 +227,7 @@ def _obvious_leaks(code: str, active: str, context: dict, language: str):
             consecutive = 0
 
 
-def validate_level(code: Any, context: dict, language: str, level: int):
+def validate_level(code: Any, context: dict, language: str, level: int, *, require_todo=True):
     if not isinstance(code, str): reject("INVALID_OUTPUT_TYPE")
     code = code.strip()
     if not code or len(code) > 20000 or "```" in code: reject("INVALID_STRUCTURE")
@@ -239,7 +239,10 @@ def validate_level(code: Any, context: dict, language: str, level: int):
         for node in ast.walk(tree):
             if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
                 todos.extend(re.findall(r"(?im)^\s*TODO\s*:?\s*(.+)$", ast.get_docstring(node) or ""))
-    if not todos or all(len(todo.strip()) < 6 or re.match(r"(?:review|explain|test|optimi[sz]e|done)\b", todo, re.I) for todo in todos):
+    if require_todo and (not todos or all(
+        len(todo.strip()) < 6 or re.match(r"(?:review|explain|test|optimi[sz]e|done)\b", todo, re.I)
+        for todo in todos
+    )):
         reject("MISSING_MEANINGFUL_TODO")
     template = context["problem"]["submissionTemplate"]["code"]
     if language == "python":

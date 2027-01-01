@@ -21,8 +21,8 @@ The [example settings](../backend/deploy/render.env.example) are conservative st
 | --- | --- |
 | Worker ingress per fixed minute | 180 catalog/related, 90 status, 24 quota, 20 generation requests. Up to four quota and four generation requests per daily handle before admission. |
 | Global durable admission | One pending attempt, three per rolling minute, 60 per UTC day, 150,000 daily tokens and 100,000 microUSD per day at shadow prices. |
-| Per random daily installation handle | One per rolling minute, four hint sets and two linked bundles per UTC day, 30,000 tokens and 20,000 microUSD daily. |
-| Hosted token reservations, next release | 2,000 input plus 1,500 hint or 4,096–6,000 linked completion tokens. The ledger checks the previous minute plus the new reservation before dispatch. |
+| Per random daily installation handle, Alpha target | Two per rolling minute, four hint sets and two linked bundles per UTC day, 30,000 tokens and 20,000 microUSD daily. |
+| Hosted token reservations, local candidate | 1,600 input plus 1,500 hint or 4,096–6,000 linked completion tokens. The ledger checks the previous minute plus the new reservation before dispatch. See [limits and trial evidence](alpha_limits_and_guidance.md). |
 
 The original Docker rehearsal used an 8,000-token input reservation and a separate 10,000-token linked cap. The [Groq preparation report](alpha_groq_preparation.md) supersedes those settings for hosted generation. Shared organization traffic, provider accounting and framing can still affect the [Free allowance](https://console.groq.com/docs/rate-limits). The spending ceiling is an internal estimate. Stay on Free plans.
 

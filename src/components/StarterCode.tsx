@@ -50,9 +50,14 @@ export function StarterCode({ slug, approachId, approachNumber, blocked, transit
           code: linked[`level${level}`], usedFallback: false }
       : undefined
     : legacyCached;
-  const visibleWarnings = onRequestLinked && cached
+  const levelWarnings = onRequestLinked && cached
     ? linked?.warnings?.filter((warning) => warning.scope === `level${level}` || warning.scope === "bundle") ?? []
     : [];
+  // Older Policy 9 bundles inferred an answer leak from a missing TODO label.
+  // Keep the saved code and show minimal setup as guidance, not a safety alert.
+  const setupNote = levelWarnings.find(w => w.scope === "level1" && w.code === "NO_USEFUL_SETUP");
+  const visibleWarnings = levelWarnings.filter(w => w !== setupNote &&
+    !(w.scope === "level1" && w.code === "MISSING_MEANINGFUL_TODO"));
   const { state, generate, clear } = useStarterCode({ slug, approachId, language,
     onResult: (response) => {
       if (response.policyVersion !== starterCodePolicyVersion ||
@@ -142,9 +147,11 @@ export function StarterCode({ slug, approachId, approachNumber, blocked, transit
       </div>}
       {visible && <article className="starter-result reveal-motion" aria-label="Generated starter code">
         <p className="small">{linked?.kind === "linked" && "AI-generated starter code may contain mistakes. "}{mathText(cached.notice)}</p>
+        {setupNote && <p className="small">{mathText(setupNote.message)}</p>}
         {visibleWarnings.length > 0 && <div className="nudge" role="note" aria-label="Starter code warnings">
           <strong>Review this scaffold before running it.</strong>
-          <ul>{visibleWarnings.map(w => <li key={w.scope + w.code}>{mathText(w.message)}</li>)}</ul>
+          <ul>{visibleWarnings.map(w => <li key={w.scope + w.code}>{w.code === "MISSING_MEANINGFUL_TODO"
+            ? "The comments may not clearly identify the unfinished step." : mathText(w.message)}</li>)}</ul>
         </div>}
         <CodeBlock label={label + " · Level " + cached.level + " — " + cached.levelName} code={cached.code}
           key={language + level + linked?.generationId}/>

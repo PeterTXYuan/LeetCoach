@@ -188,11 +188,55 @@ class PostgresTests(unittest.TestCase):
             self.assertEqual(db.execute("SELECT tokens,micros FROM leetcoach.attempts ORDER BY id")
                              .fetchall(), [(30, 18), (9500, 3705)])
 
+    def test_alpha_same_client_can_use_both_features_then_yields_to_another_client(self):
+        from dotenv import dotenv_values
+        self.limits = Limits.from_env(dotenv_values(BACKEND_DIR / "deploy" / "render.env.example"), hosted=True)
+        peer = "shared-ingress"
+        ledger = self.ledger()
+        hint = ledger.reserve(peer, "a", "hint", "hint", "1")
+        self.assertEqual(hint[1], 1500)
+        self.assertFalse(ledger.availability(peer, "b")["linked"])  # single in-flight slot
+        ledger.settle(hint, dict(promptTokens=680, completionTokens=736, totalTokens=1416), False)
+        self.assertTrue(ledger.availability(peer, "a")["linked"])
+        linked = self.ledger().reserve(peer, "a", "answer", "linked", "2")
+        self.assertEqual(linked[1], 4984)
+        ledger.settle(linked, dict(promptTokens=830, completionTokens=1702, totalTokens=2532), False)
+        # Still enough tokens for a hint. Check the client and global RPM gates separately.
+        self.assertFalse(ledger.availability(peer, "a")["hint"])
+        self.assertTrue(ledger.availability(peer, "b")["hint"])
+        with self.assertRaises(HTTPException) as error:
+            ledger.reserve(peer, "a", "again", "hint", "3")
+        self.assertEqual(error.exception.detail["reason"], "AI_RATE_LIMIT")
+        third = ledger.reserve(peer, "b", "other", "hint", "4")
+        ledger.settle(third, dict(promptTokens=600, completionTokens=200, totalTokens=800), False)
+        self.assertFalse(self.ledger().availability(peer, "c")["hint"])
+        with self.assertRaises(HTTPException) as error:
+            self.ledger().reserve(peer, "c", "fourth", "hint", "5")
+        self.assertEqual(error.exception.detail["reason"], "AI_RATE_LIMIT")
+        with self.pg.connect("") as db:
+            self.assertEqual(db.execute("SELECT tokens, micros FROM leetcoach.attempts ORDER BY id").fetchall(),
+                             [(1416, 747), (2532, 1483), (800, 340)])
+
+    def test_large_linked_answer_leaves_space_for_same_client_hint(self):
+        ledger = self.ledger(minute_tokens=8000, client_rpm=2)
+        ticket = ledger.reserve("shared-ingress", "a", "islands", "linked", "1")
+        self.assertEqual(ticket[1], 6000)
+        with self.pg.connect("") as db:
+            self.assertEqual(db.execute("SELECT tokens, micros FROM leetcoach.attempts").fetchone(),
+                             (7600, 4788))
+        ledger.settle(ticket, dict(promptTokens=827, completionTokens=3999, totalTokens=4826), False)
+        self.assertEqual(ledger.availability("shared-ingress", "a"), {"hint": True, "linked": False})
+        ledger.run("shared-ingress", "a", "next", "hint", lambda cap: self.assertEqual(cap, 1500), "2")
+        with self.pg.connect("") as db:
+            # Missing usage on the second request retains the full reservation.
+            self.assertEqual(db.execute("SELECT tokens, micros FROM leetcoach.attempts ORDER BY id").fetchall(),
+                             [(4826, 3113), (3100, 1593)])
+
     def test_minute_token_guard_does_not_reset_with_new_handle(self):
         ledger = self.ledger(minute_tokens=8000)
         ticket = ledger.reserve("shared-ingress", "a", "first", "linked", "1")
         self.assertEqual(ticket[1], 6000)
-        ledger.settle(ticket, dict(promptTokens=2000, completionTokens=6000, totalTokens=8000), False)
+        ledger.settle(ticket, dict(promptTokens=1600, completionTokens=6000, totalTokens=7600), False)
         with self.assertRaises(HTTPException) as error:
             self.ledger(minute_tokens=8000).run("shared-ingress", "b", "next", "hint", self.fail, "2")
         self.assertEqual(error.exception.detail["reason"], "AI_RATE_LIMIT")
@@ -201,8 +245,8 @@ class PostgresTests(unittest.TestCase):
         ledger = self.ledger(minute_tokens=8000)
         ticket = ledger.reserve("shared-ingress", "a", "first", "hint", "1")
         self.assertEqual(ticket[1], 1500)
-        ledger.settle(ticket, dict(promptTokens=904, completionTokens=1000, totalTokens=1904), False)
-        # Last useful linked budget: 8000 - 1904 recent - 2000 prompt = 4096.
+        ledger.settle(ticket, dict(promptTokens=904, completionTokens=1400, totalTokens=2304), False)
+        # Last useful linked budget: 8000 - 2304 recent - 1600 prompt = 4096.
         next_worker = self.ledger(minute_tokens=8000)
         self.assertTrue(next_worker.availability("shared-ingress", "b")["linked"])
         calls = []
@@ -216,7 +260,7 @@ class PostgresTests(unittest.TestCase):
     def test_insufficient_headroom_waits_instead_of_sending_a_short_bundle(self):
         ledger = self.ledger(minute_tokens=8000)
         ticket = ledger.reserve("shared-ingress", "a", "first", "linked", "1")
-        ledger.settle(ticket, dict(promptTokens=905, completionTokens=1000, totalTokens=1905), False)
+        ledger.settle(ticket, dict(promptTokens=905, completionTokens=1400, totalTokens=2305), False)
         self.assertEqual(ledger.availability("shared-ingress", "b"), {"hint": True, "linked": False})
         with self.assertRaises(HTTPException) as error:
             ledger.run("shared-ingress", "b", "second", "linked", self.fail, "2")
@@ -230,10 +274,10 @@ class PostgresTests(unittest.TestCase):
     def test_hosted_prompt_overrun_charges_actual_usage_and_pauses(self):
         ledger = self.ledger(minute_tokens=8000)
         ticket = ledger.reserve("shared-ingress", "a", "first", "linked", "1")
-        ledger.settle(ticket, dict(promptTokens=2001, completionTokens=6000, totalTokens=8001), False)
+        ledger.settle(ticket, dict(promptTokens=1601, completionTokens=6000, totalTokens=7601), False)
         with self.pg.connect("") as db:
             self.assertEqual(db.execute("SELECT tokens, pending FROM leetcoach.attempts").fetchall(),
-                             [(8001, 0)])
+                             [(7601, 0)])
         with self.assertRaises(HTTPException) as error:
             self.ledger(minute_tokens=8000).reserve("shared-ingress", "b", "second", "hint", "2")
         self.assertEqual(error.exception.detail["reason"], "AI_PAUSED")

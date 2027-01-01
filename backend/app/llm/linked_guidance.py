@@ -19,7 +19,7 @@ WARNING_MESSAGES = {
     "UNSAFE_UNFINISHED_LOOP": "An unfinished loop may not stop or may return an incomplete result. Review it before running.",
     "SILENT_UNFINISHED_METHOD": "A TODO path may finish without doing the requested work. Review it before running.",
     "MISSING_UNFINISHED_PLACEHOLDER": "This starter may not clearly stop at unfinished logic. Review its TODOs before running.",
-    "MISSING_MEANINGFUL_TODO": "This level may leave too little work for you to complete.",
+    "MISSING_MEANINGFUL_TODO": "The comments may not clearly identify the unfinished step.",
     "APPARENT_COMPLETE_SOLUTION": "This starter may reveal more of the answer than intended.",
     "COMMENTED_OUT_ALGORITHM": "Comments may give away executable answer steps.",
     "ALGORITHM_RECIPE_IN_COMMENTS": "Comments may give away too much of the algorithm.",
@@ -100,9 +100,19 @@ def _has_explicit_stub(code: str, language: str, methods: list) -> bool:
 
 def _working_lines(code: str, language: str) -> set[str]:
     """Concrete setup and state updates worth retaining; ignore scaffolding placeholders."""
-    source = code if language == "python" else masked_source(code)
+    if language == "python":
+        # Task descriptions can contain expressions like nums[i] + nums[j] == target.
+        # Removing a docstring in the next level does not discard working logic.
+        source_lines = code.splitlines()
+        for node in ast.walk(ast.parse(code)):
+            if (isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant)
+                    and isinstance(node.value.value, str)):
+                for line_no in range(node.lineno - 1, node.end_lineno):
+                    source_lines[line_no] = ""
+    else:
+        source_lines = masked_source(code).splitlines()
     lines = set()
-    for raw in source.splitlines():
+    for raw in source_lines:
         line = raw.strip().rstrip(";{").strip()
         if not line or re.search(r"\b(TODO|throw|raise|pass|class|import|include)\b", line, re.I):
             continue
@@ -181,9 +191,9 @@ def _validate_linked_bundle(raw: Any, context: dict, language: str) -> dict:
         code = _submission_code(raw[key], template, language, key, warnings, max_length=20000, slug=slug)
         starters[key] = code
         try:
-            # The legacy quality validator remains a useful diagnostic. Its
-            # heuristic teaching judgments no longer suppress valid code.
-            validate_level(code, context, language, index)
+            # A minimal kickstart may have only a signature and an explicit stop.
+            # Still check reachable placeholders, loops and answer leaks.
+            validate_level(code, context, language, index, require_todo=index != 1)
         except StarterOutputDiagnostic as exc:
             warnings.append(_warning(key, exc.reason))
 

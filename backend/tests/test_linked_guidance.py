@@ -177,8 +177,8 @@ class LinkedGuidanceTests(DatabaseTestCase):
             limits = replace(beta.limits, db=Path(tmp) / "meter.db")
             initialize(limits.db)
             ledger = Ledger(limits, lambda: 123456)
-            first = ledger.reserve("shared-ingress", "other", "one", "hint")
-            ledger.settle(first, dict(promptTokens=700, completionTokens=300, totalTokens=1000), False)
+            first = ledger.reserve("shared-ingress", "test", "one", "hint")
+            ledger.settle(first, dict(promptTokens=680, completionTokens=736, totalTokens=1416), False)
             request = SimpleNamespace(app=SimpleNamespace(state=SimpleNamespace(ledger=ledger)),
                                       state=SimpleNamespace(network="shared-ingress", install="test"))
             bundle = billable(request, context, "python", lambda limit: generate_bundle(
@@ -189,7 +189,7 @@ class LinkedGuidanceTests(DatabaseTestCase):
             self.assertEqual(factory.call_args.kwargs["max_retries"], 0)
             sdk.chat.completions.create.assert_called_once()
             call = sdk.chat.completions.create.call_args.kwargs
-            self.assertEqual(call["max_completion_tokens"], 5000)
+            self.assertEqual(call["max_completion_tokens"], 4984)
             self.assertEqual(call["model"], "openai/gpt-oss-120b")
             self.assertIn(context["problem"]["description"], call["messages"][1]["content"])
 
@@ -413,6 +413,25 @@ class LinkedGuidanceTests(DatabaseTestCase):
                 self.assertEqual(self.client.get("/api/problems/two-sum").status_code, 200)
                 self.assertEqual(self.client.get("/api/problems/two-sum/related").status_code, 200)
                 self.assertEqual(create.call_count, 2)
+
+    def test_kickstart_checks_actual_work_without_requiring_a_todo_label(self):
+        context = self.context()
+        output = self.payload()
+        header = "class Solution:\n    def twoSum(self, nums: list[int], target: int) -> list[int]:\n"
+        output["level1"] = (header + '        """Find two indices such that nums[i] + nums[j] == target."""\n'
+                            "        raise NotImplementedError()")
+        result = validate_linked_bundle(output, context, "python")
+        self.assertEqual([(w["scope"], w["code"]) for w in result["warnings"]
+                          if w["scope"] in ("level1", "level2")], [("level1", "NO_USEFUL_SETUP")])
+        for body, expected in [
+            ("seen = {}\n        raise NotImplementedError()", []),
+            ("pass", ["SILENT_UNFINISHED_METHOD"]),
+            ("return [0, 1]", ["MISSING_UNFINISHED_PLACEHOLDER"]),
+        ]:
+            with self.subTest(body=body):
+                output["level1"] = header + "        " + body
+                result = validate_linked_bundle(output, context, "python")
+                self.assertEqual([w["code"] for w in result["warnings"] if w["scope"] == "level1"], expected)
 
     def test_minimal_level_and_long_correct_complexity_text_are_accepted(self):
         output = self.payload()

@@ -49,11 +49,16 @@ class BetaTests(unittest.TestCase):
         hosted = read_beta_settings(config)
         self.assertNotIn("private@", repr(hosted))
         self.assertIsNone(hosted.limits.db)
+        self.assertEqual((hosted.limits.rpm, hosted.limits.client_rpm, hosted.limits.concurrency), (3, 2, 1))
+        self.assertEqual((hosted.limits.max_input, hosted.limits.prompt_reserve, hosted.limits.minute_tokens),
+                         (8000, 1600, 8000))
+        self.assertEqual(read_beta_settings(dict(config, LEETCOACH_AI_MINUTE_TOKENS="5696"))
+                         .limits.minute_tokens, 5696)
         for k, v in (("LEETCOACH_AI_DB", "/tmp/local.db"), ("LEETCOACH_AI_POSTGRES_URL", ""),
                      ("LEETCOACH_AI_LEDGER_SHA256", ""), ("LEETCOACH_ENV", "development"),
                      ("LEETCOACH_TRUSTED_PROXY_IP", "127.0.0.1"), ("LEETCOACH_AI_CONCURRENCY", "2"),
                      ("LEETCOACH_AI_DAILY_REQUESTS", "101"), ("LEETCOACH_AI_DAILY_TOKENS", "200001"),
-                     ("LEETCOACH_AI_MINUTE_TOKENS", "8001"), ("LEETCOACH_AI_MINUTE_TOKENS", "6095"),
+                     ("LEETCOACH_AI_MINUTE_TOKENS", "8001"), ("LEETCOACH_AI_MINUTE_TOKENS", "5695"),
                      ("LEETCOACH_AI_RPM", "11"), ("LEETCOACH_LLM_MODEL", "other")):
             with self.subTest(k=k), self.assertRaises(ValueError):
                 read_beta_settings({**config, k: v})

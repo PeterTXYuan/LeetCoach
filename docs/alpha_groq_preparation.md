@@ -1,5 +1,7 @@
 # Groq Free Alpha release candidate
 
+This document records the original release rehearsal. See [Alpha limits and guidance](alpha_limits_and_guidance.md) for the subsequent local proposal and trial evidence.
+
 **Owner review requested for an AI-off release.** Keep `LEETCOACH_LLM_PROVIDER=off`, the Neon ledger paused and `GROQ_API_KEY` absent. The saved Render settings need no new variables. This work ran locally without contacting the hosted services, deploying code or generating live answers.
 
 ## Token budget

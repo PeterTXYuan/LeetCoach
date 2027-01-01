@@ -485,6 +485,33 @@ describe("persistent Coach workspaces", () => {
     await screen.findByRole("heading", { name: "Valid Parentheses" });
   });
 
+  it("keeps saved kickstarts without the misleading TODO warning or a new request", async () => {
+    const message = "This level may leave too little work for you to complete.";
+    const saved = { ...bundle("two-sum", "hash-map", "python"),
+      level1: 'class Solution:\n    def twoSum(self, nums: list[int], target: int) -> list[int]:\n        raise NotImplementedError()',
+      warnings: [
+        { scope: "level1", code: "MISSING_MEANINGFUL_TODO", message },
+        { scope: "level2", code: "MISSING_MEANINGFUL_TODO", message },
+        { scope: "level3", code: "APPARENT_COMPLETE_SOLUTION", message: "Possible answer leak." }
+      ] };
+    disk[workspaceStorageKey] = { "two-sum": { ...fresh(),
+      selectedApproachId: "hash-map", activeSection: "coach", isThinkingExpanded: false,
+      hintsByApproach: {}, guidanceByApproach: { "hash-map": { python: saved } }
+    } };
+    await mount();
+    click("Get starter code");
+    fireEvent.click(await screen.findByRole("button", { name: /Show (saved )?code/ }));
+    await screen.findByText(/raise NotImplementedError/);
+    expect(screen.queryByText(message)).toBeNull();
+    expect(screen.queryByRole("note", { name: "Starter code warnings" })).toBeNull();
+    click("Level 2 Guided");
+    await screen.findByText("The comments may not clearly identify the unfinished step.");
+    click("Level 3 Strong Scaffold");
+    await screen.findByText("Possible answer leak.");
+    expect(screen.queryByText("two-sum hash-map python full solution")).toBeNull();
+    expect(starterRequests()).toBe(0);
+  });
+
   it("shows soft warnings beside the affected level and answer, then clears them on regeneration", async () => {
     await mount();
     click("Approach 2");
@@ -499,6 +526,7 @@ describe("persistent Coach workspaces", () => {
     click("Get starter code");
     click("Generate Starter Code");
     await screen.findByText("Level 1 is very minimal.");
+    expect(screen.queryByRole("note", { name: "Starter code warnings" })).toBeNull();
     expect(screen.queryByText("Review the empty result.")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: /Level 2/ }));
     expect(screen.queryByText("Level 1 is very minimal.")).toBeNull();
