@@ -46,6 +46,8 @@ export function PrivacyPanel({ active, declined, problem, disabled, onAction }: 
         <div className="fact"><Icon name="lock"/><div><strong>You’re in control</strong>
           <p>Encrypted local workspaces, including hidden answers, expire 30 days after first save.
             Stop sharing or delete data in Privacy.</p></div></div>
+        {betaBuild && backendBaseUrl === "https://leetcoach-alpha.onrender.com" &&
+          <a className="text-action" href="privacy.html" target="_blank" rel="noopener noreferrer">Read privacy policy</a>}
         {active ? <>
           <hr/><strong>Stop new lookups</strong>
           <p>Cancels pending panel requests and removes the daily ID. Saved workspaces stay on this device.</p>

@@ -1,14 +1,16 @@
 # LeetCoach privacy policy · anonymous Alpha draft
 
+> Historical working notes. The [current policy webpage](privacy/index.html) is the source for the bundled copy and the GitHub Pages site.
+
 **Unpublished.** Before use, the owner must replace every bracketed item and verify the statements against the hosted service and processor settings. See the [release checklist](prelaunch_privacy_storage_report.md).
 
-Operator [legal name and jurisdiction] · Contact [privacy email] · Effective [date] · Service [HTTPS origin] · Policy [public URL]
+Operator [legal name and jurisdiction] · Contact [leetcoach.support@gmail.com](mailto:leetcoach.support@gmail.com) · Effective [date] · Service https://leetcoach-alpha.onrender.com · Policy https://petertxyuan.github.io/LeetCoach/privacy/
 
 ## You control when coaching connects
 
 LeetCoach helps you practice solving LeetCode problems in a Chrome side panel. It needs no account. We do not sell your data, use advertising or use third-party analytics.
 
-On first use, choose **Allow problem sharing** or **Decline**. Before permission, the panel makes no tab queries or coaching requests. If you decline, coaching stays disconnected. You can allow sharing later. Your decision applies to this browser profile, this service address and this version of the notice. It stays in effect across panel openings.
+On first use, choose **Allow sharing** or **Decline**. Before permission, the panel makes no tab queries or coaching requests. If you decline, coaching stays disconnected. You can allow sharing later. Your decision applies to this browser profile, this service address and this version of the notice. It stays in effect across panel openings.
 
 After you allow sharing, opening the panel or switching problems can automatically send a problem identifier to LeetCoach. In **Privacy**, choose **Stop sharing** to disconnect and remove the local daily ID. This cancels outstanding requests in the panel and leaves your saved workspaces available for later use. A request that already reached a service may still finish. Closing the panel also stops detection while closed.
 
@@ -31,7 +33,7 @@ After you allow sharing, opening the panel or switching problems can automatical
 
 ## Service records and retention
 
-Render hosts the HTTPS service and problem catalog. With AI off, the service uses neither Groq nor Neon. When AI is enabled, Neon stores quota records for admitted generation requests, including attempts that later fail. A quota check can read existing records without generating anything. [Confirm countries, network intermediaries and actual access-log controls.] We use operational records to protect and troubleshoot the service. The application logs operation names, status, latency, and when available usage, warning counts and failure categories. [Confirm who has access, encryption at rest and retention for logs, snapshots and backups.]
+Render hosts the HTTPS service and problem catalog. With the AI provider switched off, the service uses neither Groq nor Neon. When the provider is configured, our server may consult Neon to check availability even while generation is paused. These checks do not send prompts to Groq. Neon stores quota records for admitted requests, including attempts that later fail. [Confirm countries, network intermediaries and actual access-log controls.] We use operational records to protect and troubleshoot the service. The application logs operation names, status, latency, and when available usage, warning counts and failure categories. [Confirm who has access, encryption at rest and retention for logs, snapshots and backups.]
 
 The server keeps short-lived aggregate and daily-ID counters for traffic control. They clear on the first request in a new minute bucket or on restart. For accepted AI work, Neon stores a shared network bucket, a keyed digest of the daily ID, a digest of the action identifier, time, operation type, pending status, token and cost accounting. These pseudonymous records can link requests. A keyed fingerprint of the generation request prevents simultaneous duplicates and is cleared at settlement or operator recovery. The action digest remains until the row expires to prevent replay. The usage database excludes raw addresses, daily IDs, problem names, prompts and answers.
 
@@ -41,6 +43,6 @@ Groq may temporarily retain inference inputs and outputs for reliability or abus
 
 ## Your requests and our commitments
 
-Contact [privacy email] about access, correction, deletion or other privacy questions. We may be unable to identify an activity record without further context. Please avoid sending code, secrets or unnecessary browsing history. [Confirm support provider, correspondence retention, rights, applicable regions, age limits and any transfer safeguards.]
+Contact [leetcoach.support@gmail.com](mailto:leetcoach.support@gmail.com) about access, correction, deletion or other privacy questions. We may be unable to identify an activity record without further context. Please avoid sending code, secrets or unnecessary browsing history. We use Gmail for support. [Confirm correspondence retention, rights, applicable regions, age limits and any transfer safeguards.]
 
 LeetCoach uses information from Google APIs in accordance with the Chrome Web Store User Data Policy and its Limited Use requirements. We limit use and sharing to providing and protecting coaching and complying with applicable law. We do not use this data for advertising, credit decisions or unrelated profiling. [Owner to confirm and publish this commitment on the extension website after verifying processor and human-access controls.] [Chrome Limited Use](https://developer.chrome.com/docs/webstore/program-policies/limited-use)

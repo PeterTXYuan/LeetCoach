@@ -1,10 +1,16 @@
 {
   "manifest_version": 3,
   "name": "LeetCoach",
-  "description": "Practice LeetCode with hints, progressive starter code and answers you choose to reveal.",
-  "version": "0.1.0",
+  "description": "Practice LeetCode in a side panel. Spot patterns, compare approaches and choose what to reveal next.",
+  "version": "0.1.1",
+  "minimum_chrome_version": "116",
   "action": {
-    "default_title": "Open LeetCoach"
+    "default_title": "Open LeetCoach",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png"
+    }
   },
   "background": {
     "service_worker": "background.js",
@@ -19,5 +25,11 @@
   ],
   "side_panel": {
     "default_path": "sidePanel.html"
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
   }
 }

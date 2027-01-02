@@ -103,8 +103,8 @@ button:not(:disabled):hover { filter: brightness(.95); }
 .actions .replace:has(.confirm) { flex-basis: 100%; }
 .top-bar { gap: 10px; }
 .brand-mark { letter-spacing: -.03em; font-size: 17px; font-weight: 650; margin-right: auto; }
-.mark, .tile { display: grid; place-items: center; }
-.mark { background: #20372d; color: #7ce3a8; width: 24px; height: 24px; border-radius: 7px; }
+.mark { display: block; margin: -4px; }
+.tile { display: grid; place-items: center; }
 .tile { width: 42px; height: 42px; color: var(--action); background: var(--warm); margin-bottom: 16px; border-radius: 12px; }
 .tile .icon { width: 24px; height: 24px; }
 .theme-toggle { flex: none; }
@@ -195,12 +195,16 @@ button:not(:disabled):hover { filter: brightness(.95); }
 .difficulty-Hard { color: var(--danger); }
 @media (max-width: 360px) {
   .app-shell { padding: 12px; }
-  .mark { display: none; }
+  .mark { width: 26px; height: 26px; }
+  .brand-mark { gap: 5px; }
   .theme-option { padding-inline: 8px; }
   .top-bar { gap: 6px; }
   .approach-button { padding-inline: 5px; gap: 4px; }
   .thinking-process .actions { gap: 4px; }
   .thinking-process .primary-action { padding-inline: 7px; gap: 4px; }
+}
+@media (max-width: 319px) {
+  .mark { display: none; }
 }
 @container (max-width: 232px) {
   .starter-level-options { grid-template-columns: 1fr; }

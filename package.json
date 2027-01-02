@@ -1,8 +1,8 @@
 {
   "name": "leetcoach",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
-  "description": "Practice LeetCode with hints, progressive starter code and answers you choose to reveal.",
+  "description": "Practice LeetCode in a side panel. Spot patterns, compare approaches and choose what to reveal next.",
   "type": "module",
   "scripts": {
     "test": "vitest run",

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 128 128">
+  <title>Lift</title>
+  <path id="wing" fill="#FFA116" d="M16 27Q15.6 20 22 23L66 42Q73 45 78 45L72 53Q69 57 63 57H49C30 57 17.8 44 16 27Z"/>
+  <path id="feather" fill="#757A83" d="M46 63H64L57 72C54.9 74.6 52.1 75.8 48 76.7L25 82Q20.5 83 23 78.7l4.5-6.2Q34 63 46 63Z"/>
+  <path id="tail" fill="#FFA116" d="M20 99.5 26 91Q28 88 31 87.3L49 83l-6 8.5q-2.8 4-9 6.5l-11 4.5Q17 104.5 20 99.5Z"/>
+  <path id="flight" fill="#FFA116" d="M45 99 83 45Q89 36.5 99 39l6 1.5q3.5.7 7 .7l-8.5 6Q99 50.4 96 56L86 73Q78 86 45 99Z"/>
+</svg>

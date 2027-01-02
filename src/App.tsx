@@ -160,7 +160,7 @@ export default function App() {
   return (
     <main className="app-shell" data-theme={theme}>
       <header className="top-bar" aria-label="LeetCoach controls">
-        <span className="brand-mark"><span className="mark"><Icon name="branch"/></span>LeetCoach</span>
+        <span className="brand-mark"><img className="mark" src="icons/128.png" alt="" width="32" height="32"/>LeetCoach</span>
         {active && <button className="privacy-link" aria-expanded={showPrivacy}
           onClick={() => { setShowPrivacy(!showPrivacy); setMessage(""); }}>
           {showPrivacy ? "Back" : "Privacy"}

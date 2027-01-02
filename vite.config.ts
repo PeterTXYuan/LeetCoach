@@ -18,6 +18,12 @@ export default defineConfig(({ mode }) => {
       name: "leetcoach-manifest",
       generateBundle() {
         this.emitFile({ type: "asset", fileName: "manifest.json", source: JSON.stringify(manifest, null, 2) });
+        for (const fileName of Object.values<string>(manifest.icons)) {
+          this.emitFile({ type: "asset", fileName, source: readFileSync(`public/${fileName}`) });
+        }
+        if (origin === "https://leetcoach-alpha.onrender.com") {
+          this.emitFile({ type: "asset", fileName: "privacy.html", source: readFileSync("docs/privacy/index.html", "utf8") });
+        }
       },
       writeBundle(_, bundle) {
         if (!beta) return;

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Privacy policy · LeetCoach</title>
+  <style>
+    :root { color-scheme:light dark; --bg:#f6f7f8; --card:#fff; --ink:#202326; --sub:#525960; --line:#dfe3e6; --green:#096340; --wash:#e6f6ed; --amber:#ffa116 }
+    @media(prefers-color-scheme:dark) {
+      :root { --bg:#191a1b; --card:#242628; --ink:#f1f2f3; --sub:#c0c7ce; --line:#424649; --green:#7fe1a9; --wash:#183929 }
+    }
+    * { box-sizing:border-box }
+    body { margin:0; background:var(--bg); color:var(--ink); font:1rem/1.64 system-ui,sans-serif; overflow-wrap:anywhere }
+    main { width:min(100% - 32px, 46rem); margin:auto; padding:1.6rem 0 4rem }
+    header, nav { display:flex; gap:.55rem 1.1rem; align-items:center; flex-wrap:wrap }
+    header { justify-content:space-between; color:var(--sub); font-size:.9rem }
+    header strong { color:var(--ink); font-size:1.16rem; display:inline-flex; align-items:center; gap:.35rem }
+    h1,h2 { line-height:1.2; letter-spacing:-.025em }
+    h1 { font-size:clamp(2rem,6vw,2.85rem); margin:2rem 0 1rem }
+    h2 { font-size:1.32rem; margin:0 0 .8rem }
+    p { margin:.7rem 0 0 }
+    a { color:var(--green); text-underline-offset:3px }
+    a:focus-visible { outline:3px solid var(--amber); outline-offset:3px }
+    nav { font-size:.95rem; margin:1.3rem 0 }
+    article { background:var(--card); border:1px solid var(--line); border-radius:14px }
+    section { padding:clamp(1rem,4vw,1.75rem); scroll-margin-top:.75rem }
+    section + section { border-top:1px solid var(--line) }
+    .intro { background:var(--wash); padding:1rem 1.2rem; border-radius:10px }
+    li + li { margin-top:.6rem }
+    ul { padding-left:1.25rem; margin:.6rem 0 0 }
+    footer { margin-top:1.25rem; color:var(--sub); font-size:.91rem }
+  </style>
+</head>
+<body>
+<main id="top">
+  <header><strong>
+    <svg viewBox="0 0 128 128" width="36" height="36" aria-hidden="true">
+      <path id="wing" fill="#FFA116" d="M16 27Q15.6 20 22 23L66 42Q73 45 78 45L72 53Q69 57 63 57H49C30 57 17.8 44 16 27Z"/>
+      <path id="feather" fill="#757A83" d="M46 63H64L57 72C54.9 74.6 52.1 75.8 48 76.7L25 82Q20.5 83 23 78.7l4.5-6.2Q34 63 46 63Z"/>
+      <path id="tail" fill="#FFA116" d="M20 99.5 26 91Q28 88 31 87.3L49 83l-6 8.5q-2.8 4-9 6.5l-11 4.5Q17 104.5 20 99.5Z"/>
+      <path id="flight" fill="#FFA116" d="M45 99 83 45Q89 36.5 99 39l6 1.5q3.5.7 7 .7l-8.5 6Q99 50.4 96 56L86 73Q78 86 45 99Z"/>
+    </svg>LeetCoach</strong><span>Alpha · Updated January 1, 2027</span></header>
+  <h1>Privacy policy</h1>
+  <p class="intro"><strong>You choose when to connect.</strong> After you allow sharing, the open side panel automatically sends the identifier of the LeetCode problem you visit to our service. We never read your editor code. You can stop sharing and delete saved work in Privacy.</p>
+  <nav aria-label="On this page">
+    <a href="#lookup">Problem lookup</a><a href="#ai">AI help</a><a href="#local">Your device</a><a href="#records">Service records</a><a href="#choices">Your choices</a><a href="#contact">Contact</a>
+  </nav>
+  <article>
+    <section id="lookup">
+      <h2>How problem lookup works</h2>
+      <p>LeetCoach publishes this free Chrome extension to help you practice problem solving. It requires no LeetCoach account. We do not sell personal data, show ads or use third-party analytics.</p>
+      <p>Before you select <strong>Allow sharing</strong>, the panel does not look up your active tab or contact our coaching service. Select <strong>Decline</strong> to stay disconnected. You can reconsider later. Consent applies to this Chrome profile, service address and notice version.</p>
+      <p>After consent, the open panel uses the active tab’s address and title to identify a problem. Opening the panel, switching tabs or changing problems can send an identifier such as <strong>two-sum</strong> to leetcoach-alpha.onrender.com. This tells our service what you are practicing, even if the problem is unsupported. The full tab address, query, fragment, title and tab ID stay out of our requests. We do not read the page body, submissions or clipboard.</p>
+      <p>We use the identifier to return coaching. Opening Practice, including returning to a saved Practice tab, requests related problems. Following a problem link opens LeetCode under its own privacy practices.</p>
+    </section>
+    <section id="ai">
+      <h2>When you request AI help</h2>
+      <p>Only when AI is available and you ask to generate or regenerate guidance can our backend send Groq the relevant catalog task, examples, constraints, chosen approach and teaching instructions. Code requests include the selected language and its submission template. These details can identify the problem. The prompt excludes your editor code, tab address, IP address and daily identifier.</p>
+      <p>Starter code and the full answer are generated together. The full answer reaches your browser and can be saved before you choose to reveal it. Regenerating either replaces both on success. Changing levels within a saved set uses that set.</p>
+      <p>After consent the panel may wake the service and check availability automatically. Quota checks can reuse an existing daily identifier, including while generation is paused. These checks include no problem, approach or language and never request AI generation.</p>
+    </section>
+    <section id="local">
+      <h2>What stays in Chrome</h2>
+      <ul>
+        <li>Your theme and sharing decision stay in this profile until changed or cleared.</li>
+        <li>Encrypted workspaces store problem identifiers, choices, timestamps and saved guidance, including hidden answers. LeetCoach keeps up to 50 problems within a 4 MiB workspace budget. It may drop older guidance sooner.</li>
+        <li>Workspaces expire 30 days after first save. Cleanup runs during coaching, so expired data may remain on disk while the panel is closed or disconnected.</li>
+        <li>The daily identifier is also encrypted. It rotates on the first AI request of a new UTC day and can remain until replaced or deleted. The encryption key stays separately in this browser profile. People sharing an unlocked profile can access its saved work. We do not sync workspaces to a LeetCoach account.</li>
+      </ul>
+    </section>
+    <section id="records">
+      <h2>Who processes information and for how long</h2>
+      <p><strong>Render</strong> hosts our API. Render and network providers can see your IP address, request time, extension origin, technical headers and request path, which can include the problem and approach. Our application records operational information such as route names, status, duration, usage and failure categories. We use it for reliability and abuse prevention. Short-lived traffic counters clear on the next minute’s traffic or a restart.</p>
+      <p><strong>Neon</strong> hosts AI quota accounting. Generation requests carry a random daily identifier and a separate random action identifier. When the provider is configured, the server can check quota in Neon even if generation is paused. When the provider is switched off, coaching uses neither Neon nor Groq.</p>
+      <p>For admitted attempts, including failures, the ledger stores a keyed hash of the daily identifier and a hash of the action identifier. It also records a shared network bucket, operation, time, pending status, tokens and estimated costs. We use these records to enforce limits, prevent repeat charges and protect the service. They can link requests. The ledger does not store raw IP addresses, raw identifiers, problem names, prompts or answers. A temporary request fingerprint prevents simultaneous duplicates and clears at settlement or recovery.</p>
+      <p>The next successful admission removes completed records older than the previous UTC day. Records can remain longer during inactivity. Pending requests remain until settled or recovered. Provider logs and backups have separate retention periods and may outlast active records.</p>
+      <p><strong>Groq</strong> processes requested AI guidance and collects service usage metadata. It may retain inputs and outputs for reliability or abuse monitoring for up to 30 days, or longer if legally required. See <a href="https://console.groq.com/docs/your-data">Groq data controls</a>.</p>
+      <p>When you visit the public policy on <strong>GitHub Pages</strong>, GitHub logs your IP address for security. The extension includes a local copy you can read without contacting GitHub. External links take you to the linked provider’s website. Providers may process information outside your country.</p>
+    </section>
+    <section id="choices">
+      <h2>Control your data</h2>
+      <p>Open <strong>Privacy</strong> in the panel to manage sharing and storage.</p>
+      <ul>
+        <li><strong>Stop sharing</strong> stops new lookups, cancels pending panel requests and removes the daily identifier. Saved work stays on this device. Requests already received by a service may finish.</li>
+        <li><strong>Forget this problem</strong> clears the current workspace after confirmation. Sharing remains on and the problem can load again.</li>
+        <li><strong>Delete all local data</strong> clears workspaces, the key, daily identifier, theme and consent after confirmation. This also stops sharing. After declining, use <strong>Manage local data</strong>. If deletion fails, retry or remove the extension.</li>
+      </ul>
+      <p>Hiding guidance keeps the saved copy. Local deletion cannot erase service records. Contact us about those records.</p>
+    </section>
+    <section id="contact">
+      <h2>Contact LeetCoach</h2>
+      <p>For support, privacy questions or requests to access, correct or delete data, email <a href="mailto:leetcoach.support@gmail.com">leetcoach.support@gmail.com</a>. We use Gmail to receive your message and reply to you. We may be unable to identify a particular pseudonymous record. Please leave out secrets, code and browsing history.</p>
+      <p>LeetCoach uses information received from Google APIs in accordance with the <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Chrome Web Store User Data Policy, including its Limited Use requirements</a>. We limit use and sharing to providing and protecting the coaching features and meeting legal obligations. We do not use this information for advertising, credit decisions or unrelated profiling.</p>
+    </section>
+  </article>
+  <footer>LeetCoach is an independent practice tool. LeetCode does not sponsor or endorse it. <a href="#top">Back to top</a></footer>
+</main>
+</body>
+</html>
