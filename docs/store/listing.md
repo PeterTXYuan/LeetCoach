@@ -1,27 +1,24 @@
-# LeetCoach · English Store listing
+# LeetCoach · Store listing
 
-Final English copy for the free Unlisted Alpha, version 0.1.1. See [artwork and screenshot order](assets.md). Use the text blocks for the Store. Keep the preparation notes out of the public listing.
-
-## Dashboard fields
+**v0.1.1 · Limited Alpha** · Edit the existing draft. The Store has not approved or published it. Use the text inside the blocks. Keep the owner notes out of the public listing.
 
 | Field | Value |
 | --- | --- |
-| Name and publisher | LeetCoach |
+| Product name | LeetCoach |
+| Publisher display name | PeterTXYuan |
 | Category | Education |
 | Language | English |
-| Visibility | Unlisted |
-| Price | Free, no purchases |
-| Policy URL | https://petertxyuan.github.io/LeetCoach/privacy/ |
+| Price and visibility | Free · Unlisted |
+| Mature content | No |
 | Support email | leetcoach.support@gmail.com |
 | Support URL | https://petertxyuan.github.io/LeetCoach/privacy/#contact |
-| Homepage | Leave blank unless a distinct public product page is ready |
-| Single purpose | Give learners step-by-step guidance and related practice for the LeetCode problem open in their browser. |
-
-Recheck the policy and contact URLs without signing in before entering them. Set the publisher's verified contact separately. The optional support link should open a working contact section with the monitored email.
+| Privacy policy | https://petertxyuan.github.io/LeetCoach/privacy/ |
+| Homepage, official site and video | Leave blank |
+| Artwork | [128 px icon and five English screenshots](assets.md#upload-order) |
 
 ## Short description
 
-Matches the manifest exactly, 100 characters.
+The package supplies this 100-character summary. Keep it unchanged.
 
 ```text
 Practice LeetCode in a side panel. Spot patterns, compare approaches and choose what to reveal next.
@@ -30,42 +27,43 @@ Practice LeetCode in a side panel. Spot patterns, compare approaches and choose 
 ## Detailed description
 
 ```text
-Stuck on a LeetCode problem? Open LeetCoach beside it and choose how much help to reveal. The free Alpha covers 1,005 problems.
-
-How problem lookup works
-After you allow sharing, the open panel automatically sends the current LeetCode problem identifier, such as two-sum, to leetcoach-alpha.onrender.com. This tells the service which problems you visit, including unsupported ones. LeetCoach never reads your editor code or sends your full tab address or title. You can decline, stop sharing or delete local data in Privacy.
+Get a hint without leaving the problem. LeetCoach opens beside LeetCode in Chrome and lets you choose how much help to reveal. The free Limited Alpha covers 1,005 problems and 1,400 approaches.
 
 Try it on Two Sum
-• Pick a strategy to see its main idea. Compare alternatives when more than one is available.
-• Open Recognition Signals to see which clues in the question point to that strategy.
-• Reveal one thinking step, try it on a small example, then decide whether you need the next step.
-• Switch to Practice to find related problems. Return to Coach without losing your place.
+• Ask for three AI hints and reveal them one at a time.
+• Compare strategies. Open Recognition Signals to spot clues in the question, then use Thinking Process to follow the reasoning one step at a time.
+• Write your own solution with AI starter code. Choose Level 1 for a starting point, Level 2 for more structure or Level 3 for a stronger scaffold with work left to do.
+• Want the complete solution? Select a strategy and open Full answer directly. Read the code, explanation, time complexity and space complexity. You can skip Starter code entirely.
+• Switch to Practice to find related problems, then return to your saved work.
 
-AI generation is paused in this Alpha. You may see buttons for hints, starter code and full answers, but they cannot generate new content while paused. Strategies, thinking steps and related practice remain available.
+Code guidance supports Python, Java, JavaScript and C++. One AI request creates all three starter levels and the matching answer for your problem, approach and language. The full answer stays hidden until you reveal it. Switching saved levels or revealing the matching saved answer uses no extra generation. Regenerating either replaces the set on success.
 
-No LeetCoach account, ads or third-party analytics. Your saved work stays in this Chrome profile. Render hosts the service. Neon helps enforce AI usage limits. If AI becomes available, only an explicit request for AI help can send catalog details to Groq.
+AI output can be wrong. Review and test code yourself. Individual and shared usage limits apply. Generation may be temporarily unavailable. You can still use strategies, thinking steps, related practice and saved guidance when AI limits are reached.
+
+Privacy and control
+After you allow sharing, the open panel automatically sends the current LeetCode problem identifier to leetcoach-alpha.onrender.com, even for unsupported problems. Render can see your IP address and which problem you visit. LeetCoach never reads editor code or sends the full tab URL or title. Only AI requests you initiate can send catalog details to Groq. Neon stores pseudonymous usage records to enforce limits.
+
+Workspaces are encrypted in your Chrome profile. Open Privacy to stop sharing or clear local data. No LeetCoach account, ads or third-party analytics.
 
 Support and privacy questions: leetcoach.support@gmail.com
 
-LeetCoach is an independent practice tool. LeetCode does not sponsor or endorse it. Use it only where outside help is allowed.
+LeetCoach is independent. LeetCode does not sponsor or endorse it. Use only where outside help is allowed.
 ```
 
-## Feature summary
-
-Use this shorter version if a separate summary is needed. Keep the automatic lookup disclosure in the main description.
+## Optional feature summary
 
 ```text
-Choose an approach, recognize the clues behind it and reveal one step at a time. Explore related problems and return to your saved workspace. Light and dark themes are included.
+Reveal progressive AI hints, choose from three starter levels or request a full solution with explanations and complexity analysis. Practice in Python, Java, JavaScript or C++.
 ```
 
 ## Support text
 
 ```text
-For help or a privacy request, email leetcoach.support@gmail.com. For a bug, include your Chrome version, LeetCoach version, the control you used and what happened. Please leave out private code, account details, browsing history and credentials.
+For help or a privacy request, email leetcoach.support@gmail.com. For bugs, include your Chrome version, extension version, what you clicked and what happened. Please omit code, credentials and browsing history.
 ```
 
-## Before publication
+## Owner notes
 
-- Confirm that the AI availability sentence is still accurate. A paused ledger can leave generation controls visible. Do not advertise working live AI while it is paused.
-- Confirm the developer name, verified email, distribution regions and applicable account declarations in the dashboard. Keep the listing free of unsupported claims, competitor keywords, fake reviews and affiliation badges.
-- Match screenshots to the actual release state. Follow [Chrome's listing guidance](https://developer.chrome.com/docs/webstore/cws-dashboard-listing), [category guidance](https://developer.chrome.com/docs/webstore/discovery) and [listing requirements](https://developer.chrome.com/docs/webstore/program-policies/listing-requirements).
+Check that the dashboard displays **PeterTXYuan** and the support inbox is monitored. Use the [privacy and testing fields](disclosures_and_review.md) and [submission guide](submission_guide.md). Keep the installation URL out of the repository and listing.
+
+[Chrome listing fields](https://developer.chrome.com/docs/webstore/cws-dashboard-listing) · [Category guidance](https://developer.chrome.com/docs/webstore/discovery) · [Listing requirements](https://developer.chrome.com/docs/webstore/program-policies/listing-requirements)

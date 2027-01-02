@@ -10,14 +10,18 @@ The icon exports use area sampling of the transparent master to preserve coverag
 
 ## Upload order
 
-Upload the following five opaque 1280 × 800 PNGs separately from the ZIP. Each pairs a real panel capture or close-up with an explanatory caption. The comparison sheet is for internal review only. [Chrome image guidance](https://developer.chrome.com/docs/webstore/images)
+Use these five English 1280 × 800 PNGs separately from the ZIP. The new AI demonstration replaces [Welcome](screenshots/01-welcome.png) in the proposed set. Keep Welcome as an alternate. The [branding preview](branding-preview.png) is for owner review only. [Chrome screenshot guidance](https://developer.chrome.com/docs/webstore/images)
 
-| Image | What it shows |
-| --- | --- |
-| [01 · Welcome](screenshots/01-welcome.png) | The dark Home screen, including the Two Sum shortcut |
-| [02 · Strategies](screenshots/02-strategies.png) | The second strategy for Two Sum and its summary |
-| [03 · Thinking](screenshots/03-thinking.png) | Recognition Signals and the first thinking step, with the next step still hidden |
-| [04 · Practice](screenshots/04-practice.png) | Easier, similar and harder practice choices |
-| [05 · Privacy](screenshots/05-privacy.png) | Stop sharing, forget one workspace or delete local data |
+| Order | File | Scene |
+| --- | --- | --- |
+| 1 | [Two Sum in Python](screenshots/ai-guidance.png) | Level 3 and Full answer shown side by side, with the explanation and both complexities |
+| 2 | [Strategies](screenshots/02-strategies.png) | Two approaches and the one-pass hash map summary |
+| 3 | [Thinking](screenshots/03-thinking.png) | Recognition Signals and the first thinking step, with the next step hidden |
+| 4 | [Practice](screenshots/04-practice.png) | Easier, similar and harder practice choices |
+| 5 | [Privacy](screenshots/05-privacy.png) | Stop sharing, forget one problem or delete local data |
 
-Captures came from the packaged panel in isolated Chrome for Testing, using a 484 CSS px viewport at 1.5 device scale. The active tab and service responses were simulated locally. Two Sum uses the repository's static editorial and related records. The UI was left intact. The layout adds captions and branding outside the captures. No AI outputs, signed-in accounts, LeetCode page imagery, editor contents or provider traffic were used. The third capture includes a short problem quotation from the catalog. Include that text in the owner's rights decision before upload.
+## Capture provenance
+
+- **AI example** · Two actual panel cards from the unpacked v0.1.1 ZIP, captured in isolated Chrome for Testing with a 560 CSS px viewport, 2× device scale and the dark theme. The first capture shows the starter scaffold before disclosure. The second shows the same strategy and language after revealing the saved answer. The two crops are juxtaposed for comparison. The product displays them vertically. “Illustrative example” identifies the offline fixture. The packaged UI displays its normal AI and execution warnings. The example is not a live model result.
+- **Other scenes** · Captured from the packaged panel at 484 CSS px and 1.5× with simulated tab and service responses using the repository’s Two Sum editorial and related records. The Thinking scene includes a short problem quotation. Include it in the owner’s content clearance decision.
+- **All scenes** · Captions and branding sit outside the UI. No signed-in accounts, real editor content, user browsing records or live Groq traffic were used. Inspect the images at 640 × 400 as well as full size before approving the set.

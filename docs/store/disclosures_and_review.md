@@ -1,63 +1,104 @@
-# Chrome Web Store · Privacy Practices and reviewer instructions
+# LeetCoach · Privacy and test instructions
 
-Use with [the English listing](listing.md) and the [policy source](../privacy/index.html). Publisher **LeetCoach**. Support and privacy requests go to [leetcoach.support@gmail.com](mailto:leetcoach.support@gmail.com). Policy **https://petertxyuan.github.io/LeetCoach/privacy/**. These answers cover version 0.1.1 including conditional AI features. The owner must check the actual dashboard labels and certify the final product.
+**PeterTXYuan** publishes LeetCoach v0.1.1. Use these fields with the [listing](listing.md) and the [published policy](https://petertxyuan.github.io/LeetCoach/privacy/). No login or test account is required. AI generation is active under the same limits for reviewers and other Alpha users.
 
-## Single purpose
+## Privacy
 
-Give learners step-by-step guidance and related practice for the LeetCode problem open in their browser.
+**Privacy policy URL** · https://petertxyuan.github.io/LeetCoach/privacy/
 
-## Permission justifications
+**Single purpose**
 
-| Requested access | Dashboard text |
+```text
+Help learners solve the LeetCode problem open in Chrome through progressive hints, strategy explanations, code guidance and related practice.
+```
+
+### Permission justifications
+
+| Field | Paste into the corresponding field |
 | --- | --- |
-| `sidePanel` | Show coaching beside the active problem when the user opens the toolbar action. The panel lets the user reveal guidance and choose related practice without leaving the problem. |
-| `storage` | Save encrypted per-problem choices and guidance, including hidden answers, and an encrypted daily usage identifier in this Chrome profile. The user can clear this data. The extension does not use Chrome Sync. |
-| `https://leetcode.com/*` | After consent, identify the active problem from the tab URL and use its title locally. Follow tab and problem changes while the panel is open. No content script, editor, DOM or cookie access. The extension opens a new LeetCode tab when the user chooses a practice link. |
-| `https://leetcoach-alpha.onrender.com/*` | After consent, retrieve coaching for the active problem, related practice and service availability over HTTPS. Send explicit requests for hints and linked code when available. The API applies abuse controls and usage limits. |
+| `sidePanel` | Display coaching beside the active problem when the user opens LeetCoach from the toolbar. The panel lets learners reveal hints, compare strategies and view code without leaving the problem. |
+| `storage` | Keep encrypted problem workspaces, preferences, generated guidance (including hidden answers) and a daily usage identifier in the current Chrome profile. Users can delete local data. LeetCoach does not use Chrome Sync. |
+| `https://leetcode.com/*` | After consent, use the active tab URL and title locally to identify the problem as the user navigates. Send the problem identifier for coaching. No content scripts, editor code, submissions, cookies or page body are read. |
+| `https://leetcoach-alpha.onrender.com/*` | After consent, contact the Render-hosted API over HTTPS for problem guidance, related practice and availability checks. Request AI hints or linked starter code and answers only on explicit user action. The service applies usage and abuse limits. |
 
-**Host permission justification if the form has one field.** The LeetCode host lets the open panel identify a problem from tab metadata as the user navigates after consent. The Render host lets it retrieve matching guidance and practice, check availability and request AI help on explicit action. No general browsing history, editor code or page content is read.
+**Host permissions** · Use this instead of the two host rows if the dashboard has a combined field.
 
-**Remote code — No.** All executable logic is bundled. The extension renders API responses, including JavaScript examples, as text. It neither evaluates them nor injects them into websites. The hosted service does not run generated programs. There is no remote script loader or remote interpreter. [MV3 policy](https://developer.chrome.com/docs/webstore/program-policies/mv3-requirements)
+```text
+After consent, the LeetCode host lets the open panel identify the active problem from tab metadata. The Render host lets it send the problem identifier, retrieve strategies and related practice, check availability and request AI hints or code on explicit action. No page body, editor code or general browsing history is read.
+```
 
-## Data-use answers
+**Remote code** · No
 
-Use the conservative selections below for the current design. Describe local-only uses accurately if the dashboard separates handling from transmission. Do not declare “no data collected.” [Chrome privacy fields](https://developer.chrome.com/docs/webstore/cws-dashboard-privacy) · [User data FAQ](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq)
+```text
+All executable logic is packaged with the extension. API responses, including JavaScript examples, are displayed as text. The extension does not execute or inject generated code, fetch remote scripts or use a remote interpreter.
+```
 
-| Dashboard category | Select | Scope |
+### Data usage
+
+These are conservative selections for the handling described below. Match the dashboard wording before certifying. Do not select “no data collected.”
+
+| Category | Select | Basis |
 | --- | --- | --- |
-| Web history | Yes | The panel detects a visited problem URL and matching tab title locally. A problem identifier can reveal the page visited. It is sent to Render, even for an unsupported slug. The full URL, query, fragment, title and tab ID are excluded from coaching requests. |
-| User activity | Yes | Problem changes, selected coaching actions, approach, language, guidance state and usage timing. No general clickstream, keystrokes or analytics. |
-| Location | Yes | Render and network intermediaries receive IP addresses. No GPS, location permission or deliberate geolocation. |
-| Personally identifiable information | Yes | Disclose potentially identifying network and pseudonymous request information, including IP, daily installation handle, action IDs and derived quota records. No required name, account or email in the extension. |
-| Website content | Yes | Conservatively include local handling of tab title text and page-identifying metadata. No collection of editor code, submissions, page body, screenshots or clipboard contents. The task facts used for AI come from the server catalog. |
-| Health information | No | No health data requested. |
-| Financial and payment information | No | Operator token and cost counters do not describe customer finances. No purchases. |
-| Authentication information | No | No passwords, account tokens or LeetCode cookies collected. The daily ID limits usage and does not sign a user in. |
-| Personal communications | No | The extension does not access mail, messages or chat. Voluntary support email goes to the Gmail inbox outside the extension. The policy discloses this separately. |
+| Web history | Yes | The open panel recognizes problem visits and sends the problem identifier after consent, including unsupported problems. It excludes the full URL, query, fragment, title and tab ID from requests. |
+| User activity | Yes | Problem changes, explicit coaching actions, approach, language and usage timing support the requested features and abuse prevention. No general clickstream or keystroke recording. |
+| Location | Yes | Render and network providers receive IP addresses. No GPS, precise location request or intentional geolocation. |
+| Personally identifiable information | Yes | Conservative disclosure for linkable IP, daily identifier, per-action identifiers and derived quota records. No name, email or sign-in is required in the extension. |
+| Website content | Yes | Conservative disclosure for local processing of the tab title and page-identifying metadata. The panel does not inspect the page body, editor, submissions or clipboard. |
+| Health information | No | No health records or medical data. |
+| Financial and payment information | No | Service budget estimates describe operating costs. There are no payments or customer financial details. |
+| Authentication information | No | No credentials, tokens or LeetCode cookies. The daily usage identifier cannot sign a user in. |
+| Personal communications | No | The extension does not access messages. Voluntary support email reaches Gmail separately as described in the policy. |
 
-### Data flow and certifications
+**Optional data handling summary**
 
-- Before consent there are no tab lookups or coaching API requests. The bundled policy opens locally. Visiting the public policy separately involves GitHub Pages and its security logs.
-- After consent, Render hosts automatic lookups and may see request paths, identifiers, technical headers and IP addresses. A random handle rotates on the first AI request of a new UTC day. Each generation attempt also has its own action ID. Quota checks can reuse the handle without generating content.
-- While AI is paused the server can still query Neon. Admitted generation attempts store a keyed daily-ID hash, an action-ID hash and usage accounting. The ledger excludes raw IPs, raw handles, slugs, prompts and answers. Temporary duplicate-request fingerprints clear at settlement or recovery. Completed rows older than the preceding UTC day are removed on the next successful admission. Idle periods can extend retention.
-- When explicitly requested and admitted, Groq processes catalog material for the selected approach, with the chosen submission template for code. No editor code, daily identifier or client IP goes in the prompt. Groq can retain service metadata and may retain request content for reliability or abuse monitoring. Do not claim zero retention. [Provider data controls](https://console.groq.com/docs/your-data)
-- Chrome receives all three starter levels and the matching full answer together. The answer is hidden until the user chooses to reveal it. Workspaces and the daily handle are encrypted locally. The key, theme and consent are stored separately in the profile. Workspace limits are 50 problems, 4 MiB and 30 days from first save. Cleanup runs during coaching. Local deletion cannot erase service records.
-- Verify that the support inbox receives mail. Confirm processor settings, logging and backup retention, access controls and approved operating regions before attesting. Ensure the owner can certify no sale or transfer outside permitted uses, no use outside the single purpose and no creditworthiness or lending use. The policy includes the affirmative Google API Limited Use statement. [Limited Use](https://developer.chrome.com/docs/webstore/program-policies/limited-use) · [Disclosure and consent](https://developer.chrome.com/docs/webstore/program-policies/disclosure-requirements)
+```text
+After consent, the open panel sends the current LeetCode problem identifier to the Render-hosted API for coaching, including unsupported identifiers. The title stays local. No editor code or full tab URL is sent. Render sees IP addresses and request metadata. AI requests carry daily and per-action identifiers. Neon stores pseudonymous usage records for admitted attempts. Only explicit, admitted AI requests send relevant catalog context, approach and, for code, the language and template to Groq. Workspaces, including hidden answers, are encrypted locally. Users may decline, revoke sharing or delete local data. We do not sell data, advertise or use third-party analytics.
+```
+
+**Publisher certifications** · Only certify after confirming that transfers are limited to permitted uses, data use is confined to the single purpose, and no data is used for creditworthiness or lending. Confirm actual provider settings, access, log and backup retention and applicable terms. No attestations have been made here.
+
+[Privacy fields](https://developer.chrome.com/docs/webstore/cws-dashboard-privacy) · [User data FAQ](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq) · [Limited Use](https://developer.chrome.com/docs/webstore/program-policies/limited-use) · [Manifest V3 policy](https://developer.chrome.com/docs/webstore/program-policies/mv3-requirements)
+
+## Disclosure cross-check
+
+The [published policy](https://petertxyuan.github.io/LeetCoach/privacy/) returned HTTP 200 without authentication. It matches the [source](../privacy/index.html) and v0.1.1 ZIP's `privacy.html` byte for byte. The contact anchor, support address and Limited Use statement are present. Its conditional wording about temporary pauses covers the current enabled service.
+
+| User action | Data flow and implementation evidence |
+| --- | --- |
+| Open, decline, allow | The [consent panel](../../src/components/PrivacyPanel.tsx) offers an offline policy. [Request controls](../../src/privacy.ts) gate service access and omit credentials and referrers. Opening the public policy separately contacts GitHub Pages. |
+| Visit or switch problems | After consent, active-tab metadata identifies the problem. Render receives the slug, IP, technical headers and request path. Opening Practice can request related problems. Following a link opens LeetCode. [Panel](../../src/App.tsx) · [Service controls](../../backend/app/beta.py) |
+| Request AI or check capacity | [Generation requests](../../src/api/aiRequest.ts) carry a random daily handle and a separate action ID. The handle rotates on the first AI request of a new UTC day. Automatic availability checks can reuse an existing handle for quota checks without a slug or generation. |
+| Reserve and settle | [Neon accounting](../../backend/app/cost_control.py) records protected IDs, a shared network bucket, operation, time, pending status, tokens and estimated cost for admitted attempts, including failures. No raw IPs, raw IDs, slugs, prompts or answers in ledger rows. Duplicate fingerprints clear on settlement or recovery. The next admission removes completed rows older than the preceding UTC day. Pending rows and inactivity can extend retention. |
+| Generate hints or code | [Groq requests](../../backend/app/llm/groq_provider.py) contain catalog facts, examples, constraints, approach and instructions. Code adds the selected language and template. Prompts exclude editor code, tab URL, daily identifier and user IP. Groq may retain content for reliability or abuse monitoring. [Provider data controls](https://console.groq.com/docs/your-data) |
+| Save, reveal or delete | [All three levels and the full answer](../../src/hooks/useGuidanceBundle.ts) arrive together, potentially saving an unseen answer. The [workspace](../../src/coachWorkspaceStorage.ts) and daily handle are [encrypted](../../src/localData.ts). The key is separate in IndexedDB in the same profile. The workspace budget is 50 problems and 4 MiB, with 30-day expiry from first save and cleanup during coaching. |
+| Revoke consent | Stop sharing cancels panel requests and removes the daily ID while retaining saved work. Forget this problem clears one workspace. Delete all local data also clears consent, theme and key. Already received requests can finish. Local deletion cannot remove provider records. |
+
+**Identity note for the owner.** The public and packaged policy currently says “LeetCoach publishes this free Chrome extension.” LeetCoach is the product and support identity. The publisher display name is **PeterTXYuan**. The owner plans to synchronize the public and bundled wording in the next extension version. Suggested text is “PeterTXYuan publishes LeetCoach, a free Chrome extension for problem-solving practice.” Updating the packaged policy would require a new package version. Neither copy was changed in this documentation pass.
 
 ## Reviewer instructions
 
-Copy the block below into the dashboard if supported. No credentials or private endpoints are needed. Recheck the AI state and Store ID before submitting.
+Leave both credential fields empty. If the [Test instructions tab](https://developer.chrome.com/docs/webstore/cws-dashboard-test-instructions) accepts notes without credentials, paste the walkthrough below. Use the shorter alternative only when needed.
 
 ```text
-LeetCoach is a free, independent practice extension. No LeetCoach account, test credentials or payment are required.
+No account or credentials required. Use a fresh Chrome 116+ profile.
 
-1. In Chrome 116 or later, open https://leetcode.com/problems/two-sum/ and click the LeetCoach toolbar action. Allow site access for the two requested hosts if Chrome asks.
-2. The panel explains automatic problem lookup. Read privacy policy opens a bundled copy. Choose Decline to verify that coaching stays disconnected. Choose Review sharing, then Allow sharing.
-3. Wait for Two Sum in Coach. The first request can take about a minute while the free host wakes. If necessary, use Retry after the error appears.
-4. In Strategies, choose Approach 2 (One-pass Hash Map). Read the summary, expand Recognition Signals, then open Thinking process. Reveal the next step. Switch to Practice and inspect Related problems. Return to Coach.
-5. Open Privacy. Forget this problem clears just that workspace. Stop sharing disconnects coaching and removes the daily ID. Manage local data → Delete all local data → Confirm deletion resets local settings and saved work.
+1. Open https://leetcode.com/problems/two-sum/ and click LeetCoach. Choose Allow sharing. The first load may take a minute.
+2. In Strategies select Approach 2 (One-pass Hash Map). Expand Recognition Signals and Thinking process. Click Get first hint, then Show hint 2.
+3. Under Full answer, choose Python and click Generate and reveal answer in Python. No prior Starter code step is required. Check the explanation and both complexities.
+4. Expand Starter code for the same approach and Python. Click Show saved code and switch levels 1–3. These reuse the answer request. No regeneration is needed.
+5. Check Practice, then Privacy for sharing and deletion controls.
 
-Live AI generation is paused for this Alpha. AI controls may still appear and report unavailability. No AI request is needed to test the steps above. The static coaching and Practice features remain available. The extension never reads or runs your editor code.
+AI is live with shared quotas. If limited, wait until the displayed retry time. Strategies and saved guidance remain usable. Generated code is displayed, never run.
 ```
 
-**Owner check.** If visible generation controls would give reviewers a misleading experience, hold submission until the owner chooses a reviewable availability state. Switching the provider fully off is a separate configuration decision. It does not require removing the AI architecture. Do not give reviewers a bypass or enable billable generation for review without approval. [Test instructions](https://developer.chrome.com/docs/webstore/cws-dashboard-test-instructions)
+### Short alternative
+
+```text
+No login. Open https://leetcode.com/problems/two-sum/ and click LeetCoach. Allow sharing. Choose Approach 2 and Get first hint. Under Full answer, generate in Python and check the explanation and complexities. In Starter code, keep Python, show saved code and switch levels 1–3 without a new request. Check Practice and Privacy. Allow a minute for startup and respect any AI retry time.
+```
+
+### Additional checks for the owner
+
+- To check the reverse order in a fresh workspace, generate Starter code first. Choose the same strategy and language in Full answer. Reveal the saved answer without another generation. The two selectors are independent.
+- Each walkthrough uses normal quota. Never give reviewers a special bypass or keys. If AI is unavailable, wait for capacity before relying on a live demonstration. A cached reveal alone does not establish live provider access.
+- Check **Decline → Review sharing → Allow sharing**. In Privacy test **Forget this problem**, **Stop sharing** and **Manage local data → Delete all local data** in a disposable profile.

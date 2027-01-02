@@ -1,84 +1,132 @@
-# LeetCoach
+<p align="center">
+  <img src="public/icons/128.png" alt="LeetCoach orange and gray bird" width="88" height="88">
+</p>
 
-LeetCoach is a Chrome side-panel extension for practicing *how* to solve LeetCode problems. It starts with approach-specific hints and progressively more complete starter code; a full answer is available when you choose to reveal it. The extension is backed by a local FastAPI service and a curated SQLite catalog of 1,005 problems.
+<h1 align="center">LeetCoach</h1>
 
-This is a local development project, not a hosted extension or a LeetCode integration. Open a supported `leetcode.com/problems/...` page with the backend running, then open LeetCoach from the Chrome toolbar.
+<p align="center"><strong>An AI-powered coding coach that helps you learn how to solve problems, one hint at a time.</strong><br>
+Compare strategies, uncover algorithmic patterns, and build your own solution directly alongside LeetCode.</p>
 
-## Privacy and local data
+<p align="center"><strong>Limited Alpha</strong> · Currently available to invited testers. Chrome Web Store release coming soon.</p>
 
-On first use the panel asks before checking your active tab. If you allow sharing, the panel automatically sends the LeetCode problem slug to the configured API to load coaching. It never reads your editor code. With AI enabled, requested hints or code use Groq and curated catalog content. The beta service sees the client IP and uses a daily pseudonymous ID on AI requests for abuse controls.
+<p align="center">v0.1.1 · Free · Chrome 116+<br>
+React · TypeScript · FastAPI · SQLite · PostgreSQL · Groq</p>
 
-Open **Privacy** to stop sharing, forget the current problem or delete all local data. Encrypted workspaces expire after 30 days and the panel limits them to 50 problems and 4 MiB. Local deletion cannot recall remote requests. See the [draft privacy policy](docs/privacy_policy_draft.md) and [beta review checklist](docs/prelaunch_privacy_storage_report.md).
+<div align="center">
 
-## What it does
+| Problems | Algorithmic approaches | Languages | Submission templates |
+| :---: | :---: | :---: | :---: |
+| **1,005** | **1,400** | **4** | **4,020** |
 
-- **Coach:** Select a canonical approach, reveal short hints one at a time, inspect recognition signals and thinking steps, and request three levels of starter code. A full answer stays hidden until requested.
-- **Linked AI guidance:** In Groq mode, one Policy 9 request produces Level 1, Level 2, Level 3, and a full answer for the same problem, approach, and language. Regenerating either section refreshes the whole bundle. Python, Java, JavaScript, and C++ are supported.
-- **Practice:** Browse manually curated easier, similar, and harder problems and open them on LeetCode.
-- **Persistent workspace:** The extension saves generated responses, selected approaches, and language/level preferences in `chrome.storage.local`. Disclosure resets on panel reopening or approach changes; switching browser tabs within an open panel preserves it.
-- **Light and dark themes:** Available from the side-panel header. Progress is currently a placeholder, and About explains the learning flow.
+</div>
 
-The catalog stores problem specifications, submission templates, approaches, recognition signals, and related problems. Hints and generated code are produced by either the configured Groq provider or offline mock fixtures. Mock mode has complete hand-written guidance for the original three problems; for the rest of the catalog it is useful for development but does not provide a complete linked answer for every combination.
+![Two views of the packaged panel showing a Python scaffold and its matching full answer, explanation and complexity analysis](docs/store/screenshots/ai-guidance.png)
+
+*Two Sum with illustrative data in the packaged extension. A single generation supplies both views. The answer stays hidden until you request it.*
+
+<p align="center">
+  <img src="docs/store/screenshots/02-strategies.png" alt="Two Sum in the side panel with the one-pass hash map approach selected" width="49%">
+  <img src="docs/store/screenshots/03-thinking.png" alt="Recognition Signals and the first thinking step, with more steps hidden" width="49%">
+</p>
+
+[How it works](#how-it-works) · [Architecture](#architecture) · [Engineering highlights](#engineering-highlights) · [Run locally](#run-locally) · [Privacy policy](https://petertxyuan.github.io/LeetCoach/privacy/)
+
+## How it works
+
+Reading a solution can make a problem feel obvious. Recognizing the same idea in a new problem is harder. LeetCoach separates those skills so you can practice choosing a strategy before seeing how to implement it.
+
+1. **Find a starting point.** Reveal three AI hints one at a time. Compare approaches where available. Recognition Signals connect clues in the question to a strategy, and Thinking Process walks through the reasoning.
+2. **Build on starter code.** Choose Python, Java, JavaScript or C++. Start with a basic structure (L1), guided setup (L2) or a scaffold with key decisions left to you (L3).
+3. **Check your reasoning.** Select a strategy and open **Full answer** directly, even if you skipped Starter Code. Compare your work with the solution, explanation, time complexity and space complexity.
+4. **Practice the pattern.** Try an easier, similar or harder problem in [Practice](docs/store/screenshots/04-practice.png). Return to an encrypted local workspace with your choices and saved guidance intact. Reopening the panel hides previously revealed answers.
 
 ## Architecture
 
-| Part | Responsibility |
-| --- | --- |
-| Chrome Manifest V3 side panel | Detect the active LeetCode problem, render Coach/Practice, and persist per-problem workspace state. |
-| React + TypeScript + Vite | UI, request hooks, local cache, and disclosure controls. |
-| FastAPI | Resolve canonical problem/approach IDs and serve analysis, hints, related problems, and guidance. |
-| SQLAlchemy + SQLite + Alembic | Store the 1,005-problem curated catalog; migrations define the schema, the seed loads the original 40, and the reviewed JSON importer loads the next 965. |
-| Groq or mock provider | Generate guidance from one selected approach and the requested language's submission template; mock mode works offline. |
+```mermaid
+flowchart TB
+  Panel["Chrome Manifest V3<br/>React · TypeScript · Vite"]
+  Local[("chrome.storage.local<br/>Encrypted workspaces")]
+  API["FastAPI<br/>Docker on Render"]
+  Catalog[("Immutable SQLite<br/>Problem catalog")]
+  Ledger[("Neon PostgreSQL<br/>Usage ledger")]
+  Groq["Groq inference"]
+  Panel <-->|HTTPS after consent| API
+  Panel <-->|Save and restore| Local
+  API -->|Read| Catalog
+  API <-->|Reserve and settle| Ledger
+  API <-->|Explicit AI requests| Groq
+  classDef app fill:#fff4dd,stroke:#d58b15,color:#352407
+  classDef store fill:#edf2f7,stroke:#788492,color:#182330
+  class Panel,API app
+  class Local,Catalog,Ledger store
+```
 
-The local build calls `http://localhost:8000`. A separate private beta build requires an explicit HTTPS API origin. Vite adds that build's API host and connection policy to the [manifest template](public/manifest.json). Both builds use side-panel and storage permissions plus host access to LeetCode and their configured API. See the [deployment report and runbook](docs/prelaunch_deployment_readiness_report.md) for the tested configuration, release checks and outstanding hosting decisions.
+The [release builder](backend/app/release_catalog.py) checks the catalog against reviewed sources and verifies all four language templates per problem. The API serves strategies and related practice from that snapshot even when AI capacity runs out. Only usage accounting needs a durable, writable database.
+
+## Engineering highlights
+
+| Challenge | Design choice |
+| --- | --- |
+| An answer can drift from its starter code | [One shared request](src/hooks/useGuidanceBundle.ts) per problem, approach and language returns three levels and the full answer. Concurrent clicks share that request. Successful regeneration replaces all four outputs together. |
+| Model output can be malformed | The [provider adapter](backend/app/llm/groq_provider.py) rejects truncated JSON. [Validation](backend/app/llm/linked_guidance.py) catches explicit placeholders and malformed responses. Teaching concerns can surface as warnings. A failed refresh keeps the previous usable set. |
+| Four languages have different submission contracts | [Python AST and Tree-sitter parsers](backend/app/llm/submission_interface.py) check syntax and entry points, including class methods. The hosted API neither compiles nor runs generated programs. Review and test answers before use. |
+| Concurrent requests can overspend a shared allowance | [Rolling 60-second limits](backend/app/cost_control.py) check capacity before inference. A [PostgreSQL row lock](backend/app/postgres_ledger.py) serializes reservations. The ledger settles against measured tokens or retains the reserved charge if usage is missing. Unsettled requests survive restarts for reconciliation. |
+| Personalization without an account | [Consent gates requests](src/privacy.ts). [AES-GCM encryption](src/localData.ts) protects local workspaces with a separate key in the same profile. The browser reuses saved guidance without sending it back for generation. |
+
+<details>
+<summary><strong>Privacy and data controls</strong></summary>
+
+After you allow sharing, the open panel automatically sends the active LeetCode problem identifier to the Render-hosted API, even for unsupported problems. It never reads your editor code. Only explicit AI requests can send catalog context to Groq. Neon records pseudonymous usage for abuse prevention.
+
+In **Privacy**, stop sharing, forget a problem or delete all local data. Workspaces are limited to 50 problems and 4 MiB, expire 30 days after first save and are cleaned up during coaching. Anyone using the same unlocked profile can access saved guidance. See the [privacy and storage design](docs/prelaunch_privacy_storage_report.md).
+
+[Published privacy policy](https://petertxyuan.github.io/LeetCoach/privacy/) · [Privacy controls in the panel](docs/store/screenshots/05-privacy.png)
+
+</details>
+
+## Testing & Reliability
+
+- **Automated tests** · 171 [frontend](tests) and 217 [backend](backend/tests) tests passed across the v0.1.1 verification environments. They cover consent, caching, validation and quota accounting. Generated answers still need independent testing.
+- **Catalog integrity** · SQLite integrity and foreign-key checks passed. Each of the 1,005 problems has one primary approach and a submission template for Python, Java, JavaScript and C++.
+- **Reproducible build** · A clean [release build](scripts/package_store.py) produced a ZIP byte-for-byte identical to the v0.1.1 draft package. [Verification details](docs/store/release_readiness.md)
 
 ## Run locally
 
-Use a recent Chrome version with side-panel support, Node.js 22.13+ with npm, and Python 3.11 or newer. Run the backend and extension in separate terminals. The [release catalog workflow](backend/README.md#clean-release-catalog) builds a separate verified database for beta testing.
+<details>
+<summary><strong>Build the extension and run the API with offline AI fixtures</strong></summary>
 
-1. From `backend/`, copy `.env.example` to `.env` if you need a new local configuration. It explicitly selects offline mock guidance. Install and initialize the backend:
+Use Chrome 116+, Node.js 22.13+ with npm, and Python 3.11+ in a virtual environment. Start from the repository root. On Windows, you can use `py` in place of `python`.
 
-   ```bash
-   cd backend
-   python -m pip install -r requirements.txt
-   python -m alembic upgrade head
-   python -m app.seed
-   python -m app.catalog_import apply --input-dir catalog/problems
-   python -m uvicorn app.main:app --reload
-   ```
+**Backend** · In a fresh checkout, copy `backend/.env.example` to `backend/.env`. Keep `LEETCOACH_LLM_PROVIDER=mock` for development without an API key. Check for overriding shell variables. Leave an existing private configuration intact.
 
-   The server listens at `http://localhost:8000`; `http://localhost:8000/health` should return `{"status":"ok"}`. The default SQLite file is `backend/leetcoach.db`. Migrate and seed before starting the API. On Windows, `py` can replace `python`.
+```bash
+cd backend
+python -m pip install -r requirements.txt
+python -m alembic upgrade head
+python -m app.seed
+python -m app.catalog_import apply --input-dir catalog/problems
+python -m uvicorn app.main:app --reload
+```
 
-2. In another terminal, install and build the extension from the repository root:
+The seed loads the original 40 problems and the importer adds 965 reviewed records to `backend/leetcoach.db`. Check [local API health](http://localhost:8000/health). Mock fixtures have limited coverage and do not reproduce every hosted AI response. See the [backend guide](backend/README.md) for configuration.
 
-   ```bash
-   npm ci
-   npm run build
-   ```
+**Extension** · In a second terminal at the repository root, run
 
-3. Open `chrome://extensions`, enable **Developer mode**, choose **Load unpacked**, and select this repository's `dist/` directory. Open a supported LeetCode problem page and click the LeetCoach toolbar icon to open the side panel. Choose **Allow problem sharing** to connect to the local service. After frontend changes, rebuild and reload the unpacked extension.
+```bash
+npm ci
+npm run build
+```
 
-Use `LEETCOACH_LLM_PROVIDER=mock` for offline development without an API key. Without an explicit provider, AI routes return 503 and the static catalog remains available. For live generation, set `LEETCOACH_LLM_PROVIDER=groq`, `LEETCOACH_LLM_MODEL`, and `GROQ_API_KEY`, then restart the backend. Shell environment variables take precedence. Keep `backend/.env` private; it is Git-ignored. Groq mode sends the selected problem context and language template to the provider and may be subject to that provider's limits. See [backend setup and API details](backend/README.md).
+Open `chrome://extensions`, enable **Developer mode**, choose **Load unpacked** and select `dist/`. Open [Two Sum](https://leetcode.com/problems/two-sum/), click the toolbar icon and choose **Allow sharing** to use the local service. Rebuild and reload the extension after frontend changes.
 
-## Guidance and its limits
-
-The three starter levels are intentionally unfinished. Level 1 exposes basic structure, Level 2 adds useful setup, and Level 3 provides more of the control flow while leaving meaningful work for the learner. The full answer is a separate reveal of the same generated bundle in Groq mode. Generation can return quality warnings. The API parses submissions without compiling or running them. It reports `NOT_RUN` for execution. Failed verification results are withheld, and a failed refresh preserves the previous guidance. Review and test an answer before submitting it.
-
-Generated guidance is cached locally across restarts. Changing an approach, reopening the panel, or navigating to a problem collapses revealed content without discarding its cached response. Regenerate explicitly to request a new bundle. The data catalog and local workspaces stay on your device, except for problem context sent to Groq when that provider is enabled.
-
-## Development and verification
-
-From the repository root:
+**Offline regression tests** · Initialize the local catalog as shown above first. Some evaluation tests read it directly. From the repository root, run
 
 ```bash
 npm test
-npm run build
 python -m pip install -r backend/requirements-dev.txt
 python -B -m unittest discover -s backend/tests
 ```
 
-The frontend suite uses Vitest. Backend tests cover catalog seeding, API contracts, mock providers, validation, and offline guidance behavior; they do not require live Groq calls. Database tests use temporary migrated SQLite files. The original 40 problems are maintained in [`stable_data.py`](backend/app/stable_data.py) and [`verified_problem_specs.py`](backend/app/verified_problem_specs.py); reviewed JSON records live in [`backend/catalog/problems`](backend/catalog/problems) and use the importer. See [the roadmap](roadmap.md) for milestones and open work.
+</details>
 
-## Current scope
-
-The app has 1,005 curated problems and 1,400 canonical approaches, with one primary approach per problem. Related-problem links are editorial and may lead outside the supported Coach catalog. The latest 65 records were drafted with a ChatGPT-authenticated Codex CLI model, independently reviewed, and imported after validation; [the review ledger](backend/catalog_1005_review_ledger.md) records the editorial corrections and remaining submission-signature and live-answer testing limits. There is no account system, hosted sync, or progress tracking yet. The project is not affiliated with LeetCode.
+LeetCoach is an independent practice tool. LeetCode does not sponsor or endorse it. [Support and privacy questions](mailto:leetcoach.support@gmail.com)
